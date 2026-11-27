@@ -124,6 +124,7 @@ export class VerifySessionService implements OnDestroy {
 	frontDocumentFace: string | null = null;
 	frontDocumentImage: string | null = null;
 	handoffPhase: VerifyHandoffPhase = "qr";
+	hasReturnTo = false;
 	history: VerifyScreen[] = [];
 	isMobileHandoff = false;
 	isRepresentativeKyc = false;
@@ -2741,7 +2742,7 @@ export class VerifySessionService implements OnDestroy {
 			}
 		}
 
-		if (this.isMobileHandoff) {
+		if (this.isMobileHandoff || this.hasReturnTo) {
 			this.redirectSeconds = 0;
 			this._touch();
 			return;

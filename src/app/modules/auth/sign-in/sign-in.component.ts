@@ -181,6 +181,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                       "--style-focus": accent,
                       "--style-progress-fill": accent,
                       "--style-segment-on-text": accent,
+                      "--style-cta-shadow": "0 8px 20px -8px rgba(15, 23, 42, 0.28)",
                   }
                 : b?.titleColor
                   ? { "--style-segment-on-text": b.titleColor }

@@ -131,6 +131,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 				}
 				const rawReturnTo = query.get("returnTo");
 				this.returnTo = this._sanitizeReturnTo(rawReturnTo);
+				this.session.hasReturnTo = Boolean(this.returnTo);
 				this._applyStyle();
 				this.session.open(projectId, rawToken, {
 					requireKyc,
@@ -230,6 +231,41 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 			return null;
 		}
 		return raw;
+	}
+
+	get brandCtaShadow(): string | null {
+		if (!this.brandAccentColor) return null;
+		return "0 8px 20px -8px rgba(15, 23, 42, 0.28)";
+	}
+
+	get showDeferredKycRow(): boolean {
+		return Boolean(this.session.completedWithoutKyc && !this.session.isContactOnly);
+	}
+
+	get submittedSubtitleKey(): string {
+		if (this.session.isContactOnly) {
+			return "verify.return_to_signin_hint";
+		}
+		if (this.session.completedWithoutKyc) {
+			return "verify.submittedSkippedSubtitle";
+		}
+		return "verify.submittedSubtitle";
+	}
+
+	get showSubmittedEmailRow(): boolean {
+		return Boolean(this.session.isContactOnly && this.session.settings?.email && this.session.activeEmailTarget);
+	}
+
+	get showSubmittedPhoneRow(): boolean {
+		return Boolean(this.session.isContactOnly && this.session.settings?.phone && this.session.activePhoneTarget);
+	}
+
+	onSubmittedPrimaryAction(): void {
+		if (this.returnTo) {
+			this.continueToSignIn();
+			return;
+		}
+		this.session.redirectNow();
 	}
 
 	get signInHref(): string | null {

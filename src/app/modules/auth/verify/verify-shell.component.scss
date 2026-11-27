@@ -678,33 +678,35 @@ select:focus {
 	flex-direction: column;
 	align-items: center;
 	justify-content: space-between;
-	padding: 4px 0 12px;
+	padding: 4px 0 8px;
 	flex: 1;
 
 	.submitted-headings {
 		width: 100%;
 		text-align: center;
-		margin: 6px 0 14px;
+		margin: 6px 0 16px;
 	}
 
 	.submitted-title {
 		text-align: center !important;
-		font-size: 24px;
+		text-wrap: balance;
+		font-size: 26px;
 		line-height: 1.2;
 		font-weight: 700;
-		letter-spacing: -0.02em;
-		margin: 0 0 6px !important;
+		letter-spacing: -0.025em;
+		margin: 0 0 8px !important;
 		color: var(--style-ink, var(--title));
 	}
 
 	.submitted-subtitle {
 		text-align: center;
-		font-size: 13.5px;
-		line-height: 1.45;
+		text-wrap: pretty;
+		font-size: 14px;
+		line-height: 1.5;
 		color: var(--style-body, var(--body));
 		margin: 0 auto;
-		max-width: 320px;
-		opacity: 0.85;
+		max-width: 34ch;
+		opacity: 0.9;
 	}
 }
 
@@ -799,21 +801,25 @@ select:focus {
 
 .submitted-card {
 	width: 100%;
+	list-style: none;
+	margin: 2px 0 20px;
 	background: var(--style-segment, rgba(255, 255, 255, 0.04));
-	border: 1px solid var(--style-card-border, rgba(255, 255, 255, 0.08));
-	border-radius: 14px;
-	padding: 4px 14px;
+	border: 1px solid var(--style-line, rgba(204, 209, 218, 0.45));
+	border-radius: 16px;
+	padding: 4px 16px;
 	display: flex;
 	flex-direction: column;
-	margin: 2px 0 16px;
+	box-sizing: border-box;
+	container-type: inline-size;
 }
 
 .submitted-row {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	padding: 10px 0;
-	border-bottom: 1px solid var(--style-line, rgba(255, 255, 255, 0.06));
+	gap: 12px;
+	padding: 12px 0;
+	border-bottom: 1px solid var(--style-line, rgba(204, 209, 218, 0.35));
 
 	&:last-child {
 		border-bottom: none;
@@ -825,6 +831,7 @@ select:focus {
 	align-items: center;
 	gap: 12px;
 	min-width: 0;
+	flex: 1;
 }
 
 .submitted-row-icon {
@@ -834,7 +841,7 @@ select:focus {
 	display: grid;
 	place-items: center;
 	flex-shrink: 0;
-	background: rgba(255, 255, 255, 0.06);
+	background: rgba(127, 127, 127, 0.08);
 	color: var(--style-ink, var(--title));
 
 	svg {
@@ -846,28 +853,35 @@ select:focus {
 .submitted-row-meta {
 	display: flex;
 	flex-direction: column;
+	gap: 2px;
 	text-align: left;
 	min-width: 0;
+	flex: 1;
 }
 
 .submitted-row-label {
-	font-size: 13px;
+	font-size: 13.5px;
 	font-weight: 600;
 	color: var(--style-ink, var(--title));
 	line-height: 1.3;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
 }
 
 .submitted-row-value {
-	font-size: 11.5px;
+	font-size: 12px;
 	color: var(--style-body, var(--body));
-	opacity: 0.8;
-	line-height: 1.25;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	opacity: 0.88;
+	line-height: 1.35;
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-wrap: pretty;
+}
+
+@container (max-width: 310px) {
+	.submitted-row {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+	}
 }
 
 .submitted-row-status {
@@ -911,6 +925,7 @@ select:focus {
 
 .submitted-cta {
 	width: 100%;
+	min-block-size: 48px;
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -925,6 +940,11 @@ select:focus {
 
 	&:hover svg {
 		transform: translateX(3px);
+	}
+
+	&:focus-visible {
+		outline: 3px solid var(--style-focus, var(--style-cta, #2642ff));
+		outline-offset: 3px;
 	}
 }
 
@@ -944,20 +964,32 @@ select:focus {
 	text-align: center;
 }
 
-.submitted-progress-track {
+.submitted-progress-bar {
+	appearance: none;
+	-webkit-appearance: none;
 	width: 100%;
 	max-width: 220px;
-	height: 3px;
-	background: var(--style-line, rgba(255, 255, 255, 0.08));
+	height: 4px;
+	border: 0;
 	border-radius: 9999px;
 	overflow: hidden;
-}
+	background: var(--style-line, rgba(127, 127, 127, 0.2));
 
-.submitted-progress-fill {
-	height: 100%;
-	background: var(--style-cta, var(--accent, #2563eb));
-	transition: width 0.3s linear;
-	border-radius: 9999px;
+	&::-webkit-progress-bar {
+		background: var(--style-line, rgba(127, 127, 127, 0.2));
+		border-radius: 9999px;
+	}
+
+	&::-webkit-progress-value {
+		background: var(--style-cta, var(--accent, #2642ff));
+		border-radius: 9999px;
+		transition: width 0.3s linear;
+	}
+
+	&::-moz-progress-bar {
+		background: var(--style-cta, var(--accent, #2642ff));
+		border-radius: 9999px;
+	}
 }
 
 .submitted-handback-card {
