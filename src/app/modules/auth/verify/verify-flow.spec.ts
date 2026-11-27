@@ -10,6 +10,7 @@ import {
 	enrollmentClientFrom,
 	finalScreen,
 	hasContactBlock,
+	isContactOnlyFlow,
 	isTerminalStatus,
 	needsEmailCode,
 	progressIndex,
@@ -95,7 +96,15 @@ describe("verify-flow", () => {
 				needsBack: false,
 				phoneNeeded: false,
 			})
-		).toBe("consent");
+		).toBe("submitted");
+
+		expect(isContactOnlyFlow(settings({ document: "skip", liveness: "skip" }))).toBeTrue();
+		expect(isContactOnlyFlow(settings({ document: "skip", liveness: "mandatory" }))).toBeFalse();
+		expect(progressSegments(true, false, false)).toEqual(["contact", "verify", "done"]);
+		expect(progressIndex("signup", true, false, false)).toBe(0);
+		expect(progressIndex("emailCode", true, false, false)).toBe(1);
+		expect(progressIndex("phoneCode", true, false, false)).toBe(1);
+		expect(progressIndex("submitted", true, false, false)).toBe(2);
 
 		expect(
 			resumeScreen({

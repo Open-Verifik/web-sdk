@@ -397,6 +397,14 @@ export class VerifySessionService implements OnDestroy {
 		return Boolean(this._skippedDocument || this.settings?.document === "skip");
 	}
 
+	get hasLoginFlow(): boolean {
+		return Boolean(this.project?.projectFlows?.some((flow) => flow.type === "login" && flow.status !== "paused"));
+	}
+
+	get isContactOnly(): boolean {
+		return Boolean(this.settings && !cameraStepsAhead(this.settings));
+	}
+
 	/** True when neither document nor liveness is mandatory (and at least one is optional), allowing the user to defer KYC. */
 	get canSkipKyc(): boolean {
 		return !this.requireKyc && !this.requireDocument && !this.isRepresentativeKyc && canSkipIdentity(this.settings);
@@ -1480,12 +1488,17 @@ export class VerifySessionService implements OnDestroy {
 	private _startFresh(): void {
 		const settings = this.settings;
 		const screens = settings ? contactScreens(settings) : [];
+		const contactOnly = Boolean(settings && !cameraStepsAhead(settings));
 		const preCaptureScreen: VerifyScreen = this.canSkipKyc ? "kycPrompt" : "consent";
 
 		this._seedPhoneGateway();
 		this.history = [];
 		this.busy = false;
-		this.screen = this.flowOrder === "consent_first" ? preCaptureScreen : screens[0] || preCaptureScreen;
+		this.screen = contactOnly
+			? screens[0] || "signup"
+			: this.flowOrder === "consent_first"
+				? preCaptureScreen
+				: screens[0] || preCaptureScreen;
 		this._touch();
 	}
 
@@ -1570,6 +1583,17 @@ export class VerifySessionService implements OnDestroy {
 		if (screen === "emailCode") this._sendEmailCode();
 		if (screen === "phoneCode") this._sendPhoneCode();
 		if (screen === "submitted" || screen === "humanId") {
+			if (
+				screen === "submitted" &&
+				!cameraStepsAhead(settings) &&
+				this.registration?.status !== "COMPLETED_WITHOUT_KYC" &&
+				this.registration?.status !== "COMPLETED"
+			) {
+				this._skippedDocument = true;
+				this._skippedLiveness = true;
+				this._finish("COMPLETED_WITHOUT_KYC", "skipKYC");
+				return;
+			}
 			this._showSubmitted(this.registration?.token || this._token);
 			return;
 		}
@@ -1849,6 +1873,13 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _syncContact(): void {
+		if (this.settings && !cameraStepsAhead(this.settings)) {
+			this._skippedDocument = true;
+			this._skippedLiveness = true;
+			this._finish("COMPLETED_WITHOUT_KYC", "skipKYC");
+			return;
+		}
+
 		const nextPreCaptureScreen: VerifyScreen = this.canSkipKyc && !this._choseVerifyNow ? "kycPrompt" : "consent";
 
 		this._kyc.syncAppRegistration("signUpForm", "ONGOING").subscribe({

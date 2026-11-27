@@ -182,7 +182,11 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 			repSegments.push("done");
 			return repSegments;
 		}
-		return progressSegments(hasContactBlock(this.session.settings), this.session.settings.document !== "skip");
+		return progressSegments(
+			hasContactBlock(this.session.settings),
+			this.session.settings.document !== "skip",
+			this.session.settings.liveness !== "skip",
+		);
 	}
 
 	get progressAt(): number {
@@ -195,11 +199,56 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 			}
 			return 0;
 		}
-		return progressIndex(this.session.screen, hasContactBlock(this.session.settings), this.session.settings.document !== "skip");
+		return progressIndex(
+			this.session.screen,
+			hasContactBlock(this.session.settings),
+			this.session.settings.document !== "skip",
+			this.session.settings.liveness !== "skip",
+		);
 	}
 
 	get languageLabel(): string {
 		return this.session.languages.find((lang) => lang.id === this.session.activeLang)?.label || this.session.activeLang;
+	}
+
+	get activeLangShort(): string {
+		return (this.session.activeLang || "en").toUpperCase();
+	}
+
+	get showBrandName(): boolean {
+		const name = this.session.project?.name;
+		if (!name) return false;
+		if (!this.session.project?.branding?.logo) return true;
+		return this.logoMetrics.shape !== "wide" && this.logoMetrics.shape !== "ultrawide";
+	}
+
+	get brandAccentColor(): string | null {
+		const raw = (this.session.project?.branding?.buttonColor || "").trim();
+		if (!raw) return null;
+		const lower = raw.toLowerCase();
+		if (this.styleId !== "d" && (lower === "#fff" || lower === "#ffffff" || lower === "white")) {
+			return null;
+		}
+		return raw;
+	}
+
+	get signInHref(): string | null {
+		if (this.returnTo) return this.returnTo;
+		if (this.session.hasLoginFlow && this.session.projectId) {
+			return `/sign-in/${this.session.projectId}`;
+		}
+		return null;
+	}
+
+	get showTrustFooter(): boolean {
+		const screen = this.session.screen;
+		return screen !== "loading" && screen !== "front" && screen !== "back" && screen !== "selfie";
+	}
+
+	goToSignIn(event?: Event): void {
+		event?.preventDefault();
+		if (!this.signInHref) return;
+		this._router.navigateByUrl(this.signInHref);
 	}
 
 	get bannerImage(): string {
