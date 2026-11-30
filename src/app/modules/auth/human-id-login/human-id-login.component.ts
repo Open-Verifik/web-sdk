@@ -159,12 +159,64 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 
 	@HostListener("window:message", ["$event"])
 	onWindowMessage(event: MessageEvent): void {
+		if (!event.origin || !this._isTrustedMessageOrigin(event.origin)) {
+			return;
+		}
 		if (event.data?.type === "VERIFIK_HUMAN_ID_CONTEXT") {
 			const humanId = event.data.humanId;
 			if (humanId) {
 				this.humanId = humanId;
 				this._skipToSelfie();
 			}
+		}
+	}
+
+	private _parseTrustedOrigin(rawUrl?: string | null): string | null {
+		if (!rawUrl || typeof rawUrl !== "string") return null;
+		try {
+			const parsed = new URL(rawUrl);
+			const isLocalhost = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1";
+			if (parsed.protocol === "https:" || (parsed.protocol === "http:" && isLocalhost)) {
+				return parsed.origin;
+			}
+		} catch {
+			return null;
+		}
+		return null;
+	}
+
+	private _resolveTrustedTargetOrigin(): string | null {
+		const redirectOrigin = this._parseTrustedOrigin(this.projectFlow?.integrations?.redirectUrl);
+		if (redirectOrigin) return redirectOrigin;
+
+		if (typeof document !== "undefined" && document.referrer) {
+			return this._parseTrustedOrigin(document.referrer);
+		}
+		return null;
+	}
+
+	private _isTrustedMessageOrigin(origin: string): boolean {
+		if (typeof window !== "undefined" && origin === window.location.origin) {
+			return true;
+		}
+		const targetOrigin = this._resolveTrustedTargetOrigin();
+		if (targetOrigin && origin === targetOrigin) {
+			return true;
+		}
+		try {
+			const parsed = new URL(origin);
+			const host = parsed.hostname.toLowerCase();
+			if (parsed.protocol !== "https:") return false;
+			return (
+				host === "verifik.co" ||
+				host.endsWith(".verifik.co") ||
+				host === "verifik.app" ||
+				host.endsWith(".verifik.app") ||
+				host === "access.app" ||
+				host.endsWith(".access.app")
+			);
+		} catch {
+			return false;
 		}
 	}
 
@@ -675,16 +727,19 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 					this.step = "success";
 					this._cdr.markForCheck();
 
-					// PostMessage to host app / opener
-					const successEvent = {
-						type: "VERIFIK_HUMAN_ID_SUCCESS",
-						token: res.data?.token,
-						appLogin: res.data?.appLogin,
-					};
-					if (window.opener) {
-						window.opener.postMessage(successEvent, "*");
-					} else if (window.parent && window.parent !== window) {
-						window.parent.postMessage(successEvent, "*");
+					// PostMessage to trusted host app / opener only
+					const targetOrigin = this._resolveTrustedTargetOrigin();
+					if (targetOrigin) {
+						const successEvent = {
+							type: "VERIFIK_HUMAN_ID_SUCCESS",
+							token: res.data?.token,
+							appLogin: res.data?.appLogin,
+						};
+						if (window.opener) {
+							window.opener.postMessage(successEvent, targetOrigin);
+						} else if (window.parent && window.parent !== window) {
+							window.parent.postMessage(successEvent, targetOrigin);
+						}
 					}
 					this._embedBridge?.emit("verifik:completed", {
 						flowType: "human_authn",

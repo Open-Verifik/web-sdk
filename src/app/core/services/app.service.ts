@@ -271,7 +271,7 @@ export class AppService {
         this.originalTheme = null;
     }
 
-    getDeviceDetails(): DeviceDetails {
+    getDeviceDetails(options: { requestGeolocation?: boolean } = { requestGeolocation: true }): DeviceDetails {
         // Get platform and browser information using modern detection
         const platformInfo = this._detectPlatformAndBrowser();
 
@@ -336,7 +336,9 @@ export class AppService {
             userAgentData: userAgentData,
         };
 
-        this.getLocation();
+        if (options.requestGeolocation !== false) {
+            this.getLocation();
+        }
 
         return details;
     }

@@ -311,7 +311,14 @@
       "user_denied_request_subtitle": "Veuillez activer les services de localisation dans les paramètres de votre navigateur pour continuer.",
       "user_denied_request": "L'accès à la localisation est nécessaire pour créer un compte"
     },
-    "reverify_document_mismatch": "Le numéro de document soumis ne correspond pas au document vérifié enregistré."
+    "reverify_document_mismatch": "Le numéro de document soumis ne correspond pas au document vérifié enregistré.",
+    "otp_max_attempts_exceeded": "Trop de tentatives incorrectes. Veuillez demander un nouveau code de vérification.",
+    "otp_resend_cooldown": "Veuillez patienter un instant avant de demander un autre code de vérification.",
+    "biometric_step_up_required": "Une vérification biométrique est requise pour finaliser la connexion.",
+    "RATE_LIMIT_EXCEEDED": "Trop de requêtes. Veuillez patienter un instant et réessayer.",
+    "not_in_whitelist": "Votre compte n'est pas autorisé à accéder à ce projet.",
+    "projectFlow_not_found": "Projet introuvable.",
+    "unexpected_error": "Une erreur est survenue. Veuillez réessayer."
   },
   "login": {
     "code": "Code",
@@ -366,7 +373,17 @@
     "choose_registration_subtitle": "Sélectionnez comment vous souhaitez créer votre compte :",
     "registration_smart_enroll": "Vérification d'identité (KYC)",
     "registration_human_authn": "HumanID privé (Preuve à divulgation nulle)",
-    "registration_business": "Vérification d'entreprise (KYB)"
+    "registration_business": "Vérification d'entreprise (KYB)",
+    "otp_max_attempts_exceeded": "Trop de tentatives incorrectes. Veuillez demander un nouveau code de vérification.",
+    "otp_resend_cooldown": "Veuillez patienter un instant avant de demander un autre code de vérification.",
+    "biometric_step_up_required": "Une vérification biométrique est requise pour finaliser la connexion.",
+    "RATE_LIMIT_EXCEEDED": "Trop de requêtes. Veuillez patienter un instant et réessayer.",
+    "not_in_whitelist": "Votre compte n'est pas autorisé à accéder à ce projet.",
+    "project_not_found": "Projet introuvable.",
+    "email_validation_expired": "Le code de vérification a expiré. Veuillez en demander un nouveau.",
+    "phone_validation_expired": "Le code de vérification a expiré. Veuillez en demander un nouveau.",
+    "insufficient_credits": "Service temporairement indisponible. Veuillez contacter l'administrateur du projet.",
+    "unexpected_error": "Une erreur est survenue. Veuillez réessayer."
   },
   "add_biometrics": {
     "button": "Commencer la vérification",

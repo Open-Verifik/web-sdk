@@ -670,7 +670,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         localStorage.removeItem("accessToken");
 
-        this.deviceDetails = this._appService.getDeviceDetails();
+        this.deviceDetails = this._appService.getDeviceDetails({ requestGeolocation: false });
 
         this.sendingOTP = false;
         this.smsSent = false;
@@ -815,7 +815,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             error: (e) => {
                 console.info({ errorHERE: e });
 
-                if (e?.error?.code === "InternalServer") alert("something went wrong, try  again");
                 this.projectLoadError = e?.error?.message || "Project not found";
 
                 this._splashScreenService.hide();
@@ -1117,11 +1116,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     });
                 },
                 error: (err) => {
+                    const errKey = err?.error?.message || err?.error?.code || err?.message;
                     console.error({
-                        err: err.error.message,
+                        err: errKey,
                     });
 
-                    this.errorLogin(err.error.message);
+                    this.errorLogin(errKey);
 
                     this.loading = false;
                 },
@@ -1165,7 +1165,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     });
                 },
                 error: (err) => {
-                    this.errorLogin(err.error.message);
+                    this.errorLogin(err?.error?.message || err?.error?.code || err?.message);
 
                     this.loading = false;
                 },
@@ -1196,10 +1196,23 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
     }
 
-    errorLogin(error: string) {
+    errorLogin(error?: unknown) {
+        const rawKey = typeof error === "string" ? error.trim() : "";
+        let messageKey = "login.unexpected_error";
+
+        if (rawKey) {
+            const loginKey = `login.${rawKey}`;
+            const errorsKey = `errors.${rawKey}`;
+            if (this._translocoService.translate(loginKey) !== loginKey) {
+                messageKey = loginKey;
+            } else if (this._translocoService.translate(errorsKey) !== errorsKey) {
+                messageKey = errorsKey;
+            }
+        }
+
         this.alert = {
             type: "error",
-            message: `login.${error}`,
+            message: messageKey,
         };
 
         this.showAlert = true;
@@ -1233,7 +1246,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     error: (err) => {
                         console.error({ err });
 
-                        this.errorLogin(err?.error?.message);
+                        this.errorLogin(err?.error?.message || err?.error?.code || err?.message);
 
                         this.sendingOTP = false;
                     },
@@ -1254,7 +1267,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                             this.sendingOTP = false;
                         },
                         error: (err) => {
-                            this.errorLogin(err?.error?.message);
+                            this.errorLogin(err?.error?.message || err?.error?.code || err?.message);
 
                             this.sendingOTP = false;
                         },
@@ -1573,7 +1586,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         const typedEmail = this.signInForm.get("email")?.value;
         const typedPhone = this.signInForm.get("phone")?.value;
-        const identifier = this.typeLogin === "email" ? typedEmail : typedPhone;
+        const phoneIdentifier = typedPhone ? `${this.selectedCountryCode || ""}${typedPhone}` : "";
+        const identifier = this.typeLogin === "email" ? typedEmail : phoneIdentifier;
 
         if (identifier) {
             this._router.navigate(["/sign-in", this.project._id, "human-id"], {

@@ -553,7 +553,14 @@
       "country_block_result_body": "{{country}} is not on the allowed list, so sign-up cannot continue.",
       "country_block_contact_label": "Questions? Contact the administrator"
     },
-    "reverify_document_mismatch": "The submitted document number does not match the verified document on file."
+    "reverify_document_mismatch": "The submitted document number does not match the verified document on file.",
+    "otp_max_attempts_exceeded": "Too many incorrect attempts. Please request a new verification code.",
+    "otp_resend_cooldown": "Please wait a moment before requesting another verification code.",
+    "biometric_step_up_required": "Biometric verification is required to complete sign-in.",
+    "RATE_LIMIT_EXCEEDED": "Too many requests. Please wait a moment and try again.",
+    "not_in_whitelist": "Your account is not authorized to access this project.",
+    "projectFlow_not_found": "Project not found.",
+    "unexpected_error": "Something went wrong. Please try again."
   },
   "login": {
     "code": "Code",
@@ -608,7 +615,17 @@
     "choose_registration_subtitle": "Select how you would like to create your account:",
     "registration_smart_enroll": "Identity Verification (KYC)",
     "registration_human_authn": "Private HumanID (Zero-Knowledge)",
-    "registration_business": "Business Verification (KYB)"
+    "registration_business": "Business Verification (KYB)",
+    "otp_max_attempts_exceeded": "Too many incorrect attempts. Please request a new verification code.",
+    "otp_resend_cooldown": "Please wait a moment before requesting another verification code.",
+    "biometric_step_up_required": "Biometric verification is required to complete sign-in.",
+    "RATE_LIMIT_EXCEEDED": "Too many requests. Please wait a moment and try again.",
+    "not_in_whitelist": "Your account is not authorized to access this project.",
+    "project_not_found": "Project not found.",
+    "email_validation_expired": "Verification code has expired. Please request a new one.",
+    "phone_validation_expired": "Verification code has expired. Please request a new one.",
+    "insufficient_credits": "Service temporarily unavailable. Please contact the project administrator.",
+    "unexpected_error": "Something went wrong. Please try again."
   },
   "add_biometrics": {
     "button": "Start verification",
