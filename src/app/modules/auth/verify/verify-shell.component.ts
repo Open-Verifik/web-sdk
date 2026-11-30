@@ -21,7 +21,10 @@ import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.servic
 import {
 	DEFAULT_VERIFY_LOGO_METRICS,
 	parseVerifyStyle,
+	resolveBrandAccent,
+	resolveBrandCtaShadow,
 	resolveLogoMetrics,
+	resolveSegmentOnText,
 	resolveVerifyStyle,
 	VERIFY_FONT_HREF,
 	VerifyLogoMetrics,
@@ -224,18 +227,15 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 	}
 
 	get brandAccentColor(): string | null {
-		const raw = (this.session.project?.branding?.buttonColor || "").trim();
-		if (!raw) return null;
-		const lower = raw.toLowerCase();
-		if (this.styleId !== "d" && (lower === "#fff" || lower === "#ffffff" || lower === "white")) {
-			return null;
-		}
-		return raw;
+		return resolveBrandAccent(this.styleId, this.session.project?.branding?.buttonColor);
+	}
+
+	get brandSegmentOnText(): string | null {
+		return resolveSegmentOnText(this.styleId, this.session.project?.branding?.buttonColor);
 	}
 
 	get brandCtaShadow(): string | null {
-		if (!this.brandAccentColor) return null;
-		return "0 8px 20px -8px rgba(15, 23, 42, 0.28)";
+		return resolveBrandCtaShadow(this.styleId, this.session.project?.branding?.buttonColor);
 	}
 
 	get showDeferredKycRow(): boolean {
