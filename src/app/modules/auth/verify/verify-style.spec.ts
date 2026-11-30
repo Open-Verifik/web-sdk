@@ -1,4 +1,12 @@
-import { parseVerifyStyle, resolveVerifyStyle, VERIFY_STYLES } from "./verify-style";
+import {
+	parseVerifyStyle,
+	resolveBrandAccent,
+	resolveBrandCtaShadow,
+	resolveSegmentOnText,
+	resolveVerifyStyle,
+	VERIFY_STYLE_COLOR_DEFAULTS,
+	VERIFY_STYLES,
+} from "./verify-style";
 import { ProjectFlow, verifyStyleFrom, VERIFY_STYLE_IDS } from "../../../core/classes/project-flow.class";
 
 describe("verify-style", () => {
@@ -128,6 +136,35 @@ describe("verify-style", () => {
 		expect(VERIFY_STYLES.b.variables["--style-display-transform"]).toBe("uppercase");
 		expect(VERIFY_STYLES.c.variables["--style-headline"]).toBe("32px");
 		expect(VERIFY_STYLES.f.variables["--style-cta"]).toBe("#adff02");
+	});
+
+	it("keeps style accents, segment tab text, and CTA shadows isolated across styles A-F", () => {
+		// Light/neon CTA colors must NOT bleed into text/secondary buttons on light cards
+		expect(resolveBrandAccent("a", VERIFY_STYLE_COLOR_DEFAULTS.a.buttonColor)).toBeNull();
+		expect(resolveBrandAccent("e", VERIFY_STYLE_COLOR_DEFAULTS.e.buttonColor)).toBeNull();
+		expect(resolveBrandAccent("f", VERIFY_STYLE_COLOR_DEFAULTS.f.buttonColor)).toBeNull();
+
+		// High-contrast custom accent is allowed
+		expect(resolveBrandAccent("a", "#163300")).toBe("#163300");
+		expect(resolveBrandAccent("c", "#000000")).toBe("#000000");
+		expect(resolveBrandAccent("d", "#1c6cff")).toBe("#1c6cff");
+
+		// Dark active tabs (B, D) and curated styles (A, E, F) preserve native --style-segment-on-text
+		expect(resolveSegmentOnText("b", "#000000")).toBeNull();
+		expect(resolveSegmentOnText("d", "#1c6cff")).toBeNull();
+		expect(resolveSegmentOnText("a", "#000000")).toBeNull();
+		expect(resolveSegmentOnText("e", "#151581")).toBeNull();
+		expect(resolveSegmentOnText("f", "#000000")).toBeNull();
+		// Only Style C overrides active tab text for high-contrast custom accents
+		expect(resolveSegmentOnText("c", "#000000")).toBe("#000000");
+
+		// Custom CTA shadow is scoped to Style C non-default buttons
+		expect(resolveBrandCtaShadow("c", "#0d111b")).toBeNull();
+		expect(resolveBrandCtaShadow("c", "#2642ff")).not.toBeNull();
+		expect(resolveBrandCtaShadow("a", "#163300")).toBeNull();
+		expect(resolveBrandCtaShadow("b", "#000000")).toBeNull();
+		expect(resolveBrandCtaShadow("d", "#1c6cff")).toBeNull();
+		expect(resolveBrandCtaShadow("f", "#000000")).toBeNull();
 	});
 });
 

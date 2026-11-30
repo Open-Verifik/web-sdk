@@ -28,7 +28,10 @@ import {
     VerifyStyle,
     VerifyStyleId,
     parseVerifyStyle,
+    resolveBrandAccent,
+    resolveBrandCtaShadow,
     resolveLogoMetrics,
+    resolveSegmentOnText,
 } from "../verify/verify-style";
 import { PasskeyZelfService } from "app/core/services/passkey-zelf.service";
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
@@ -124,6 +127,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
     queryStyleId: VerifyStyleId | null = null;
     otpBoxes = [0, 1, 2, 3, 4, 5];
+    v2OtpDigits: string[] = ["", "", "", "", "", ""];
     private _otpAbortController: AbortController | null = null;
     showSignUpPicker: boolean = false;
     antiBotHeaders: Record<string, string> | null = null;
@@ -143,13 +147,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     get brandAccentColor(): string | null {
-        const raw = (this.project?.branding?.buttonColor || "").trim();
-        if (!raw) return null;
-        const lower = raw.toLowerCase();
-        if (this.verifyStyleId !== "d" && (lower === "#fff" || lower === "#ffffff" || lower === "white")) {
-            return null;
-        }
-        return raw;
+        if (!this.verifyStyleId) return null;
+        return resolveBrandAccent(this.verifyStyleId, this.project?.branding?.buttonColor);
     }
 
     get brandingBannerImage(): string {
@@ -171,28 +170,36 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         if (!def) return {};
         const b = this.project?.branding;
         const accent = this.brandAccentColor;
+        const segmentOnText = resolveSegmentOnText(def.id, b?.buttonColor);
+        const ctaShadow = resolveBrandCtaShadow(def.id, b?.buttonColor);
         return {
             ...def.variables,
             ...(b?.backgroundColor ? { "--style-page": b.backgroundColor, "--style-page-mobile": b.backgroundColor } : {}),
-            ...(b?.buttonColor ? { "--style-cta": b.buttonColor, "--accent": b.buttonColor } : {}),
+            ...(b?.buttonColor ? { "--style-cta": b.buttonColor } : {}),
             ...(accent
                 ? {
+                      "--accent": accent,
                       "--style-mark": accent,
                       "--style-focus": accent,
                       "--style-progress-fill": accent,
-                      "--style-segment-on-text": accent,
-                      "--style-cta-shadow": "0 8px 20px -8px rgba(15, 23, 42, 0.28)",
                   }
-                : b?.titleColor
-                  ? { "--style-segment-on-text": b.titleColor }
-                  : {}),
+                : {}),
+            ...(segmentOnText ? { "--style-segment-on-text": segmentOnText } : {}),
+            ...(ctaShadow ? { "--style-cta-shadow": ctaShadow } : {}),
             ...(b?.buttonTextColor ? { "--style-cta-text": b.buttonTextColor, "--accent-text": b.buttonTextColor } : {}),
             ...(b?.titleColor ? { "--style-ink": b.titleColor, "--title": b.titleColor } : {}),
             ...(b?.textColor ? { "--style-body": b.textColor, "--body": b.textColor } : {}),
         };
     }
 
+    private _resetV2OtpDigits(): void {
+        this.v2OtpDigits = ["", "", "", "", "", ""];
+    }
+
     otpDigitAt(index: number): string {
+        if (this.v2OtpDigits.some(Boolean)) {
+            return this.v2OtpDigits[index] || "";
+        }
         const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
         const val = String(this.signInForm?.get(controlName)?.value || "");
         return val[index] || "";
@@ -204,21 +211,31 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         const control = this.signInForm?.get(controlName);
         if (!control) return;
 
+        if (this.v2OtpDigits.every((d) => !d)) {
+            const existing = String(control.value || "").replace(/\D/g, "");
+            if (existing) {
+                for (let i = 0; i < 6; i++) {
+                    this.v2OtpDigits[i] = existing[i] || "";
+                }
+            }
+        }
+
         const cleaned = input.value.replace(/\D/g, "");
         if (cleaned.length > 1) {
             const nextVal = cleaned.slice(0, 6);
-            control.setValue(nextVal);
+            for (let i = 0; i < 6; i++) {
+                this.v2OtpDigits[i] = nextVal[i] || "";
+            }
+            control.setValue(this.v2OtpDigits.join(""));
             control.markAsDirty();
             control.markAsTouched();
-            input.value = nextVal[index] || "";
+            input.value = this.v2OtpDigits[index] || "";
             return;
         }
 
         const digit = cleaned.slice(-1);
-        const current = String(control.value || "").padEnd(6, " ").split("");
-        current[index] = digit || " ";
-        const nextVal = current.join("").replace(/\s/g, "").slice(0, 6);
-        control.setValue(nextVal);
+        this.v2OtpDigits[index] = digit;
+        control.setValue(this.v2OtpDigits.join(""));
         control.markAsDirty();
         control.markAsTouched();
         input.value = digit;
@@ -240,10 +257,10 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                 event.preventDefault();
                 const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
                 const control = this.signInForm?.get(controlName);
+                this.v2OtpDigits[index - 1] = "";
                 if (control) {
-                    const current = String(control.value || "").padEnd(6, " ").split("");
-                    current[index - 1] = " ";
-                    control.setValue(current.join("").replace(/\s/g, "").slice(0, 6));
+                    control.setValue(this.v2OtpDigits.join(""));
+                    control.markAsDirty();
                 }
                 prev.value = "";
                 prev.focus();
@@ -255,10 +272,13 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         const text = event.clipboardData?.getData("text")?.replace(/\D/g, "").slice(0, 6) || "";
         if (!text) return;
         event.preventDefault();
+        for (let i = 0; i < 6; i++) {
+            this.v2OtpDigits[i] = text[i] || "";
+        }
         const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
         const control = this.signInForm?.get(controlName);
         if (control) {
-            control.setValue(text);
+            control.setValue(this.v2OtpDigits.join(""));
             control.markAsDirty();
             control.markAsTouched();
         }
@@ -1037,6 +1057,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
     selectLogin(event) {
         this._stopWebOtpListener();
+        this._resetV2OtpDigits();
         this.groupFields = {};
         this.typeLogin = event.index ? "phone" : "email";
 
@@ -1230,6 +1251,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         event.preventDefault();
 
         this._stopWebOtpListener();
+        this._resetV2OtpDigits();
         this.sendingOTP = true;
 
         switch (this.typeLogin) {
@@ -1416,6 +1438,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
      */
     changeContact(): void {
         this._stopWebOtpListener();
+        this._resetV2OtpDigits();
         this.stopTimer();
 
         this.passkeyExistsForContact = false;
