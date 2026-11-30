@@ -36,6 +36,7 @@ import {
 import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
 import { MagicLinkV3Service } from "app/core/services/magic-link-v3.service";
+import { MfaAction, MfaV3Service } from "app/core/services/mfa-v3.service";
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
 import { AuthService } from "app/core/auth/auth.service";
@@ -52,6 +53,7 @@ import { OneTimePasswordInputComponent } from "../../../core/components/one-time
 
 import { PasswordlessService } from "../passwordless.service";
 import { PasskeySuccessComponent } from "../passkey-success/passkey-success.component";
+import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
 import { AuthUtils } from "app/core/auth/auth.utils";
@@ -66,6 +68,7 @@ import { AuthUtils } from "app/core/auth/auth.utils";
     imports: [
         CountryCodeSelectComponent,
         PasskeySuccessComponent,
+        AuthMfaStepComponent,
         CommonModule,
         FlexLayoutModule,
         FormsModule,
@@ -133,6 +136,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     magicLinkEmailMasked: string = "";
     magicLinkCooldown: number = 0;
     private _magicLinkCooldownTimer: ReturnType<typeof setInterval> | null = null;
+
+    // TOTP MFA State
+    showMfaStep: boolean = false;
+    mfaStepMode: MfaAction = "challenge";
+    mfaStepToken: string = "";
+    private _pendingMfaIdentifier: string = "";
 
     logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
     queryStyleId: VerifyStyleId | null = null;
@@ -487,6 +496,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         private _oidcV3Service: OidcV3Service,
         private _biometricSecurityService: BiometricSecurityService,
         private _magicLinkV3Service: MagicLinkV3Service,
+        private _mfaV3Service: MfaV3Service,
         private _antiBotChallengeService: AntiBotChallengeService,
         @Optional() private _smartLinkRuntime?: SmartLinkRuntimeService,
     ) {
@@ -912,6 +922,10 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                     localStorage.setItem("defaultEmail", dataForm.email);
 
+                    if (this._maybeTriggerMfaStep(response.data.token, dataForm.email)) {
+                        return;
+                    }
+
                     this._offerPasskeyRegistration(response.data.token, dataForm.email).then((enrollOffered) => {
                         if (enrollOffered) return;
 
@@ -961,7 +975,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     localStorage.setItem("defaultCountryCode", dataForm.countryCode);
                     localStorage.setItem("defaultPhone", dataForm.phone);
 
-                    this._offerPasskeyRegistration(response.data.token, `${dataForm.countryCode}${dataForm.phone}`).then((enrollOffered) => {
+                    const phoneId = `${dataForm.countryCode}${dataForm.phone}`;
+                    if (this._maybeTriggerMfaStep(response.data.token, phoneId)) {
+                        return;
+                    }
+
+                    this._offerPasskeyRegistration(response.data.token, phoneId).then((enrollOffered) => {
                         if (enrollOffered) return;
 
                         this.loading = false;
@@ -994,6 +1013,41 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                 break;
         }
+    }
+
+    private _maybeTriggerMfaStep(token: string, identifier: string): boolean {
+        const claim = this._mfaV3Service.extractMfaClaim(token);
+        if (claim.mfaPending && claim.mfaAction) {
+            this.mfaStepToken = token;
+            this.mfaStepMode = claim.mfaAction;
+            this._pendingMfaIdentifier = identifier;
+            this.showMfaStep = true;
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+            return true;
+        }
+        if (claim.mfaAction === "optional_enroll") {
+            this.mfaStepToken = token;
+            this.mfaStepMode = "optional_enroll";
+            this._pendingMfaIdentifier = identifier;
+            this.showMfaStep = true;
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+            return true;
+        }
+        return false;
+    }
+
+    onMfaCompleted(finalToken: string): void {
+        this.showMfaStep = false;
+        this.appLoginToken = finalToken;
+        const identifier = this._pendingMfaIdentifier;
+        this._pendingMfaIdentifier = "";
+        this._offerPasskeyRegistration(finalToken, identifier).then((enrollOffered) => {
+            if (enrollOffered) return;
+            this.loading = false;
+            this.successLogin(finalToken);
+        });
     }
 
     successLogin(token: any) {

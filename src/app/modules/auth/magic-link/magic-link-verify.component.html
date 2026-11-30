@@ -68,6 +68,19 @@
 				</button>
 			</ng-container>
 
+			<!-- MFA Enroll / Challenge -->
+			<ng-container *ngIf="state === 'mfa'">
+				<auth-mfa-step
+					[token]="mfaToken"
+					[mode]="mfaMode"
+					[buttonColor]="buttonColor"
+					[buttonTextColor]="buttonTextColor"
+					[titleColor]="titleColor"
+					[textColor]="textColor"
+					(completed)="onMfaCompleted($event)"
+				></auth-mfa-step>
+			</ng-container>
+
 			<!-- Success -->
 			<ng-container *ngIf="state === 'success'">
 				<div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">

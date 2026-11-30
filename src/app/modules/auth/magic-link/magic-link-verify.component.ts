@@ -8,11 +8,13 @@ import { FuseSplashScreenService } from "@fuse/services/splash-screen";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
 import { AuthService } from "app/core/auth/auth.service";
-import { MagicLinkInspectResponse, MagicLinkV3Service } from "app/core/services/magic-link-v3.service";
+import { MagicLinkInspectResponse, MagicLinkV3Service, MagicLinkVerifyResponse } from "app/core/services/magic-link-v3.service";
+import { MfaAction, MfaV3Service } from "app/core/services/mfa-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
+import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
 import { environment } from "environments/environment";
 
-type VerifyState = "loading" | "confirm" | "verifying" | "success" | "error";
+type VerifyState = "loading" | "confirm" | "verifying" | "mfa" | "success" | "error";
 
 @Component({
 	selector: "auth-magic-link-verify",
@@ -20,7 +22,7 @@ type VerifyState = "loading" | "confirm" | "verifying" | "success" | "error";
 	encapsulation: ViewEncapsulation.None,
 	templateUrl: "./magic-link-verify.component.html",
 	styleUrls: ["./magic-link-verify.component.scss"],
-	imports: [CommonModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslocoModule],
+	imports: [CommonModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslocoModule, AuthMfaStepComponent],
 })
 export class MagicLinkVerifyComponent implements OnInit {
 	state: VerifyState = "loading";
@@ -31,11 +33,15 @@ export class MagicLinkVerifyComponent implements OnInit {
 	verifiedEmail: string = "";
 	willRedirect: boolean = true;
 	errorKey: string = "login.magic_link_invalid";
+	mfaMode: MfaAction = "challenge";
+	mfaToken: string = "";
+	private _verifiedData: MagicLinkVerifyResponse["data"] | null = null;
 
 	constructor(
 		private _route: ActivatedRoute,
 		private _router: Router,
 		private _magicLinkService: MagicLinkV3Service,
+		private _mfaV3Service: MfaV3Service,
 		private _oidcV3Service: OidcV3Service,
 		private _authService: AuthService,
 		private _splashScreenService: FuseSplashScreenService,
@@ -86,39 +92,19 @@ export class MagicLinkVerifyComponent implements OnInit {
 		try {
 			const res = await this._magicLinkService.verify(this.token, confirmed);
 			const data = res.data;
-			const finalProjectId = data.projectId || this.projectId;
-			const finalOidcRequestId = data.oidcRequestId || this.oidcRequestId;
-
-			this.state = "success";
+			this._verifiedData = data;
 			this.verifiedEmail = data.authUser?.email || this.inspectData?.emailMasked || "";
-			this._cdr.markForCheck();
 
-			if (finalOidcRequestId) {
-				const oidcRes = await this._oidcV3Service.completeAuthorization(data.token, finalOidcRequestId);
-				if (oidcRes?.data?.redirectTo) {
-					window.location.href = oidcRes.data.redirectTo;
-					return;
-				}
-				throw new Error("missing_oidc_redirect");
-			}
-
-			const isVerifikPlatformProject =
-				finalProjectId === environment.verifikProject || finalProjectId === environment.sandboxProject;
-			const redirectUrl = (data.redirectUrl || "").trim();
-
-			if (!isVerifikPlatformProject && !redirectUrl) {
-				this.willRedirect = false;
+			const claim = this._mfaV3Service.extractMfaClaim(data.token);
+			if ((claim.mfaPending && claim.mfaAction) || claim.mfaAction === "optional_enroll") {
+				this.mfaToken = data.token;
+				this.mfaMode = claim.mfaAction;
+				this.state = "mfa";
 				this._cdr.markForCheck();
 				return;
 			}
 
-			const minimalFlow = {
-				integrations: {
-					redirectUrl,
-				},
-			} as any;
-
-			this._authService.handleRedirect(minimalFlow, finalProjectId, data.token, "login");
+			await this._finalizeLogin(data.token);
 		} catch (err: any) {
 			const code = this._extractErrorCode(err);
 			if (code === "magic_link_confirmation_required") {
@@ -128,6 +114,50 @@ export class MagicLinkVerifyComponent implements OnInit {
 			}
 			this._setError(code);
 		}
+	}
+
+	async onMfaCompleted(finalToken: string): Promise<void> {
+		try {
+			await this._finalizeLogin(finalToken);
+		} catch (err: any) {
+			this._setError(this._extractErrorCode(err));
+		}
+	}
+
+	private async _finalizeLogin(finalToken: string): Promise<void> {
+		const data = this._verifiedData;
+		const finalProjectId = data?.projectId || this.projectId;
+		const finalOidcRequestId = data?.oidcRequestId || this.oidcRequestId;
+
+		this.state = "success";
+		this._cdr.markForCheck();
+
+		if (finalOidcRequestId) {
+			const oidcRes = await this._oidcV3Service.completeAuthorization(finalToken, finalOidcRequestId);
+			if (oidcRes?.data?.redirectTo) {
+				window.location.href = oidcRes.data.redirectTo;
+				return;
+			}
+			throw new Error("missing_oidc_redirect");
+		}
+
+		const isVerifikPlatformProject =
+			finalProjectId === environment.verifikProject || finalProjectId === environment.sandboxProject;
+		const redirectUrl = (data?.redirectUrl || "").trim();
+
+		if (!isVerifikPlatformProject && !redirectUrl) {
+			this.willRedirect = false;
+			this._cdr.markForCheck();
+			return;
+		}
+
+		const minimalFlow = {
+			integrations: {
+				redirectUrl,
+			},
+		} as any;
+
+		this._authService.handleRedirect(minimalFlow, finalProjectId, finalToken, "login");
 	}
 
 	backToSignIn(): void {

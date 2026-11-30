@@ -137,6 +137,8 @@ export interface LoginSettings {
 	magicLink?: boolean;
 	magicLinkTtlSeconds?: number;
 	magicLinkSameBrowser?: boolean;
+	mfaPolicy?: "off" | "optional" | "required";
+	mfaIssuer?: string;
 }
 
 export interface LinkSettings {

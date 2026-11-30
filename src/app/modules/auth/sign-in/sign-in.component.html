@@ -52,6 +52,24 @@
 						/>
 					</div>
 
+					<!-- TOTP MFA Enroll / Challenge Step -->
+					<ng-container *ngIf="showMfaStep; else passkeyOrSignIn">
+						<auth-mfa-step
+							[token]="mfaStepToken"
+							[mode]="mfaStepMode"
+							[buttonColor]="project.branding.buttonColor || '#6366f1'"
+							[buttonTextColor]="project.branding.buttonTextColor || '#ffffff'"
+							[titleColor]="project.branding.titleColor || '#0f172a'"
+							[textColor]="project.branding.textColor || '#64748b'"
+							(completed)="onMfaCompleted($event)"
+						></auth-mfa-step>
+						<div class="signin-card__trust flex items-center justify-center gap-1.5 mt-8">
+							<mat-icon class="signin-card__trust-icon">lock</mat-icon>
+							<span class="text-xs font-medium">{{ t("login.secured_by") }}</span>
+						</div>
+					</ng-container>
+
+					<ng-template #passkeyOrSignIn>
 					<!-- Passkey enroll step (post-OTP) -->
 					<ng-container *ngIf="showPasskeyEnrollStep; else signInMainContent">
 						<div class="signin-passkey-enroll flex flex-col items-center w-full">
@@ -670,6 +688,7 @@
 								<span class="text-xs font-medium">{{ t("login.secured_by") }}</span>
 							</div>
 						</form>
+					</ng-template>
 					</ng-template>
 				</div>
 			</div>

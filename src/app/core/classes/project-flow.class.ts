@@ -412,6 +412,8 @@ export class ProjectFlow {
 			magicLink: v2Login.magicLink || false,
 			magicLinkTtlSeconds: v2Login.magicLinkTtlSeconds,
 			magicLinkSameBrowser: v2Login.magicLinkSameBrowser,
+			mfaPolicy: v2Login.mfaPolicy || "off",
+			mfaIssuer: v2Login.mfaIssuer || "",
 		};
 	}
 
