@@ -35,6 +35,7 @@ import {
 } from "../verify/verify-style";
 import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
+import { MagicLinkV3Service } from "app/core/services/magic-link-v3.service";
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
 import { AuthService } from "app/core/auth/auth.service";
@@ -125,6 +126,13 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     showPasskeySuccess: boolean = false;
     oidcRequestId: string | null = null;
     private _pendingPasskeyIdentifier: string = "";
+
+    // Magic Link State
+    sendingMagicLink: boolean = false;
+    magicLinkSent: boolean = false;
+    magicLinkEmailMasked: string = "";
+    magicLinkCooldown: number = 0;
+    private _magicLinkCooldownTimer: ReturnType<typeof setInterval> | null = null;
 
     logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
     queryStyleId: VerifyStyleId | null = null;
@@ -478,6 +486,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         private _passkeyV3Service: PasskeyV3Service,
         private _oidcV3Service: OidcV3Service,
         private _biometricSecurityService: BiometricSecurityService,
+        private _magicLinkV3Service: MagicLinkV3Service,
         private _antiBotChallengeService: AntiBotChallengeService,
         @Optional() private _smartLinkRuntime?: SmartLinkRuntimeService,
     ) {
@@ -550,6 +559,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     ngOnDestroy(): void {
         this._biometricSecurityService.cancelPendingCeremony();
         this._stopWebOtpListener();
+        this._stopMagicLinkCooldown();
         this.unsubscriber$.next();
 
         this.unsubscriber$.complete();
@@ -652,7 +662,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     initForm(): void {
-        this.typeLogin = this.projectFlow.loginSettings.email ? "email" : "phone";
+        this.typeLogin = this.hasEmailChannel ? "email" : "phone";
 
         this.buttonSendOtp();
         this.setFieldRequiredInForm();
@@ -830,6 +840,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     selectLogin(event) {
         this._stopWebOtpListener();
         this._resetV2OtpDigits();
+        this.resetMagicLinkState();
         this.groupFields = {};
         this.typeLogin = event.index ? "phone" : "email";
 
@@ -1157,6 +1168,83 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
     createAccount(): void {
         window.location.href = `${environment.kycUrl}/kyc/project/${this.project._id}`;
+    }
+
+    get hasEmailChannel(): boolean {
+        return Boolean(this.projectFlow?.loginSettings?.email || this.projectFlow?.loginSettings?.magicLink);
+    }
+
+    get canOfferMagicLink(): boolean {
+        return Boolean(this.projectFlow?.loginSettings?.magicLink);
+    }
+
+    canSendMagicLink(): boolean {
+        if (!this.canOfferMagicLink || this.sendingMagicLink || this.magicLinkCooldown > 0 || this.loading) {
+            return false;
+        }
+        const email = `${this.signInForm?.get("email")?.value || ""}`.trim();
+        return Boolean(email && email.length >= 6 && email.length <= 254 && this.isValidEmail(email));
+    }
+
+    async sendMagicLink(event?: Event): Promise<void> {
+        event?.preventDefault();
+        if (!this.canSendMagicLink() || !this.project?._id) return;
+
+        const email = `${this.signInForm.get("email")?.value || ""}`.trim().toLowerCase();
+        this.sendingMagicLink = true;
+        this.showAlert = false;
+        this._changeDetectorRef.markForCheck();
+
+        try {
+            const res = await this._magicLinkV3Service.send({
+                project: this.project._id,
+                projectFlow: this.projectFlow?._id,
+                email,
+                language: this.language || "en",
+                oidcRequestId: this.oidcRequestId,
+            });
+            localStorage.setItem("defaultEmail", email);
+            this.magicLinkSent = true;
+            this.magicLinkEmailMasked = res.data.emailMasked || this._maskEmail(email);
+            this._startMagicLinkCooldown(res.data.cooldownSeconds || 60);
+        } catch (err: any) {
+            const raw = err?.error?.message || err?.error?.code || err?.message || "";
+            const errKey = typeof raw === "string" ? raw.replace(/^\d{3}:/, "").trim() : "";
+            this.errorLogin(errKey || "unexpected_error");
+        } finally {
+            this.sendingMagicLink = false;
+            this._changeDetectorRef.markForCheck();
+        }
+    }
+
+    resetMagicLinkState(): void {
+        this._stopMagicLinkCooldown();
+        this.magicLinkSent = false;
+        this.magicLinkEmailMasked = "";
+        this.magicLinkCooldown = 0;
+        this._changeDetectorRef.markForCheck();
+    }
+
+    private _startMagicLinkCooldown(seconds: number): void {
+        this._stopMagicLinkCooldown();
+        this.magicLinkCooldown = Math.max(0, Math.round(seconds));
+        if (this.magicLinkCooldown <= 0) return;
+
+        this._magicLinkCooldownTimer = setInterval(() => {
+            if (this.magicLinkCooldown > 0) {
+                this.magicLinkCooldown--;
+            } else {
+                this._stopMagicLinkCooldown();
+            }
+            this._changeDetectorRef.markForCheck();
+        }, 1000);
+    }
+
+    private _stopMagicLinkCooldown(): void {
+        if (this._magicLinkCooldownTimer) {
+            clearInterval(this._magicLinkCooldownTimer);
+            this._magicLinkCooldownTimer = null;
+        }
     }
 
     /**

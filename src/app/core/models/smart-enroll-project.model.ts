@@ -134,6 +134,9 @@ export interface LoginSettings {
 	showFaceLivenessRecommendation?: boolean;
 	steps: any[];
 	allowPasskeys?: boolean;
+	magicLink?: boolean;
+	magicLinkTtlSeconds?: number;
+	magicLinkSameBrowser?: boolean;
 }
 
 export interface LinkSettings {
