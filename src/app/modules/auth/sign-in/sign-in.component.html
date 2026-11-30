@@ -200,7 +200,7 @@
 												class="sa-v2-input"
 												type="email"
 												[readOnly]="emailSent && !activeSendOtp"
-												autocomplete="email"
+												autocomplete="email webauthn"
 												formControlName="email"
 												id="email"
 												required
@@ -225,7 +225,7 @@
 
 												<input
 													[readOnly]="emailSent && !activeSendOtp"
-													autocomplete="email"
+													autocomplete="email webauthn"
 													formControlName="email"
 													id="email"
 													matInput
@@ -297,7 +297,7 @@
 													type="tel"
 													inputmode="tel"
 													[readOnly]="smsSent && !activeSendOtp"
-													autocomplete="tel"
+													autocomplete="tel webauthn"
 													formControlName="phone"
 													id="phone"
 													required
@@ -341,7 +341,7 @@
 
 													<input
 														[readOnly]="smsSent && !activeSendOtp"
-														autocomplete="tel"
+														autocomplete="tel webauthn"
 														formControlName="phone"
 														id="phone"
 														matInput
