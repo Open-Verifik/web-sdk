@@ -205,10 +205,25 @@ export const isTerminalStatus = (
 	return TERMINAL.has(status || "");
 };
 
+/**
+ * Resumed KYC (`requireKyc`) reopens an in-progress signup on the document step.
+ * An earlier liveness pass is not enough to finish that step.
+ */
+const resumeNeedsDocument = (input: ResumeInput): boolean =>
+	Boolean(input.requireKyc) &&
+	input.documentStep !== "skip" &&
+	(input.currentStep === "document" || !input.hasDocument || Boolean(input.documentFailed));
+
 export const resumeScreen = (input: ResumeInput): VerifyScreen => {
 	const evidence = { hasBiometric: input.hasBiometric, hasDocument: input.hasDocument };
+	const documentStillRequired = resumeNeedsDocument(input);
+	// currentStep "end" plus a stored biometric is terminal. Drop that evidence while the
+	// resumed registration still owes a document, so liveness alone cannot skip it.
+	const evidenceForTerminal = documentStillRequired ? { hasBiometric: false, hasDocument: false } : evidence;
 
-	if (isTerminalStatus(input.status, input.currentStep, evidence) || input.hasBiometric) return "submitted";
+	if (isTerminalStatus(input.status, input.currentStep, evidenceForTerminal) || (input.hasBiometric && !documentStillRequired)) {
+		return "submitted";
+	}
 	if (input.emailNeeded) return "emailCode";
 	if (input.phoneNeeded) return "phoneCode";
 	if (input.documentStep === "skip" && input.livenessStep === "skip") return "submitted";
@@ -241,6 +256,37 @@ export const resumeScreen = (input: ResumeInput): VerifyScreen => {
 
 	return "consent";
 };
+
+const FINISHED_REGISTRATION_STATUSES = new Set(["COMPLETED", "FAILED", "COMPLETED_WITHOUT_KYC", "EXPIRED"]);
+
+export interface BridgeRedirectHoldInput {
+	currentStep?: string;
+	documentFailed?: boolean;
+	documentStep?: StepFlag;
+	hasDocument: boolean;
+	requireKyc?: boolean;
+	status?: string;
+	/** JWT accessType `app_registration_initiated` — not yet exchangeable at project-login. */
+	unfinishedRegistrationToken: boolean;
+}
+
+/**
+ * True while a resumed KYC still owes a document. The in-progress registration JWT must
+ * not be sent to the smart-agent bridge: project-login answers 404 AppRegistration_not_found.
+ */
+export const documentStepStillPending = (input: Omit<BridgeRedirectHoldInput, "unfinishedRegistrationToken">): boolean => {
+	if (!input.requireKyc) return false;
+	if (!input.documentStep || input.documentStep === "skip") return false;
+	if (FINISHED_REGISTRATION_STATUSES.has(input.status || "")) return false;
+	if (input.status === "NEEDS_MANUAL_VERIFICATION" && input.currentStep !== "document") return false;
+	if (input.documentFailed) return true;
+	if (input.currentStep === "document") return true;
+
+	return !input.hasDocument;
+};
+
+export const shouldHoldOnboardingBridgeRedirect = (input: BridgeRedirectHoldInput): boolean =>
+	input.unfinishedRegistrationToken && documentStepStillPending(input);
 
 export const resolveHandoffPhase = (input: HandoffPhaseInput): VerifyHandoffPhase => {
 	if (

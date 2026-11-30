@@ -3,8 +3,9 @@ import { OnboardingSteps } from "app/core/models/smart-enroll-project.model";
 
 const KEY_PREFIX = "verifik.signUpAppRegistrationToken.";
 
-const APP_REGISTRATION_ACCESS_TYPES = new Set(["app_registration_initiated", "app_registration_created"]);
+const APP_REGISTRATION_INITIATED_ACCESS_TYPE = "app_registration_initiated";
 const APP_REGISTRATION_CREATED_ACCESS_TYPE = "app_registration_created";
+const APP_REGISTRATION_ACCESS_TYPES = new Set([APP_REGISTRATION_INITIATED_ACCESS_TYPE, APP_REGISTRATION_CREATED_ACCESS_TYPE]);
 const SKIP_KYC_MANDATORY_STEPS = ["basicInformation", "document", "form", "liveness"] as const;
 
 export type AppRegistrationSyncResponse = {
@@ -76,6 +77,22 @@ export const isUsableAppRegistrationSessionToken = (token: string | null | undef
 	}
 
 	return !AuthUtils.isJwtExpired(token);
+};
+
+/**
+ * In-progress signup JWT (`app_registration_initiated`). project-login cannot exchange it
+ * until the registration is finalized (`app_registration_created`).
+ */
+export const isUnfinishedAppRegistrationToken = (token: string | null | undefined): boolean => {
+	if (!token?.trim() || !isAppRegistrationSessionJwt(token)) {
+		return false;
+	}
+
+	try {
+		return AuthUtils.decodeToken(token)?.accessType === APP_REGISTRATION_INITIATED_ACCESS_TYPE;
+	} catch {
+		return false;
+	}
 };
 
 export const saveSignUpAppRegistrationToken = (projectId: string, token: string): void => {
