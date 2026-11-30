@@ -312,7 +312,14 @@
       "user_denied_request_subtitle": "请在浏览器设置中启用位置服务以继续。",
       "user_denied_request": "创建账户需要位置访问权限"
     },
-    "reverify_document_mismatch": "提交的证件号码与档案中已验证的证件不符。"
+    "reverify_document_mismatch": "提交的证件号码与档案中已验证的证件不符。",
+    "otp_max_attempts_exceeded": "错误次数过多，请重新请求验证码。",
+    "otp_resend_cooldown": "请稍候再请求新的验证码。",
+    "biometric_step_up_required": "需要完成生物识别验证以继续登录。",
+    "RATE_LIMIT_EXCEEDED": "请求过于频繁，请稍后再试。",
+    "not_in_whitelist": "您的账号未被授权访问此项目。",
+    "projectFlow_not_found": "未找到项目。",
+    "unexpected_error": "出错了，请重试。"
   },
   "login": {
     "code": "验证码",
@@ -367,7 +374,17 @@
     "choose_registration_subtitle": "请选择您希望如何创建账户：",
     "registration_smart_enroll": "身份验证 (KYC)",
     "registration_human_authn": "私密HumanID (零知识)",
-    "registration_business": "企业验证 (KYB)"
+    "registration_business": "企业验证 (KYB)",
+    "otp_max_attempts_exceeded": "错误次数过多，请重新请求验证码。",
+    "otp_resend_cooldown": "请稍候再请求新的验证码。",
+    "biometric_step_up_required": "需要完成生物识别验证以继续登录。",
+    "RATE_LIMIT_EXCEEDED": "请求过于频繁，请稍后再试。",
+    "not_in_whitelist": "您的账号未被授权访问此项目。",
+    "project_not_found": "未找到项目。",
+    "email_validation_expired": "验证码已过期，请重新获取。",
+    "phone_validation_expired": "验证码已过期，请重新获取。",
+    "insufficient_credits": "服务暂时不可用，请联系项目管理员。",
+    "unexpected_error": "出错了，请重试。"
   },
   "add_biometrics": {
     "button": "开始验证",

@@ -168,6 +168,9 @@ export const needsPhoneCode = (settings: VerifySettings, validated: boolean): bo
 
 export const cameraStepsAhead = (settings: VerifySettings): boolean => settings.document !== "skip" || settings.liveness !== "skip";
 
+export const isContactOnlyFlow = (settings?: Pick<VerifySettings, "document" | "liveness"> | null): boolean =>
+	Boolean(settings && settings.document === "skip" && settings.liveness === "skip");
+
 export const canSkipIdentity = (settings?: Pick<VerifySettings, "document" | "liveness"> | null): boolean =>
 	Boolean(
 		settings &&
@@ -208,6 +211,7 @@ export const resumeScreen = (input: ResumeInput): VerifyScreen => {
 	if (isTerminalStatus(input.status, input.currentStep, evidence) || input.hasBiometric) return "submitted";
 	if (input.emailNeeded) return "emailCode";
 	if (input.phoneNeeded) return "phoneCode";
+	if (input.documentStep === "skip" && input.livenessStep === "skip") return "submitted";
 	if (input.documentFailed) return "retry";
 	if (input.hasDocument && input.documentMismatch) return "ocrReview";
 	if (input.hasDocument && input.needsBack && !input.hasBack) return "flip";
@@ -277,27 +281,35 @@ export const completionStatus = (input: CompletionInput): "COMPLETED" | "FAILED"
 export const progressSegments = (
 	hasContact: boolean,
 	hasDocument = true,
-): Array<"contact" | "consent" | "document" | "selfie" | "done"> => {
-	const segments: Array<"contact" | "consent" | "document" | "selfie" | "done"> = [];
+	hasLiveness = true,
+): Array<"contact" | "verify" | "consent" | "document" | "selfie" | "done"> => {
+	if (!hasDocument && !hasLiveness) {
+		return hasContact ? ["contact", "verify", "done"] : ["done"];
+	}
+
+	const segments: Array<"contact" | "verify" | "consent" | "document" | "selfie" | "done"> = [];
 
 	if (hasContact) segments.push("contact");
 
 	segments.push("consent");
 	if (hasDocument) segments.push("document");
-	segments.push("selfie", "done");
+	if (hasLiveness) segments.push("selfie");
+	segments.push("done");
 
 	return segments;
 };
 
 const CONTACT_SCREENS = new Set<VerifyScreen>(["signup", "name", "email", "phone", "agreements", "emailCode", "phoneCode"]);
+const OTP_SCREENS = new Set<VerifyScreen>(["emailCode", "phoneCode"]);
 const CONSENT_SCREENS = new Set<VerifyScreen>(["kycPrompt", "consent", "decline"]);
 const DOCUMENT_SCREENS = new Set<VerifyScreen>(["handoff", "ready", "front", "reviewFront", "flip", "back", "reviewBack", "ocrReview"]);
 const SELFIE_SCREENS = new Set<VerifyScreen>(["selfieIntro", "selfie", "retry"]);
 
-export const progressIndex = (screen: VerifyScreen, hasContact: boolean, hasDocument = true): number => {
-	const segments = progressSegments(hasContact, hasDocument);
+export const progressIndex = (screen: VerifyScreen, hasContact: boolean, hasDocument = true, hasLiveness = true): number => {
+	const segments = progressSegments(hasContact, hasDocument, hasLiveness);
 
 	if (screen === "submitted" || screen === "humanId") return segments.length - 1;
+	if (OTP_SCREENS.has(screen) && segments.includes("verify")) return segments.indexOf("verify");
 	if (CONTACT_SCREENS.has(screen)) return Math.max(0, segments.indexOf("contact"));
 	if (CONSENT_SCREENS.has(screen)) return segments.indexOf("consent");
 	if (DOCUMENT_SCREENS.has(screen)) {

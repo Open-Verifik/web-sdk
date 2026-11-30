@@ -123,6 +123,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
     logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
     queryStyleId: VerifyStyleId | null = null;
+    otpBoxes = [0, 1, 2, 3, 4, 5];
     private _otpAbortController: AbortController | null = null;
     showSignUpPicker: boolean = false;
     antiBotHeaders: Record<string, string> | null = null;
@@ -132,23 +133,143 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         return parseVerifyStyle(this.projectFlow?.verifyStyle);
     }
 
+    get isV2Style(): boolean {
+        return Boolean(this.verifyStyleId);
+    }
+
     get activeStyleDef(): VerifyStyle | null {
         const id = this.verifyStyleId;
         return id ? VERIFY_STYLES[id] : null;
+    }
+
+    get brandAccentColor(): string | null {
+        const raw = (this.project?.branding?.buttonColor || "").trim();
+        if (!raw) return null;
+        const lower = raw.toLowerCase();
+        if (this.verifyStyleId !== "d" && (lower === "#fff" || lower === "#ffffff" || lower === "white")) {
+            return null;
+        }
+        return raw;
+    }
+
+    get brandingBannerImage(): string {
+        const b = this.project?.branding as any;
+        const img = b?.image || b?.rightImage;
+        return typeof img === "string" ? img.trim() : "";
+    }
+
+    get showMediaHighlight(): boolean {
+        return !this.isVerifikProject && Boolean(this.brandingBannerImage) && Boolean(this.projectFlow?.loginSettings?.faceLiveness);
+    }
+
+    get dialCodes(): Array<{ code: string; name: string }> {
+        return this._countryService.countryCodes;
     }
 
     get styleVars(): Record<string, string> {
         const def = this.activeStyleDef;
         if (!def) return {};
         const b = this.project?.branding;
+        const accent = this.brandAccentColor;
         return {
             ...def.variables,
             ...(b?.backgroundColor ? { "--style-page": b.backgroundColor, "--style-page-mobile": b.backgroundColor } : {}),
             ...(b?.buttonColor ? { "--style-cta": b.buttonColor, "--accent": b.buttonColor } : {}),
+            ...(accent
+                ? {
+                      "--style-mark": accent,
+                      "--style-focus": accent,
+                      "--style-progress-fill": accent,
+                      "--style-segment-on-text": accent,
+                      "--style-cta-shadow": "0 8px 20px -8px rgba(15, 23, 42, 0.28)",
+                  }
+                : b?.titleColor
+                  ? { "--style-segment-on-text": b.titleColor }
+                  : {}),
             ...(b?.buttonTextColor ? { "--style-cta-text": b.buttonTextColor, "--accent-text": b.buttonTextColor } : {}),
             ...(b?.titleColor ? { "--style-ink": b.titleColor, "--title": b.titleColor } : {}),
             ...(b?.textColor ? { "--style-body": b.textColor, "--body": b.textColor } : {}),
         };
+    }
+
+    otpDigitAt(index: number): string {
+        const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
+        const val = String(this.signInForm?.get(controlName)?.value || "");
+        return val[index] || "";
+    }
+
+    onV2OtpInput(event: Event, index: number): void {
+        const input = event.target as HTMLInputElement;
+        const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
+        const control = this.signInForm?.get(controlName);
+        if (!control) return;
+
+        const cleaned = input.value.replace(/\D/g, "");
+        if (cleaned.length > 1) {
+            const nextVal = cleaned.slice(0, 6);
+            control.setValue(nextVal);
+            control.markAsDirty();
+            control.markAsTouched();
+            input.value = nextVal[index] || "";
+            return;
+        }
+
+        const digit = cleaned.slice(-1);
+        const current = String(control.value || "").padEnd(6, " ").split("");
+        current[index] = digit || " ";
+        const nextVal = current.join("").replace(/\s/g, "").slice(0, 6);
+        control.setValue(nextVal);
+        control.markAsDirty();
+        control.markAsTouched();
+        input.value = digit;
+
+        const next = input.nextElementSibling as HTMLInputElement | null;
+        if (digit && next) next.focus();
+    }
+
+    onV2OtpKeydown(event: KeyboardEvent, index: number): void {
+        if (event.key === "Enter") {
+            this.onOtpEnter(event);
+            return;
+        }
+        if (event.key !== "Backspace") return;
+        const input = event.target as HTMLInputElement;
+        if (!input.value && index > 0) {
+            const prev = input.previousElementSibling as HTMLInputElement | null;
+            if (prev) {
+                event.preventDefault();
+                const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
+                const control = this.signInForm?.get(controlName);
+                if (control) {
+                    const current = String(control.value || "").padEnd(6, " ").split("");
+                    current[index - 1] = " ";
+                    control.setValue(current.join("").replace(/\s/g, "").slice(0, 6));
+                }
+                prev.value = "";
+                prev.focus();
+            }
+        }
+    }
+
+    onV2OtpPaste(event: ClipboardEvent): void {
+        const text = event.clipboardData?.getData("text")?.replace(/\D/g, "").slice(0, 6) || "";
+        if (!text) return;
+        event.preventDefault();
+        const controlName = this.typeLogin === "email" ? "emailOTP" : "phoneOTP";
+        const control = this.signInForm?.get(controlName);
+        if (control) {
+            control.setValue(text);
+            control.markAsDirty();
+            control.markAsTouched();
+        }
+    }
+
+    get activeOtpCountdownFormatted(): string {
+        const diff = this.typeLogin === "email" ? this.emailValidation?.diff : this.phoneValidation?.diff;
+        const secs = Math.max(0, Number(diff) || 0);
+        const m = Math.floor(secs / 60);
+        const s = secs % 60;
+        return `${m}:${String(s).padStart(2, "0")}`;
     }
 
     private _loadStyleFonts(): void {
@@ -549,7 +670,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         localStorage.removeItem("accessToken");
 
-        this.deviceDetails = this._appService.getDeviceDetails();
+        this.deviceDetails = this._appService.getDeviceDetails({ requestGeolocation: false });
 
         this.sendingOTP = false;
         this.smsSent = false;
@@ -694,7 +815,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             error: (e) => {
                 console.info({ errorHERE: e });
 
-                if (e?.error?.code === "InternalServer") alert("something went wrong, try  again");
                 this.projectLoadError = e?.error?.message || "Project not found";
 
                 this._splashScreenService.hide();
@@ -996,11 +1116,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     });
                 },
                 error: (err) => {
+                    const errKey = err?.error?.message || err?.error?.code || err?.message;
                     console.error({
-                        err: err.error.message,
+                        err: errKey,
                     });
 
-                    this.errorLogin(err.error.message);
+                    this.errorLogin(errKey);
 
                     this.loading = false;
                 },
@@ -1044,7 +1165,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     });
                 },
                 error: (err) => {
-                    this.errorLogin(err.error.message);
+                    this.errorLogin(err?.error?.message || err?.error?.code || err?.message);
 
                     this.loading = false;
                 },
@@ -1075,10 +1196,23 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
     }
 
-    errorLogin(error: string) {
+    errorLogin(error?: unknown) {
+        const rawKey = typeof error === "string" ? error.trim() : "";
+        let messageKey = "login.unexpected_error";
+
+        if (rawKey) {
+            const loginKey = `login.${rawKey}`;
+            const errorsKey = `errors.${rawKey}`;
+            if (this._translocoService.translate(loginKey) !== loginKey) {
+                messageKey = loginKey;
+            } else if (this._translocoService.translate(errorsKey) !== errorsKey) {
+                messageKey = errorsKey;
+            }
+        }
+
         this.alert = {
             type: "error",
-            message: `login.${error}`,
+            message: messageKey,
         };
 
         this.showAlert = true;
@@ -1112,7 +1246,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     error: (err) => {
                         console.error({ err });
 
-                        this.errorLogin(err?.error?.message);
+                        this.errorLogin(err?.error?.message || err?.error?.code || err?.message);
 
                         this.sendingOTP = false;
                     },
@@ -1133,7 +1267,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                             this.sendingOTP = false;
                         },
                         error: (err) => {
-                            this.errorLogin(err?.error?.message);
+                            this.errorLogin(err?.error?.message || err?.error?.code || err?.message);
 
                             this.sendingOTP = false;
                         },
@@ -1452,7 +1586,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         const typedEmail = this.signInForm.get("email")?.value;
         const typedPhone = this.signInForm.get("phone")?.value;
-        const identifier = this.typeLogin === "email" ? typedEmail : typedPhone;
+        const phoneIdentifier = typedPhone ? `${this.selectedCountryCode || ""}${typedPhone}` : "";
+        const identifier = this.typeLogin === "email" ? typedEmail : phoneIdentifier;
 
         if (identifier) {
             this._router.navigate(["/sign-in", this.project._id, "human-id"], {
@@ -1478,6 +1613,14 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         const eligible = this.signUpProjects;
 
         if (eligible.length === 0 && this.kycProjectFlow) {
+            const isV2Onboarding =
+                this.kycProjectFlow.enrollmentClient === "v2" || Boolean(this.kycProjectFlow.verifyStyle);
+            if (isV2Onboarding) {
+                const basePath = this.kycProjectFlow.target === "business" ? "/verify-business" : "/verify";
+                const returnTo = encodeURIComponent(`/sign-in/${this.project._id}`);
+                this._router.navigateByUrl(`${basePath}/${this.project._id}?returnTo=${returnTo}`);
+                return;
+            }
             this._router.navigate(["/sign-up", this.project._id]);
             return;
         }

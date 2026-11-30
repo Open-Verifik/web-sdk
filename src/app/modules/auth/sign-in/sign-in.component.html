@@ -27,7 +27,11 @@
 		<div class="flex overflow-hidden min-h-[100dvh] w-full signin-layout">
 			<!-- Left Panel: Sign-in Form -->
 			<div
-				[ngClass]="{ 'md:max-w-1/2': project.branding.image, 'signin-panel--centered': !project.branding.image }"
+				[ngClass]="{
+					'md:max-w-1/2': !isV2Style && brandingBannerImage,
+					'lg:max-w-1/2': isV2Style && brandingBannerImage,
+					'signin-panel--centered': !brandingBannerImage,
+				}"
 				class="flex flex-col items-center justify-center w-full p-6 md:p-12 signin-panel signin-panel__left"
 			>
 				<div class="mx-auto w-full max-w-md signin-card">
@@ -37,7 +41,7 @@
 					</div>
 
 					<!-- Logo -->
-					<div class="flex justify-center mb-8" *ngIf="project.branding.logo">
+					<div class="flex justify-center mb-8 signin-card__logo" *ngIf="project.branding.logo">
 						<img
 							class="object-contain transition-all duration-200"
 							[src]="project.branding.logo"
@@ -189,47 +193,82 @@
 
 							<ng-template #emailTabContent>
 								<div class="signin-form__tab-content">
-									<mat-form-field appearance="outline" class="w-full signin-form__field" *ngIf="!(emailValidation && emailValidation.diff)">
-										<mat-label class="signin-form__label" for="email">{{ t("login.email") }}</mat-label>
+									<ng-container *ngIf="!(emailValidation && emailValidation.diff)">
+										<label class="sa-v2-field" for="email" *ngIf="isV2Style; else legacyEmailInput">
+											<span>{{ t("login.email") }}</span>
+											<input
+												class="sa-v2-input"
+												type="email"
+												[readOnly]="emailSent && !activeSendOtp"
+												autocomplete="email"
+												formControlName="email"
+												id="email"
+												required
+											/>
+											<span
+												class="sa-v2-error"
+												*ngIf="signInForm.get('email')?.touched && signInForm.get('email')?.hasError('required')"
+											>
+												{{ t("login.required_email") }}
+											</span>
+											<span
+												class="sa-v2-error"
+												*ngIf="signInForm.get('email')?.touched && signInForm.get('email')?.hasError('email')"
+											>
+												{{ t("login.invalid_email") }}
+											</span>
+										</label>
 
-										<input
-											[readOnly]="emailSent && !activeSendOtp"
-											autocomplete="email"
-											formControlName="email"
-											id="email"
-											matInput
-											required
-										/>
+										<ng-template #legacyEmailInput>
+											<mat-form-field appearance="outline" class="w-full signin-form__field">
+												<mat-label class="signin-form__label" for="email">{{ t("login.email") }}</mat-label>
 
-										<mat-error *ngIf="signInForm.get('email').hasError('required')" class="signin-form__error">
-											{{ t("login.required_email") }}
-										</mat-error>
+												<input
+													[readOnly]="emailSent && !activeSendOtp"
+													autocomplete="email"
+													formControlName="email"
+													id="email"
+													matInput
+													required
+												/>
 
-										<mat-error *ngIf="signInForm.get('email').hasError('email')" class="signin-form__error">
-											{{ t("login.invalid_email") }}
-										</mat-error>
-									</mat-form-field>
+												<mat-error *ngIf="signInForm.get('email').hasError('required')" class="signin-form__error">
+													{{ t("login.required_email") }}
+												</mat-error>
+
+												<mat-error *ngIf="signInForm.get('email').hasError('email')" class="signin-form__error">
+													{{ t("login.invalid_email") }}
+												</mat-error>
+											</mat-form-field>
+										</ng-template>
+									</ng-container>
 
 									<div class="w-full flex flex-col relative signin-otp" *ngIf="emailValidation && emailValidation.diff">
-										<ng-container
-											*ngTemplateOutlet="otpHeader; context: { gateway: t('login.email') | lowercase }"
-										></ng-container>
+										<ng-container *ngIf="isV2Style; else legacyEmailOtp">
+											<ng-container *ngTemplateOutlet="v2OtpBlock; context: { channel: 'email' }"></ng-container>
+										</ng-container>
 
-										<div class="signin-otp__input-wrap relative w-full mt-1">
-											<input
-												type="text"
-												id="emailOTP"
-												formControlName="emailOTP"
-												inputmode="numeric"
-												autocomplete="one-time-code"
-												pattern="[0-9]*"
-												maxlength="6"
-												class="signin-otp__single-input w-full"
-												[class.has-error]="signInForm.get('emailOTP').invalid && signInForm.get('emailOTP').touched"
-												placeholder="······"
-												(keydown.enter)="onOtpEnter($event)"
-											/>
-										</div>
+										<ng-template #legacyEmailOtp>
+											<ng-container
+												*ngTemplateOutlet="otpHeader; context: { gateway: t('login.email') | lowercase }"
+											></ng-container>
+
+											<div class="signin-otp__input-wrap relative w-full mt-1">
+												<input
+													type="text"
+													id="emailOTP"
+													formControlName="emailOTP"
+													inputmode="numeric"
+													autocomplete="one-time-code"
+													pattern="[0-9]*"
+													maxlength="6"
+													class="signin-otp__single-input w-full"
+													[class.has-error]="signInForm.get('emailOTP').invalid && signInForm.get('emailOTP').touched"
+													placeholder="······"
+													(keydown.enter)="onOtpEnter($event)"
+												/>
+											</div>
+										</ng-template>
 
 										<div class="otp-loading-overlay" *ngIf="loading">
 											<mat-spinner [diameter]="48"></mat-spinner>
@@ -240,71 +279,187 @@
 
 							<ng-template #phoneTabContent>
 								<div class="signin-form__tab-content">
-									<div class="flex gap-2" *ngIf="groupFields.phone && signInForm && !(phoneValidation && phoneValidation.diff)">
-										<app-country-code-select
-											class="flex-shrink-0"
-											[control]="signInForm.get('countryCode')"
-											[readOnly]="smsSent && !activeSendOtp"
-											[required]="true"
-											(selectionChange)="onCountryCodeChange($event)"
-											fieldClass="w-32 sm:w-36 signin-form__field"
-											label="login.code"
-											selectId="countryCode"
-										/>
-
-										<mat-form-field appearance="outline" class="flex-1 signin-form__field">
-											<mat-label class="signin-form__label" for="phone">{{ t("login.phone") }}</mat-label>
-
-											<input
-												[readOnly]="smsSent && !activeSendOtp"
-												autocomplete="tel"
-												formControlName="phone"
-												id="phone"
-												matInput
-												required
-											/>
-
-											<mat-error *ngIf="signInForm.get('phone').hasError('required')" class="signin-form__error">
+									<ng-container *ngIf="groupFields.phone && signInForm && !(phoneValidation && phoneValidation.diff)">
+										<label class="sa-v2-field" for="phone" *ngIf="isV2Style; else legacyPhoneInput">
+											<span>{{ t("login.phone") }}</span>
+											<div class="sa-v2-phone-row">
+												<select
+													class="sa-v2-select"
+													formControlName="countryCode"
+													id="countryCode"
+													[attr.disabled]="smsSent && !activeSendOtp ? true : null"
+													(change)="onCountryCodeChange($any($event.target).value)"
+												>
+													<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
+												</select>
+												<input
+													class="sa-v2-input"
+													type="tel"
+													inputmode="tel"
+													[readOnly]="smsSent && !activeSendOtp"
+													autocomplete="tel"
+													formControlName="phone"
+													id="phone"
+													required
+												/>
+											</div>
+											<span
+												class="sa-v2-error"
+												*ngIf="signInForm.get('phone')?.touched && signInForm.get('phone')?.hasError('required')"
+											>
 												{{ t("login.required_phone") }}
-											</mat-error>
-
-											<mat-error
-												*ngIf="signInForm.get('phone').hasError('minlength') || signInForm.get('phone').hasError('maxlength')"
-												class="signin-form__error"
+											</span>
+											<span
+												class="sa-v2-error"
+												*ngIf="
+													signInForm.get('phone')?.touched &&
+													(signInForm.get('phone')?.hasError('minlength') ||
+														signInForm.get('phone')?.hasError('maxlength') ||
+														signInForm.get('phone')?.hasError('phone') ||
+														signInForm.get('phone')?.hasError('pattern'))
+												"
 											>
 												{{ t("login.invalid_phone") }}
-											</mat-error>
+											</span>
+										</label>
 
-											<mat-error *ngIf="signInForm.get('phone').hasError('phone')" class="signin-form__error">
-												{{ t("login.invalid_phone") }}
-											</mat-error>
-										</mat-form-field>
-									</div>
+										<ng-template #legacyPhoneInput>
+											<div class="flex gap-2">
+												<app-country-code-select
+													class="flex-shrink-0"
+													[control]="signInForm.get('countryCode')"
+													[readOnly]="smsSent && !activeSendOtp"
+													[required]="true"
+													(selectionChange)="onCountryCodeChange($event)"
+													fieldClass="w-32 sm:w-36 signin-form__field"
+													label="login.code"
+													selectId="countryCode"
+												/>
+
+												<mat-form-field appearance="outline" class="flex-1 signin-form__field">
+													<mat-label class="signin-form__label" for="phone">{{ t("login.phone") }}</mat-label>
+
+													<input
+														[readOnly]="smsSent && !activeSendOtp"
+														autocomplete="tel"
+														formControlName="phone"
+														id="phone"
+														matInput
+														required
+													/>
+
+													<mat-error *ngIf="signInForm.get('phone').hasError('required')" class="signin-form__error">
+														{{ t("login.required_phone") }}
+													</mat-error>
+
+													<mat-error
+														*ngIf="signInForm.get('phone').hasError('minlength') || signInForm.get('phone').hasError('maxlength')"
+														class="signin-form__error"
+													>
+														{{ t("login.invalid_phone") }}
+													</mat-error>
+
+													<mat-error *ngIf="signInForm.get('phone').hasError('phone')" class="signin-form__error">
+														{{ t("login.invalid_phone") }}
+													</mat-error>
+												</mat-form-field>
+											</div>
+										</ng-template>
+									</ng-container>
 
 									<div class="w-full flex flex-col relative signin-otp" *ngIf="phoneValidation && phoneValidation.diff">
-										<ng-container
-											*ngTemplateOutlet="otpHeader; context: { gateway: t('login.phone') | lowercase }"
-										></ng-container>
+										<ng-container *ngIf="isV2Style; else legacyPhoneOtp">
+											<ng-container *ngTemplateOutlet="v2OtpBlock; context: { channel: 'phone' }"></ng-container>
+										</ng-container>
 
-										<div class="signin-otp__input-wrap relative w-full mt-1">
-											<input
-												type="text"
-												id="phoneOTP"
-												formControlName="phoneOTP"
-												inputmode="numeric"
-												autocomplete="one-time-code"
-												pattern="[0-9]*"
-												maxlength="6"
-												class="signin-otp__single-input w-full"
-												[class.has-error]="signInForm.get('phoneOTP').invalid && signInForm.get('phoneOTP').touched"
-												placeholder="······"
-												(keydown.enter)="onOtpEnter($event)"
-											/>
-										</div>
+										<ng-template #legacyPhoneOtp>
+											<ng-container
+												*ngTemplateOutlet="otpHeader; context: { gateway: t('login.phone') | lowercase }"
+											></ng-container>
+
+											<div class="signin-otp__input-wrap relative w-full mt-1">
+												<input
+													type="text"
+													id="phoneOTP"
+													formControlName="phoneOTP"
+													inputmode="numeric"
+													autocomplete="one-time-code"
+													pattern="[0-9]*"
+													maxlength="6"
+													class="signin-otp__single-input w-full"
+													[class.has-error]="signInForm.get('phoneOTP').invalid && signInForm.get('phoneOTP').touched"
+													placeholder="······"
+													(keydown.enter)="onOtpEnter($event)"
+												/>
+											</div>
+										</ng-template>
 
 										<div class="otp-loading-overlay" *ngIf="loading">
 											<mat-spinner [diameter]="48"></mat-spinner>
 										</div>
+									</div>
+								</div>
+							</ng-template>
+
+							<!-- Shared v2 6-box OTP block matching SmartEnroll v2 -->
+							<ng-template #v2OtpBlock let-channel="channel">
+								<div class="sa-v2-otp-wrap">
+									<div class="sa-v2-otp-heading">{{ t("login.otp_step_title") }}</div>
+									<div class="sa-v2-contact-card">
+										<div class="sa-v2-contact-info">
+											<svg *ngIf="channel === 'email'" class="sa-v2-contact-icon" viewBox="0 0 20 20" aria-hidden="true">
+												<rect x="2.5" y="4.5" width="15" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+												<path d="m3 5.5 7 5 7-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+											<svg *ngIf="channel === 'phone'" class="sa-v2-contact-icon" viewBox="0 0 20 20" aria-hidden="true">
+												<rect x="5.5" y="2.5" width="9" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+												<path d="M8.5 14.5h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+											</svg>
+											<span class="sa-v2-contact-value">{{ maskedDestination }}</span>
+										</div>
+										<button type="button" class="sa-v2-change-btn" [disabled]="loading" (click)="changeContact()">
+											<svg viewBox="0 0 16 16" aria-hidden="true">
+												<path
+													d="M11.2 2.3a1.5 1.5 0 0 1 2.1 2.1l-7.6 7.6-2.9.8.8-2.9 7.6-7.6Z"
+													fill="none"
+													stroke="currentColor"
+													stroke-width="1.5"
+													stroke-linejoin="round"
+												/>
+											</svg>
+											<span>{{ t("login.change_contact") }}</span>
+										</button>
+									</div>
+
+									<div class="sa-v2-otp" (paste)="onV2OtpPaste($event)">
+										<input
+											*ngFor="let box of otpBoxes; let i = index"
+											type="text"
+											[attr.id]="i === 0 ? (channel === 'email' ? 'emailOTP' : 'phoneOTP') : null"
+											[name]="channel + '_otp_' + i"
+											[value]="otpDigitAt(i)"
+											(input)="onV2OtpInput($event, i)"
+											(keydown)="onV2OtpKeydown($event, i)"
+											inputmode="numeric"
+											[attr.autocomplete]="i === 0 ? 'one-time-code' : 'off'"
+											[attr.aria-label]="'Digit ' + (i + 1)"
+											maxlength="6"
+										/>
+									</div>
+
+									<div class="sa-v2-resend-row" *ngIf="!activeSendOtp">
+										<svg viewBox="0 0 20 20" aria-hidden="true">
+											<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+											<path
+												d="M10 6v4.2l2.8 1.8"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="1.6"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+										<span>{{ t("verify.resendIn", { time: activeOtpCountdownFormatted }) }}</span>
 									</div>
 								</div>
 							</ng-template>
@@ -453,8 +608,8 @@
 
 			<verifik-media-display
 				[isVerifikProject]="isVerifikProject"
-				[brandingImage]="project.branding.image"
-				[showHighlight]="!isVerifikProject && !!project.branding.image"
+				[brandingImage]="brandingBannerImage"
+				[showHighlight]="showMediaHighlight"
 				[highlightTitle]="t('login.media_highlight_title')"
 				[highlightSubtitle]="t('login.media_highlight_subtitle')"
 			></verifik-media-display>

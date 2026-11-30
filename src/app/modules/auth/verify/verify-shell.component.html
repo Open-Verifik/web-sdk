@@ -6,7 +6,12 @@
 		[ngClass]="'style-' + styleId"
 		[attr.data-style]="styleId"
 		[style.--style-cta]="session.project?.branding?.buttonColor || null"
+		[style.--style-cta-shadow]="brandCtaShadow"
 		[style.--accent]="session.project?.branding?.buttonColor || null"
+		[style.--style-mark]="brandAccentColor"
+		[style.--style-progress-fill]="brandAccentColor"
+		[style.--style-focus]="brandAccentColor"
+		[style.--style-segment-on-text]="brandAccentColor || session.project?.branding?.titleColor || null"
 		[style.--style-cta-text]="session.project?.branding?.buttonTextColor || null"
 		[style.--accent-text]="session.project?.branding?.buttonTextColor || null"
 		[style.--title]="session.project?.branding?.titleColor || null"
@@ -17,6 +22,28 @@
 		[style.--style-page-mobile]="session.project?.branding?.backgroundColor || null"
 		[style.--branding-image-bg]="bannerBgColor"
 	>
+		<button
+			type="button"
+			class="lang-top"
+			*ngIf="session.screen !== 'loading' && session.languages.length > 1"
+			(click)="session.openSheet('language')"
+			[attr.aria-label]="t('verify.languageTitle')"
+		>
+			<svg viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+				<path
+					d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="1.6"
+				/>
+			</svg>
+			<span>{{ activeLangShort }}</span>
+			<svg class="lang-top-caret" viewBox="0 0 16 16" aria-hidden="true">
+				<path d="M4.5 6.5 8 10l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+			</svg>
+		</button>
+
 		<div class="shell-layout">
 			<div class="shell-main">
 				<section class="card" [class.dimmed]="session.sheet">
@@ -45,7 +72,7 @@
 								[ngClass]="'logo-' + logoMetrics.shape"
 								(load)="onLogoLoad($event)"
 							/>
-							<span class="brand-name" *ngIf="session.project?.name">{{ session.project?.name }}</span>
+							<span class="brand-name" *ngIf="showBrandName">{{ session.project?.name }}</span>
 						</div>
 					</header>
 					<div class="progress" *ngIf="session.showHeader">
@@ -133,6 +160,10 @@
 
 						<form *ngSwitchCase="'signup'" class="form" [class.is-busy]="session.busy" (ngSubmit)="session.continueContact()">
 							<h1>{{ t("verify.nameTitle") }}</h1>
+							<div class="signup-signin-link" *ngIf="signInHref">
+								<span>{{ t("signup.auth_question") }}</span>
+								<a [href]="signInHref" (click)="goToSignIn($event)">{{ t("signup.auth_link") }}</a>
+							</div>
 							<label *ngIf="session.settings?.fullName && !session.settings?.firstName">
 								{{ t("verify.fullName") }}
 								<input [(ngModel)]="session.draft.fullName" name="fullName" autocomplete="name" />
@@ -149,11 +180,14 @@
 								{{ t("verify.emailLabel") }}
 								<input [(ngModel)]="session.draft.email" name="email" type="email" autocomplete="email" />
 							</label>
-							<div class="phone-row" *ngIf="session.settings?.phone">
-								<select [(ngModel)]="session.draft.countryCode" name="countryCode">
-									<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
-								</select>
-								<input [(ngModel)]="session.draft.phone" name="phone" inputmode="tel" autocomplete="tel" />
+							<div class="field" *ngIf="session.settings?.phone">
+								<span>{{ t("verify.phoneLabel") }}</span>
+								<div class="phone-row">
+									<select [(ngModel)]="session.draft.countryCode" name="countryCode">
+										<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
+									</select>
+									<input [(ngModel)]="session.draft.phone" name="phone" inputmode="tel" autocomplete="tel" />
+								</div>
 							</div>
 							<div class="choices" *ngIf="session.settings?.phoneGateway === 'both'">
 								<button type="button" [class.on]="session.draft.phoneGateway === 'sms'" (click)="session.setGateway('sms')">
@@ -1617,18 +1651,74 @@
 								</div>
 							</ng-template>
 
-							<div class="submitted-headings">
+							<div class="submitted-headings" role="status">
 								<h1 class="submitted-title">
-									{{ session.completedWithoutKyc ? t("verify.submittedSkippedTitle") : t("verify.submittedTitle") }}
+									{{ session.completedWithoutKyc || session.isContactOnly ? t("verify.submittedSkippedTitle") : t("verify.submittedTitle") }}
 								</h1>
 								<p class="submitted-subtitle">
-									{{ session.completedWithoutKyc ? t("verify.submittedSkippedSubtitle") : t("verify.submittedSubtitle") }}
+									{{ t(submittedSubtitleKey) }}
 								</p>
 							</div>
 
 							<!-- Trust and verification summary card filling the middle void -->
-							<div class="submitted-card">
-								<div class="submitted-row" *ngIf="session.completedWithoutKyc">
+							<ul class="submitted-card" role="list">
+								<li class="submitted-row" *ngIf="showSubmittedEmailRow">
+									<div class="submitted-row-left">
+										<span class="submitted-row-icon" aria-hidden="true">
+											<svg viewBox="0 0 24 24">
+												<rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+												<path d="m4 7 8 5.5L20 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</span>
+										<div class="submitted-row-meta">
+											<span class="submitted-row-label">{{ t("verify.emailLabel") }}</span>
+											<span class="submitted-row-value">{{ session.activeEmailTarget }}</span>
+										</div>
+									</div>
+									<span class="submitted-row-status verified">
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<path
+												d="m5 13 4 4L19 7"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2.6"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+										{{ t("verify.submittedStatusVerified") }}
+									</span>
+								</li>
+
+								<li class="submitted-row" *ngIf="showSubmittedPhoneRow">
+									<div class="submitted-row-left">
+										<span class="submitted-row-icon" aria-hidden="true">
+											<svg viewBox="0 0 24 24">
+												<rect x="6.5" y="3" width="11" height="18" rx="2.5" fill="none" stroke="currentColor" stroke-width="2" />
+												<path d="M10.5 17.5h3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+											</svg>
+										</span>
+										<div class="submitted-row-meta">
+											<span class="submitted-row-label">{{ t("verify.phoneLabel") }}</span>
+											<span class="submitted-row-value">{{ session.activePhoneTarget }}</span>
+										</div>
+									</div>
+									<span class="submitted-row-status verified">
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											<path
+												d="m5 13 4 4L19 7"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="2.6"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+											/>
+										</svg>
+										{{ t("verify.submittedStatusVerified") }}
+									</span>
+								</li>
+
+								<li class="submitted-row" *ngIf="showDeferredKycRow">
 									<div class="submitted-row-left">
 										<span class="submitted-row-icon doc-icon" aria-hidden="true">
 											<svg viewBox="0 0 24 24">
@@ -1651,9 +1741,9 @@
 									<span class="submitted-row-status deferred">
 										{{ t("verify.submittedStatusDeferred") }}
 									</span>
-								</div>
+								</li>
 
-								<div class="submitted-row" *ngIf="session.registration?.documentValidation">
+								<li class="submitted-row" *ngIf="session.registration?.documentValidation">
 									<div class="submitted-row-left">
 										<span class="submitted-row-icon doc-icon" aria-hidden="true">
 											<svg viewBox="0 0 24 24">
@@ -1682,9 +1772,9 @@
 										</svg>
 										{{ t("verify.submittedStatusVerified") }}
 									</span>
-								</div>
+								</li>
 
-								<div class="submitted-row" *ngIf="!session.skippedLiveness && session.registration?.biometricValidation">
+								<li class="submitted-row" *ngIf="!session.skippedLiveness && session.registration?.biometricValidation">
 									<div class="submitted-row-left">
 										<span class="submitted-row-icon bio-icon" aria-hidden="true">
 											<svg viewBox="0 0 24 24">
@@ -1716,9 +1806,9 @@
 										</svg>
 										{{ t("verify.submittedStatusVerified") }}
 									</span>
-								</div>
+								</li>
 
-								<div class="submitted-row">
+								<li class="submitted-row">
 									<div class="submitted-row-left">
 										<span class="submitted-row-icon sec-icon" aria-hidden="true">
 											<svg viewBox="0 0 24 24">
@@ -1750,10 +1840,10 @@
 										</svg>
 										{{ t("verify.submittedStatusProtected") }}
 									</span>
-								</div>
-							</div>
+								</li>
+							</ul>
 
-							<!-- Bottom Actions & Redirect countdown -->
+							<!-- Bottom Action & Redirect countdown (single unambiguous primary CTA) -->
 							<div class="submitted-actions">
 								<ng-container *ngIf="session.isMobileHandoff; else desktopSubmittedActionsTpl">
 									<div class="submitted-handback-card" role="status" aria-live="polite">
@@ -1769,27 +1859,14 @@
 										</div>
 									</div>
 
-									<button
-										*ngIf="returnTo"
-										type="button"
-										class="primary submitted-cta mb-3"
-										(click)="continueToSignIn()"
-									>
-										<span>{{ t("verify.continue_to_sign_in") }}</span>
-										<svg viewBox="0 0 24 24" aria-hidden="true">
-											<path
-												d="M5 12h14M12 5l7 7-7 7"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="2.2"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-											/>
-										</svg>
-									</button>
-
-									<button type="button" class="secondary submitted-cta" (click)="session.redirectNow()">
-										<span>{{ t("verify.submittedContinueBtn", { project: session.project?.name || "WIWO" }) }}</span>
+									<button type="button" class="primary submitted-cta" (click)="onSubmittedPrimaryAction()">
+										<span>
+											{{
+												returnTo
+													? t("verify.continue_to_sign_in")
+													: t("verify.submittedContinueBtn", { project: session.project?.name || "Verifik" })
+											}}
+										</span>
 										<svg viewBox="0 0 24 24" aria-hidden="true">
 											<path
 												d="M5 12h14M12 5l7 7-7 7"
@@ -1804,13 +1881,14 @@
 								</ng-container>
 
 								<ng-template #desktopSubmittedActionsTpl>
-									<button
-										*ngIf="returnTo"
-										type="button"
-										class="primary submitted-cta mb-3"
-										(click)="continueToSignIn()"
-									>
-										<span>{{ t("verify.continue_to_sign_in") }}</span>
+									<button type="button" class="primary submitted-cta" (click)="onSubmittedPrimaryAction()">
+										<span>
+											{{
+												returnTo
+													? t("verify.continue_to_sign_in")
+													: t("verify.submittedContinueBtn", { project: session.project?.name || "Verifik" })
+											}}
+										</span>
 										<svg viewBox="0 0 24 24" aria-hidden="true">
 											<path
 												d="M5 12h14M12 5l7 7-7 7"
@@ -1823,35 +1901,28 @@
 										</svg>
 									</button>
 
-									<button
-										type="button"
-										[ngClass]="returnTo ? 'secondary submitted-cta' : 'primary submitted-cta'"
-										(click)="session.redirectNow()"
-									>
-										<span>{{ t("verify.submittedContinueBtn", { project: session.project?.name || "WIWO" }) }}</span>
-										<svg viewBox="0 0 24 24" aria-hidden="true">
-											<path
-												d="M5 12h14M12 5l7 7-7 7"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="2.2"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-											/>
-										</svg>
-									</button>
-
-									<div class="submitted-redirect-wrap" *ngIf="session.redirectSeconds > 0">
+									<div class="submitted-redirect-wrap" *ngIf="!returnTo && session.redirectSeconds > 0">
 										<p class="submitted-redirect-text">
 											{{ t("verify.submittedRedirecting", { seconds: session.redirectSeconds }) }}
 										</p>
-										<div class="submitted-progress-track" aria-hidden="true">
-											<div class="submitted-progress-fill" [style.width.%]="((7 - session.redirectSeconds) / 7) * 100"></div>
-										</div>
+										<progress
+											class="submitted-progress-bar"
+											[value]="7 - session.redirectSeconds"
+											max="7"
+											[attr.aria-label]="t('verify.submittedRedirecting', { seconds: session.redirectSeconds })"
+										></progress>
 									</div>
 								</ng-template>
 							</div>
 						</div>
+					</div>
+
+					<div class="verify-trust" *ngIf="showTrustFooter">
+						<svg viewBox="0 0 20 20" aria-hidden="true">
+							<rect x="4.5" y="9" width="11" height="8" rx="2" fill="none" stroke="currentColor" stroke-width="1.6" />
+							<path d="M7 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+						</svg>
+						<span>{{ t("login.secured_by") }}</span>
 					</div>
 				</section>
 
