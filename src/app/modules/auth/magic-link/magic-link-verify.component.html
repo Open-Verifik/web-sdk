@@ -76,8 +76,11 @@
 				<h1 class="text-2xl font-semibold mb-2" [style.color]="titleColor">
 					{{ t('login.magic_link_success_title') }}
 				</h1>
-				<p class="text-sm" [style.color]="textColor">
+				<p *ngIf="willRedirect" class="text-sm" [style.color]="textColor">
 					{{ t('login.magic_link_redirecting') }}
+				</p>
+				<p *ngIf="!willRedirect && verifiedEmail" class="text-sm" [style.color]="textColor">
+					{{ verifiedEmail }}
 				</p>
 			</ng-container>
 

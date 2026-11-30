@@ -10,6 +10,7 @@ import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 import { AuthService } from "app/core/auth/auth.service";
 import { MagicLinkInspectResponse, MagicLinkV3Service } from "app/core/services/magic-link-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
+import { environment } from "environments/environment";
 
 type VerifyState = "loading" | "confirm" | "verifying" | "success" | "error";
 
@@ -27,6 +28,8 @@ export class MagicLinkVerifyComponent implements OnInit {
 	projectId: string = "";
 	oidcRequestId: string | null = null;
 	inspectData: MagicLinkInspectResponse["data"] | null = null;
+	verifiedEmail: string = "";
+	willRedirect: boolean = true;
 	errorKey: string = "login.magic_link_invalid";
 
 	constructor(
@@ -87,6 +90,7 @@ export class MagicLinkVerifyComponent implements OnInit {
 			const finalOidcRequestId = data.oidcRequestId || this.oidcRequestId;
 
 			this.state = "success";
+			this.verifiedEmail = data.authUser?.email || this.inspectData?.emailMasked || "";
 			this._cdr.markForCheck();
 
 			if (finalOidcRequestId) {
@@ -98,9 +102,19 @@ export class MagicLinkVerifyComponent implements OnInit {
 				throw new Error("missing_oidc_redirect");
 			}
 
+			const isVerifikPlatformProject =
+				finalProjectId === environment.verifikProject || finalProjectId === environment.sandboxProject;
+			const redirectUrl = (data.redirectUrl || "").trim();
+
+			if (!isVerifikPlatformProject && !redirectUrl) {
+				this.willRedirect = false;
+				this._cdr.markForCheck();
+				return;
+			}
+
 			const minimalFlow = {
 				integrations: {
-					redirectUrl: data.redirectUrl || "",
+					redirectUrl,
 				},
 			} as any;
 
