@@ -34,6 +34,7 @@ import {
     resolveSegmentOnText,
 } from "../verify/verify-style";
 import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
+import { OidcV3Service } from "app/core/services/oidc-v3.service";
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
 import { AuthService } from "app/core/auth/auth.service";
@@ -122,6 +123,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     lastPasskeyAttemptFound: boolean = false;
     showPasskeyEnrollStep: boolean = false;
     showPasskeySuccess: boolean = false;
+    oidcRequestId: string | null = null;
     private _pendingPasskeyIdentifier: string = "";
 
     logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
@@ -474,6 +476,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         private _splashScreenService: FuseSplashScreenService,
         private _translocoService: TranslocoService,
         private _passkeyV3Service: PasskeyV3Service,
+        private _oidcV3Service: OidcV3Service,
         private _biometricSecurityService: BiometricSecurityService,
         private _antiBotChallengeService: AntiBotChallengeService,
         @Optional() private _smartLinkRuntime?: SmartLinkRuntimeService,
@@ -657,6 +660,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         void this._initPasskeyUi();
 
         this._activatedRoute.queryParams.pipe(takeUntil(this.unsubscriber$)).subscribe((queryParams) => {
+            this.oidcRequestId = queryParams.oidc_request ? `${queryParams.oidc_request}`.trim() : null;
             const type = queryParams.type;
 
             const handoffToken = queryParams.token;
@@ -982,7 +986,33 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     successLogin(token: any) {
+        if (this.oidcRequestId) {
+            void this._completeOidcAndRedirect(token);
+            return;
+        }
         this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+    }
+
+    private async _completeOidcAndRedirect(token: string): Promise<void> {
+        const requestId = this.oidcRequestId;
+        if (!requestId) {
+            this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+            return;
+        }
+
+        try {
+            const res = await this._oidcV3Service.completeAuthorization(token, requestId);
+            if (res?.data?.redirectTo) {
+                window.location.href = res.data.redirectTo;
+                return;
+            }
+            throw new Error("missing_oidc_redirect");
+        } catch (err: any) {
+            const errKey = err?.error?.message || err?.error?.code || err?.message;
+            this.errorLogin(errKey);
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+        }
     }
 
     errorLogin(error?: unknown) {
