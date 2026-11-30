@@ -1,4 +1,5 @@
 import { flowOrderFrom, flowOrderFromQuery, ProjectFlow } from "app/core/classes/project-flow.class";
+import { isUnfinishedAppRegistrationToken } from "app/core/services/app-registration-session.storage";
 import {
 	attemptsRemaining,
 	calibrateArcFaceCompareThreshold,
@@ -7,6 +8,7 @@ import {
 	completionStatus,
 	contactScreens,
 	documentNeedsBack,
+	documentStepStillPending,
 	enrollmentClientFrom,
 	finalScreen,
 	hasContactBlock,
@@ -17,6 +19,7 @@ import {
 	progressSegments,
 	resolveHandoffPhase,
 	resumeScreen,
+	shouldHoldOnboardingBridgeRedirect,
 	VerifySettings,
 } from "./verify-flow";
 
@@ -518,6 +521,82 @@ describe("verify-flow", () => {
 			expect(progressIndex("humanId", true, false)).toBe(3);
 			expect(progressIndex("humanId", true)).toBe(progressSegments(true).length - 1);
 		});
+	});
+
+	it("keeps a resumed KYC on the document step when liveness already passed", () => {
+		const resumed = (overrides: Partial<Parameters<typeof resumeScreen>[0]> = {}) =>
+			resumeScreen({
+				currentStep: "document",
+				documentFailed: false,
+				documentStep: "mandatory",
+				emailNeeded: false,
+				hasBack: false,
+				hasBiometric: true,
+				hasDocument: false,
+				livenessStep: "mandatory",
+				needsBack: false,
+				phoneNeeded: false,
+				requireKyc: true,
+				status: "ONGOING",
+				...overrides,
+			});
+
+		expect(resumed()).toBe("ready");
+		expect(resumed({ documentStep: "optional", livenessStep: "optional" })).toBe("ready");
+		expect(resumed({ hasDocument: true, hasBack: true })).toBe("ocrReview");
+		expect(resumed({ documentFailed: true, hasDocument: true })).toBe("retry");
+		expect(resumed({ currentStep: "end" })).toBe("consent");
+		expect(resumed({ status: "COMPLETED", hasDocument: true })).toBe("submitted");
+		expect(resumed({ status: "FAILED" })).toBe("submitted");
+		expect(resumed({ documentStep: "skip", livenessStep: "mandatory" })).toBe("submitted");
+		expect(resumed({ requireKyc: false })).toBe("submitted");
+		expect(resumed({ requireKyc: undefined, currentStep: "end" })).toBe("submitted");
+		expect(resumed({ hasBiometric: true, hasDocument: true, currentStep: "liveness", requireKyc: true })).toBe("submitted");
+	});
+
+	it("holds the bridge redirect while a resumed document step is still pending", () => {
+		const hold = (overrides: Partial<Parameters<typeof shouldHoldOnboardingBridgeRedirect>[0]> = {}) =>
+			shouldHoldOnboardingBridgeRedirect({
+				currentStep: "document",
+				documentFailed: false,
+				documentStep: "mandatory",
+				hasDocument: false,
+				requireKyc: true,
+				status: "ONGOING",
+				unfinishedRegistrationToken: true,
+				...overrides,
+			});
+
+		expect(hold()).toBeTrue();
+		expect(hold({ hasDocument: true, currentStep: "document" })).toBeTrue();
+		expect(hold({ documentFailed: true, hasDocument: true, currentStep: "end" })).toBeTrue();
+		expect(hold({ currentStep: "end" })).toBeTrue();
+		expect(documentStepStillPending({ currentStep: "document", documentStep: "mandatory", hasDocument: false, requireKyc: true, status: "ONGOING" })).toBeTrue();
+
+		expect(hold({ requireKyc: false })).toBeFalse();
+		expect(hold({ unfinishedRegistrationToken: false })).toBeFalse();
+		expect(hold({ documentStep: "skip" })).toBeFalse();
+		expect(hold({ status: "COMPLETED", hasDocument: true, currentStep: "end" })).toBeFalse();
+		expect(hold({ status: "FAILED" })).toBeFalse();
+		expect(hold({ status: "COMPLETED_WITHOUT_KYC" })).toBeFalse();
+		expect(hold({ status: "EXPIRED" })).toBeFalse();
+		expect(hold({ hasDocument: true, currentStep: "liveness", documentFailed: false })).toBeFalse();
+		expect(hold({ status: "NEEDS_MANUAL_VERIFICATION", hasDocument: true, currentStep: "end" })).toBeFalse();
+		expect(hold({ status: "NEEDS_MANUAL_VERIFICATION", currentStep: "document" })).toBeTrue();
+	});
+
+	it("treats only app_registration_initiated JWTs as unfinished registration tokens", () => {
+		const jwt = (payload: Record<string, unknown>): string => {
+			const body = btoa(JSON.stringify(payload)).replace(/=+$/g, "").replace(/\+/g, "-").replace(/\//g, "_");
+
+			return `eyJhbGciOiJub25lIn0.${body}.sig`;
+		};
+
+		expect(isUnfinishedAppRegistrationToken(jwt({ accessType: "app_registration_initiated" }))).toBeTrue();
+		expect(isUnfinishedAppRegistrationToken(jwt({ accessType: "app_registration_created" }))).toBeFalse();
+		expect(isUnfinishedAppRegistrationToken(jwt({ accessType: "client" }))).toBeFalse();
+		expect(isUnfinishedAppRegistrationToken("not-a-jwt")).toBeFalse();
+		expect(isUnfinishedAppRegistrationToken("")).toBeFalse();
 	});
 
 	it("skips kycPrompt and routes straight to ready/consent when requireKyc is true on optional flows", () => {

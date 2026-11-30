@@ -14,6 +14,7 @@ import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
 import {
 	clearSignUpAppRegistrationToken,
+	isUnfinishedAppRegistrationToken,
 	isUsableAppRegistrationSessionToken,
 	readSignUpAppRegistrationToken,
 	saveSignUpAppRegistrationToken,
@@ -43,6 +44,7 @@ import {
 	needsPhoneCode,
 	resolveHandoffPhase,
 	resumeScreen,
+	shouldHoldOnboardingBridgeRedirect,
 	VerifyHandoffPhase,
 	VerifyScreen,
 	VerifySettings,
@@ -1282,6 +1284,12 @@ export class VerifySessionService implements OnDestroy {
 
 		if (!this.projectFlow || !token) return;
 
+		if (this._documentStepBlocksBridge(token)) {
+			this.redirectSeconds = 0;
+			this._openPendingDocumentStep();
+			return;
+		}
+
 		this._auth.handleRedirect(this.projectFlow, projectId, token, "onboarding", Boolean(this.project?.demoMode));
 	}
 
@@ -1579,6 +1587,13 @@ export class VerifySessionService implements OnDestroy {
 			(!this.draft.countryCode || this.draft.countryCode === DEFAULT_PHONE_COUNTRY_CODE)
 		) {
 			this.draft.countryCode = this.registration.countryCode;
+		}
+
+		if (
+			screen === "submitted" &&
+			this._documentStepBlocksBridge(this.registration?.token || this._token)
+		) {
+			screen = "ready";
 		}
 
 		if (screen === "emailCode") this._sendEmailCode();
@@ -2706,6 +2721,13 @@ export class VerifySessionService implements OnDestroy {
 		this.selfiePhase = "idle";
 		this.selfieDone$.next();
 		this._setToken(token);
+
+		if (this._documentStepBlocksBridge(token)) {
+			this.redirectSeconds = 0;
+			this._openPendingDocumentStep();
+			return;
+		}
+
 		this.history.push(this.screen);
 		this.screen = finalScreen(this.settings);
 		if (this._redirectTimer) {
@@ -2925,6 +2947,38 @@ export class VerifySessionService implements OnDestroy {
 				active: true,
 			} as any;
 		}
+	}
+
+	private _documentStepBlocksBridge(token?: string): boolean {
+		const document = this.registration?.documentValidation;
+
+		return shouldHoldOnboardingBridgeRedirect({
+			currentStep: this.registration?.currentStep,
+			documentFailed: document?.status === "FAILED",
+			documentStep: this.settings?.document,
+			hasDocument: Boolean(document),
+			requireKyc: this.requireKyc,
+			status: this.registration?.status,
+			unfinishedRegistrationToken: isUnfinishedAppRegistrationToken(token),
+		});
+	}
+
+	private _openPendingDocumentStep(): void {
+		const target: VerifyScreen = this.settings?.document && this.settings.document !== "skip" ? "ready" : "consent";
+
+		if (this.screen === target) {
+			this._touch();
+			return;
+		}
+
+		if (this.screen !== "loading") this.history.push(this.screen);
+
+		this.history = this.history.filter((screen) => screen !== "submitted" && screen !== "humanId");
+		this.screen = target;
+		this.sheet = null;
+		this.busy = false;
+		this.selfiePhase = "idle";
+		this._touch();
 	}
 
 	private _setToken(token?: string): void {
