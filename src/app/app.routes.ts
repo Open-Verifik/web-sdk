@@ -41,6 +41,10 @@ export const appRoutes: Route[] = [
                 loadChildren: () => import("app/modules/auth/magic-link/magic-link.routes"),
             },
             {
+                path: "step-up",
+                loadChildren: () => import("app/modules/auth/step-up/step-up.routes"),
+            },
+            {
                 path: "sign-up",
                 loadChildren: () => import("app/modules/auth/sign-up/sign-up.routes"),
             },
