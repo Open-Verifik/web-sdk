@@ -387,6 +387,87 @@ export const resolveVerifyStyle = (preview: string | null | undefined, saved: un
 	return parseVerifyStyle(saved) || "a";
 };
 
+export const parseHexRgb = (color: string | null | undefined): [number, number, number] | null => {
+	const raw = String(color ?? "").trim().replace(/^#/, "");
+	if (!raw) return null;
+	if (/^[0-9a-f]{3}$/i.test(raw)) {
+		return [
+			parseInt(raw[0] + raw[0], 16),
+			parseInt(raw[1] + raw[1], 16),
+			parseInt(raw[2] + raw[2], 16),
+		];
+	}
+	if (/^[0-9a-f]{6}$/i.test(raw)) {
+		return [
+			parseInt(raw.slice(0, 2), 16),
+			parseInt(raw.slice(2, 4), 16),
+			parseInt(raw.slice(4, 6), 16),
+		];
+	}
+	return null;
+};
+
+export const relativeLuminance = (color: string | null | undefined): number | null => {
+	const rgb = parseHexRgb(color);
+	if (!rgb) return null;
+	const [r, g, b] = rgb.map((channel) => {
+		const c = channel / 255;
+		return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+	});
+	return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+
+export const contrastRatio = (fg: string | null | undefined, bg: string | null | undefined): number | null => {
+	const l1 = relativeLuminance(fg);
+	const l2 = relativeLuminance(bg);
+	if (l1 === null || l2 === null) return null;
+	const lighter = Math.max(l1, l2);
+	const darker = Math.min(l1, l2);
+	return (lighter + 0.05) / (darker + 0.05);
+};
+
+/**
+ * Returns a brand CTA color safe to reuse as `--accent` / `--style-mark` on the card surface.
+ * Light/neon button colors (e.g. Style A #9fe870, Style F #adff02, Style E #ffffff) return null
+ * so links and secondary buttons keep the style's high-contrast curated accent.
+ */
+export const resolveBrandAccent = (styleId: VerifyStyleId, buttonColor?: string | null): string | null => {
+	const trimmed = String(buttonColor ?? "").trim();
+	if (!trimmed) return null;
+	const cardBg = VERIFY_STYLES[styleId]?.variables?.["--style-card"];
+	const ratio = contrastRatio(trimmed, cardBg);
+	if (ratio === null || ratio < 3.0) return null;
+	return trimmed;
+};
+
+/**
+ * Only Style C with a dark custom accent overrides the active segment tab text color.
+ * Dark active tabs (Style B #000000, Style D #1c6cff) and styles with curated tab text
+ * (A #163300, E #151581, F #000000) preserve their native `--style-segment-on-text`.
+ */
+export const resolveSegmentOnText = (styleId: VerifyStyleId, buttonColor?: string | null): string | null => {
+	const segBg = VERIFY_STYLES[styleId]?.variables?.["--style-segment-on"];
+	const segLum = relativeLuminance(segBg);
+	if (segLum !== null && segLum < 0.35) return null;
+	if (styleId !== "c") return null;
+	const trimmed = String(buttonColor ?? "").trim();
+	if (!trimmed) return null;
+	const ratio = contrastRatio(trimmed, segBg);
+	if (ratio === null || ratio < 4.5) return null;
+	return trimmed;
+};
+
+/**
+ * Only Style C with a non-default custom CTA color gets the elevated soft shadow;
+ * all other styles preserve their own `--style-cta-shadow`.
+ */
+export const resolveBrandCtaShadow = (styleId: VerifyStyleId, buttonColor?: string | null): string | null => {
+	if (styleId !== "c") return null;
+	const trimmed = String(buttonColor ?? "").trim().toLowerCase();
+	if (!trimmed || trimmed === "#0d111b") return null;
+	return "0 8px 20px -8px rgba(15, 23, 42, 0.28)";
+};
+
 export type VerifyLogoShape = "tall" | "square" | "compact" | "wide" | "ultrawide";
 
 export interface VerifyLogoMetrics {

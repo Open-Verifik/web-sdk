@@ -311,7 +311,14 @@
       "user_denied_request_subtitle": "진행하려면 브라우저 설정에서 위치 서비스를 활성화하세요.",
       "user_denied_request": "계정을 생성하기 위해 위치 접근 권한이 필요합니다"
     },
-    "reverify_document_mismatch": "제출한 문서 번호가 등록된 인증 문서와 일치하지 않습니다."
+    "reverify_document_mismatch": "제출한 문서 번호가 등록된 인증 문서와 일치하지 않습니다.",
+    "otp_max_attempts_exceeded": "잘못된 시도가 너무 많습니다. 새 인증 코드를 요청해 주세요.",
+    "otp_resend_cooldown": "다른 인증 코드를 요청하기 전에 잠시 기다려 주세요.",
+    "biometric_step_up_required": "로그인을 완료하려면 생체 인증이 필요합니다.",
+    "RATE_LIMIT_EXCEEDED": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    "not_in_whitelist": "이 프로젝트에 액세스할 수 있는 권한이 없는 계정입니다.",
+    "projectFlow_not_found": "프로젝트를 찾을 수 없습니다.",
+    "unexpected_error": "문제가 발생했습니다. 다시 시도해 주세요."
   },
   "login": {
     "code": "코드",
@@ -366,7 +373,17 @@
     "choose_registration_subtitle": "계정을 생성할 방법을 선택하세요:",
     "registration_smart_enroll": "신원 확인 (KYC)",
     "registration_human_authn": "비공개 HumanID (영지식)",
-    "registration_business": "기업 인증 (KYB)"
+    "registration_business": "기업 인증 (KYB)",
+    "otp_max_attempts_exceeded": "잘못된 시도가 너무 많습니다. 새 인증 코드를 요청해 주세요.",
+    "otp_resend_cooldown": "다른 인증 코드를 요청하기 전에 잠시 기다려 주세요.",
+    "biometric_step_up_required": "로그인을 완료하려면 생체 인증이 필요합니다.",
+    "RATE_LIMIT_EXCEEDED": "요청이 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+    "not_in_whitelist": "이 프로젝트에 액세스할 수 있는 권한이 없는 계정입니다.",
+    "project_not_found": "프로젝트를 찾을 수 없습니다.",
+    "email_validation_expired": "인증 코드가 만료되었습니다. 새 코드를 요청해 주세요.",
+    "phone_validation_expired": "인증 코드가 만료되었습니다. 새 코드를 요청해 주세요.",
+    "insufficient_credits": "서비스를 일시적으로 사용할 수 없습니다. 프로젝트 관리자에게 문의하세요.",
+    "unexpected_error": "문제가 발생했습니다. 다시 시도해 주세요."
   },
   "add_biometrics": {
     "button": "인증 시작",

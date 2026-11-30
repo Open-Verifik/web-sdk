@@ -312,7 +312,14 @@
       "user_denied_request_subtitle": "Por favor, ative os serviços de localização nas configurações do seu navegador para continuar.",
       "user_denied_request": "O acesso à localização é necessário para criar uma conta"
     },
-    "reverify_document_mismatch": "O número do documento enviado não corresponde ao documento verificado cadastrado."
+    "reverify_document_mismatch": "O número do documento enviado não corresponde ao documento verificado cadastrado.",
+    "otp_max_attempts_exceeded": "Muitas tentativas incorretas. Solicite um novo código de verificação.",
+    "otp_resend_cooldown": "Aguarde um momento antes de solicitar outro código de verificação.",
+    "biometric_step_up_required": "A verificação biométrica é necessária para concluir o login.",
+    "RATE_LIMIT_EXCEEDED": "Muitas solicitações. Aguarde um momento e tente novamente.",
+    "not_in_whitelist": "Sua conta não está autorizada a acessar este projeto.",
+    "projectFlow_not_found": "Projeto não encontrado.",
+    "unexpected_error": "Algo deu errado. Tente novamente."
   },
   "login": {
     "code": "Código",
@@ -367,7 +374,17 @@
     "choose_registration_subtitle": "Selecione como deseja criar sua conta:",
     "registration_smart_enroll": "Verificação de identidade (KYC)",
     "registration_human_authn": "HumanID privado (Zero-Knowledge)",
-    "registration_business": "Verificação empresarial (KYB)"
+    "registration_business": "Verificação empresarial (KYB)",
+    "otp_max_attempts_exceeded": "Muitas tentativas incorretas. Solicite um novo código de verificação.",
+    "otp_resend_cooldown": "Aguarde um momento antes de solicitar outro código de verificação.",
+    "biometric_step_up_required": "A verificação biométrica é necessária para concluir o login.",
+    "RATE_LIMIT_EXCEEDED": "Muitas solicitações. Aguarde um momento e tente novamente.",
+    "not_in_whitelist": "Sua conta não está autorizada a acessar este projeto.",
+    "project_not_found": "Projeto não encontrado.",
+    "email_validation_expired": "O código de verificação expirou. Solicite um novo.",
+    "phone_validation_expired": "O código de verificação expirou. Solicite um novo.",
+    "insufficient_credits": "Serviço temporariamente indisponível. Entre em contato com o administrador do projeto.",
+    "unexpected_error": "Algo deu errado. Tente novamente."
   },
   "add_biometrics": {
     "button": "Iniciar verificação",

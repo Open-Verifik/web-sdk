@@ -167,7 +167,7 @@ export class VerifikMediaDisplayComponent implements OnInit, AfterViewInit {
     @Input() additionalClasses: string = "";
     @Input() brandingImage: string | null = null;
     @Input() isVerifikProject: boolean = false;
-    @Input() videoSource: string = "assets/animations/verifik_services.mp4";
+    @Input() videoSource: string = "/assets/animations/verifik_services.mp4";
     @Input() showHighlight: boolean = false;
     @Input() highlightTitle: string = "";
     @Input() highlightSubtitle: string = "";

@@ -311,7 +311,14 @@
       "user_denied_request_subtitle": "Pakibuksan ang mga serbisyo ng lokasyon sa iyong mga setting ng browser upang magpatuloy.",
       "user_denied_request": "Kinakailangan ang access sa lokasyon upang lumikha ng account"
     },
-    "reverify_document_mismatch": "Ang isinumiteng numero ng dokumento ay hindi tugma sa naka-verify na dokumento sa file."
+    "reverify_document_mismatch": "Ang isinumiteng numero ng dokumento ay hindi tugma sa naka-verify na dokumento sa file.",
+    "otp_max_attempts_exceeded": "Masyadong maraming maling pagsubok. Mangyaring humiling ng bagong verification code.",
+    "otp_resend_cooldown": "Mangyaring maghintay sandali bago humiling ng isa pang verification code.",
+    "biometric_step_up_required": "Kinakailangan ang biometric verification upang makumpleto ang pag-sign in.",
+    "RATE_LIMIT_EXCEEDED": "Masyadong maraming kahilingan. Mangyaring maghintay sandali at subukan muli.",
+    "not_in_whitelist": "Hindi awtorisado ang iyong account na ma-access ang proyektong ito.",
+    "projectFlow_not_found": "Hindi nahanap ang proyekto.",
+    "unexpected_error": "May nangyaring mali. Mangyaring subukan muli."
   },
   "login": {
     "code": "Kodigo",
@@ -366,7 +373,17 @@
     "choose_registration_subtitle": "Piliin kung paano mo gustong gawin ang iyong account:",
     "registration_smart_enroll": "Pag-verify ng Pagkakakilanlan (KYC)",
     "registration_human_authn": "Pribadong HumanID (Zero-Knowledge)",
-    "registration_business": "Pag-verify ng Negosyo (KYB)"
+    "registration_business": "Pag-verify ng Negosyo (KYB)",
+    "otp_max_attempts_exceeded": "Masyadong maraming maling pagsubok. Mangyaring humiling ng bagong verification code.",
+    "otp_resend_cooldown": "Mangyaring maghintay sandali bago humiling ng isa pang verification code.",
+    "biometric_step_up_required": "Kinakailangan ang biometric verification upang makumpleto ang pag-sign in.",
+    "RATE_LIMIT_EXCEEDED": "Masyadong maraming kahilingan. Mangyaring maghintay sandali at subukan muli.",
+    "not_in_whitelist": "Hindi awtorisado ang iyong account na ma-access ang proyektong ito.",
+    "project_not_found": "Hindi nahanap ang proyekto.",
+    "email_validation_expired": "Nag-expire na ang verification code. Mangyaring humiling ng bago.",
+    "phone_validation_expired": "Nag-expire na ang verification code. Mangyaring humiling ng bago.",
+    "insufficient_credits": "Pansamantalang hindi available ang serbisyo. Makipag-ugnayan sa administrator ng proyekto.",
+    "unexpected_error": "May nangyaring mali. Mangyaring subukan muli."
   },
   "add_biometrics": {
     "button": "Simulan ang pag-verify",
