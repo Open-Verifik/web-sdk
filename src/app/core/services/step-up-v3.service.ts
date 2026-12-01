@@ -8,6 +8,7 @@ export interface StepUpInspectResponse {
 		challengeId: string;
 		status: string;
 		projectId: string;
+		projectFlowId?: string | null;
 		projectName: string;
 		branding: {
 			logo?: string;
@@ -18,6 +19,7 @@ export interface StepUpInspectResponse {
 		actionType: string;
 		actionHash: string;
 		allowedMethods: string[];
+		returnUrl?: string;
 		availableForUser: {
 			totp: boolean;
 			passkey: boolean;
@@ -36,6 +38,7 @@ export interface StepUpCompleteResponse {
 		amr: string[];
 		acr: string;
 		proofToken: string;
+		returnUrl?: string;
 		expiresAt: string;
 	};
 }

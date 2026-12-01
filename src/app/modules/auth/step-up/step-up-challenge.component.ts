@@ -10,8 +10,9 @@ import { StepUpInspectResponse, StepUpV3Service } from "app/core/services/step-u
 	selector: "auth-step-up-challenge",
 	standalone: true,
 	imports: [CommonModule, FormsModule],
+	styles: [":host { display: flex; width: 100%; min-height: 100vh; }"],
 	template: `
-		<div class="min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
+		<div class="w-full flex-1 min-h-screen flex items-center justify-center bg-slate-50 px-4 py-10">
 			<div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
 				<div class="mb-5 text-center">
 					<img
@@ -41,6 +42,12 @@ import { StepUpInspectResponse, StepUpV3Service } from "app/core/services/step-u
 				</div>
 
 				<div *ngIf="!loading && challenge && !completedProof" class="space-y-4">
+					<div
+						*ngIf="!canUsePasskey && !canUseTotp"
+						class="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800"
+					>
+						No eligible verification factor is enrolled on your account for this action.
+					</div>
 					<button
 						*ngIf="canUsePasskey"
 						type="button"
@@ -98,18 +105,24 @@ export class StepUpChallengeComponent implements OnInit {
 	) {}
 
 	get canUseTotp(): boolean {
-		return Boolean(this.challenge?.allowedMethods?.includes("totp"));
+		if (!this.challenge?.allowedMethods?.includes("totp")) return false;
+		return this.challenge.availableForUser ? Boolean(this.challenge.availableForUser.totp) : true;
 	}
 
 	get canUsePasskey(): boolean {
-		return Boolean(this.challenge?.allowedMethods?.includes("passkey"));
+		if (!this.challenge?.allowedMethods?.includes("passkey")) return false;
+		return this.challenge.availableForUser ? Boolean(this.challenge.availableForUser.passkey) : true;
 	}
 
 	async ngOnInit(): Promise<void> {
 		this.challengeId = this._route.snapshot.paramMap.get("challengeId") || "";
 		const query = this._route.snapshot.queryParamMap;
 		this.sessionToken = query.get("token") || localStorage.getItem("accessToken") || "";
-		this.returnUrl = query.get("returnUrl") || "";
+		if (typeof window !== "undefined" && query.has("token") && window.history?.replaceState) {
+			const cleanUrl = new URL(window.location.href);
+			cleanUrl.searchParams.delete("token");
+			window.history.replaceState({}, document.title, cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+		}
 
 		if (!this.challengeId) {
 			this.errorMessage = "Missing step-up challenge identifier.";
@@ -125,6 +138,7 @@ export class StepUpChallengeComponent implements OnInit {
 		try {
 			const res = await this._stepUpService.inspectChallenge(this.challengeId, this.sessionToken);
 			this.challenge = res.data;
+			this.returnUrl = res.data.returnUrl || "";
 		} catch (err: any) {
 			this.errorMessage = err?.error?.message || "This verification challenge is invalid or expired.";
 		} finally {
@@ -142,7 +156,7 @@ export class StepUpChallengeComponent implements OnInit {
 				this.totpCode.trim(),
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken);
+			this._handleCompleted(res.data.proofToken, res.data.returnUrl);
 		} catch (err: any) {
 			this.errorMessage = err?.error?.message || "Invalid verification code. Please try again.";
 		} finally {
@@ -157,6 +171,7 @@ export class StepUpChallengeComponent implements OnInit {
 		try {
 			const optRes = await this._passkeysService.getAuthenticationOptions({
 				projectId: this.challenge.projectId,
+				projectFlowId: this.challenge.projectFlowId || undefined,
 			});
 			const assertion = await startAuthentication({ optionsJSON: optRes.data.options as any });
 			const res = await this._stepUpService.completeWithPasskey(
@@ -165,7 +180,7 @@ export class StepUpChallengeComponent implements OnInit {
 				assertion,
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken);
+			this._handleCompleted(res.data.proofToken, res.data.returnUrl);
 		} catch (err: any) {
 			this.errorMessage = err?.error?.message || err?.message || "Passkey verification failed.";
 		} finally {
@@ -173,12 +188,13 @@ export class StepUpChallengeComponent implements OnInit {
 		}
 	}
 
-	private _handleCompleted(proofToken: string): void {
+	private _handleCompleted(proofToken: string, serverReturnUrl?: string): void {
 		this.completedProof = proofToken;
-		if (this.returnUrl && typeof window !== "undefined") {
+		const redirectTarget = serverReturnUrl || this.returnUrl;
+		if (redirectTarget && typeof window !== "undefined") {
 			try {
-				const target = new URL(this.returnUrl);
-				if (target.protocol === "https:" || target.hostname === "localhost") {
+				const target = new URL(redirectTarget);
+				if (target.protocol === "https:" || target.hostname === "localhost" || target.hostname === "127.0.0.1") {
 					target.searchParams.set("step_up_proof", proofToken);
 					target.searchParams.set("challenge_id", this.challengeId);
 					window.location.href = target.toString();

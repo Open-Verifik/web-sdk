@@ -134,6 +134,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     sendingMagicLink: boolean = false;
     magicLinkSent: boolean = false;
     magicLinkEmailMasked: string = "";
+    magicLinkSandboxUrl: string = "";
     magicLinkCooldown: number = 0;
     private _magicLinkCooldownTimer: ReturnType<typeof setInterval> | null = null;
 
@@ -1260,6 +1261,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             localStorage.setItem("defaultEmail", email);
             this.magicLinkSent = true;
             this.magicLinkEmailMasked = res.data.emailMasked || this._maskEmail(email);
+            this.magicLinkSandboxUrl = res.data.sandboxVerifyUrl || "";
             this._startMagicLinkCooldown(res.data.cooldownSeconds || 60);
         } catch (err: any) {
             const raw = err?.error?.message || err?.error?.code || err?.message || "";
@@ -1275,6 +1277,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._stopMagicLinkCooldown();
         this.magicLinkSent = false;
         this.magicLinkEmailMasked = "";
+        this.magicLinkSandboxUrl = "";
         this.magicLinkCooldown = 0;
         this._changeDetectorRef.markForCheck();
     }

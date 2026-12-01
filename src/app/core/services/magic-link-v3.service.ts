@@ -19,6 +19,8 @@ export interface MagicLinkSendResponse {
 		expiresInSeconds: number;
 		cooldownSeconds: number;
 		sameBrowserRequired: boolean;
+		sandbox?: boolean;
+		sandboxVerifyUrl?: string;
 	};
 }
 
