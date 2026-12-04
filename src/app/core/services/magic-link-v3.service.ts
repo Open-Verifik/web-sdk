@@ -20,7 +20,6 @@ export interface MagicLinkSendResponse {
 		cooldownSeconds: number;
 		sameBrowserRequired: boolean;
 		sandbox?: boolean;
-		sandboxVerifyUrl?: string;
 	};
 }
 
