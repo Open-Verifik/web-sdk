@@ -238,14 +238,19 @@ export class PasswordlessService {
 		);
 	}
 
-	createAppRegistration(data: any): Observable<any> {
-		return this._httpWrapper.sendRequest("post", `${this.baseUrl}/v2/app-registrations`, data).pipe(
+	createAppRegistration(data: any, antiBotHeaders?: Record<string, string>): Observable<any> {
+		const projectId = data?.projectId || data?.project || this.currentProject?._id;
+		return this._resolveAntiBotHeaders(projectId, antiBotHeaders).pipe(
+			switchMap((headers) => {
+				const options = Object.keys(headers).length ? { headers } : {};
+				return this._httpWrapper.sendRequest("post", `${this.baseUrl}/v2/app-registrations`, data, options);
+			}),
 			tap((response) => {
 				const token = response?.data?.token;
-				const projectId = data?.project ?? this.currentProject?._id;
+				const savedProjectId = data?.project ?? this.currentProject?._id;
 
-				if (token && projectId) {
-					saveSignUpAppRegistrationToken(projectId, token);
+				if (token && savedProjectId) {
+					saveSignUpAppRegistrationToken(savedProjectId, token);
 				}
 			})
 		);

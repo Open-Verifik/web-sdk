@@ -158,4 +158,58 @@ describe("PasswordlessService - AntiBot Header Forwarding", () => {
 		const res: any = await responsePromise;
 		expect(res.data.token).toBe("jwt_graceful");
 	});
+
+	it("attaches PoW challenge headers on createAppRegistration and fails open if challenge handshake fails", async () => {
+		const generatedHeaders = {
+			"X-Bot-Ticket": '{"ticketId":"tick_reg_1"}',
+			"X-Bot-Proof": '{"counter":12,"hash":"0000reg"}',
+			"X-Bot-Attestation": '{"webdriver":false}',
+		};
+		mockAntiBotService.prepareVerificationHeaders.and.resolveTo(generatedHeaders);
+
+		const regPromise = new Promise((resolve) => {
+			service
+				.createAppRegistration({
+					project: projectId,
+					projectFlow: "flow_123",
+					email: "alice@example.com",
+				})
+				.subscribe(resolve);
+		});
+
+		await Promise.resolve();
+		await Promise.resolve();
+
+		const req = httpMock.expectOne(`${environment.apiUrl}/v2/app-registrations`);
+		expect(req.request.method).toBe("POST");
+		expect(mockAntiBotService.prepareVerificationHeaders).toHaveBeenCalledWith(projectId);
+		expect(req.request.headers.get("X-Bot-Ticket")).toBe(generatedHeaders["X-Bot-Ticket"]);
+		expect(req.request.headers.get("X-Bot-Proof")).toBe(generatedHeaders["X-Bot-Proof"]);
+		req.flush({ data: { token: "reg_jwt_1", appRegistration: { _id: "reg_1" } } });
+
+		const res: any = await regPromise;
+		expect(res.data.token).toBe("reg_jwt_1");
+
+		// Fail-open check
+		mockAntiBotService.prepareVerificationHeaders.and.rejectWith(new Error("Challenge endpoint timeout"));
+		const fallbackPromise = new Promise((resolve) => {
+			service
+				.createAppRegistration({
+					project: projectId,
+					projectFlow: "flow_123",
+					email: "bob@example.com",
+				})
+				.subscribe(resolve);
+		});
+
+		await Promise.resolve();
+		await Promise.resolve();
+
+		const reqFallback = httpMock.expectOne(`${environment.apiUrl}/v2/app-registrations`);
+		expect(reqFallback.request.headers.has("X-Bot-Ticket")).toBeFalse();
+		reqFallback.flush({ data: { token: "reg_jwt_fallback", appRegistration: { _id: "reg_2" } } });
+
+		const fallbackRes: any = await fallbackPromise;
+		expect(fallbackRes.data.token).toBe("reg_jwt_fallback");
+	});
 });
