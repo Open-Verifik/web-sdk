@@ -2,7 +2,7 @@ import { Injectable, Optional } from "@angular/core";
 import { environment } from "environments/environment";
 import { HttpWrapperService } from "../demo/http-wrapper.service";
 import { TranslocoService } from "@ngneat/transloco";
-import { catchError, from, map, Observable, of, switchMap, tap } from "rxjs";
+import { catchError, from, map, Observable, of, switchMap, tap, throwError } from "rxjs";
 import { Project } from "app/core/classes/project.class";
 import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
@@ -238,14 +238,78 @@ export class PasswordlessService {
 		);
 	}
 
-	createAppRegistration(data: any): Observable<any> {
-		return this._httpWrapper.sendRequest("post", `${this.baseUrl}/v2/app-registrations`, data).pipe(
+	private _isAntiBotTicketRejected(error: any): boolean {
+		const status = error?.status || error?.statusCode;
+		const errCode = error?.error?.error || error?.error?.code || error?.code || "";
+		if (status === 409 && errCode === "REPLAY_DETECTED") return true;
+		if (status === 401 && (errCode === "INVALID_CHALLENGE_TICKET" || errCode === "INVALID_PROOF_OF_WORK" || errCode === "MISSING_ANTI_BOT_CHALLENGE")) {
+			return true;
+		}
+		return false;
+	}
+
+	private _sendWithAntiBotRetry(
+		url: string,
+		data: any,
+		projectId?: string,
+		antiBotHeaders?: Record<string, string>
+	): Observable<any> {
+		const postOnce = (headers: Record<string, string>) => {
+			const options = Object.keys(headers).length ? { headers } : {};
+			return this._httpWrapper.sendRequest("post", url, data, options);
+		};
+
+		return this._resolveAntiBotHeaders(projectId, antiBotHeaders).pipe(
+			switchMap((headers) =>
+				postOnce(headers).pipe(
+					catchError((error) => {
+						const svc = this._antiBotChallengeService;
+
+						// 1. VM / software WebGL 428 FALLBACK_CHALLENGE -> solve Turnstile + fresh PoW ticket and retry once
+						if (projectId && svc?.isFallbackRequired?.(error)) {
+							const fallbackData = svc.extractFallbackData?.(error);
+							if (fallbackData?.turnstileSiteKey && svc.handleTurnstileFallback && svc.prepareVerificationHeaders) {
+								return from(
+									Promise.all([
+										svc.handleTurnstileFallback(fallbackData.turnstileSiteKey),
+										svc.prepareVerificationHeaders(projectId),
+									])
+								).pipe(
+									switchMap(([turnstileToken, freshHeaders]) =>
+										postOnce({
+											...this._pickAntiBotHeaders(freshHeaders),
+											"X-Turnstile-Token": turnstileToken,
+										})
+									)
+								);
+							}
+						}
+
+						// 2. Stale/replayed nonce (409) or pod-hop ticket mismatch (401) -> mint a fresh ticket and retry once
+						if (projectId && this._isAntiBotTicketRejected(error) && svc?.prepareVerificationHeaders) {
+							return from(svc.prepareVerificationHeaders(projectId)).pipe(
+								map((fresh) => this._pickAntiBotHeaders(fresh)),
+								catchError(() => of({} as Record<string, string>)),
+								switchMap((freshHeaders) => postOnce(freshHeaders))
+							);
+						}
+
+						return throwError(() => error);
+					})
+				)
+			)
+		);
+	}
+
+	createAppRegistration(data: any, antiBotHeaders?: Record<string, string>): Observable<any> {
+		const projectId = data?.projectId || data?.project || this.currentProject?._id;
+		return this._sendWithAntiBotRetry(`${this.baseUrl}/v2/app-registrations`, data, projectId, antiBotHeaders).pipe(
 			tap((response) => {
 				const token = response?.data?.token;
-				const projectId = data?.project ?? this.currentProject?._id;
+				const savedProjectId = data?.project ?? this.currentProject?._id;
 
-				if (token && projectId) {
-					saveSignUpAppRegistrationToken(projectId, token);
+				if (token && savedProjectId) {
+					saveSignUpAppRegistrationToken(savedProjectId, token);
 				}
 			})
 		);
