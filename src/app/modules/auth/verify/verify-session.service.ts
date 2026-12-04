@@ -48,6 +48,7 @@ import {
 	VerifyHandoffPhase,
 	VerifyScreen,
 	VerifySettings,
+	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
 import { VerifyStyleId } from "./verify-style";
 
@@ -184,6 +185,7 @@ export class VerifySessionService implements OnDestroy {
 	private _destroy$ = new Subject<void>();
 	private _device: any;
 	private _documentFailures = 0;
+	private _documentFaceRetakes = 0;
 	private _feedbackTimer: ReturnType<typeof setTimeout> | null = null;
 	private _handoffPollInFlight = false;
 	private _handoffPollTimer: ReturnType<typeof setInterval> | null = null;
@@ -2195,6 +2197,22 @@ export class VerifySessionService implements OnDestroy {
 			} catch (e) {
 				console.warn("Document face extraction skipped:", e);
 			}
+		}
+
+		// The compare step needs the portrait cropped from the front of the ID. If the crop could not be made, ask for a
+		// retake first (same UX as the "no face found in the ID document" error) instead of sending a scan that can only
+		// end in manual review or a 404 from /face-recognition/compare/app-registration.
+		if (
+			shouldRetakeForMissingDocumentFace({
+				side: back ? "back" : "front",
+				hasFace: Boolean(this.pending.face || this.frontDocumentFace),
+				retakesUsed: this._documentFaceRetakes,
+				attemptsLeft: attemptsRemaining(settings?.documentMaxAttempts || 3, failures),
+			})
+		) {
+			this._documentFaceRetakes += 1;
+			this._failAttempt("document", { message: "face_not_found" });
+			return;
 		}
 
 		const base64Image = this.pending.base64Image || this.pending.rawImage?.replace(/^data:.*;base64,/, "");

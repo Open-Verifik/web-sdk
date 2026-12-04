@@ -21,6 +21,7 @@ import {
 	resumeScreen,
 	shouldHoldOnboardingBridgeRedirect,
 	VerifySettings,
+	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
 
 const settings = (overrides: Partial<VerifySettings> = {}): VerifySettings => ({
@@ -681,6 +682,25 @@ describe("verify-flow", () => {
 			} as any);
 			expect(bizFlow.onboardingSettings.liveness.livenessMinScore).toBe(0.65);
 			expect(bizFlow.onboardingSettings.document.compareMinScore).toBe(0.7);
+		});
+	});
+
+	describe("shouldRetakeForMissingDocumentFace", () => {
+		it("asks for one retake when the front of the ID has no cropped face", () => {
+			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: false, retakesUsed: 0, attemptsLeft: 3 })).toBeTrue();
+		});
+
+		it("sends the scan once the retake was used, so a flaky detector never traps the user", () => {
+			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: false, retakesUsed: 1, attemptsLeft: 3 })).toBeFalse();
+		});
+
+		it("never retakes when the face is present or for the back of the ID", () => {
+			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: true, retakesUsed: 0, attemptsLeft: 3 })).toBeFalse();
+			expect(shouldRetakeForMissingDocumentFace({ side: "back", hasFace: false, retakesUsed: 0, attemptsLeft: 3 })).toBeFalse();
+		});
+
+		it("does not spend the last allowed attempt on a missing crop", () => {
+			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: false, retakesUsed: 0, attemptsLeft: 1 })).toBeFalse();
 		});
 	});
 });
