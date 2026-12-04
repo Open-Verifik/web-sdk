@@ -42,7 +42,11 @@ describe("PasswordlessService - AntiBot Header Forwarding", () => {
 	beforeEach(() => {
 		mockAntiBotService = jasmine.createSpyObj<AntiBotChallengeService>("AntiBotChallengeService", [
 			"prepareVerificationHeaders",
+			"isFallbackRequired",
+			"extractFallbackData",
+			"handleTurnstileFallback",
 		]);
+		mockAntiBotService.isFallbackRequired.and.returnValue(false);
 
 		TestBed.configureTestingModule({
 			imports: [HttpClientTestingModule],
@@ -211,5 +215,43 @@ describe("PasswordlessService - AntiBot Header Forwarding", () => {
 
 		const fallbackRes: any = await fallbackPromise;
 		expect(fallbackRes.data.token).toBe("reg_jwt_fallback");
+	});
+
+	it("retries createAppRegistration once with a fresh PoW ticket on 409 REPLAY_DETECTED or 428 FALLBACK_CHALLENGE", async () => {
+		sessionStorage.setItem(
+			storageKey,
+			JSON.stringify({
+				"X-Bot-Ticket": '{"ticketId":"stale_tick"}',
+				"X-Bot-Proof": '{"counter":1,"hash":"0000stale"}',
+			})
+		);
+		mockAntiBotService.prepareVerificationHeaders.and.resolveTo({
+			"X-Bot-Ticket": '{"ticketId":"fresh_tick"}',
+			"X-Bot-Proof": '{"counter":5,"hash":"0000fresh"}',
+		});
+
+		const retryPromise = new Promise((resolve) => {
+			service
+				.createAppRegistration({
+					project: projectId,
+					projectFlow: "flow_123",
+					email: "retry@example.com",
+				})
+				.subscribe(resolve);
+		});
+
+		const firstReq = httpMock.expectOne(`${environment.apiUrl}/v2/app-registrations`);
+		expect(firstReq.request.headers.get("X-Bot-Ticket")).toBe('{"ticketId":"stale_tick"}');
+		firstReq.flush({ error: "REPLAY_DETECTED" }, { status: 409, statusText: "Conflict" });
+
+		await Promise.resolve();
+		await Promise.resolve();
+
+		const secondReq = httpMock.expectOne(`${environment.apiUrl}/v2/app-registrations`);
+		expect(secondReq.request.headers.get("X-Bot-Ticket")).toBe('{"ticketId":"fresh_tick"}');
+		secondReq.flush({ data: { token: "reg_jwt_retried", appRegistration: { _id: "reg_3" } } });
+
+		const retryRes: any = await retryPromise;
+		expect(retryRes.data.token).toBe("reg_jwt_retried");
 	});
 });
