@@ -12,13 +12,20 @@ const ANTI_BOT_PROTECTED_PATHS = [
     "/v2/app-registrations/human-id",
 ];
 
+export function isProtectedAntiBotUrl(url: string): boolean {
+    if (ANTI_BOT_PROTECTED_PATHS.some((path) => url.includes(path))) {
+        return true;
+    }
+    const cleanPath = url.split("?")[0].replace(/\/+$/, "");
+    return cleanPath.endsWith("/v2/app-registrations");
+}
+
 function attachStoredAntiBotHeaders(req: HttpRequest<unknown>): HttpRequest<unknown> {
     if (req.method !== "POST" || req.headers.has("X-Bot-Ticket") || typeof sessionStorage === "undefined") {
         return req;
     }
 
-    const isProtectedUrl = ANTI_BOT_PROTECTED_PATHS.some((path) => req.url.includes(path));
-    if (!isProtectedUrl) {
+    if (!isProtectedAntiBotUrl(req.url)) {
         return req;
     }
 
