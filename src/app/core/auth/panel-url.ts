@@ -1,4 +1,5 @@
 const SANDBOX_AUTH_HOST = "sandbox-auth.verifik.co";
+const SANDBOX_ACCESS_HOST = "sandbox-access.verifik.co";
 const SANDBOX_APP_HOST = "sandbox.verifik.co";
 const PANEL_HOSTS = new Set(["app.verifik.co", "staging.verifik.co", "testing.verifik.co"]);
 
@@ -9,7 +10,9 @@ const PANEL_HOSTS = new Set(["app.verifik.co", "staging.verifik.co", "testing.ve
 export const redirectForCurrentHost = (url: string): string => {
 	if (!url || typeof window === "undefined") return url;
 
-	if (!window.location.hostname.includes(SANDBOX_AUTH_HOST)) return url;
+	const host = window.location.hostname;
+
+	if (!host.includes(SANDBOX_AUTH_HOST) && !host.includes(SANDBOX_ACCESS_HOST)) return url;
 
 	try {
 		const parsed = new URL(url);
