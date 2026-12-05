@@ -1159,7 +1159,8 @@
 	}
 
 	.signin-biometric-button,
-	.signin-passkey-button {
+	.signin-passkey-button,
+	.signin-magic-link-button {
 		border-radius: var(--style-secondary-radius, 0.75rem) !important;
 		border: var(--style-secondary-border, 1.5px solid var(--accent, var(--style-cta, #6366f1))) !important;
 		color: var(--accent, var(--style-cta, #6366f1)) !important;
@@ -1196,7 +1197,8 @@
 	}
 
 	.signin-biometric-button,
-	.signin-passkey-button {
+	.signin-passkey-button,
+	.signin-magic-link-button {
 		background-color: rgba(59, 130, 246, 0.12);
 		border-color: #3b82f6 !important;
 		color: #93c5fd !important;
@@ -1210,5 +1212,24 @@
 .signin-root[data-verify-style="f"] {
 	.signin-tabs__track {
 		border: 1.5px solid #000000 !important;
+	}
+}
+
+.signin-magic-link-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	background-color: transparent;
+	border: 1.5px solid var(--style-cta, #6366f1);
+	color: var(--style-cta, #6366f1);
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		background-color: rgba(99, 102, 241, 0.06);
+	}
+
+	&:disabled {
+		opacity: 0.48;
+		cursor: not-allowed;
 	}
 }
