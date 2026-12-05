@@ -10,7 +10,7 @@
                     "value": "staging-access.verifik.co"
                 }
             ],
-            "destination": "https://staging-api.verifik.co/v2/:path*"
+            "destination": "https://sandbox-api.verifik.co/v2/:path*"
         },
         {
             "source": "/v3/:path*",
@@ -20,7 +20,7 @@
                     "value": "staging-access.verifik.co"
                 }
             ],
-            "destination": "https://staging-api.verifik.co/v3/:path*"
+            "destination": "https://sandbox-api.verifik.co/v3/:path*"
         },
         {
             "source": "/v2/:path*",
