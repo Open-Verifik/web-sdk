@@ -6,7 +6,6 @@ import { environment } from "environments/environment";
 
 const defaultPath =
     window.location.hostname.includes("localhost") ||
-    window.location.hostname.includes("staging-access.verifik.co") ||
     window.location.hostname.includes("sandbox-auth.verifik.co") ||
     window.location.hostname.includes("sandbox-access.verifik.co")
         ? `/sign-in/${environment.sandboxProject}`
