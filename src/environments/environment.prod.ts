@@ -3,8 +3,6 @@ const sandboxKycUrl = (): string => {
 
     const hostname = window.location.hostname;
 
-    if (hostname.includes("staging-access.verifik.co")) return "https://staging-access.verifik.co";
-
     if (hostname.includes("sandbox-auth.verifik.co")) return "https://sandbox-auth.verifik.co";
 
     if (hostname.includes("sandbox-access.verifik.co")) return "https://sandbox-access.verifik.co";
