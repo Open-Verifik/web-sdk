@@ -1,0 +1,131 @@
+<ng-container *transloco="let t">
+	<div
+		class="ml-verify-root min-h-[100dvh] w-full flex flex-col items-center justify-center p-6"
+		[style.background-color]="backgroundColor"
+	>
+		<div class="ml-verify-card w-full max-w-md rounded-2xl bg-white shadow-xl border border-slate-200/80 p-8 text-center">
+			<!-- Brand logo -->
+			<div *ngIf="inspectData?.branding?.logo" class="flex justify-center mb-6">
+				<img
+					[src]="inspectData.branding.logo"
+					[alt]="inspectData.projectName || 'Logo'"
+					class="max-h-12 max-w-[200px] object-contain"
+				/>
+			</div>
+
+			<!-- Loading / Verifying -->
+			<ng-container *ngIf="state === 'loading' || state === 'verifying'">
+				<div class="flex flex-col items-center gap-4 py-6">
+					<mat-spinner [diameter]="44"></mat-spinner>
+					<h1 class="text-xl font-semibold" [style.color]="titleColor">
+						{{ state === 'loading' ? t('login.magic_link_checking') : t('login.magic_link_signing_in') }}
+					</h1>
+					<p class="text-sm" [style.color]="textColor">
+						{{ t('login.magic_link_please_wait') }}
+					</p>
+				</div>
+			</ng-container>
+
+			<!-- Cross-browser Confirmation -->
+			<ng-container *ngIf="state === 'confirm'">
+				<div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+					<mat-icon class="!h-7 !w-7 !text-[28px]">mark_email_read</mat-icon>
+				</div>
+
+				<h1 class="text-2xl font-semibold tracking-tight mb-2" [style.color]="titleColor">
+					{{ t('login.magic_link_confirm_title', { project: inspectData?.projectName || 'Verifik' }) }}
+				</h1>
+
+				<p class="text-sm leading-relaxed mb-5" [style.color]="textColor">
+					{{ t('login.magic_link_confirm_subtitle') }}
+				</p>
+
+				<div
+					*ngIf="inspectData?.emailMasked"
+					class="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-sm font-medium text-slate-700 mb-6"
+				>
+					<mat-icon class="!h-4 !w-4 !text-[16px] text-slate-500">mail_outline</mat-icon>
+					<span>{{ inspectData.emailMasked }}</span>
+				</div>
+
+				<button
+					type="button"
+					mat-flat-button
+					(click)="confirmAndSignIn(true)"
+					class="w-full h-12 min-h-12 rounded-xl font-semibold text-base"
+					[style.background-color]="buttonColor"
+					[style.color]="buttonTextColor"
+				>
+					{{ t('login.magic_link_confirm_cta') }}
+				</button>
+
+				<button
+					type="button"
+					(click)="backToSignIn()"
+					class="w-full mt-3 py-2.5 text-sm font-medium text-slate-500 hover:text-slate-800 transition-colors"
+				>
+					{{ t('login.magic_link_back_to_sign_in') }}
+				</button>
+			</ng-container>
+
+			<!-- MFA Enroll / Challenge -->
+			<ng-container *ngIf="state === 'mfa'">
+				<auth-mfa-step
+					[token]="mfaToken"
+					[mode]="mfaMode"
+					[buttonColor]="buttonColor"
+					[buttonTextColor]="buttonTextColor"
+					[titleColor]="titleColor"
+					[textColor]="textColor"
+					(completed)="onMfaCompleted($event)"
+				></auth-mfa-step>
+			</ng-container>
+
+			<!-- Success -->
+			<ng-container *ngIf="state === 'success'">
+				<div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600">
+					<mat-icon class="!h-7 !w-7 !text-[28px]">check_circle</mat-icon>
+				</div>
+				<h1 class="text-2xl font-semibold mb-2" [style.color]="titleColor">
+					{{ t('login.magic_link_success_title') }}
+				</h1>
+				<p *ngIf="willRedirect" class="text-sm" [style.color]="textColor">
+					{{ t('login.magic_link_redirecting') }}
+				</p>
+				<p *ngIf="!willRedirect && verifiedEmail" class="text-sm" [style.color]="textColor">
+					{{ verifiedEmail }}
+				</p>
+			</ng-container>
+
+			<!-- Error -->
+			<ng-container *ngIf="state === 'error'">
+				<div class="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-rose-50 text-rose-600">
+					<mat-icon class="!h-7 !w-7 !text-[28px]">link_off</mat-icon>
+				</div>
+				<h1 class="text-2xl font-semibold mb-2" [style.color]="titleColor">
+					{{ t('login.magic_link_error_title') }}
+				</h1>
+				<p class="text-sm leading-relaxed mb-6" [style.color]="textColor">
+					{{ t(errorKey) }}
+				</p>
+
+				<button
+					type="button"
+					mat-flat-button
+					(click)="backToSignIn()"
+					class="w-full h-12 min-h-12 rounded-xl font-semibold text-base"
+					[style.background-color]="buttonColor"
+					[style.color]="buttonTextColor"
+				>
+					{{ t('login.magic_link_back_to_sign_in') }}
+				</button>
+			</ng-container>
+
+			<!-- Trust footer -->
+			<div class="mt-8 flex items-center justify-center gap-1.5 text-xs font-medium text-slate-400">
+				<mat-icon class="!h-3.5 !w-3.5 !text-[14px]">lock</mat-icon>
+				<span>{{ t('login.secured_by') }}</span>
+			</div>
+		</div>
+	</div>
+</ng-container>

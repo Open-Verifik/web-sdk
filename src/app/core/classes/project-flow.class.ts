@@ -409,6 +409,11 @@ export class ProjectFlow {
 			showFaceLivenessRecommendation: v2Login.showFaceLivenessRecommendation || false,
 			steps: v2Login.steps || [],
 			allowPasskeys: v2Login.allowPasskeys || false,
+			magicLink: v2Login.magicLink || false,
+			magicLinkTtlSeconds: v2Login.magicLinkTtlSeconds,
+			magicLinkSameBrowser: v2Login.magicLinkSameBrowser,
+			mfaPolicy: v2Login.mfaPolicy || "off",
+			mfaIssuer: v2Login.mfaIssuer || "",
 		};
 	}
 
