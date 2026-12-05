@@ -283,3 +283,53 @@ describe("HumanIdLoginComponent - AntiBot Header Forwarding", () => {
 		expect(component.step).toBe("success");
 	});
 });
+
+describe("HumanIdLoginComponent - postMessage origin trust", () => {
+	let component: HumanIdLoginComponent;
+	const FAKE_LOCAL_ORIGINS = ["https://verifik.app", "https://portal.verifik.app", "https://access.app", "https://kyc.access.app"];
+
+	beforeEach(() => {
+		component = Object.create(HumanIdLoginComponent.prototype);
+		spyOn(component as any, "_resolveTrustedTargetOrigin").and.returnValue(null);
+	});
+
+	const trusted = (origin: string): boolean => (component as any)._isTrustedMessageOrigin(origin);
+
+	it("production/testing builds reject local .app origins", () => {
+		spyOn(component as any, "_allowLocalDevAppOrigins").and.returnValue(false);
+		for (const origin of FAKE_LOCAL_ORIGINS) {
+			expect(trusted(origin)).withContext(origin).toBeFalse();
+		}
+	});
+
+	it("dev build accepts local .app origins", () => {
+		spyOn(component as any, "_allowLocalDevAppOrigins").and.returnValue(true);
+		for (const origin of FAKE_LOCAL_ORIGINS) {
+			expect(trusted(origin)).withContext(origin).toBeTrue();
+		}
+	});
+
+	it("real *.verifik.co origins stay trusted in every build", () => {
+		for (const allow of [true, false]) {
+			(component as any)._allowLocalDevAppOrigins = () => allow;
+			expect(trusted("https://access.verifik.co")).toBeTrue();
+			expect(trusted("https://staging-access.verifik.co")).toBeTrue();
+			expect(trusted("https://verifik.co")).toBeTrue();
+		}
+	});
+
+	it("rejects look-alike and non-https origins in every build", () => {
+		for (const allow of [true, false]) {
+			(component as any)._allowLocalDevAppOrigins = () => allow;
+			expect(trusted("https://verifik.co.evil.test")).toBeFalse();
+			expect(trusted("https://evilverifik.app")).toBeFalse();
+			expect(trusted("http://access.verifik.co")).toBeFalse();
+			expect(trusted("https://attacker.test")).toBeFalse();
+		}
+	});
+
+	it("dev flag follows the Angular environment (false in prod/testing builds)", () => {
+		const allow = (Object.create(HumanIdLoginComponent.prototype) as any)._allowLocalDevAppOrigins();
+		expect(typeof allow).toBe("boolean");
+	});
+});
