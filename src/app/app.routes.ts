@@ -4,12 +4,11 @@ import { NoAuthGuard } from "app/core/auth/guards/noAuth.guard";
 import { LayoutComponent } from "app/layout/layout.component";
 import { environment } from "environments/environment";
 
-// sandbox-auth and staging-access use sandboxProject
+// sandbox-auth and sandbox-access use sandboxProject
 // production uses verifikProject
 // localhost uses sandboxProject
 const defaultPath =
     window.location.hostname.includes("localhost") ||
-    window.location.hostname.includes("staging-access.verifik.co") ||
     window.location.hostname.includes("sandbox-auth.verifik.co") ||
     window.location.hostname.includes("sandbox-access.verifik.co")
         ? `/sign-in/${environment.sandboxProject}`

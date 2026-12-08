@@ -31,9 +31,7 @@ export class AuthService {
 	get baseAppUrl(): string {
 		const origin = window.location.origin;
 
-		if (origin.includes("staging-access.verifik.co")) {
-			return `${environment.stagingUrl}`;
-		} else if (origin.includes("sandbox-auth.verifik.co") || origin.includes("sandbox-access.verifik.co")) {
+		if (origin.includes("sandbox-auth.verifik.co") || origin.includes("sandbox-access.verifik.co")) {
 			return `${environment.sandboxUrl}`;
 		} else {
 			return `${environment.appUrl}`;
@@ -69,7 +67,6 @@ export class AuthService {
 		const verifikProject =
 			window.location.hostname.includes("localhost") ||
 			window.location.hostname.includes("access.app") ||
-			window.location.hostname.includes("staging-access.verifik.co") ||
 			window.location.hostname.includes("sandbox-auth.verifik.co") ||
 			window.location.hostname.includes("sandbox-access.verifik.co")
 				? environment.sandboxProject
@@ -256,10 +253,6 @@ export class AuthService {
 
 		if (hostname.includes("sandbox-auth.verifik.co") || hostname.includes("sandbox-access.verifik.co")) {
 			return "https://sandbox.verifik.co/bridge";
-		}
-
-		if (hostname.includes("staging-access.verifik.co")) {
-			return "https://staging.verifik.co/bridge";
 		}
 
 		const fromEnv =
