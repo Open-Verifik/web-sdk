@@ -187,6 +187,27 @@ export const documentNeedsBack = (category: string, requiresBackSide?: boolean):
 
 export const attemptsRemaining = (maxAttempts: number, failedCount: number): number => Math.max(0, (maxAttempts || 3) - (failedCount || 0));
 
+/**
+ * The face compare needs the portrait printed on the front of the ID. The API refuses the compare (404
+ * face_or_faceDocument_not_found) when the front scan arrives without it, and the registration ends in manual review
+ * or FAILED. When the crop could not be produced, ask for one retake before sending the scan without it.
+ */
+export const MAX_DOCUMENT_FACE_RETAKES = 1;
+
+export const shouldRetakeForMissingDocumentFace = (input: {
+	side: "front" | "back";
+	hasFace: boolean;
+	retakesUsed: number;
+	attemptsLeft: number;
+}): boolean => {
+	if (input.side !== "front" || input.hasFace) return false;
+
+	// Never turn a missing crop into a failed verification: the last allowed attempt is always sent.
+	if (input.attemptsLeft <= 1) return false;
+
+	return input.retakesUsed < MAX_DOCUMENT_FACE_RETAKES;
+};
+
 export const isTerminalStatus = (
 	status?: string,
 	currentStep?: string,
