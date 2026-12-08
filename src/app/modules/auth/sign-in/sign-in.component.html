@@ -52,6 +52,24 @@
 						/>
 					</div>
 
+					<!-- TOTP MFA Enroll / Challenge Step -->
+					<ng-container *ngIf="showMfaStep; else passkeyOrSignIn">
+						<auth-mfa-step
+							[token]="mfaStepToken"
+							[mode]="mfaStepMode"
+							[buttonColor]="project.branding.buttonColor || '#6366f1'"
+							[buttonTextColor]="project.branding.buttonTextColor || '#ffffff'"
+							[titleColor]="project.branding.titleColor || '#0f172a'"
+							[textColor]="project.branding.textColor || '#64748b'"
+							(completed)="onMfaCompleted($event)"
+						></auth-mfa-step>
+						<div class="signin-card__trust flex items-center justify-center gap-1.5 mt-8">
+							<mat-icon class="signin-card__trust-icon">lock</mat-icon>
+							<span class="text-xs font-medium">{{ t("login.secured_by") }}</span>
+						</div>
+					</ng-container>
+
+					<ng-template #passkeyOrSignIn>
 					<!-- Passkey enroll step (post-OTP) -->
 					<ng-container *ngIf="showPasskeyEnrollStep; else signInMainContent">
 						<div class="signin-passkey-enroll flex flex-col items-center w-full">
@@ -145,7 +163,7 @@
 						<!-- Form -->
 						<form class="w-full signin-form" [formGroup]="signInForm">
 							<!-- Modern Tab Navigation -->
-							<div *ngIf="projectFlow.loginSettings.email && projectFlow.loginSettings.phone" class="signin-tabs mb-7">
+							<div *ngIf="hasEmailChannel && projectFlow.loginSettings.phone" class="signin-tabs mb-7">
 								<div class="signin-tabs__track flex gap-1 p-1 rounded-xl">
 									<button
 										type="button"
@@ -171,7 +189,7 @@
 							</div>
 
 							<!-- Tab Content Display -->
-							<div *ngIf="projectFlow.loginSettings.email && projectFlow.loginSettings.phone">
+							<div *ngIf="hasEmailChannel && projectFlow.loginSettings.phone">
 								<ng-container *ngIf="typeLogin == 'email'">
 									<ng-container *ngTemplateOutlet="emailTabContent"></ng-container>
 								</ng-container>
@@ -181,8 +199,8 @@
 							</div>
 
 							<!-- Single Tab Content (when only email or phone is enabled) -->
-							<div *ngIf="!(projectFlow.loginSettings.email && projectFlow.loginSettings.phone)" class="px-0">
-								<ng-container *ngIf="projectFlow.loginSettings.email">
+							<div *ngIf="!(hasEmailChannel && projectFlow.loginSettings.phone)" class="px-0">
+								<ng-container *ngIf="hasEmailChannel">
 									<ng-container *ngTemplateOutlet="emailTabContent"></ng-container>
 								</ng-container>
 
@@ -193,14 +211,51 @@
 
 							<ng-template #emailTabContent>
 								<div class="signin-form__tab-content">
-									<ng-container *ngIf="!(emailValidation && emailValidation.diff)">
+									<!-- Magic Link Sent Panel -->
+									<div *ngIf="magicLinkSent" class="signin-magic-link-sent rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6 text-center">
+										<div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+											<mat-icon class="!h-6 !w-6 !text-[24px]">mark_email_unread</mat-icon>
+										</div>
+										<div class="text-lg font-semibold mb-1.5" [style.color]="project.branding.titleColor || '#0f172a'">
+											{{ t("login.magic_link_sent_title") }}
+										</div>
+										<div class="text-sm leading-relaxed mb-4" [style.color]="project.branding.textColor || '#64748b'">
+											{{ t("login.magic_link_sent_subtitle", { target: magicLinkEmailMasked }) }}
+										</div>
+										<div class="flex flex-col gap-2.5">
+											<button
+												type="button"
+												(click)="sendMagicLink($event)"
+												[disabled]="!canSendMagicLink()"
+												class="signin-magic-link-button w-full h-11 min-h-11 rounded-xl font-semibold text-sm transition-all duration-200"
+											>
+												<span *ngIf="sendingMagicLink">{{ t("login.magic_link_sending") }}</span>
+												<span *ngIf="!sendingMagicLink && magicLinkCooldown > 0">
+													{{ t("login.magic_link_resend_in", { seconds: magicLinkCooldown }) }}
+												</span>
+												<span *ngIf="!sendingMagicLink && magicLinkCooldown === 0">
+													{{ t("login.magic_link_resend") }}
+												</span>
+											</button>
+											<button
+												type="button"
+												(click)="resetMagicLinkState()"
+												class="w-full py-2 text-xs font-semibold hover:underline transition-colors"
+												[style.color]="project.branding.buttonColor || '#6366f1'"
+											>
+												{{ projectFlow.loginSettings.email ? t("login.magic_link_use_code_or_change") : t("login.change_contact") }}
+											</button>
+										</div>
+									</div>
+
+									<ng-container *ngIf="!magicLinkSent && !(emailValidation && emailValidation.diff)">
 										<label class="sa-v2-field" for="email" *ngIf="isV2Style; else legacyEmailInput">
 											<span>{{ t("login.email") }}</span>
 											<input
 												class="sa-v2-input"
 												type="email"
 												[readOnly]="emailSent && !activeSendOtp"
-												autocomplete="email"
+												autocomplete="email webauthn"
 												formControlName="email"
 												id="email"
 												required
@@ -225,7 +280,7 @@
 
 												<input
 													[readOnly]="emailSent && !activeSendOtp"
-													autocomplete="email"
+													autocomplete="email webauthn"
 													formControlName="email"
 													id="email"
 													matInput
@@ -297,7 +352,7 @@
 													type="tel"
 													inputmode="tel"
 													[readOnly]="smsSent && !activeSendOtp"
-													autocomplete="tel"
+													autocomplete="tel webauthn"
 													formControlName="phone"
 													id="phone"
 													required
@@ -341,7 +396,7 @@
 
 													<input
 														[readOnly]="smsSent && !activeSendOtp"
-														autocomplete="tel"
+														autocomplete="tel webauthn"
 														formControlName="phone"
 														id="phone"
 														matInput
@@ -527,7 +582,7 @@
 								<button
 									(click)="sendOTP($event)"
 									[disabled]="!canSendOTP()"
-									*ngIf="typeLogin === 'email'"
+									*ngIf="typeLogin === 'email' && projectFlow.loginSettings.email && !magicLinkSent"
 									class="w-full signin-form__button signin-form__button--modern h-12 min-h-12 rounded-xl font-semibold text-base"
 									[style.background-color]="project.branding.buttonColor || '#6366f1'"
 									[style.color]="project.branding.buttonTextColor || '#ffffff'"
@@ -539,12 +594,43 @@
 										<span *ngIf="emailSent && !activeSendOtp">{{ t("login.send_email") }} · {{ emailValidation.diff }}s</span>
 									</span>
 								</button>
+
+								<!-- Magic Link primary CTA (when Magic Link is enabled without Email OTP) -->
+								<button
+									type="button"
+									(click)="sendMagicLink($event)"
+									[disabled]="!canSendMagicLink()"
+									*ngIf="typeLogin === 'email' && canOfferMagicLink && !projectFlow.loginSettings.email && !magicLinkSent"
+									class="w-full signin-form__button signin-form__button--modern h-12 min-h-12 rounded-xl font-semibold text-base"
+									[style.background-color]="project.branding.buttonColor || '#6366f1'"
+									[style.color]="project.branding.buttonTextColor || '#ffffff'"
+									mat-flat-button
+								>
+									<span class="signin-form__button-content">
+										<mat-icon class="signin-form__button-icon">auto_awesome</mat-icon>
+										<span>{{ sendingMagicLink ? t("login.magic_link_sending") : t("login.send_magic_link") }}</span>
+									</span>
+								</button>
+
+								<!-- Magic Link secondary CTA (when both Email OTP and Magic Link are enabled) -->
+								<button
+									type="button"
+									(click)="sendMagicLink($event)"
+									[disabled]="!canSendMagicLink()"
+									*ngIf="typeLogin === 'email' && canOfferMagicLink && projectFlow.loginSettings.email && !magicLinkSent && !(emailValidation && emailValidation.diff)"
+									class="signin-magic-link-button w-full h-12 min-h-12 mt-3 rounded-xl font-semibold text-base transition-all duration-200"
+								>
+									<span class="signin-form__button-content">
+										<mat-icon class="signin-form__button-icon">auto_awesome</mat-icon>
+										<span>{{ sendingMagicLink ? t("login.magic_link_sending") : t("login.send_magic_link") }}</span>
+									</span>
+								</button>
 							</div>
 
 							<!-- Divider -->
 							<div
 								class="flex items-center gap-4 my-6 signin-form__divider"
-								*ngIf="(showPasskeyButton || showBiometricButton) && (projectFlow.loginSettings.phone || projectFlow.loginSettings.email)"
+								*ngIf="(showPasskeyButton || showBiometricButton) && (projectFlow.loginSettings.phone || hasEmailChannel)"
 							>
 								<div class="flex-1 border-t signin-form__divider-line"></div>
 
@@ -602,6 +688,7 @@
 								<span class="text-xs font-medium">{{ t("login.secured_by") }}</span>
 							</div>
 						</form>
+					</ng-template>
 					</ng-template>
 				</div>
 			</div>
