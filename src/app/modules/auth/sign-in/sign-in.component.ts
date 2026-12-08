@@ -33,7 +33,10 @@ import {
     resolveLogoMetrics,
     resolveSegmentOnText,
 } from "../verify/verify-style";
-import { PasskeyZelfService } from "app/core/services/passkey-zelf.service";
+import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
+import { OidcV3Service } from "app/core/services/oidc-v3.service";
+import { MagicLinkV3Service } from "app/core/services/magic-link-v3.service";
+import { MfaAction, MfaV3Service } from "app/core/services/mfa-v3.service";
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
 import { AuthService } from "app/core/auth/auth.service";
@@ -50,6 +53,7 @@ import { OneTimePasswordInputComponent } from "../../../core/components/one-time
 
 import { PasswordlessService } from "../passwordless.service";
 import { PasskeySuccessComponent } from "../passkey-success/passkey-success.component";
+import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
 import { AuthUtils } from "app/core/auth/auth.utils";
@@ -64,6 +68,7 @@ import { AuthUtils } from "app/core/auth/auth.utils";
     imports: [
         CountryCodeSelectComponent,
         PasskeySuccessComponent,
+        AuthMfaStepComponent,
         CommonModule,
         FlexLayoutModule,
         FormsModule,
@@ -116,13 +121,27 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
     // Passkey State
     isPasskeyLoading: boolean = false;
+    passkeySupported: boolean = false;
     passkeyAvailable: boolean = false;
     passkeyExistsForContact: boolean = false;
     lastPasskeyAttemptFound: boolean = false;
     showPasskeyEnrollStep: boolean = false;
     showPasskeySuccess: boolean = false;
+    oidcRequestId: string | null = null;
     private _pendingPasskeyIdentifier: string = "";
-    private _passkeyDebounceTimer: any;
+
+    // Magic Link State
+    sendingMagicLink: boolean = false;
+    magicLinkSent: boolean = false;
+    magicLinkEmailMasked: string = "";
+    magicLinkCooldown: number = 0;
+    private _magicLinkCooldownTimer: ReturnType<typeof setInterval> | null = null;
+
+    // TOTP MFA State
+    showMfaStep: boolean = false;
+    mfaStepMode: MfaAction = "challenge";
+    mfaStepToken: string = "";
+    private _pendingMfaIdentifier: string = "";
 
     logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
     queryStyleId: VerifyStyleId | null = null;
@@ -334,9 +353,9 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         if (!isSupported) return false;
 
         try {
-            const existing = await this._listPasskeysForContact(contact, false);
+            const existing = await this._passkeyV3Service.listMyPasskeys(token);
 
-            if (existing.length > 0) {
+            if ((existing?.data || []).length > 0) {
                 this.passkeyExistsForContact = true;
                 return false;
             }
@@ -370,111 +389,19 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._changeDetectorRef.markForCheck();
 
         try {
-            const { secretToEncrypt, tokenForRequest, isToken } = await this._preparePasskeySecret(token);
+            this._biometricSecurityService.cancelPendingCeremony();
+            const optsRes = await this._passkeyV3Service.getRegistrationOptions(token);
+            const { challengeId, options } = optsRes.data;
+            const credential = await this._biometricSecurityService.startRegistration(options);
+            await this._passkeyV3Service.verifyRegistration(token, { challengeId, credential });
 
-            const clientId =
-                this._resolveClientIdFromToken(tokenForRequest) || this._resolveClientIdFromToken(token);
-
-            if (!clientId) {
-                throw new Error("Unable to resolve client id for passkey registration");
-            }
-
-            const { credentialId } = await this._registerBiometric(contact);
-
-            // Encrypt with client id so the same vault works for email or phone login.
-            const payloadString = await this._encryptPasskeySecret(clientId, secretToEncrypt, isToken);
-
-            await this._uploadPasskeyToZelf(clientId, contact, credentialId, payloadString, tokenForRequest);
-
+            this.passkeyExistsForContact = true;
             this._handlePasskeySuccess();
         } catch (error) {
             console.error("Passkey Registration Failed", error);
             this.loading = false;
             this._changeDetectorRef.markForCheck();
         }
-    }
-
-    private async _registerBiometric(username: string): Promise<{ credentialId: string }> {
-        const userId = new TextEncoder().encode(username);
-        return this._biometricSecurityService.registerPasskey(username, userId);
-    }
-
-    private async _preparePasskeySecret(token: string): Promise<{ secretToEncrypt: string; tokenForRequest: string; isToken: boolean }> {
-        if (this.project?._id === environment.verifikProject || this.project?._id === environment.sandboxProject) {
-            return this._prepareVerifikSecret(token);
-        }
-
-        return this._prepareAppSecret(token);
-    }
-
-    private async _prepareVerifikSecret(token: string): Promise<{ secretToEncrypt: string; tokenForRequest: string; isToken: boolean }> {
-        let tokenForRequest = token;
-        try {
-            // We must set the current token first so the refresh request is authenticated
-            localStorage.setItem("accessToken", token);
-            const refreshResponse: any = await firstValueFrom(this._authService.projectLogin(12, token));
-
-            if (refreshResponse && refreshResponse.data && refreshResponse.data.accessToken) {
-                tokenForRequest = refreshResponse.data.accessToken;
-                // Update valid token in local storage
-                localStorage.setItem("accessToken", tokenForRequest);
-                this.appLoginToken = tokenForRequest;
-            }
-        } catch (e) {
-            console.warn("[Passkey Registration] Failed to refresh token for long-lived passkey", e);
-        }
-
-        return { secretToEncrypt: tokenForRequest, tokenForRequest, isToken: true };
-    }
-
-    private async _prepareAppSecret(token: string): Promise<{ secretToEncrypt: string; tokenForRequest: string; isToken: boolean }> {
-        // Generate random password
-        const password = AuthUtils.generateRandomPassword(32);
-
-        // Register with backend (hashed)
-        console.log({ token });
-        await firstValueFrom(this._authService.registerAppPasskey(password, token));
-
-        return { secretToEncrypt: password, tokenForRequest: token, isToken: false };
-    }
-
-    private async _encryptPasskeySecret(encryptionSubject: string, secret: string, isToken: boolean): Promise<string> {
-        const encryptionKey = await this._biometricSecurityService.deriveEncryptionKey(encryptionSubject);
-        const { ciphertext, iv } = await this._biometricSecurityService.encryptData(encryptionKey, secret);
-
-        if (isToken) {
-            return JSON.stringify({ iv, ciphertext, tokenExp: this._getTokenExpiration(secret) });
-        }
-        return JSON.stringify({ iv, ciphertext, type: "password" });
-    }
-
-    private async _uploadPasskeyToZelf(
-        clientId: string,
-        contact: string,
-        credentialId: string,
-        payloadString: string,
-        tokenForRequest: string
-    ) {
-        const identifier = `${clientId}_passKey`;
-        const isEmail = contact.includes("@");
-
-        // Store token in localStorage so HttpWrapperService can add Authorization header (ensure it's the valid one)
-        localStorage.setItem("accessToken", tokenForRequest);
-
-        await this._passkeyZelfService.createPasskey({
-            publicData: {
-                identifier,
-                clientId,
-                project: this.project?._id,
-                category: `${this.project?._id}_passKeys`,
-                credentialId,
-                expiresAt: this._getTokenExpiration(tokenForRequest),
-                email: isEmail ? contact : undefined,
-                phone: !isEmail ? contact : undefined,
-            },
-            identifier,
-            payload: payloadString, // Encrypted Token or Password
-        } as any);
     }
 
     private _handlePasskeySuccess() {
@@ -485,156 +412,56 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._changeDetectorRef.markForCheck();
     }
 
-    /**
-     * Resolve the stable client id from a login JWT (`id` on passwordless tokens, `clientId` after project-login).
-     */
-    private _resolveClientIdFromToken(token: string): string {
-        try {
-            const decoded = AuthUtils.decodeToken(token) || {};
-            return `${decoded.clientId || decoded.id || ""}`.trim();
-        } catch {
-            return "";
-        }
-    }
-
-    private async _listPasskeysForContact(contact: string, fetchEncryptedContent = false): Promise<any[]> {
-        const isEmail = contact.includes("@");
-        const response = await this._passkeyZelfService.listPasskeys(
-            isEmail ? { email: contact } : { phone: contact },
-            fetchEncryptedContent
-        );
-
-        const currentProjectId = this.project?._id;
-
-        return (response?.data || []).filter((f: any) => {
-            const type = f.publicData?.type;
-            const category = f.publicData?.category;
-            const isPasskey = type === "passKeys" || `${category || ""}`.endsWith("_passKeys");
-
-            return isPasskey && category === `${currentProjectId}_passKeys`;
-        });
-    }
-
-    private async _checkAndLoginWithPasskey(contact: string): Promise<boolean> {
-        if (!this.projectFlow?.loginSettings?.allowPasskeys) return false;
+    private async _checkAndLoginWithPasskey(contact?: string): Promise<boolean> {
+        if (!this.projectFlow?.loginSettings?.allowPasskeys || !this.project?._id) return false;
 
         this.lastPasskeyAttemptFound = false;
-
-        let matches: any[] = [];
-
-        try {
-            matches = await this._listPasskeysForContact(contact, true);
-        } catch (e) {
-            console.error("[Passkey Login] Failed to list passkeys", e);
-            return false;
-        }
-
-        if (!matches.length) return false;
-
-        // A passkey exists for this account; any failure from here is an auth/decrypt error, not "not found".
-        this.lastPasskeyAttemptFound = true;
 
         try {
             this.passkeyAvailable = true;
             this.loading = true;
             this._changeDetectorRef.markForCheck();
 
-            // Offer every registered credential so the authenticator can use whichever lives on this device
-            const allowCredentials = matches.map((m) => m.publicData?.credentialId).filter((id: any): id is string => Boolean(id));
+            this._biometricSecurityService.cancelPendingCeremony();
 
-            const { credentialId: usedCredentialId } = await this._biometricSecurityService.authenticatePasskey(allowCredentials);
+            const trimmed = `${contact || ""}`.trim();
+            const isEmail = trimmed.includes("@");
+            const optsRes = await this._passkeyV3Service.getAuthenticationOptions({
+                projectId: this.project._id,
+                projectFlowId: this.projectFlow?._id,
+                ...(trimmed && isEmail ? { email: trimmed } : {}),
+                ...(trimmed && !isEmail ? { phone: trimmed } : {}),
+            });
 
-            // Prefer the record tied to the credential actually used, then fall back to the rest
-            const ordered = [
-                ...matches.filter((m) => m.publicData?.credentialId === usedCredentialId),
-                ...matches.filter((m) => m.publicData?.credentialId !== usedCredentialId),
-            ];
+            const { challengeId, options } = optsRes.data;
+            this.lastPasskeyAttemptFound = Boolean(options.allowCredentials?.length);
 
-            const clientId =
-                `${ordered[0]?.publicData?.clientId || ""}`.trim() ||
-                `${`${ordered[0]?.publicData?.identifier || ""}`.replace(/_passKey$/, "")}`.trim();
+            const credential = await this._biometricSecurityService.startAuthentication(options, false);
+            const verifyRes = await this._passkeyV3Service.verifyAuthentication({
+                challengeId,
+                projectId: this.project._id,
+                credential,
+            });
 
-            if (!clientId) {
-                throw new Error("Passkey record is missing client id");
-            }
-
-            // Decrypt with the client-id-derived key (stable across email/phone)
-            const encryptionKey = await this._biometricSecurityService.deriveEncryptionKey(clientId);
-
-            const tokenOrPassword = await this._decryptFirstAvailablePasskey(ordered, encryptionKey);
-
-            if (tokenOrPassword === null) {
-                throw new Error("Unable to decrypt any passkey record for this account");
-            }
-
-            let finalToken: string;
-
-            if (this.project?._id === environment.verifikProject || this.project?._id === environment.sandboxProject) {
-                // For Verifik Project, the decrypted data IS the token
-                finalToken = tokenOrPassword;
-            } else {
-                // For other projects, it is the password. Login to get token.
-                const loginResponse = await firstValueFrom(this._authService.loginAppPasskey(this.project?._id, contact, tokenOrPassword));
-
-                if (loginResponse && loginResponse.data && loginResponse.data.token) {
-                    finalToken = loginResponse.data.token;
-                } else {
-                    throw new Error("Failed to login with passkey password");
+            if (verifyRes?.data?.token) {
+                this.appLoginToken = verifyRes.data.token;
+                const passkeyContact =
+                    trimmed || verifyRes.data.authUser?.email || verifyRes.data.authUser?.phone || "";
+                if (this._maybeTriggerMfaStep(verifyRes.data.token, passkeyContact)) {
+                    return true;
                 }
+                this.successLogin(verifyRes.data.token);
+                return true;
             }
 
-            this.successLogin(finalToken);
-            return true;
-        } catch (e) {
-            console.error("[Passkey Login] Authentication failed", e);
+            return false;
+        } catch (e: any) {
+            if (e?.name !== "AbortError") {
+                console.error("[Passkey Login] Authentication failed", e);
+            }
             this.loading = false;
             this._changeDetectorRef.markForCheck();
             return false;
-        }
-    }
-
-    /**
-     * Tries to decrypt each candidate passkey record in order, returning the first success.
-     * Returns null when none can be decrypted.
-     */
-    private async _decryptFirstAvailablePasskey(passkeys: any[], encryptionKey: CryptoKey): Promise<string | null> {
-        for (const passkey of passkeys) {
-            try {
-                let iv: string, ciphertext: string;
-
-                if (passkey.encryptedContent) {
-                    ({ iv, ciphertext } = passkey.encryptedContent);
-                } else {
-                    const encryptedFile = await fetch(passkey.url).then((res) => res.json());
-                    const payloadString = encryptedFile.encryptedToken || encryptedFile;
-                    ({ iv, ciphertext } = typeof payloadString === "string" ? JSON.parse(payloadString) : payloadString);
-                    passkey.encryptedContent = { iv, ciphertext };
-                }
-
-                if (!iv || !ciphertext) continue;
-
-                return await this._biometricSecurityService.decryptData(encryptionKey, ciphertext, iv);
-            } catch (e) {
-                console.warn("[Passkey Login] Could not decrypt a passkey record, trying the next one", e);
-            }
-        }
-
-        return null;
-    }
-
-    private _getTokenExpiration(token: string): number {
-        try {
-            const payload = AuthUtils.decodeToken(token) || {};
-            if (payload.exp) return payload.exp;
-
-            const expiresAt = payload.expiresAt;
-            if (typeof expiresAt === "number") {
-                return expiresAt > 1e12 ? Math.floor(expiresAt / 1000) : expiresAt;
-            }
-
-            return 0;
-        } catch (e) {
-            return 0;
         }
     }
 
@@ -670,8 +497,11 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         private _projectStorageService: ProjectStorageService,
         private _splashScreenService: FuseSplashScreenService,
         private _translocoService: TranslocoService,
-        private _passkeyZelfService: PasskeyZelfService,
+        private _passkeyV3Service: PasskeyV3Service,
+        private _oidcV3Service: OidcV3Service,
         private _biometricSecurityService: BiometricSecurityService,
+        private _magicLinkV3Service: MagicLinkV3Service,
+        private _mfaV3Service: MfaV3Service,
         private _antiBotChallengeService: AntiBotChallengeService,
         @Optional() private _smartLinkRuntime?: SmartLinkRuntimeService,
     ) {
@@ -739,17 +569,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.sendingOTP = false;
 
         this._updatePhoneValidators(value);
-
-        const phone = this.signInForm.get("phone")?.value;
-        if (phone) {
-            this._checkPasskeyAvailability(this._isPhoneComplete(value, phone) ? `${value}${phone}` : "");
-        } else {
-            this._checkPasskeyAvailability("");
-        }
     }
 
     ngOnDestroy(): void {
+        this._biometricSecurityService.cancelPendingCeremony();
         this._stopWebOtpListener();
+        this._stopMagicLinkCooldown();
         this.unsubscriber$.next();
 
         this.unsubscriber$.complete();
@@ -852,13 +677,15 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     initForm(): void {
-        this.typeLogin = this.projectFlow.loginSettings.email ? "email" : "phone";
+        this.typeLogin = this.hasEmailChannel ? "email" : "phone";
 
         this.buttonSendOtp();
         this.setFieldRequiredInForm();
         this._init2FAForm();
+        void this._initPasskeyUi();
 
         this._activatedRoute.queryParams.pipe(takeUntil(this.unsubscriber$)).subscribe((queryParams) => {
+            this.oidcRequestId = queryParams.oidc_request ? `${queryParams.oidc_request}`.trim() : null;
             const type = queryParams.type;
 
             const handoffToken = queryParams.token;
@@ -905,30 +732,46 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                 setTimeout(() => this.signIn());
             });
+    }
 
-        this.signInForm
-            .get("email")
-            ?.valueChanges.pipe(takeUntil(this.unsubscriber$))
-            .subscribe((value) => {
-                if (this.typeLogin !== "email") return;
+    private async _initPasskeyUi(): Promise<void> {
+        if (!isPlatformBrowser(this.platformId) || !this.canOfferPasskey) return;
+        this.passkeySupported = await this._biometricSecurityService.isPasskeySupported();
+        this._changeDetectorRef.markForCheck();
+        if (this.passkeySupported && (await this._biometricSecurityService.isConditionalUiSupported())) {
+            void this._startConditionalPasskeyUi();
+        }
+    }
 
-                this._checkPasskeyAvailability(this.isValidEmail(value) ? value : "");
+    private async _startConditionalPasskeyUi(): Promise<void> {
+        if (!this.project?._id || !this.canOfferPasskey || this.showPasskeyEnrollStep || this.showPasskeySuccess) return;
+        try {
+            const optsRes = await this._passkeyV3Service.getAuthenticationOptions({
+                projectId: this.project._id,
+                projectFlowId: this.projectFlow?._id,
             });
+            const { challengeId, options } = optsRes.data;
+            const credential = await this._biometricSecurityService.startAuthentication(options, true);
+            this.loading = true;
+            this._changeDetectorRef.markForCheck();
 
-        this.signInForm
-            .get("phone")
-            ?.valueChanges.pipe(takeUntil(this.unsubscriber$))
-            .subscribe((value) => {
-                if (this.typeLogin !== "phone") return;
-
-                const countryCode = this.signInForm.get("countryCode")?.value;
-
-                if (countryCode && value) {
-                    this._checkPasskeyAvailability(this._isPhoneComplete(countryCode, value) ? `${countryCode}${value}` : "");
-                } else {
-                    this._checkPasskeyAvailability("");
-                }
+            const verifyRes = await this._passkeyV3Service.verifyAuthentication({
+                challengeId,
+                projectId: this.project._id,
+                credential,
             });
+            if (verifyRes?.data?.token) {
+                this.appLoginToken = verifyRes.data.token;
+                this.successLogin(verifyRes.data.token);
+            }
+        } catch (e: any) {
+            if (e?.name !== "AbortError") {
+                console.warn("[Passkeys] Conditional UI ended:", e?.message || e);
+            }
+        } finally {
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+        }
     }
 
     /**
@@ -940,33 +783,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         const [min, max] = this._countryService.getPhoneLengthForCountryCode(countryCode);
 
         return phone.length >= min && phone.length <= max;
-    }
-
-    /**
-     * Debounced lookup that flags whether a passkey already exists for the given contact,
-     * so the passkey CTA only appears when it can actually be used.
-     */
-    private _checkPasskeyAvailability(contact: string): void {
-        clearTimeout(this._passkeyDebounceTimer);
-
-        this.passkeyExistsForContact = false;
-
-        if (!this.canOfferPasskey || !contact) {
-            this._changeDetectorRef.markForCheck();
-            return;
-        }
-
-        this._passkeyDebounceTimer = setTimeout(async () => {
-            try {
-                const matches = await this._listPasskeysForContact(contact, false);
-
-                this.passkeyExistsForContact = matches.length > 0;
-
-                this._changeDetectorRef.markForCheck();
-            } catch (e) {
-                console.error("Failed to check passkey availability", e);
-            }
-        }, 500);
     }
 
     buttonSendOtp() {
@@ -1005,25 +821,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.signInForm = this._formBuilder.group(this.groupFields);
 
         this._initFormListeners();
-        this._syncPasskeyAvailabilityFromForm();
-    }
-
-    /**
-     * Prefill from localStorage does not emit valueChanges, so run an explicit passkey lookup
-     * for the current contact after the form is built or the login tab changes.
-     */
-    private _syncPasskeyAvailabilityFromForm(): void {
-        if (!this.signInForm) return;
-
-        if (this.typeLogin === "email") {
-            const email = this.signInForm.get("email")?.value;
-            this._checkPasskeyAvailability(this.isValidEmail(email) ? email : "");
-            return;
-        }
-
-        const countryCode = this.signInForm.get("countryCode")?.value;
-        const phone = this.signInForm.get("phone")?.value;
-        this._checkPasskeyAvailability(this._isPhoneComplete(countryCode, phone) ? `${countryCode}${phone}` : "");
     }
 
     private _setPhoneValidators(countryCode: string): void {
@@ -1058,6 +855,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     selectLogin(event) {
         this._stopWebOtpListener();
         this._resetV2OtpDigits();
+        this.resetMagicLinkState();
         this.groupFields = {};
         this.typeLogin = event.index ? "phone" : "email";
 
@@ -1129,6 +927,10 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                     localStorage.setItem("defaultEmail", dataForm.email);
 
+                    if (this._maybeTriggerMfaStep(response.data.token, dataForm.email)) {
+                        return;
+                    }
+
                     this._offerPasskeyRegistration(response.data.token, dataForm.email).then((enrollOffered) => {
                         if (enrollOffered) return;
 
@@ -1178,7 +980,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     localStorage.setItem("defaultCountryCode", dataForm.countryCode);
                     localStorage.setItem("defaultPhone", dataForm.phone);
 
-                    this._offerPasskeyRegistration(response.data.token, `${dataForm.countryCode}${dataForm.phone}`).then((enrollOffered) => {
+                    const phoneId = `${dataForm.countryCode}${dataForm.phone}`;
+                    if (this._maybeTriggerMfaStep(response.data.token, phoneId)) {
+                        return;
+                    }
+
+                    this._offerPasskeyRegistration(response.data.token, phoneId).then((enrollOffered) => {
                         if (enrollOffered) return;
 
                         this.loading = false;
@@ -1213,8 +1020,69 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         }
     }
 
+    private _maybeTriggerMfaStep(token: string, identifier: string): boolean {
+        const claim = this._mfaV3Service.extractMfaClaim(token);
+        if (claim.mfaPending && claim.mfaAction) {
+            this.mfaStepToken = token;
+            this.mfaStepMode = claim.mfaAction;
+            this._pendingMfaIdentifier = identifier;
+            this.showMfaStep = true;
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+            return true;
+        }
+        if (claim.mfaAction === "optional_enroll") {
+            this.mfaStepToken = token;
+            this.mfaStepMode = "optional_enroll";
+            this._pendingMfaIdentifier = identifier;
+            this.showMfaStep = true;
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+            return true;
+        }
+        return false;
+    }
+
+    onMfaCompleted(finalToken: string): void {
+        this.showMfaStep = false;
+        this.appLoginToken = finalToken;
+        const identifier = this._pendingMfaIdentifier;
+        this._pendingMfaIdentifier = "";
+        this._offerPasskeyRegistration(finalToken, identifier).then((enrollOffered) => {
+            if (enrollOffered) return;
+            this.loading = false;
+            this.successLogin(finalToken);
+        });
+    }
+
     successLogin(token: any) {
+        if (this.oidcRequestId) {
+            void this._completeOidcAndRedirect(token);
+            return;
+        }
         this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+    }
+
+    private async _completeOidcAndRedirect(token: string): Promise<void> {
+        const requestId = this.oidcRequestId;
+        if (!requestId) {
+            this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+            return;
+        }
+
+        try {
+            const res = await this._oidcV3Service.completeAuthorization(token, requestId);
+            if (res?.data?.redirectTo) {
+                window.location.href = res.data.redirectTo;
+                return;
+            }
+            throw new Error("missing_oidc_redirect");
+        } catch (err: any) {
+            const errKey = err?.error?.message || err?.error?.code || err?.message;
+            this.errorLogin(errKey);
+            this.loading = false;
+            this._changeDetectorRef.markForCheck();
+        }
     }
 
     errorLogin(error?: unknown) {
@@ -1361,6 +1229,83 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         window.location.href = `${environment.kycUrl}/kyc/project/${this.project._id}`;
     }
 
+    get hasEmailChannel(): boolean {
+        return Boolean(this.projectFlow?.loginSettings?.email || this.projectFlow?.loginSettings?.magicLink);
+    }
+
+    get canOfferMagicLink(): boolean {
+        return Boolean(this.projectFlow?.loginSettings?.magicLink);
+    }
+
+    canSendMagicLink(): boolean {
+        if (!this.canOfferMagicLink || this.sendingMagicLink || this.magicLinkCooldown > 0 || this.loading) {
+            return false;
+        }
+        const email = `${this.signInForm?.get("email")?.value || ""}`.trim();
+        return Boolean(email && email.length >= 6 && email.length <= 254 && this.isValidEmail(email));
+    }
+
+    async sendMagicLink(event?: Event): Promise<void> {
+        event?.preventDefault();
+        if (!this.canSendMagicLink() || !this.project?._id) return;
+
+        const email = `${this.signInForm.get("email")?.value || ""}`.trim().toLowerCase();
+        this.sendingMagicLink = true;
+        this.showAlert = false;
+        this._changeDetectorRef.markForCheck();
+
+        try {
+            const res = await this._magicLinkV3Service.send({
+                project: this.project._id,
+                projectFlow: this.projectFlow?._id,
+                email,
+                language: this.language || "en",
+                oidcRequestId: this.oidcRequestId,
+            });
+            localStorage.setItem("defaultEmail", email);
+            this.magicLinkSent = true;
+            this.magicLinkEmailMasked = res.data.emailMasked || this._maskEmail(email);
+            this._startMagicLinkCooldown(res.data.cooldownSeconds || 60);
+        } catch (err: any) {
+            const raw = err?.error?.message || err?.error?.code || err?.message || "";
+            const errKey = typeof raw === "string" ? raw.replace(/^\d{3}:/, "").trim() : "";
+            this.errorLogin(errKey || "unexpected_error");
+        } finally {
+            this.sendingMagicLink = false;
+            this._changeDetectorRef.markForCheck();
+        }
+    }
+
+    resetMagicLinkState(): void {
+        this._stopMagicLinkCooldown();
+        this.magicLinkSent = false;
+        this.magicLinkEmailMasked = "";
+        this.magicLinkCooldown = 0;
+        this._changeDetectorRef.markForCheck();
+    }
+
+    private _startMagicLinkCooldown(seconds: number): void {
+        this._stopMagicLinkCooldown();
+        this.magicLinkCooldown = Math.max(0, Math.round(seconds));
+        if (this.magicLinkCooldown <= 0) return;
+
+        this._magicLinkCooldownTimer = setInterval(() => {
+            if (this.magicLinkCooldown > 0) {
+                this.magicLinkCooldown--;
+            } else {
+                this._stopMagicLinkCooldown();
+            }
+            this._changeDetectorRef.markForCheck();
+        }, 1000);
+    }
+
+    private _stopMagicLinkCooldown(): void {
+        if (this._magicLinkCooldownTimer) {
+            clearInterval(this._magicLinkCooldownTimer);
+            this._magicLinkCooldownTimer = null;
+        }
+    }
+
     /**
      * Whether the project flow exposes passkey login, used to render the dedicated passkey CTA.
      */
@@ -1369,28 +1314,22 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     /**
-     * Only surface the passkey CTA once a passkey has been confirmed for the entered contact.
+     * Surface the passkey CTA whenever passkeys are enabled on the flow and supported by the browser.
      */
     get showPasskeyButton(): boolean {
-        return this.canOfferPasskey && this.passkeyExistsForContact;
+        return this.canOfferPasskey && this.passkeySupported;
     }
 
     /**
-     * Explicit passkey sign-in entry point for the redesigned UI. Reuses the existing passkey
-     * detection/login flow without introducing new crypto or network logic.
+     * Explicit passkey sign-in entry point (supports both contact-scoped and usernameless passkeys).
      */
     async signInWithPasskey(): Promise<void> {
         if (this.loading || !this.canOfferPasskey) return;
 
         const identifier =
             this.typeLogin === "email"
-                ? this.signInForm.value.email
-                : `${this.signInForm.value.countryCode || ""}${this.signInForm.value.phone || ""}`;
-
-        if (!identifier) {
-            this.errorLogin(this.typeLogin === "email" ? "required_email" : "required_phone");
-            return;
-        }
+                ? `${this.signInForm.value.email || ""}`.trim()
+                : `${this.signInForm.value.phone ? `${this.signInForm.value.countryCode || ""}${this.signInForm.value.phone}` : ""}`.trim();
 
         this.loading = true;
         this._changeDetectorRef.markForCheck();
