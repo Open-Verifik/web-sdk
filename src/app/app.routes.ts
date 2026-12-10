@@ -4,128 +4,140 @@ import { NoAuthGuard } from "app/core/auth/guards/noAuth.guard";
 import { LayoutComponent } from "app/layout/layout.component";
 import { environment } from "environments/environment";
 
-// if its https://testing-access.verifik.co it should use sandboxProject
-// if its production it should use verifikProject
-// if its localhost it should use sandboxProject
-const defaultPath =
-    window.location.hostname.includes("localhost") || window.location.hostname.includes("staging-access.verifik.co")
-        ? `/sign-in/${environment.sandboxProject}`
-        : `/sign-in/${environment.verifikProject}`;
+export function resolveDefaultPath(hostname: string, sandboxProject: string, verifikProject: string): string {
+    const useSandbox =
+        hostname.includes("localhost") ||
+        hostname.includes("staging-access.verifik.co") ||
+        hostname.includes("testing-access.verifik.co");
+    return useSandbox ? `/sign-in/${sandboxProject}` : `/sign-in/${verifikProject}`;
+}
 
-export const appRoutes: Route[] = [
-    { path: "", pathMatch: "full", redirectTo: defaultPath },
-    { path: "signed-in-redirect", pathMatch: "full", redirectTo: defaultPath },
-    {
-        path: "",
-        canActivate: [NoAuthGuard],
-        canActivateChild: [NoAuthGuard],
-        component: LayoutComponent,
-        data: {
-            layout: "empty",
+export function buildAppRoutes(isProduction: boolean, defaultPath: string, devTestRoute?: Route): Route[] {
+    return [
+        { path: "", pathMatch: "full", redirectTo: defaultPath },
+        { path: "signed-in-redirect", pathMatch: "full", redirectTo: defaultPath },
+        {
+            path: "",
+            canActivate: [NoAuthGuard],
+            canActivateChild: [NoAuthGuard],
+            component: LayoutComponent,
+            data: {
+                layout: "empty",
+            },
+            children: [
+                {
+                    path: "confirmation-required",
+                    loadChildren: () => import("app/modules/auth/confirmation-required/confirmation-required.routes"),
+                },
+                {
+                    path: "reset-password",
+                    loadChildren: () => import("app/modules/auth/reset-password/reset-password.routes"),
+                },
+                {
+                    path: "sign-in",
+                    loadChildren: () => import("app/modules/auth/sign-in/sign-in.routes"),
+                },
+                {
+                    path: "magic-link",
+                    loadChildren: () => import("app/modules/auth/magic-link/magic-link.routes"),
+                },
+                {
+                    path: "step-up",
+                    loadChildren: () => import("app/modules/auth/step-up/step-up.routes"),
+                },
+                {
+                    path: "sign-up",
+                    loadChildren: () => import("app/modules/auth/sign-up/sign-up.routes"),
+                },
+                {
+                    path: "s",
+                    loadChildren: () => import("app/modules/session-entry/session-entry.routes"),
+                },
+                {
+                    path: "k",
+                    loadChildren: () => import("app/modules/auth/verify-business/kyb-short-entry.routes"),
+                },
+                {
+                    path: "verify",
+                    loadChildren: () => import("app/modules/auth/verify/verify.routes"),
+                },
+                {
+                    path: "verify-business",
+                    loadChildren: () => import("app/modules/auth/verify-business/verify-business.routes"),
+                },
+                {
+                    path: "business",
+                    redirectTo: "verify-business",
+                },
+            ],
         },
-        children: [
-            {
-                path: "confirmation-required",
-                loadChildren: () => import("app/modules/auth/confirmation-required/confirmation-required.routes"),
+        {
+            path: "",
+            canActivate: [AuthGuard],
+            canActivateChild: [AuthGuard],
+            component: LayoutComponent,
+            data: {
+                layout: "empty",
             },
-            {
-                path: "reset-password",
-                loadChildren: () => import("app/modules/auth/reset-password/reset-password.routes"),
-            },
-            {
-                path: "sign-in",
-                loadChildren: () => import("app/modules/auth/sign-in/sign-in.routes"),
-            },
-            {
-                path: "magic-link",
-                loadChildren: () => import("app/modules/auth/magic-link/magic-link.routes"),
-            },
-            {
-                path: "step-up",
-                loadChildren: () => import("app/modules/auth/step-up/step-up.routes"),
-            },
-            {
-                path: "sign-up",
-                loadChildren: () => import("app/modules/auth/sign-up/sign-up.routes"),
-            },
-            {
-                path: "s",
-                loadChildren: () => import("app/modules/session-entry/session-entry.routes"),
-            },
-            {
-                path: "k",
-                loadChildren: () => import("app/modules/auth/verify-business/kyb-short-entry.routes"),
-            },
-            {
-                path: "verify",
-                loadChildren: () => import("app/modules/auth/verify/verify.routes"),
-            },
-            {
-                path: "verify-business",
-                loadChildren: () => import("app/modules/auth/verify-business/verify-business.routes"),
-            },
-            {
-                path: "business",
-                redirectTo: "verify-business",
-            },
-        ],
-    },
-    {
-        path: "",
-        canActivate: [AuthGuard],
-        canActivateChild: [AuthGuard],
-        component: LayoutComponent,
-        data: {
-            layout: "empty",
+            children: [
+                {
+                    path: "sign-out",
+                    loadChildren: () => import("app/modules/auth/sign-out/sign-out.routes"),
+                },
+                {
+                    path: "unlock-session",
+                    loadChildren: () => import("app/modules/auth/unlock-session/unlock-session.routes"),
+                },
+            ],
         },
-        children: [
-            {
-                path: "sign-out",
-                loadChildren: () => import("app/modules/auth/sign-out/sign-out.routes"),
+        ...(!isProduction && devTestRoute ? [devTestRoute] : []),
+        {
+            path: "l",
+            component: LayoutComponent,
+            data: {
+                layout: "empty",
             },
-            {
-                path: "unlock-session",
-                loadChildren: () => import("app/modules/auth/unlock-session/unlock-session.routes"),
-            },
-        ],
-    },
-    {
-        path: "dev-test",
-        component: LayoutComponent,
-        data: {
-            layout: "empty",
+            children: [
+                {
+                    path: "",
+                    loadChildren: () => import("app/modules/auth/smart-link/smart-link.routes"),
+                },
+            ],
         },
-        children: [
-            {
-                path: "",
-                loadChildren: () => import("app/modules/dev-test/dev-test.routes"),
+        {
+            path: "link",
+            component: LayoutComponent,
+            data: {
+                layout: "empty",
             },
-        ],
-    },
-    {
-        path: "l",
-        component: LayoutComponent,
-        data: {
-            layout: "empty",
+            children: [
+                {
+                    path: "",
+                    loadChildren: () => import("app/modules/auth/smart-link/smart-link.routes"),
+                },
+            ],
         },
-        children: [
-            {
-                path: "",
-                loadChildren: () => import("app/modules/auth/smart-link/smart-link.routes"),
-            },
-        ],
-    },
-    {
-        path: "link",
-        component: LayoutComponent,
-        data: {
-            layout: "empty",
-        },
-        children: [
-            {
-                path: "",
-                loadChildren: () => import("app/modules/auth/smart-link/smart-link.routes"),
-            },
-        ],
-    },
-];
+    ];
+}
+
+const currentHostname = typeof window !== "undefined" ? window.location.hostname : "";
+const defaultPath = resolveDefaultPath(currentHostname, environment.sandboxProject, environment.verifikProject);
+
+// Gate dev-test route on environment.production directly so production builds tree-shake the lazy chunk too
+const devTestRoute: Route | undefined = !environment.production
+    ? {
+          path: "dev-test",
+          component: LayoutComponent,
+          data: {
+              layout: "empty",
+          },
+          children: [
+              {
+                  path: "",
+                  loadChildren: () => import("app/modules/dev-test/dev-test.routes"),
+              },
+          ],
+      }
+    : undefined;
+
+export const appRoutes: Route[] = buildAppRoutes(environment.production, defaultPath, devTestRoute);

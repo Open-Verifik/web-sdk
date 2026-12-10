@@ -1,14 +1,15 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
 import { MatCardModule } from "@angular/material/card";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatIconModule } from "@angular/material/icon";
 import { MatInputModule } from "@angular/material/input";
+import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { MatSelectModule } from "@angular/material/select";
 import { MatTabsModule } from "@angular/material/tabs";
-import { Subject } from "rxjs";
+import { Subject, takeUntil } from "rxjs";
 
 import { Project } from "app/core/classes/project.class";
 import { ProjectFlow } from "app/core/classes/project-flow.class";
@@ -30,6 +31,7 @@ import { PasswordlessService } from "../auth/passwordless.service";
 		MatFormFieldModule,
 		MatIconModule,
 		MatInputModule,
+		MatProgressSpinnerModule,
 		MatSelectModule,
 		MatTabsModule,
 		ReactiveFormsModule,
@@ -57,9 +59,12 @@ import { PasswordlessService } from "../auth/passwordless.service";
 		`,
 	],
 })
-export class DemoComponentsTestComponent implements OnInit {
+export class DemoComponentsTestComponent implements OnInit, OnDestroy {
 	testForm: FormGroup;
 	successfulUploadSubject: Subject<void> = new Subject<void>();
+	private readonly _destroy$ = new Subject<void>();
+	private _initTimer: ReturnType<typeof setTimeout> | null = null;
+	private _syncTimer: ReturnType<typeof setTimeout> | null = null;
 
 	attempts = 0;
 	lastResult: string | null = null;
@@ -96,7 +101,7 @@ export class DemoComponentsTestComponent implements OnInit {
 		this.project.demoMode = initialValues.demoMode;
 		this.useDemoData = initialValues.demoChoice === "demo";
 
-		this.testForm.valueChanges.subscribe((values) => {
+		this.testForm.valueChanges.pipe(takeUntil(this._destroy$)).subscribe((values) => {
 			this.project.demoMode = values.demoMode;
 			this.useDemoData = values.demoChoice === "demo";
 
@@ -104,7 +109,8 @@ export class DemoComponentsTestComponent implements OnInit {
 			this._kycService.currentProjectFlow = this.projectFlow;
 			this._kycService.appRegistration = this.appRegistration;
 
-			setTimeout(() => {
+			if (this._syncTimer) clearTimeout(this._syncTimer);
+			this._syncTimer = setTimeout(() => {
 				this._passwordlessService.currentProject = this.project;
 				this._kycService.currentProjectFlow = this.projectFlow;
 				this._kycService.appRegistration = this.appRegistration;
@@ -112,9 +118,17 @@ export class DemoComponentsTestComponent implements OnInit {
 		});
 
 		// Mark as initialized after a short delay to ensure services are ready
-		setTimeout(() => {
+		this._initTimer = setTimeout(() => {
 			this.isInitialized = true;
 		}, 100);
+	}
+
+	ngOnDestroy(): void {
+		if (this._initTimer) clearTimeout(this._initTimer);
+		if (this._syncTimer) clearTimeout(this._syncTimer);
+		this._destroy$.next();
+		this._destroy$.complete();
+		this.successfulUploadSubject.complete();
 	}
 
 	private setupMockData(): void {
@@ -126,7 +140,7 @@ export class DemoComponentsTestComponent implements OnInit {
 				buttonColor: "#3b82f6",
 				textColor: "#1f2937",
 				titleColor: "#111827",
-				image: "https://via.placeholder.com/400x200/3b82f6/ffffff?text=Demo+Project",
+				image: "https://cdn.verifik.co/LogoNegroSolo.svg",
 			},
 			client: "demo-client",
 			currentStep: 1,
@@ -229,9 +243,13 @@ export class DemoComponentsTestComponent implements OnInit {
 			},
 		};
 
+		// Persist mock references on the component so valueChanges and resetTest do not clear them
+		this.projectFlow = this.project.projectFlows?.[0] || new ProjectFlow({} as any);
+		this.appRegistration = mockAppRegistration;
+
 		// Set up services
 		this._passwordlessService.currentProject = this.project;
-		this._kycService.appRegistration = mockAppRegistration;
+		this._kycService.appRegistration = this.appRegistration;
 		this._kycService.currentProjectFlow = this.projectFlow;
 
 		// Initialize smart enroll service

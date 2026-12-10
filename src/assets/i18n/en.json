@@ -760,7 +760,7 @@
     "update_phone_button": "Update phone",
     "update_phone_description": "Enter a new phone number to receive your verification code.",
     "verify_email_title": "Verify your email",
-    "verify_phone_description": "Enter the 6-digit email verification code that was sent to the following phone number:",
+    "verify_phone_description": "Enter the 6-digit verification code that was sent to the following phone number:",
     "verify_phone_title": "Verify your phone",
     "invalid_otp": "The code provided is incorrect, try again.",
     "roles": {
@@ -776,7 +776,7 @@
     },
     "kyc_start_popup": {
       "content_end": "We have validated your data to ensure the security of your identity, now you can start using our services.",
-      "end": "Finish registation",
+      "end": "Finish registration",
       "project_title": "Validate your identity with",
       "title": "KYC Verification",
       "content": "To ensure the security and compliance of our services, we need to verify your identity. This quick and easy process ensures your safety and compliance with regulatory standards. Let's get started!"
@@ -801,7 +801,7 @@
       "place_your_document_properly": "Put the full document centered and make sure it's fully visible"
     },
     "end_step": {
-      "title": "Sucessful registration",
+      "title": "Successful registration",
       "complete_button": "Complete verification"
     },
     "basic_information": {
@@ -812,7 +812,7 @@
     "pick_phone_gateway_title": "Select which method you wish to receive the 6-Digit verification code",
     "resend_code_part_one": "Resend the",
     "resend_code_part_two": "verification code",
-    "remaining_time": "Resend the verifcation code in: "
+    "remaining_time": "Resend the verification code in: "
   },
   "smart_enroll": {
     "instructions": {
