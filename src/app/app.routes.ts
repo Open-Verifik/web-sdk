@@ -47,6 +47,10 @@ export const appRoutes: Route[] = [
                 loadChildren: () => import("app/modules/auth/step-up/step-up.routes"),
             },
             {
+                path: "account/security",
+                loadChildren: () => import("app/modules/account/security/security.routes"),
+            },
+            {
                 path: "sign-up",
                 loadChildren: () => import("app/modules/auth/sign-up/sign-up.routes"),
             },
