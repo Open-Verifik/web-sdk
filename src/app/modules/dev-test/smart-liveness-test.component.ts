@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, OnInit } from "@angular/core";
+import { Component, OnDestroy, OnInit } from "@angular/core";
 import { Subject } from "rxjs";
 
 import { KYCService } from "../auth/kyc.service";
@@ -63,9 +63,10 @@ import { PasswordlessService } from "../auth/passwordless.service";
         `,
     ],
 })
-export class SmartLivenessTestComponent implements OnInit {
+export class SmartLivenessTestComponent implements OnInit, OnDestroy {
     successfulUploadSubject: Subject<void> = new Subject<void>();
     retrySubject: Subject<void> = new Subject<void>();
+    private _uploadTimer: ReturnType<typeof setTimeout> | null = null;
 
     attempts = 0;
     lastResult: string | null = null;
@@ -76,6 +77,12 @@ export class SmartLivenessTestComponent implements OnInit {
     }
 
     ngOnInit(): void {}
+
+    ngOnDestroy(): void {
+        if (this._uploadTimer) clearTimeout(this._uploadTimer);
+        this.successfulUploadSubject.complete();
+        this.retrySubject.complete();
+    }
 
     private setupMockData(): void {
         const mockProject = new Project({
@@ -152,7 +159,8 @@ export class SmartLivenessTestComponent implements OnInit {
         this.lastImageScan = imageScan;
         this.lastResult = "Success";
 
-        setTimeout(() => {
+        if (this._uploadTimer) clearTimeout(this._uploadTimer);
+        this._uploadTimer = setTimeout(() => {
             this.successfulUploadSubject.next();
         }, 1000);
     }

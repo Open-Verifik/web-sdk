@@ -1,83 +1,102 @@
-# Verifik Smart Access / Smart Enroll 
+# Verifik Web SDK (`access.verifik.co`)
 
-This repository provides a no-code solution for Verifik customers to utilize our APIs for Passwordless logins and KYC/AML services. Below is an overview of the services and features offered.
+The official hosted web application powering **Verifik SmartAccess** (passwordless authentication, OIDC, Passkeys/WebAuthn, Magic Links, TOTP MFA, Action-Bound Step-Up Auth), **SmartEnroll** (KYC onboarding, document scanning, Document Liveness, iBeta Level 2 face biometrics), **Verify Business (KYB)**, and **SmartLink v3**.
 
----
-
-## SmartAccess
-
-SmartAccess is a no-code solution designed to provide secure and seamless passwordless logins for users. It enables businesses to integrate various authentication methods, including email, phone, and biometric verification, without complex coding or infrastructure development.
-
-### Key Features
-
-1. **Passwordless Authentication**  
-    SmartAccess supports multiple methods of passwordless authentication to enhance security and user experience:  
-    - **Email Verification**: Sends a one-time password (OTP) to the provided email address for authentication.  
-    - **Phone Verification**: Sends an OTP via SMS or WhatsApp to authenticate the user.  
-    - **Biometric Authentication**: Combines facial recognition (FR) and liveness detection (LD) for secure identity verification.
-
-2. **Flexible Configuration**  
-    Businesses can configure authentication processes, including:  
-    - Minimum liveness and search scores for biometric verification.  
-    - Fast or accurate search options.  
-    - Suggestions for biometric authentication for a smoother experience.
-
-3. **Database Integration**  
-    Easily integrate your customer database via APIs or CSV uploads. A testing feature ensures proper API configuration.
-
-4. **Customization Options**  
-    - **Logo and Image Upload**: Personalize the project with your company’s branding.  
-    - **Color Customization**: Adjust the interface color scheme to match your brand identity.
-
-5. **Team Management**  
-    Invite and assign roles to team members, ensuring proper access levels for managing and monitoring the authentication process.
-
-6. **Real-time Preview**  
-    Preview the authentication process to ensure configurations and customizations meet expectations.
+- **Production host**: `https://access.verifik.co`
+- **Documentation**: [`https://docs.verifik.co`](https://docs.verifik.co)
+- **Developer Console & API Tokens**: [`https://ai.verifik.co/settings/api-key`](https://ai.verifik.co/settings/api-key)
+- **Status Monitor**: [`https://ai.verifik.co/smart-monitor/status-check`](https://ai.verifik.co/smart-monitor/status-check)
 
 ---
 
-## SmartEnroll
+## Hosted Flow Routes
 
-SmartEnroll is a no-code solution for secure and seamless user onboarding. It integrates various checks, including email, phone, biometric verification, document validation, AML checks, and more, ensuring a user-friendly and secure experience.
+All customer-facing verification and authentication flows are served directly from `https://access.verifik.co` (redirect or `<iframe>` with `allow="camera; microphone; publickey-credentials-get"`):
 
-### Key Features
-
-1. **Sign-up Form**  
-    Configure fields to collect user data during the signup process:  
-    - **Full Name**: Choose between a single input field or separate fields for first and last names.  
-    - **Email**: Toggle email validation.  
-    - **Phone**: Choose phone verification via WhatsApp, SMS, both, or skip validation.  
-    - **Terms and Privacy Policies**: Display legal agreements during signup.  
-    - **Role and Company**: Optional fields for additional user information.
-
-2. **Document Scanning**  
-    Configure document verification for identity validation:  
-    - **Valid Documents**: Accept government-issued IDs, passports, or driving licenses.  
-    - **Attempt Limit**: Set a limit (3–10) for failed document scans.  
-    - **ID Verification Methods**:  
-      - Upload a digital copy of the ID.  
-      - Use a device’s camera for real-time scanning.  
-    - **Database Screening**:  
-      - Verify IDs with government sources.  
-      - Perform criminal record checks.
-
-3. **Biometric Registration**  
-    - **Attempt Limit**: Set a limit (3–10) for failed liveness detection attempts.  
-    - **Liveness Score**: Customize the threshold for liveness detection (default: 50%).  
-    - **Compare Score**: Set the accuracy for face-to-document matching (recommended: 85%).
-
-4. **Connect Database**  
-    Integrate external databases or upload CSV files for blacklist management:  
-    - Upload a blacklist (CSV).  
-    - Connect via API for dynamic blacklist management.  
-    - Skip blacklist integration.
-
-5. **Customize the Style**  
-    Personalize the KYC flow’s visual elements:  
-    - **Logo and Images**: Upload branding assets.  
-    - **Colors**: Customize title, text, button, and background colors.  
+| Product / Flow | Route Pattern | Purpose |
+| :--- | :--- | :--- |
+| **SmartAccess Sign-In** | `/sign-in/:projectId` | Passwordless OTP (Email/SMS/WhatsApp), Passkeys, Magic Links, TOTP MFA, Face Login, and OIDC |
+| **SmartEnroll Sign-Up (KYC)** | `/sign-up/:projectId` | Hosted onboarding with form collection, document scan/upload, Document Liveness, and Face Liveness |
+| **Session Handoff** | `/s/:code` | Short-code continuation & resumable SmartEnroll / SmartAccess sessions |
+| **Action-Bound Step-Up Auth** | `/step-up/:challengeId` | Fail-closed AAL2 Passkey/TOTP challenge returning ES256 JWKS proof tokens |
+| **Magic Link Verification** | `/magic-link` | Cross-browser magic-link sign-in confirmation and MFA challenge |
+| **Standalone Biometric / ID Verify** | `/verify` | Modular document, selfie, and HumanID verification shell |
+| **Business Verification (KYB)** | `/verify-business` · `/k/:code` | Multi-step corporate profile, corporate documents, and legal representative KYC |
+| **SmartLink v3** | `/l/:code` · `/link/:code` | Hosted SmartLink verification resolver and completion receipt |
 
 ---
 
-Both SmartAccess and SmartEnroll ensure seamless integration and customization, empowering businesses to deliver secure and user-friendly experiences.
+## Embedding in an Iframe
+
+```html
+<iframe
+  src="https://access.verifik.co/sign-up/YOUR_PROJECT_ID"
+  allow="camera; microphone; publickey-credentials-get"
+  style="width: 100%; min-height: 680px; border: 0; border-radius: 14px;"
+  title="Verifik Verification Flow"
+></iframe>
+```
+
+> **Security**: Hosted project URLs use public project identifiers only. Never expose server-side `VERIFIK_TOKEN` or `VERIFIK_API_TOKEN` JWTs in browser bundles.
+
+---
+
+## Key Capabilities
+
+### SmartAccess
+- **Passwordless Authentication**: Email OTP, SMS/WhatsApp OTP, single-use Magic Links, FIDO2/WebAuthn Passkeys, RFC 6238 TOTP MFA, and biometric face login.
+- **Standards-Based OIDC**: Authorization Code + PKCE (`S256`) with ES256 JWKS signing and action-bound Step-Up proofs.
+- **Custom Branding**: Configurable logos, colors, and localized messaging across 10 languages.
+
+### SmartEnroll (KYC) & Verify Business (KYB)
+- **Guided Capture**: Camera-based ID scanning (including Colombian PDF417 barcode decoding via `zxing-wasm`) and document upload with automatic quality checks.
+- **Anti-Spoofing & Biometrics**: Document Liveness presentation attack detection and iBeta Level 2 passive face liveness + 1:1 comparison.
+- **KYB Dossiers**: Multi-step company profile, tax/registry document slots, compliance notes for pending documents, and legal representative biometric KYC.
+
+---
+
+## Local Development
+
+### Prerequisites
+- Node.js 18+ (Node 22 recommended; matches CI)
+- npm 9+
+
+### Commands
+
+```bash
+# Install dependencies
+npm install
+
+# Start local dev server (http://localhost:4200)
+npm start
+
+# Production build
+npm run build
+
+# Testing environment build
+npm run build:testing
+
+# Type-check app and unit test specs
+npx tsc -p tsconfig.app.json --noEmit
+npx tsc -p tsconfig.spec.json --noEmit
+
+# CI smoke check (imports, templates, styles, and all i18n JSON files)
+node scripts/verify-tracked-imports.js
+
+# Translation parity check across all 10 languages
+npm run check-translations -- --i-am-an-agent
+```
+
+### Development-Only Test Routes
+
+In non-production builds (`environment.production === false`), isolated component test routes are mounted under `/dev-test/*` and automatically excluded from production builds:
+
+- `http://localhost:4200/dev-test/demo-components` — Demo mode harness for Smart Upload, Smart Scanner, and Smart Liveness (see [`src/app/modules/dev-test/DEMO_COMPONENTS_TEST.md`](src/app/modules/dev-test/DEMO_COMPONENTS_TEST.md))
+- `http://localhost:4200/dev-test/smart-liveness` — Isolated Smart Liveness test harness (see [`src/app/modules/dev-test/README.md`](src/app/modules/dev-test/README.md))
+- `http://localhost:4200/dev-test/theme-test` — Branding & theme preview
+
+---
+
+## Internationalization (10 Languages)
+
+Translations live in `src/assets/i18n/` (`en`, `es`, `br`, `fr`, `it`, `cn`, `kr`, `in`, `ph`, `ru`). See [`TRANSLATION_README.md`](TRANSLATION_README.md) and [`scripts/README.md`](scripts/README.md) for the translation workflow.
