@@ -40,13 +40,25 @@ export interface PasskeyVerifyAuthResponse {
 
 export interface PasskeyCredentialSummary {
 	_id: string;
+	id?: string;
 	credentialId: string;
 	deviceName?: string;
+	nickname?: string;
 	deviceType?: string;
 	backedUp?: boolean;
+	aaguid?: string;
+	rpId?: string;
+	registeredAt?: string;
 	lastUsedAt?: string | null;
 	status: "active" | "revoked";
 	createdAt?: string;
+}
+
+export interface PasskeyCredentialsListPayload {
+	rpId: string;
+	userId: string;
+	credentials: PasskeyCredentialSummary[];
+	total: number;
 }
 
 @Injectable({
@@ -119,10 +131,51 @@ export class PasskeyV3Service {
 
 	listMyPasskeys(
 		token: string
-	): Promise<{ data: PasskeyCredentialSummary[]; total: number }> {
+	): Promise<{ data: PasskeyCredentialSummary[]; total: number; rpId?: string; userId?: string; credentials?: PasskeyCredentialSummary[] }> {
 		return firstValueFrom(
-			this._http.get<{ data: PasskeyCredentialSummary[]; total: number }>(
-				`${this._baseUrl}`,
+			this._http.get<{
+				data: PasskeyCredentialSummary[];
+				total: number;
+				rpId?: string;
+				userId?: string;
+				credentials?: PasskeyCredentialSummary[];
+			}>(`${this._baseUrl}`, { headers: this._authHeaders(token) })
+		);
+	}
+
+	async listCredentials(token: string): Promise<PasskeyCredentialsListPayload> {
+		const res: any = await firstValueFrom(
+			this._http.get<any>(`${this._baseUrl}`, {
+				headers: this._authHeaders(token),
+			})
+		);
+		const nested = res?.data && !Array.isArray(res.data) ? res.data : null;
+		const credentials: PasskeyCredentialSummary[] = Array.isArray(res?.credentials)
+			? res.credentials
+			: Array.isArray(nested?.credentials)
+				? nested.credentials
+				: Array.isArray(res?.data)
+					? res.data
+					: [];
+		const rpId = String(res?.rpId || nested?.rpId || credentials[0]?.rpId || "").trim();
+		const userId = String(res?.userId || nested?.userId || "").trim();
+		return {
+			rpId,
+			userId,
+			credentials,
+			total: typeof res?.total === "number" ? res.total : credentials.length,
+		};
+	}
+
+	renamePasskey(
+		token: string,
+		id: string,
+		nickname: string
+	): Promise<{ data: PasskeyCredentialSummary }> {
+		return firstValueFrom(
+			this._http.patch<{ data: PasskeyCredentialSummary }>(
+				`${environment.apiUrl}/v3/auth/passkeys/${encodeURIComponent(id)}`,
+				{ deviceName: nickname, nickname },
 				{ headers: this._authHeaders(token) }
 			)
 		);
@@ -131,7 +184,7 @@ export class PasskeyV3Service {
 	revokePasskey(token: string, id: string): Promise<{ data: PasskeyCredentialSummary }> {
 		return firstValueFrom(
 			this._http.delete<{ data: PasskeyCredentialSummary }>(
-				`${this._baseUrl}/${id}`,
+				`${this._baseUrl}/${encodeURIComponent(id)}`,
 				{ headers: this._authHeaders(token) }
 			)
 		);

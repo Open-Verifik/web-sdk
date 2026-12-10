@@ -44,6 +44,33 @@ export interface MfaVerifyResponse {
 	};
 }
 
+export interface MfaStatusResponse {
+	data: {
+		mfaPolicy: "off" | "optional" | "required";
+		mfaEnabled: boolean;
+		mfaVerifiedInSession: boolean;
+		requiresEnrollment: boolean;
+		requiresChallenge: boolean;
+		canOptionalEnroll: boolean;
+		recoveryCodesRemaining: number;
+		enrolledAt: string | null;
+		lastUsedAt: string | null;
+	};
+}
+
+export interface MfaRegenerateRecoveryCodesResponse {
+	data: {
+		recoveryCodes: string[];
+		recoveryCodesRemaining: number;
+	};
+}
+
+export interface MfaDisableResponse {
+	data: {
+		disabled: boolean;
+	};
+}
+
 @Injectable({
 	providedIn: "root",
 })
@@ -104,6 +131,34 @@ export class MfaV3Service {
 		return firstValueFrom(
 			this._http.post<MfaVerifyResponse>(
 				`${this._baseUrl}/totp/verify`,
+				{ code },
+				{ headers: this._headers(token) }
+			)
+		);
+	}
+
+	getStatus(token: string): Promise<MfaStatusResponse> {
+		return firstValueFrom(
+			this._http.get<MfaStatusResponse>(`${this._baseUrl}/status`, {
+				headers: this._headers(token),
+			})
+		);
+	}
+
+	regenerateRecoveryCodes(token: string, code: string): Promise<MfaRegenerateRecoveryCodesResponse> {
+		return firstValueFrom(
+			this._http.post<MfaRegenerateRecoveryCodesResponse>(
+				`${this._baseUrl}/recovery-codes/regenerate`,
+				{ code },
+				{ headers: this._headers(token) }
+			)
+		);
+	}
+
+	disableTotp(token: string, code: string): Promise<MfaDisableResponse> {
+		return firstValueFrom(
+			this._http.post<MfaDisableResponse>(
+				`${this._baseUrl}/totp/disable`,
 				{ code },
 				{ headers: this._headers(token) }
 			)

@@ -1,0 +1,632 @@
+<div
+	class="sp-shell"
+	[class.sp-theme-dark]="colorScheme === 'dark'"
+	[class.sp-theme-light]="colorScheme === 'light'"
+>
+	<div class="sp-container">
+		<header class="sp-header">
+			<div class="sp-header-title-group">
+				<span class="sp-eyebrow">Account Security</span>
+				<h1 class="sp-title">Security Portal</h1>
+				<p class="sp-subtitle" *ngIf="sessionToken">{{ accountLabel }}</p>
+			</div>
+			<div class="sp-header-actions">
+				<button
+					type="button"
+					class="sp-btn sp-btn-secondary sp-btn-sm"
+					(click)="toggleColorScheme()"
+					[attr.aria-label]="colorScheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'"
+				>
+					{{ colorScheme === "dark" ? "Light mode" : "Dark mode" }}
+				</button>
+			</div>
+		</header>
+
+		<div *ngIf="bannerMessage" class="sp-alert" [attr.data-tone]="bannerTone" role="status" aria-live="polite">
+			<span>{{ bannerMessage }}</span>
+			<button type="button" class="sp-alert-dismiss" (click)="bannerMessage = ''" aria-label="Dismiss notification">
+				Dismiss
+			</button>
+		</div>
+
+		<section *ngIf="!sessionToken" class="sp-card sp-empty-card" aria-label="Authentication required">
+			<h2 class="sp-section-heading">Sign in required</h2>
+			<p class="sp-muted">
+				Open this security portal from an active authenticated session or include a valid session token to manage
+				your sessions, passkeys, and authenticator app.
+			</p>
+		</section>
+
+		<ng-container *ngIf="sessionToken">
+			<nav class="sp-tablist-wrap" aria-label="Security management sections">
+				<div
+					class="sp-tablist"
+					role="tablist"
+					aria-label="Account security tabs"
+					(keydown)="onTabKeydown($event)"
+				>
+					<button
+						type="button"
+						role="tab"
+						id="tab-sessions"
+						class="sp-tab"
+						aria-controls="panel-sessions"
+						[attr.aria-selected]="activeTab === 'sessions'"
+						[tabindex]="activeTab === 'sessions' ? 0 : -1"
+						(click)="selectTab('sessions')"
+					>
+						<span>Active Sessions</span>
+						<span class="sp-tab-count">{{ activeSessionsCount }}</span>
+					</button>
+					<button
+						type="button"
+						role="tab"
+						id="tab-passkeys"
+						class="sp-tab"
+						aria-controls="panel-passkeys"
+						[attr.aria-selected]="activeTab === 'passkeys'"
+						[tabindex]="activeTab === 'passkeys' ? 0 : -1"
+						(click)="selectTab('passkeys')"
+					>
+						<span>Passkeys</span>
+						<span class="sp-tab-count">{{ passkeys.length }}</span>
+					</button>
+					<button
+						type="button"
+						role="tab"
+						id="tab-mfa"
+						class="sp-tab"
+						aria-controls="panel-mfa"
+						[attr.aria-selected]="activeTab === 'mfa'"
+						[tabindex]="activeTab === 'mfa' ? 0 : -1"
+						(click)="selectTab('mfa')"
+					>
+						<span>Authenticator</span>
+						<span class="sp-tab-count" *ngIf="mfaStatus">{{ mfaStatus.mfaEnabled ? "On" : "Off" }}</span>
+					</button>
+				</div>
+			</nav>
+
+			<!-- ============================================================= -->
+			<!-- Active Sessions Tab Panel                                     -->
+			<!-- ============================================================= -->
+			<section
+				role="tabpanel"
+				id="panel-sessions"
+				aria-labelledby="tab-sessions"
+				tabindex="0"
+				class="sp-panel"
+				[hidden]="activeTab !== 'sessions'"
+			>
+				<div class="sp-card">
+					<div class="sp-card-header">
+						<div>
+							<h2 id="sessions-heading" class="sp-section-heading">Active Sessions</h2>
+							<p class="sp-muted">
+								Devices and browsers currently signed in to your account.
+							</p>
+						</div>
+						<div class="sp-card-actions">
+							<button
+								type="button"
+								class="sp-btn sp-btn-danger"
+								[disabled]="sessionsLoading || revokingAllSessions || otherActiveSessionsCount === 0"
+								(click)="promptRevokeAllOtherSessions()"
+							>
+								Revoke All Other Sessions
+							</button>
+						</div>
+					</div>
+
+					<div *ngIf="sessionsError" class="sp-alert sp-alert-inline" data-tone="error" role="alert">
+						{{ sessionsError }}
+					</div>
+
+					<div *ngIf="sessionsLoading" class="sp-loading">Loading active sessions...</div>
+
+					<div *ngIf="!sessionsLoading && sessions.length === 0" class="sp-empty-state">
+						No active sessions found.
+					</div>
+
+					<div
+						*ngIf="!sessionsLoading && sessions.length > 0"
+						tabindex="0"
+						role="region"
+						aria-labelledby="sessions-heading"
+						class="sp-table-region"
+					>
+						<table class="sp-sessions-table">
+							<thead>
+								<tr>
+									<th scope="col">Device &amp; Browser</th>
+									<th scope="col">IP Address</th>
+									<th scope="col">Verification</th>
+									<th scope="col">Last Active</th>
+									<th scope="col">Expires</th>
+									<th scope="col">Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								<tr *ngFor="let session of sessions">
+									<td data-label="Device & Browser">
+										<div class="sp-device-cell">
+											<span class="sp-device-title">{{ formatSessionDevice(session) }}</span>
+											<span *ngIf="isCurrentSession(session)" class="sp-badge sp-badge-success">
+												Current session
+											</span>
+										</div>
+									</td>
+									<td data-label="IP Address">
+										<span class="sp-mono">{{ session.ipAddress || "Unknown" }}</span>
+									</td>
+									<td data-label="Verification">
+										<span class="sp-badge sp-badge-neutral">{{ formatAmr(session) }}</span>
+									</td>
+									<td data-label="Last Active">
+										{{ formatDate(session.lastActivityAt || session.createdAt) }}
+									</td>
+									<td data-label="Expires">
+										{{ formatDate(session.expiresAt) }}
+									</td>
+									<td data-label="Action" class="sp-action-cell">
+										<button
+											*ngIf="!isCurrentSession(session)"
+											type="button"
+											class="sp-btn sp-btn-secondary sp-btn-sm"
+											[disabled]="sessionsBusyId === session._id"
+											(click)="promptRevokeSession(session)"
+										>
+											Revoke
+										</button>
+										<span *ngIf="isCurrentSession(session)" class="sp-muted sp-text-sm">
+											This device
+										</span>
+									</td>
+								</tr>
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</section>
+
+			<!-- ============================================================= -->
+			<!-- Passkeys Tab Panel                                            -->
+			<!-- ============================================================= -->
+			<section
+				role="tabpanel"
+				id="panel-passkeys"
+				aria-labelledby="tab-passkeys"
+				tabindex="0"
+				class="sp-panel"
+				[hidden]="activeTab !== 'passkeys'"
+			>
+				<div class="sp-card">
+					<div class="sp-card-header">
+						<div>
+							<h2 class="sp-section-heading">Passkeys</h2>
+							<p class="sp-muted">
+								Sign in faster and more securely with biometric or hardware passkeys.
+							</p>
+						</div>
+					</div>
+
+					<div *ngIf="passkeysError" class="sp-alert sp-alert-inline" data-tone="error" role="alert">
+						{{ passkeysError }}
+					</div>
+
+					<div *ngIf="canAddPasskey" class="sp-add-passkey-bar">
+						<label class="sp-sr-only" for="new-passkey-name">New passkey nickname (optional)</label>
+						<input
+							id="new-passkey-name"
+							type="text"
+							name="newPasskeyName"
+							[(ngModel)]="newPasskeyName"
+							maxlength="120"
+							placeholder="Optional name (e.g., MacBook Touch ID)"
+							class="sp-input"
+						/>
+						<button
+							type="button"
+							class="sp-btn sp-btn-primary"
+							[disabled]="addingPasskey"
+							(click)="addPasskey()"
+						>
+							{{ addingPasskey ? "Adding Passkey..." : "Add Passkey" }}
+						</button>
+					</div>
+
+					<div *ngIf="!canAddPasskey && passkeySupportNote" class="sp-alert sp-alert-inline" data-tone="info">
+						{{ passkeySupportNote }}
+					</div>
+
+					<div *ngIf="passkeysLoading" class="sp-loading">Loading registered passkeys...</div>
+
+					<div *ngIf="!passkeysLoading && passkeys.length === 0" class="sp-empty-state">
+						No passkeys registered on this account yet.
+					</div>
+
+					<ul *ngIf="!passkeysLoading && passkeys.length > 0" class="sp-passkey-list">
+						<li *ngFor="let passkey of passkeys" class="sp-passkey-item">
+							<div class="sp-passkey-main">
+								<div class="sp-provider-icon" [attr.aria-label]="getPasskeyProvider(passkey).name">
+									<svg
+										*ngIf="getPasskeyProvider(passkey).icon !== 'yubikey'"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<circle cx="8" cy="15" r="4" />
+										<path d="M10.85 12.15 19 4" />
+										<path d="m18 5 2 2" />
+										<path d="m15 8 2 2" />
+									</svg>
+									<svg
+										*ngIf="getPasskeyProvider(passkey).icon === 'yubikey'"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
+									>
+										<rect x="6" y="3" width="12" height="18" rx="2" />
+										<circle cx="12" cy="14" r="2" />
+										<path d="M9 7h6" />
+									</svg>
+								</div>
+
+								<div class="sp-passkey-details">
+									<div *ngIf="renamingPasskeyId !== passkey._id" class="sp-passkey-title-row">
+										<span class="sp-passkey-name">{{ getPasskeyDisplayName(passkey) }}</span>
+										<span class="sp-badge sp-badge-neutral">{{ getPasskeyProvider(passkey).name }}</span>
+										<span *ngIf="passkey.backedUp" class="sp-badge sp-badge-success">Synced</span>
+									</div>
+
+									<form
+										*ngIf="renamingPasskeyId === passkey._id"
+										class="sp-rename-form"
+										(ngSubmit)="saveRenamePasskey(passkey)"
+									>
+										<label class="sp-sr-only" [attr.for]="'rename-' + passkey._id">
+											Passkey nickname
+										</label>
+										<input
+											[id]="'rename-' + passkey._id"
+											type="text"
+											name="renameDraft"
+											[(ngModel)]="renameDraft"
+											maxlength="120"
+											class="sp-input sp-input-sm"
+											required
+										/>
+										<button
+											type="submit"
+											class="sp-btn sp-btn-primary sp-btn-sm"
+											[disabled]="!renameDraft.trim() || savingRenameId === passkey._id"
+										>
+											{{ savingRenameId === passkey._id ? "Saving..." : "Save" }}
+										</button>
+										<button
+											type="button"
+											class="sp-btn sp-btn-secondary sp-btn-sm"
+											(click)="cancelRenamePasskey()"
+										>
+											Cancel
+										</button>
+									</form>
+
+									<div class="sp-passkey-meta">
+										<span>Registered: {{ formatDate(passkey.registeredAt || passkey.createdAt) }}</span>
+										<span aria-hidden="true">&middot;</span>
+										<span>Last used: {{ formatDate(passkey.lastUsedAt) }}</span>
+									</div>
+								</div>
+							</div>
+
+							<div class="sp-passkey-actions" *ngIf="renamingPasskeyId !== passkey._id">
+								<button
+									type="button"
+									class="sp-btn sp-btn-secondary sp-btn-sm"
+									(click)="startRenamePasskey(passkey)"
+								>
+									Rename
+								</button>
+								<button
+									type="button"
+									class="sp-btn sp-btn-danger sp-btn-sm"
+									[disabled]="deletingPasskeyId === passkey._id"
+									(click)="promptDeletePasskey(passkey)"
+								>
+									Delete
+								</button>
+							</div>
+						</li>
+					</ul>
+				</div>
+			</section>
+
+			<!-- ============================================================= -->
+			<!-- Authenticator (TOTP MFA) Tab Panel                            -->
+			<!-- ============================================================= -->
+			<section
+				role="tabpanel"
+				id="panel-mfa"
+				aria-labelledby="tab-mfa"
+				tabindex="0"
+				class="sp-panel"
+				[hidden]="activeTab !== 'mfa'"
+			>
+				<div class="sp-card">
+					<div class="sp-card-header">
+						<div>
+							<h2 class="sp-section-heading">Authenticator App (TOTP)</h2>
+							<p class="sp-muted">
+								Use an authenticator app such as Google Authenticator, 1Password, or Authy for 6-digit codes.
+							</p>
+						</div>
+						<div *ngIf="mfaStatus" class="sp-mfa-badges">
+							<span
+								class="sp-badge"
+								[class.sp-badge-success]="mfaStatus.mfaEnabled"
+								[class.sp-badge-neutral]="!mfaStatus.mfaEnabled"
+							>
+								{{ mfaStatus.mfaEnabled ? "Enabled" : "Not enabled" }}
+							</span>
+							<span
+								*ngIf="mfaStatus.mfaEnabled"
+								class="sp-badge"
+								[class.sp-badge-warn]="mfaStatus.recoveryCodesRemaining <= 2"
+								[class.sp-badge-neutral]="mfaStatus.recoveryCodesRemaining > 2"
+							>
+								{{ mfaStatus.recoveryCodesRemaining }} recovery code(s) remaining
+							</span>
+						</div>
+					</div>
+
+					<div *ngIf="mfaError" class="sp-alert sp-alert-inline" data-tone="error" role="alert">
+						{{ mfaError }}
+					</div>
+
+					<div *ngIf="mfaLoading" class="sp-loading">Loading authenticator configuration...</div>
+
+					<ng-container *ngIf="!mfaLoading && mfaStatus">
+						<!-- Policy off notice -->
+						<div *ngIf="mfaStatus.mfaPolicy === 'off' && !mfaStatus.mfaEnabled" class="sp-empty-state">
+							Two-factor authenticator setup is not enabled for this application's sign-in policy.
+						</div>
+
+						<!-- Not enrolled yet -->
+						<div *ngIf="!mfaStatus.mfaEnabled && mfaStatus.mfaPolicy !== 'off' && !enrollPending" class="sp-mfa-cta">
+							<p class="sp-muted">
+								Protect your account by pairing an authenticator app. You will also receive single-use recovery codes.
+							</p>
+							<button
+								type="button"
+								class="sp-btn sp-btn-primary"
+								[disabled]="submittingEnroll"
+								(click)="startTotpEnrollment()"
+							>
+								{{ submittingEnroll ? "Preparing Setup..." : "Set Up Authenticator App" }}
+							</button>
+						</div>
+
+						<!-- Enrollment QR + Manual Secret + 6-digit Verify -->
+						<div *ngIf="enrollPending" class="sp-enroll-box">
+							<div class="sp-enroll-grid">
+								<div class="sp-qr-wrap" *ngIf="enrollQrDataUrl">
+									<img [src]="enrollQrDataUrl" alt="Authenticator QR code" class="sp-qr-img" />
+								</div>
+								<div class="sp-enroll-instructions">
+									<h3 class="sp-subsection-heading">1. Scan QR code or enter setup key</h3>
+									<p class="sp-muted">
+										Scan the QR code with your authenticator app, or copy the setup key below manually.
+									</p>
+									<div class="sp-secret-box">
+										<code class="sp-mono sp-secret-code">{{ enrollSecret }}</code>
+										<button
+											type="button"
+											class="sp-btn sp-btn-secondary sp-btn-sm"
+											(click)="copyManualSecret()"
+										>
+											{{ secretCopied ? "Copied" : "Copy key" }}
+										</button>
+									</div>
+
+									<form class="sp-verify-form" (ngSubmit)="confirmTotpEnrollment()">
+										<label class="sp-label" for="totp-enroll-code">
+											2. Enter the 6-digit code from your app
+										</label>
+										<div class="sp-verify-row">
+											<input
+												id="totp-enroll-code"
+												type="text"
+												name="enrollConfirmCode"
+												[(ngModel)]="enrollConfirmCode"
+												inputmode="numeric"
+												autocomplete="one-time-code"
+												maxlength="6"
+												placeholder="123456"
+												class="sp-input sp-input-otp"
+											/>
+											<button
+												type="submit"
+												class="sp-btn sp-btn-primary"
+												[disabled]="!canSubmitEnrollCode"
+											>
+												{{ submittingEnroll ? "Verifying..." : "Verify & Enable" }}
+											</button>
+											<button
+												type="button"
+												class="sp-btn sp-btn-secondary"
+												(click)="cancelTotpEnrollment()"
+											>
+												Cancel
+											</button>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+
+						<!-- One-time recovery codes reveal -->
+						<div *ngIf="revealedRecoveryCodes.length > 0" class="sp-recovery-reveal" role="region" aria-label="One-time recovery codes">
+							<div class="sp-recovery-header">
+								<div>
+									<h3 class="sp-subsection-heading">Save your recovery codes</h3>
+									<p class="sp-muted">
+										These single-use codes are shown only once. Store them in a password manager or safe location.
+									</p>
+								</div>
+								<div class="sp-recovery-actions">
+									<button type="button" class="sp-btn sp-btn-secondary sp-btn-sm" (click)="copyRecoveryCodes()">
+										{{ codesCopied ? "Copied" : "Copy all" }}
+									</button>
+									<button type="button" class="sp-btn sp-btn-secondary sp-btn-sm" (click)="downloadRecoveryCodes()">
+										Download .txt
+									</button>
+									<button type="button" class="sp-btn sp-btn-primary sp-btn-sm" (click)="dismissRevealedRecoveryCodes()">
+										Done
+									</button>
+								</div>
+							</div>
+							<ul class="sp-recovery-grid">
+								<li *ngFor="let code of revealedRecoveryCodes" class="sp-recovery-code sp-mono">
+									{{ code }}
+								</li>
+							</ul>
+						</div>
+
+						<!-- Enrolled Management -->
+						<div *ngIf="mfaStatus.mfaEnabled" class="sp-mfa-enrolled">
+							<dl class="sp-meta-list">
+								<div class="sp-meta-item">
+									<dt>Enrolled</dt>
+									<dd>{{ formatDate(mfaStatus.enrolledAt) }}</dd>
+								</div>
+								<div class="sp-meta-item">
+									<dt>Last verified</dt>
+									<dd>{{ formatDate(mfaStatus.lastUsedAt) }}</dd>
+								</div>
+							</dl>
+
+							<div class="sp-mfa-actions">
+								<button
+									type="button"
+									class="sp-btn sp-btn-secondary"
+									(click)="toggleRegenerateForm()"
+								>
+									{{ showRegenerateForm ? "Cancel Regeneration" : "Regenerate Recovery Codes" }}
+								</button>
+								<button
+									type="button"
+									class="sp-btn sp-btn-danger"
+									[disabled]="mfaStatus.mfaPolicy === 'required'"
+									(click)="promptDisableTotp()"
+								>
+									Disable Authenticator
+								</button>
+							</div>
+
+							<p *ngIf="mfaStatus.mfaPolicy === 'required'" class="sp-muted sp-text-sm">
+								Authenticator MFA is required by your organization's sign-in policy and cannot be disabled.
+							</p>
+
+							<form
+								*ngIf="showRegenerateForm"
+								class="sp-regenerate-form"
+								(ngSubmit)="submitRegenerateRecoveryCodes()"
+							>
+								<label class="sp-label" for="totp-regen-code">
+									Enter a current 6-digit authenticator code to generate 10 new recovery codes (invalidates old unused codes)
+								</label>
+								<div class="sp-verify-row">
+									<input
+										id="totp-regen-code"
+										type="text"
+										name="regenerateCode"
+										[(ngModel)]="regenerateCode"
+										inputmode="numeric"
+										autocomplete="one-time-code"
+										maxlength="6"
+										placeholder="123456"
+										class="sp-input sp-input-otp"
+									/>
+									<button
+										type="submit"
+										class="sp-btn sp-btn-primary"
+										[disabled]="!canSubmitRegenerateCode"
+									>
+										{{ submittingRegenerate ? "Generating..." : "Confirm & Regenerate" }}
+									</button>
+								</div>
+							</form>
+						</div>
+					</ng-container>
+				</div>
+			</section>
+		</ng-container>
+	</div>
+
+	<!-- ===================================================================== -->
+	<!-- Native <dialog> Confirmation Modal                                    -->
+	<!-- ===================================================================== -->
+	<dialog
+		#confirmDialog
+		class="sp-dialog"
+		aria-labelledby="sp-dialog-title"
+		aria-describedby="sp-dialog-desc"
+		(close)="onDialogClose()"
+		(cancel)="onDialogCancel($event)"
+	>
+		<div class="sp-dialog-body">
+			<h2 id="sp-dialog-title" class="sp-dialog-title">{{ dialogTitle }}</h2>
+			<p id="sp-dialog-desc" class="sp-dialog-desc">{{ dialogDescription }}</p>
+
+			<div *ngIf="dialogMode === 'disable-totp'" class="sp-dialog-field">
+				<label class="sp-label" for="dialog-totp-code">6-digit authenticator code</label>
+				<input
+					id="dialog-totp-code"
+					type="text"
+					name="dialogTotpCode"
+					[(ngModel)]="dialogTotpCode"
+					inputmode="numeric"
+					autocomplete="one-time-code"
+					maxlength="6"
+					placeholder="123456"
+					class="sp-input sp-input-otp"
+				/>
+			</div>
+
+			<div *ngIf="dialogError" class="sp-alert sp-alert-inline" data-tone="error" role="alert">
+				{{ dialogError }}
+			</div>
+
+			<div class="sp-dialog-actions">
+				<button
+					type="button"
+					class="sp-btn sp-btn-secondary"
+					autofocus
+					[disabled]="dialogBusy"
+					(click)="closeConfirmDialog()"
+				>
+					Cancel
+				</button>
+				<button
+					type="button"
+					class="sp-btn"
+					[class.sp-btn-danger]="dialogDanger"
+					[class.sp-btn-primary]="!dialogDanger"
+					[disabled]="!canSubmitDialogConfirm"
+					(click)="confirmDialogAction()"
+				>
+					{{ dialogBusy ? "Processing..." : dialogConfirmLabel }}
+				</button>
+			</div>
+		</div>
+	</dialog>
+</div>
