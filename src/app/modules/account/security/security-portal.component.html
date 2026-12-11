@@ -245,6 +245,16 @@
 						No passkeys registered on this account yet.
 					</div>
 
+					<div
+						*ngIf="!passkeysLoading && passkeys.length > 0 && isLastEnrolledAuthenticator"
+						id="sp-last-factor-note"
+						class="sp-alert sp-alert-inline"
+						data-tone="info"
+						role="status"
+					>
+						This is your only remaining authenticator. Add another passkey or enable an authenticator app before deleting it.
+					</div>
+
 					<ul *ngIf="!passkeysLoading && passkeys.length > 0" class="sp-passkey-list">
 						<li *ngFor="let passkey of passkeys" class="sp-passkey-item">
 							<div class="sp-passkey-main">
@@ -339,7 +349,13 @@
 								<button
 									type="button"
 									class="sp-btn sp-btn-danger sp-btn-sm"
-									[disabled]="deletingPasskeyId === passkey._id"
+									[disabled]="deletingPasskeyId === passkey._id || isLastEnrolledAuthenticator"
+									[attr.aria-describedby]="isLastEnrolledAuthenticator ? 'sp-last-factor-note' : null"
+									[attr.title]="
+										isLastEnrolledAuthenticator
+											? 'Add another passkey or enable an authenticator app before deleting your last passkey.'
+											: null
+									"
 									(click)="promptDeletePasskey(passkey)"
 								>
 									Delete

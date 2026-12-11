@@ -6,6 +6,22 @@ import { firstValueFrom } from "rxjs";
 
 export type StepUpMethod = "passkey" | "totp" | "face_liveness" | "human_id" | "kyc";
 
+export type StepUpSelfActionType =
+	| "account.sessions.revoke_all"
+	| "account.passkey.register"
+	| "account.passkey.delete";
+
+export interface StepUpSelfChallengeResponse {
+	data: {
+		challengeId: string;
+		actionType: StepUpSelfActionType | string;
+		allowedMethods?: StepUpMethod[];
+		challengeUrl?: string;
+		sandbox?: boolean;
+		expiresAt?: string;
+	};
+}
+
 export interface StepUpAvailableForUser {
 	totp: boolean;
 	passkey: boolean;
@@ -32,6 +48,7 @@ export interface StepUpInspectResponse {
 		allowedMethods: StepUpMethod[];
 		returnUrl?: string;
 		availableForUser: StepUpAvailableForUser;
+		sandbox?: boolean;
 		expiresAt: string;
 	};
 }
@@ -46,6 +63,7 @@ export interface StepUpCompleteResponse {
 		amr: string[];
 		acr: string;
 		proofToken: string;
+		sandbox?: boolean;
 		returnUrl?: string;
 		expiresAt: string;
 	};
@@ -106,6 +124,21 @@ export class StepUpV3Service {
 			this._http.get<StepUpInspectResponse>(`${this._baseUrl}/${encodeURIComponent(challengeId)}/inspect`, {
 				headers: this._headers(token),
 			})
+		);
+	}
+
+	createSelfChallenge(
+		actionType: StepUpSelfActionType,
+		token?: string
+	): Promise<StepUpSelfChallengeResponse> {
+		const resolvedToken = (token || "").trim();
+		const options = resolvedToken ? { headers: this._headers(resolvedToken) } : {};
+		return firstValueFrom(
+			this._http.post<StepUpSelfChallengeResponse>(
+				`${this._baseUrl}/self`,
+				{ action_type: actionType },
+				options
+			)
 		);
 	}
 

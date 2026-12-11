@@ -1,8 +1,10 @@
 import { ChangeDetectorRef } from "@angular/core";
+import { AuthSessionV3Service } from "app/core/services/auth-session-v3.service";
+import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
 import { StepUpInspectResponse, StepUpV3Service } from "app/core/services/step-up-v3.service";
 import { StepUpCameraComponent } from "./step-up-camera.component";
 import { StepUpChallengeComponent } from "./step-up-challenge.component";
-import { extractHumanIdToken, isJwtShape, validateHumanIdFormat } from "./step-up-human-id.util";
+import { extractHumanIdToken, validateHumanIdFormat } from "./step-up-human-id.util";
 
 describe("step-up-human-id.util", () => {
 	it("validates base64, JSON proofs, and image data URLs", () => {
@@ -18,11 +20,6 @@ describe("step-up-human-id.util", () => {
 		expect(extractHumanIdToken(JSON.stringify({ data: { zelfProof: "zp_nested" } }))).toBe("zp_nested");
 		expect(extractHumanIdToken(JSON.stringify({ humanId: "hid_top" }))).toBe("hid_top");
 		expect(extractHumanIdToken("  raw_token_value  ")).toBe("raw_token_value");
-	});
-
-	it("detects JWT shape", () => {
-		expect(isJwtShape("aaa.bbb.ccc")).toBeTrue();
-		expect(isJwtShape("not-a-jwt")).toBeFalse();
 	});
 });
 
@@ -60,6 +57,7 @@ describe("StepUpV3Service", () => {
 		await svc.completeWithFaceLiveness("stpu_1", "data:image/jpeg;base64,abc", "tok_1");
 		await svc.completeWithHumanId("stpu_1", { humanIdToken: "zp_1", image: "data:image/jpeg;base64,abc", os: "DESKTOP" }, "tok_1");
 		await svc.completeWithKyc("stpu_1", { documentNumber: "AB12345" }, "tok_1");
+		await svc.createSelfChallenge("account.passkey.register", "tok_1");
 
 		expect(calls[0].url).toContain("/v3/auth/step-up/stpu_1/inspect");
 		expect(calls[1].url).toContain("/v3/passkeys/authenticate/options");
@@ -74,6 +72,57 @@ describe("StepUpV3Service", () => {
 			os: "DESKTOP",
 		});
 		expect(calls[6].body).toEqual({ method: "kyc", documentNumber: "AB12345" });
+		expect(calls[7].url).toContain("/v3/auth/step-up/self");
+		expect(calls[7].body).toEqual({ action_type: "account.passkey.register" });
+		expect(calls[7].options.headers.get("Authorization")).toBe("Bearer tok_1");
+	});
+});
+
+describe("AuthSessionV3Service and PasskeyV3Service stepUpProof forwarding", () => {
+	it("forwards x-step-up-proof header and stepUpProof body on guarded endpoints", async () => {
+		const calls: Array<{ method: string; url: string; body?: any; options?: any }> = [];
+		const okObs = {
+			subscribe: (obs: any) => {
+				obs.next({ data: {} });
+				obs.complete();
+				return { unsubscribe: () => {} };
+			},
+		};
+		const mockHttp: any = {
+			post: (url: string, body: any, options: any) => {
+				calls.push({ method: "POST", url, body, options });
+				return okObs;
+			},
+			delete: (url: string, options: any) => {
+				calls.push({ method: "DELETE", url, options });
+				return okObs;
+			},
+		};
+
+		const sessionSvc = new AuthSessionV3Service(mockHttp);
+		const passkeySvc = new PasskeyV3Service(mockHttp);
+
+		await sessionSvc.revokeAllSessions("tok_1", { excludeCurrent: true }, "proof_sess");
+		await passkeySvc.getRegistrationOptions("tok_1", "MacBook", "proof_pk_reg");
+		await passkeySvc.verifyRegistration(
+			"tok_1",
+			{ challengeId: "c1", credential: { id: "cred" } as any, deviceName: "MacBook" },
+			"proof_pk_reg"
+		);
+		await passkeySvc.revokePasskey("tok_1", "pk_1", "proof_pk_del");
+
+		expect(calls[0].body).toEqual({ excludeCurrent: true, stepUpProof: "proof_sess" });
+		expect(calls[0].options.headers.get("x-step-up-proof")).toBe("proof_sess");
+
+		expect(calls[1].body).toEqual({ deviceName: "MacBook", stepUpProof: "proof_pk_reg" });
+		expect(calls[1].options.headers.get("x-step-up-proof")).toBe("proof_pk_reg");
+
+		expect(calls[2].body.stepUpProof).toBe("proof_pk_reg");
+		expect(calls[2].options.headers.get("x-step-up-proof")).toBe("proof_pk_reg");
+
+		expect(calls[3].method).toBe("DELETE");
+		expect(calls[3].options.headers.get("x-step-up-proof")).toBe("proof_pk_del");
+		expect(calls[3].options.body).toEqual({ stepUpProof: "proof_pk_del" });
 	});
 });
 
@@ -284,6 +333,32 @@ describe("StepUpChallengeComponent", () => {
 			"jwt_user_token"
 		);
 		expect(component.completedProof).toBe("proof_kyc");
+	});
+
+	it("exposes sandbox status, maps new error codes, and requires biometricValidationId in token mode", async () => {
+		expect(component.isSandboxChallenge).toBeFalse();
+		component.challenge = { ...baseChallenge, sandbox: true };
+		expect(component.isSandboxChallenge).toBeTrue();
+
+		component.humanIdMode = "token";
+		component.humanIdBiometricValidationId = "";
+		expect(component.canSubmitHumanId).toBeFalse();
+		component.humanIdBiometricValidationId = "65a1b2c3d4e5f6a7b8c9d0e1";
+		expect(component.canSubmitHumanId).toBeTrue();
+
+		mockStepUpService.completeWithKyc.and.rejectWith({
+			status: 410,
+			error: { message: "kyc_proof_expired" },
+		});
+		await component.verifyWithKyc();
+		expect(component.errorMessage).toContain("15 minutes");
+
+		mockStepUpService.completeWithHumanId.and.rejectWith({
+			status: 400,
+			error: { message: "humanid_proof_requires_biometric" },
+		});
+		await component.verifyWithHumanId();
+		expect(component.errorMessage).toContain("live selfie");
 	});
 });
 
