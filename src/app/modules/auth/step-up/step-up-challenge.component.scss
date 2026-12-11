@@ -139,6 +139,26 @@
 	color: var(--su-text-muted);
 }
 
+.su-sandbox-badge-wrap {
+	margin-top: 0.5rem;
+	display: flex;
+	justify-content: center;
+}
+
+.su-sandbox-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 0.1875rem 0.625rem;
+	border-radius: 9999px;
+	background: var(--su-warn-bg);
+	border: 1px solid var(--su-warn-border);
+	color: var(--su-warn-text);
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+	text-transform: uppercase;
+}
+
 .su-action-chip {
 	display: inline-block;
 	padding: 0.125rem 0.4375rem;
