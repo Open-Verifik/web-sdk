@@ -5,6 +5,7 @@ import { AuthSessionV3Service } from "app/core/services/auth-session-v3.service"
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
 import { MfaV3Service } from "app/core/services/mfa-v3.service";
 import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
+import { StepUpV3Service } from "app/core/services/step-up-v3.service";
 import { SecurityPortalComponent } from "./security-portal.component";
 
 function makeJwt(payload: Record<string, unknown>): string {
@@ -21,6 +22,7 @@ describe("SecurityPortalComponent", () => {
 	let passkeySpy: jasmine.SpyObj<PasskeyV3Service>;
 	let mfaSpy: jasmine.SpyObj<MfaV3Service>;
 	let biometricSpy: jasmine.SpyObj<BiometricSecurityService>;
+	let stepUpSpy: jasmine.SpyObj<StepUpV3Service>;
 
 	const sampleToken = makeJwt({
 		sub: "user_123",
@@ -52,6 +54,7 @@ describe("SecurityPortalComponent", () => {
 		biometricSpy = jasmine.createSpyObj<BiometricSecurityService>("BiometricSecurityService", [
 			"startRegistration",
 		]);
+		stepUpSpy = jasmine.createSpyObj<StepUpV3Service>("StepUpV3Service", ["createSelfChallenge"]);
 
 		authSessionSpy.listSessions.and.resolveTo({
 			data: [
@@ -85,6 +88,16 @@ describe("SecurityPortalComponent", () => {
 		});
 		authSessionSpy.revokeSession.and.resolveTo({
 			data: { _id: "sess_other", status: "revoked" },
+		});
+		authSessionSpy.revokeAllSessions.and.resolveTo({
+			data: { revokedCount: 1 },
+		});
+		stepUpSpy.createSelfChallenge.and.resolveTo({
+			data: {
+				challengeId: "stpu_self_1",
+				actionType: "account.sessions.revoke_all",
+				allowedMethods: ["passkey", "totp"],
+			},
 		});
 
 		passkeySpy.listCredentials.and.resolveTo({
@@ -159,6 +172,7 @@ describe("SecurityPortalComponent", () => {
 				{ provide: PasskeyV3Service, useValue: passkeySpy },
 				{ provide: MfaV3Service, useValue: mfaSpy },
 				{ provide: BiometricSecurityService, useValue: biometricSpy },
+				{ provide: StepUpV3Service, useValue: stepUpSpy },
 			],
 		}).compileComponents();
 
@@ -169,17 +183,27 @@ describe("SecurityPortalComponent", () => {
 	};
 
 	afterEach(() => {
+		sessionStorage.removeItem("verifik_security_portal_token");
 		localStorage.removeItem("accessToken");
 		TestBed.resetTestingModule();
 	});
 
-	it("strips ?token= via history.replaceState and falls back to localStorage accessToken", async () => {
+	it("persists ?token= in sessionStorage before replaceState and avoids falling back to unrelated localStorage accessToken", async () => {
 		const replaceSpy = spyOn(window.history, "replaceState");
+		localStorage.setItem("accessToken", "unrelated_local_token");
 		await setupComponent({ token: sampleToken });
 		expect(component.sessionToken).toBe(sampleToken);
+		expect(sessionStorage.getItem("verifik_security_portal_token")).toBe(sampleToken);
 		expect(replaceSpy).toHaveBeenCalled();
 
+		// Simulated refresh without ?token= should restore from sessionStorage, not localStorage
 		TestBed.resetTestingModule();
+		await setupComponent({});
+		expect(component.sessionToken).toBe(sampleToken);
+
+		// When neither ?token= nor sessionStorage is set, falls back to localStorage accessToken
+		TestBed.resetTestingModule();
+		sessionStorage.removeItem("verifik_security_portal_token");
 		localStorage.setItem("accessToken", sampleToken);
 		await setupComponent({});
 		expect(component.sessionToken).toBe(sampleToken);
@@ -352,5 +376,169 @@ describe("SecurityPortalComponent", () => {
 		component.dialogTotpCode = "111222";
 		await component.confirmDialogAction();
 		expect(mfaSpy.disableTotp).toHaveBeenCalledWith(sampleToken, "111222");
+	});
+
+	it("calls revokeAllSessions({ excludeCurrent: true }) and recovers from 403 step_up_required via strict same-origin postMessage", async () => {
+		await setupComponent();
+		authSessionSpy.revokeAllSessions.and.returnValues(
+			Promise.reject({
+				status: 403,
+				error: { message: "step_up_required", action_type: "account.sessions.revoke_all" },
+			}),
+			Promise.resolve({ data: { revokedCount: 1 } })
+		);
+		stepUpSpy.createSelfChallenge.and.resolveTo({
+			data: { challengeId: "stpu_revoke_1", actionType: "account.sessions.revoke_all" },
+		});
+
+		const fakePopup = { closed: false, close: jasmine.createSpy("close") };
+		const openSpy = spyOn(window, "open").and.returnValue(fakePopup as any);
+
+		component.promptRevokeAllOtherSessions();
+		const confirmPromise = component.confirmDialogAction();
+
+		await new Promise((r) => setTimeout(r, 10));
+		expect(stepUpSpy.createSelfChallenge).toHaveBeenCalledWith("account.sessions.revoke_all", sampleToken);
+		expect(openSpy).toHaveBeenCalled();
+		expect(authSessionSpy.revokeSession).not.toHaveBeenCalled();
+
+		// Untrusted origin must be ignored
+		window.dispatchEvent(
+			new MessageEvent("message", {
+				origin: "https://evil.example",
+				data: { challengeId: "stpu_revoke_1", proofToken: "evil_proof" },
+			})
+		);
+		expect(authSessionSpy.revokeAllSessions.calls.count()).toBe(1);
+
+		// Trusted same-origin message completes recovery
+		window.dispatchEvent(
+			new MessageEvent("message", {
+				origin: window.location.origin,
+				data: { challengeId: "stpu_revoke_1", proofToken: "proof_revoke_ok" },
+			})
+		);
+
+		await confirmPromise;
+		expect(authSessionSpy.revokeAllSessions.calls.count()).toBe(2);
+		expect(authSessionSpy.revokeAllSessions.calls.mostRecent().args).toEqual([
+			sampleToken,
+			{
+				excludeCurrent: true,
+				authUser: "user_123",
+				reason: "user_revoked_other_sessions",
+			},
+			"proof_revoke_ok",
+		]);
+		expect(fakePopup.close).toHaveBeenCalled();
+		expect(component.otherActiveSessionsCount).toBe(0);
+	});
+
+	it("recovers addPasskey from 403 step_up_required using ONE proof for both getRegistrationOptions and verifyRegistration", async () => {
+		const originalPkc = (globalThis as any).PublicKeyCredential;
+		(globalThis as any).PublicKeyCredential = {
+			getClientCapabilities: jasmine.createSpy("getClientCapabilities").and.resolveTo({
+				passkeyPlatformAuthenticator: true,
+			}),
+		};
+
+		try {
+			await setupComponent();
+			component.newPasskeyName = "Office Key";
+
+			passkeySpy.getRegistrationOptions.and.returnValues(
+				Promise.reject({
+					status: 403,
+					error: { message: "step_up_required", action_type: "account.passkey.register" },
+				}),
+				Promise.resolve({
+					data: {
+						challengeId: "reg_chal_1",
+						options: { challenge: "AQID" } as any,
+					},
+				})
+			);
+			biometricSpy.startRegistration.and.resolveTo({ id: "cred_new" } as any);
+			passkeySpy.verifyRegistration.and.resolveTo({
+				data: {
+					registered: true,
+					passkey: { _id: "pk_3", credentialId: "Y3JlZF8z", status: "active" },
+				},
+			});
+			stepUpSpy.createSelfChallenge.and.resolveTo({
+				data: { challengeId: "stpu_pk_reg", actionType: "account.passkey.register" },
+			});
+
+			const fakePopup = { closed: false, close: jasmine.createSpy("close") };
+			spyOn(window, "open").and.returnValue(fakePopup as any);
+
+			const addPromise = component.addPasskey();
+			await new Promise((r) => setTimeout(r, 10));
+
+			window.dispatchEvent(
+				new MessageEvent("message", {
+					origin: window.location.origin,
+					data: { challengeId: "stpu_pk_reg", proofToken: "single_proof_123" },
+				})
+			);
+			await addPromise;
+
+			expect(stepUpSpy.createSelfChallenge).toHaveBeenCalledWith("account.passkey.register", sampleToken);
+			expect(passkeySpy.getRegistrationOptions.calls.mostRecent().args).toEqual([
+				sampleToken,
+				"Office Key",
+				"single_proof_123",
+			]);
+			expect(passkeySpy.verifyRegistration.calls.mostRecent().args).toEqual([
+				sampleToken,
+				{
+					challengeId: "reg_chal_1",
+					credential: { id: "cred_new" } as any,
+					deviceName: "Office Key",
+				},
+				"single_proof_123",
+			]);
+			expect(component.passkeysError).toBe("");
+		} finally {
+			(globalThis as any).PublicKeyCredential = originalPkc;
+		}
+	});
+
+	it("disables Passkey Delete button on last enrolled authenticator and handles 409 last_factor_cannot_be_removed and 401 session_invalid", async () => {
+		await setupComponent();
+
+		// Single passkey with no MFA and no verified biometric -> Delete disabled + inline explanation
+		component.passkeys = [component.passkeys[0]];
+		component.hasVerifiedBiometric = false;
+		fixture.detectChanges();
+
+		expect(component.isLastEnrolledAuthenticator).toBeTrue();
+		const host: HTMLElement = fixture.nativeElement;
+		const deleteBtn = host.querySelector(".sp-passkey-actions .sp-btn-danger") as HTMLButtonElement;
+		expect(deleteBtn.disabled).toBeTrue();
+		expect(host.querySelector("#sp-last-factor-note")?.textContent).toContain("only remaining authenticator");
+
+		// If user has verified biometric, Delete is enabled; 409 shows friendly error; 401 clears session
+		component.hasVerifiedBiometric = true;
+		fixture.detectChanges();
+		expect(component.isLastEnrolledAuthenticator).toBeFalse();
+		expect(deleteBtn.disabled).toBeFalse();
+
+		passkeySpy.revokePasskey.and.rejectWith({
+			status: 409,
+			error: { message: "last_factor_cannot_be_removed" },
+		});
+		component.promptDeletePasskey(component.passkeys[0]);
+		await component.confirmDialogAction();
+		expect(component.dialogError).toContain("last remaining authenticator");
+
+		passkeySpy.revokePasskey.and.rejectWith({
+			status: 401,
+			error: { message: "session_invalid" },
+		});
+		await component.confirmDialogAction();
+		expect(component.sessionToken).toBe("");
+		expect(sessionStorage.getItem("verifik_security_portal_token")).toBeNull();
+		expect(component.bannerMessage).toContain("session has expired or been revoked");
 	});
 });
