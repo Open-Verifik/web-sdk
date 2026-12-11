@@ -1,0 +1,81 @@
+import {
+	allowBridgeUrl,
+	bridgeUrlUsesLocalDevAppHost,
+	isExactAccessAppHost,
+	resolveEmptySmartAgentBridge,
+	selectsLocalDevSandboxProject,
+} from "./auth.service";
+
+describe("auth local-dev .app hosts", () => {
+	const PROD_BRIDGE = "https://ai.verifik.co/bridge";
+	const LOCAL_BRIDGE = "https://verifik.app/bridge";
+
+	describe("selectsLocalDevSandboxProject", () => {
+		it("selects sandbox for localhost and exact access.app only in the dev build", () => {
+			expect(selectsLocalDevSandboxProject("localhost", false)).toBeTrue();
+			expect(selectsLocalDevSandboxProject("LOCALHOST", false)).toBeTrue();
+			expect(selectsLocalDevSandboxProject("app.localhost", false)).toBeTrue();
+			expect(selectsLocalDevSandboxProject("access.app", false)).toBeTrue();
+			expect(selectsLocalDevSandboxProject("Access.APP", false)).toBeTrue();
+		});
+
+		it("never selects sandbox for access.app in production or staging builds", () => {
+			expect(selectsLocalDevSandboxProject("access.app", true)).toBeFalse();
+			expect(selectsLocalDevSandboxProject("kyc.access.app", true)).toBeFalse();
+		});
+
+		it("rejects substring and look-alike hosts", () => {
+			for (const production of [false, true]) {
+				expect(selectsLocalDevSandboxProject("access.app.evil.com", production)).toBeFalse();
+				expect(selectsLocalDevSandboxProject("evilaccess.app", production)).toBeFalse();
+				expect(selectsLocalDevSandboxProject("localhost.evil.com", production)).toBeFalse();
+				expect(selectsLocalDevSandboxProject("notlocalhost", production)).toBeFalse();
+				expect(selectsLocalDevSandboxProject("kyc.access.app", production)).toBeFalse();
+				expect(selectsLocalDevSandboxProject("access.verifik.co", production)).toBeFalse();
+			}
+		});
+	});
+
+	describe("resolveEmptySmartAgentBridge", () => {
+		it("sends the production access host to ai.verifik.co when the env bridge is empty", () => {
+			expect(resolveEmptySmartAgentBridge("access.verifik.co", true)).toBe(PROD_BRIDGE);
+			expect(resolveEmptySmartAgentBridge("ACCESS.VERIFIK.CO", false)).toBe(PROD_BRIDGE);
+		});
+
+		it("allows verifik.app only for exact local-dev hosts", () => {
+			expect(resolveEmptySmartAgentBridge("access.app", false)).toBe(LOCAL_BRIDGE);
+			expect(resolveEmptySmartAgentBridge("localhost", false)).toBe(LOCAL_BRIDGE);
+			expect(resolveEmptySmartAgentBridge("127.0.0.1", false)).toBe(LOCAL_BRIDGE);
+		});
+
+		it("does not use verifik.app in production or staging builds", () => {
+			expect(resolveEmptySmartAgentBridge("access.app", true)).toBe("");
+			expect(resolveEmptySmartAgentBridge("localhost", true)).toBe("");
+			expect(resolveEmptySmartAgentBridge("127.0.0.1", true)).toBe("");
+			expect(resolveEmptySmartAgentBridge("kyc.access.app", false)).toBe("");
+			expect(resolveEmptySmartAgentBridge("access.app.evil.com", false)).toBe("");
+			expect(resolveEmptySmartAgentBridge("access.verifik.co.evil.com", true)).toBe("");
+			expect(resolveEmptySmartAgentBridge("staging-access.verifik.co", true)).toBe("");
+			expect(resolveEmptySmartAgentBridge("not-access.verifik.co", true)).toBe("");
+		});
+	});
+
+	describe("allowBridgeUrl", () => {
+		it("drops .app bridge URLs when production is true", () => {
+			expect(allowBridgeUrl(LOCAL_BRIDGE, true)).toBe("");
+			expect(allowBridgeUrl("https://portal.verifik.app/bridge", true)).toBe("");
+			expect(allowBridgeUrl("https://kyc.access.app/bridge", true)).toBe("");
+			expect(allowBridgeUrl("https://access.app.evil.com/bridge", true)).toBe("https://access.app.evil.com/bridge");
+			expect(bridgeUrlUsesLocalDevAppHost("https://access.app.evil.com/bridge")).toBeFalse();
+			expect(isExactAccessAppHost("access.app.evil.com")).toBeFalse();
+		});
+
+		it("keeps registered bridges and local-dev .app bridges", () => {
+			expect(allowBridgeUrl(PROD_BRIDGE, true)).toBe(PROD_BRIDGE);
+			expect(allowBridgeUrl("https://staging.verifik.co/bridge", true)).toBe("https://staging.verifik.co/bridge");
+			expect(allowBridgeUrl(LOCAL_BRIDGE, false)).toBe(LOCAL_BRIDGE);
+			expect(allowBridgeUrl("", true)).toBe("");
+			expect(allowBridgeUrl(undefined, true)).toBe("");
+		});
+	});
+});

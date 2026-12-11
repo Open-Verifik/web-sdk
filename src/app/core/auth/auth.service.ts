@@ -65,11 +65,13 @@ export class AuthService {
 			return;
 		}
 
+		const hostname = window.location.hostname.toLowerCase();
+		// access.app is an exact local-dev host only. Substring matches such as
+		// access.app.evil.com must not select the sandbox project in any build.
 		const verifikProject =
-			window.location.hostname.includes("localhost") ||
-			window.location.hostname.includes("access.app") ||
-			window.location.hostname.includes("staging-access.verifik.co") ||
-			window.location.hostname.includes("sandbox-auth.verifik.co")
+			selectsLocalDevSandboxProject(hostname, environment.production) ||
+			hostname.includes("staging-access.verifik.co") ||
+			hostname.includes("sandbox-auth.verifik.co")
 				? environment.sandboxProject
 				: environment.verifikProject;
 
@@ -99,7 +101,10 @@ export class AuthService {
 			}
 		}
 
-		const bridgeUrl = smartAgentBridge || environment.smartAgentBridgeUrl || `${this.baseAppUrl}/bridge`;
+		const bridgeUrl =
+			smartAgentBridge ||
+			allowBridgeUrl(environment.smartAgentBridgeUrl, environment.production) ||
+			allowBridgeUrl(`${this.baseAppUrl}/bridge`, environment.production);
 
 		if (bridgeUrl) {
 			window.location.href = `${bridgeUrl}?type=${type}&token=${token}`;
@@ -250,29 +255,17 @@ export class AuthService {
 	}
 
 	private _resolveSmartAgentBridgeUrl(): string {
-		const hostname = window.location.hostname;
+		const hostname = window.location.hostname.toLowerCase();
 
-		if (
-			hostname.includes("staging-access.verifik.co") ||
-			hostname.includes("sandbox-auth.verifik.co")
-		) {
+		if (hostname.includes("staging-access.verifik.co") || hostname.includes("sandbox-auth.verifik.co")) {
 			return "https://staging.verifik.co/bridge";
 		}
 
-		const fromEnv =
-			typeof environment.smartAgentBridgeUrl === "string" ? environment.smartAgentBridgeUrl.trim() : "";
+		const fromEnv = allowBridgeUrl(environment.smartAgentBridgeUrl, environment.production);
 
 		if (fromEnv) return fromEnv;
 
-		if (hostname.includes("access.verifik.co") || hostname.includes("access.app")) {
-			return "https://verifik.app/bridge";
-		}
-
-		if (hostname === "localhost" || hostname === "127.0.0.1") {
-			return "https://verifik.app/bridge";
-		}
-
-		return "";
+		return resolveEmptySmartAgentBridge(hostname, environment.production);
 	}
 
 	/** Legacy Smart Access handoff pointed at client-panel /sign-in; use Smart-Agent /bridge instead. */
@@ -289,4 +282,67 @@ export class AuthService {
 			return /\/sign-in\/?(\?.*)?$/i.test(integrationsRedirect);
 		}
 	}
+}
+
+const PROD_SMART_AGENT_BRIDGE = "https://ai.verifik.co/bridge";
+const LOCAL_DEV_SMART_AGENT_BRIDGE = "https://verifik.app/bridge";
+
+function normalizeHostname(hostname: string): string {
+	return hostname.trim().toLowerCase().replace(/\.$/, "");
+}
+
+/** verifik.app / access.app and their subdomains. Unregistered local Docker hosts. */
+export function isLocalDevAppHostname(hostname: string): boolean {
+	const host = normalizeHostname(hostname);
+
+	return host === "verifik.app" || host.endsWith(".verifik.app") || host === "access.app" || host.endsWith(".access.app");
+}
+
+export function isExactAccessAppHost(hostname: string): boolean {
+	return normalizeHostname(hostname) === "access.app";
+}
+
+export function isLocalhostHost(hostname: string): boolean {
+	const host = normalizeHostname(hostname);
+
+	return host === "localhost" || host.endsWith(".localhost");
+}
+
+export function bridgeUrlUsesLocalDevAppHost(bridgeUrl: string): boolean {
+	try {
+		return isLocalDevAppHostname(new URL(bridgeUrl).hostname);
+	} catch {
+		return false;
+	}
+}
+
+/**
+ * Production and staging builds set environment.production. Those builds must not
+ * navigate to verifik.app or access.app, even if an env value still names them.
+ */
+export function allowBridgeUrl(bridgeUrl: string | undefined, production: boolean): string {
+	const trimmed = typeof bridgeUrl === "string" ? bridgeUrl.trim() : "";
+
+	if (!trimmed) return "";
+	if (production === true && bridgeUrlUsesLocalDevAppHost(trimmed)) return "";
+
+	return trimmed;
+}
+
+/** Sandbox project for localhost and, in the dev build only, the exact host access.app. */
+export function selectsLocalDevSandboxProject(hostname: string, production: boolean): boolean {
+	return isLocalhostHost(hostname) || (production !== true && isExactAccessAppHost(hostname));
+}
+
+/** Fallback used only when smartAgentBridgeUrl is empty. */
+export function resolveEmptySmartAgentBridge(hostname: string, production: boolean): string {
+	const host = normalizeHostname(hostname);
+
+	if (host === "access.verifik.co") return PROD_SMART_AGENT_BRIDGE;
+
+	if (production !== true && (host === "access.app" || host === "localhost" || host === "127.0.0.1")) {
+		return LOCAL_DEV_SMART_AGENT_BRIDGE;
+	}
+
+	return "";
 }
