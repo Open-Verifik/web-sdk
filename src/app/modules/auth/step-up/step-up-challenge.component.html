@@ -8,6 +8,9 @@
 				class="su-logo"
 			/>
 			<h1 id="step-up-heading" class="su-title">Additional Verification Required</h1>
+			<div *ngIf="!loading && isSandboxChallenge" class="su-sandbox-badge-wrap">
+				<span class="su-sandbox-badge" role="status">Demo / Sandbox</span>
+			</div>
 			<p class="su-subtitle" *ngIf="challenge">
 				Confirm <span class="su-action-chip">{{ challenge.actionType }}</span>
 				<span *ngIf="challenge.projectName"> for {{ challenge.projectName }}</span>
@@ -235,7 +238,7 @@
 
 					<div *ngIf="humanIdMode === 'paste'">
 						<label for="step-up-humanid-text" class="su-label">
-							HumanID / ZelfProof String or JSON
+							HumanID Proof String or JSON
 						</label>
 						<textarea
 							id="step-up-humanid-text"
@@ -282,7 +285,7 @@
 					<div *ngIf="humanIdMode === 'token'" class="space-y-3">
 						<div>
 							<label for="step-up-hid-bv-id" class="su-label">
-								Biometric Validation ID (optional)
+								Biometric Validation ID
 							</label>
 							<input
 								id="step-up-hid-bv-id"
@@ -292,19 +295,6 @@
 								placeholder="24-char ObjectId"
 								class="su-input font-mono text-xs"
 							/>
-						</div>
-						<div>
-							<label for="step-up-hid-jwt" class="su-label">
-								Or Signed HumanID Proof JWT (optional)
-							</label>
-							<textarea
-								id="step-up-hid-jwt"
-								name="humanIdSignedToken"
-								rows="2"
-								[(ngModel)]="humanIdSignedToken"
-								placeholder="eyJ..."
-								class="su-textarea font-mono text-xs"
-							></textarea>
 						</div>
 					</div>
 
@@ -344,7 +334,7 @@
 						Verified Government KYC record found on your account. Confirm below to complete step-up verification.
 					</div>
 					<div *ngIf="!isMethodAvailable('kyc')" class="su-banner su-banner-warn" role="status">
-						No completed Government KYC record was found on your account. Complete KYC verification or provide a verified KYC record ID below.
+						No fresh Government KYC record (completed within the last 15 minutes) was found on your account. Complete a fresh KYC verification or provide a recently verified KYC record ID below.
 					</div>
 
 					<form (ngSubmit)="verifyWithKyc()" class="space-y-3">

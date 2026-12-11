@@ -25,7 +25,6 @@ import { StepUpCameraComponent } from "./step-up-camera.component";
 import {
 	detectHumanIdOs,
 	extractHumanIdToken,
-	isJwtShape,
 	validateHumanIdFormat,
 } from "./step-up-human-id.util";
 
@@ -56,14 +55,17 @@ const ERROR_MESSAGES: Record<string, string> = {
 	liveness_failed: "Liveness check did not pass. Ensure good lighting and look directly at the camera.",
 	face_mismatch: "Your live selfie did not match your enrolled profile. Please retake and try again.",
 	missing_human_id_proof: "No HumanID proof was found. Paste your HumanID or upload your HumanID QR image.",
+	humanid_proof_requires_biometric: "HumanID verification requires a live selfie along with your HumanID proof.",
 	human_id_not_verified: "HumanID verification failed. Ensure your selfie and HumanID proof match.",
 	human_id_not_validated: "HumanID validation is not completed or verified yet.",
 	human_id_proof_expired: "This HumanID proof has expired. Capture a fresh verification.",
 	step_up_proof_replayed: "This verification proof has already been used. Perform a fresh verification.",
 	kyc_not_completed: "Your Government KYC verification is not completed yet.",
 	kyc_not_validated: "Your Government KYC document validation is not active or verified.",
+	kyc_proof_expired: "Your Government KYC verification is older than 15 minutes. Complete a fresh KYC verification and try again.",
 	kyc_document_mismatch: "The document number entered does not match your verified KYC record.",
 	kyc_record_not_found: "No matching Government KYC record was found.",
+	session_invalid: "Your session has expired or been revoked. Please sign in again.",
 	step_up_expired: "This verification challenge has expired.",
 	step_up_already_completed: "This verification challenge has already been completed.",
 	step_up_subject_mismatch: "This verification record does not match the signed-in account for this challenge.",
@@ -93,6 +95,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 	statusMessage = "";
 	completedProof = "";
 	completedMethodLabel = "";
+	completedSandbox = false;
 
 	challenge: StepUpInspectResponse["data"] | null = null;
 	allowedMethods: StepUpMethod[] = [];
@@ -111,7 +114,6 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 	decodingQr = false;
 	humanIdSelfieImage: string | null = null;
 	humanIdBiometricValidationId = "";
-	humanIdSignedToken = "";
 
 	// KYC state
 	kycDocumentNumber = "";
@@ -143,6 +145,10 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 		return parsed.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
 	}
 
+	get isSandboxChallenge(): boolean {
+		return Boolean(this.completedSandbox || this.challenge?.sandbox);
+	}
+
 	get isTotpCodeValid(): boolean {
 		const raw = this.totpCode.trim();
 		if (!raw) return false;
@@ -162,16 +168,21 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 		if (this.humanIdMode === "qr_upload") {
 			return Boolean(this.humanIdSelfieImage) && Boolean(this.humanIdQrDataUrl || this.humanIdDecodedQrToken);
 		}
-		const bvId = this.humanIdBiometricValidationId.trim();
-		const jwt = this.humanIdSignedToken.trim();
-		return Boolean(bvId || (jwt && isJwtShape(jwt)));
+		return Boolean(this.humanIdBiometricValidationId.trim());
 	}
 
 	async ngOnInit(): Promise<void> {
 		this.challengeId = this._route.snapshot.paramMap.get("challengeId") || "";
 		const query = this._route.snapshot.queryParamMap;
-		const storageToken = typeof localStorage !== "undefined" ? localStorage.getItem("accessToken") : "";
-		this.sessionToken = query.get("token") || storageToken || "";
+		const urlToken = (query.get("token") || "").trim();
+		const stepUpTokenKey = this.challengeId ? `verifik_step_up_token:${this.challengeId}` : "verifik_step_up_token";
+		if (urlToken && typeof sessionStorage !== "undefined") {
+			sessionStorage.setItem(stepUpTokenKey, urlToken);
+		}
+		const sessionToken =
+			typeof sessionStorage !== "undefined" ? sessionStorage.getItem(stepUpTokenKey) || "" : "";
+		const storageToken = typeof localStorage !== "undefined" ? localStorage.getItem("accessToken") || "" : "";
+		this.sessionToken = urlToken || sessionToken || storageToken || "";
 
 		if (typeof window !== "undefined" && query.has("token") && window.history?.replaceState) {
 			const cleanUrl = new URL(window.location.href);
@@ -369,7 +380,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 				assertionPayload,
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl);
+			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl, res.data.sandbox);
 		} catch (err: any) {
 			if (controller.signal.aborted || err?.name === "AbortError" || this._destroyed) {
 				return;
@@ -403,7 +414,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 				this.totpCode.trim(),
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl);
+			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl, res.data.sandbox);
 		} catch (err: any) {
 			this.errorMessage = this._resolveErrorMessage(err, "Invalid verification code. Please try again.");
 		} finally {
@@ -427,7 +438,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 				image,
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl);
+			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl, res.data.sandbox);
 		} catch (err: any) {
 			this.errorMessage = this._resolveErrorMessage(
 				err,
@@ -532,9 +543,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 						: { qrImageBase64: this.humanIdQrDataUrl || undefined }),
 				};
 			} else {
-				const bvId = this.humanIdBiometricValidationId.trim();
-				const jwt = this.humanIdSignedToken.trim();
-				payload = bvId ? { biometricValidationId: bvId } : { humanIdToken: jwt };
+				payload = { biometricValidationId: this.humanIdBiometricValidationId.trim() };
 			}
 
 			const res = await this._stepUpService.completeWithHumanId(
@@ -542,7 +551,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 				payload,
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl);
+			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl, res.data.sandbox);
 		} catch (err: any) {
 			this.errorMessage = this._resolveErrorMessage(
 				err,
@@ -573,7 +582,7 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 				},
 				this.sessionToken
 			);
-			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl);
+			this._handleCompleted(res.data.proofToken, res.data.verifiedMethod, res.data.returnUrl, res.data.sandbox);
 		} catch (err: any) {
 			this.errorMessage = this._resolveErrorMessage(
 				err,
@@ -663,8 +672,31 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 		return this._zxingReaderPromise;
 	}
 
-	private _handleCompleted(proofToken: string, verifiedMethod?: string, serverReturnUrl?: string): void {
+	private _resolveAllowedPopupOrigin(rawUrl?: string): string {
+		if (!rawUrl) return "";
+		try {
+			const parsed = new URL(rawUrl);
+			if (
+				parsed.protocol === "https:" ||
+				parsed.hostname === "localhost" ||
+				parsed.hostname === "127.0.0.1"
+			) {
+				return parsed.origin;
+			}
+		} catch {
+			// Ignore malformed URLs
+		}
+		return "";
+	}
+
+	private _handleCompleted(
+		proofToken: string,
+		verifiedMethod?: string,
+		serverReturnUrl?: string,
+		sandbox?: boolean
+	): void {
 		this.completedProof = proofToken;
+		this.completedSandbox = Boolean(sandbox ?? this.challenge?.sandbox);
 		this.completedMethodLabel =
 			verifiedMethod && METHOD_LABELS[verifiedMethod as StepUpMethod]
 				? METHOD_LABELS[verifiedMethod as StepUpMethod]
@@ -673,6 +705,26 @@ export class StepUpChallengeComponent implements OnInit, OnDestroy {
 		this._cdr.markForCheck();
 
 		const redirectTarget = serverReturnUrl || this.returnUrl;
+		if (typeof window !== "undefined" && window.opener && window.opener !== window) {
+			const referrerOrigin = typeof document !== "undefined" ? this._resolveAllowedPopupOrigin(document.referrer) : "";
+			const targetOrigin =
+				this._resolveAllowedPopupOrigin(redirectTarget) || referrerOrigin || window.location.origin;
+			try {
+				window.opener.postMessage(
+					{
+						type: "verifik_step_up_completed",
+						challengeId: this.challengeId,
+						proofToken,
+						verifiedMethod: verifiedMethod || "",
+						...(typeof this.completedSandbox === "boolean" ? { sandbox: this.completedSandbox } : {}),
+					},
+					targetOrigin
+				);
+			} catch {
+				// Ignore cross-origin postMessage restrictions
+			}
+		}
+
 		if (redirectTarget && typeof window !== "undefined") {
 			try {
 				const target = new URL(redirectTarget);
