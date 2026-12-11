@@ -1,5 +1,5 @@
 /**
- * Pure validation & extraction helpers for HumanID / ZelfProof payloads,
+ * Pure validation & extraction helpers for HumanID proof payloads,
  * matching biometrics-javascript-sdk HumanIdLoginComponent conventions.
  */
 export function validateHumanIdFormat(raw: string): boolean {
@@ -88,8 +88,4 @@ export function detectHumanIdOs(): "DESKTOP" | "IOS" | "ANDROID" {
 	if (/iPad|iPhone|iPod/i.test(ua)) return "IOS";
 	if (/Android/i.test(ua)) return "ANDROID";
 	return "DESKTOP";
-}
-
-export function isJwtShape(value: string): boolean {
-	return /^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test((value || "").trim());
 }

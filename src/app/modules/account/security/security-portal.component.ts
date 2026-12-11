@@ -4,11 +4,27 @@ import { FormsModule } from "@angular/forms";
 import { ActivatedRoute } from "@angular/router";
 import QRCode from "qrcode";
 
-import { AuthSessionRecord, AuthSessionV3Service } from "app/core/services/auth-session-v3.service";
+import {
+	AuthSessionRecord,
+	AuthSessionRevokeAllPayload,
+	AuthSessionV3Service,
+} from "app/core/services/auth-session-v3.service";
 import { BiometricSecurityService } from "app/core/services/biometric-security.service";
 import { MfaStatusResponse, MfaV3Service } from "app/core/services/mfa-v3.service";
 import { PasskeyCredentialSummary, PasskeyV3Service } from "app/core/services/passkey-v3.service";
+import { StepUpSelfActionType, StepUpV3Service } from "app/core/services/step-up-v3.service";
 import { isValidUnpaddedBase64Url, PasskeyProviderInfo, resolvePasskeyProvider } from "./aaguid-registry";
+
+const SECURITY_PORTAL_TOKEN_KEY = "verifik_security_portal_token";
+const STEP_UP_POPUP_TIMEOUT_MS = 300_000;
+
+const PORTAL_ERROR_MESSAGES: Record<string, string> = {
+	last_factor_cannot_be_removed:
+		"You cannot remove your last remaining authenticator. Add another passkey or enable an authenticator app first.",
+	session_invalid: "Your session has expired or been revoked. Please sign in again.",
+	step_up_proof_replayed: "This verification proof was already used. Please complete verification again.",
+	step_up_required: "Additional verification is required to complete this action.",
+};
 
 export type SecurityPortalTab = "sessions" | "passkeys" | "mfa";
 
@@ -65,6 +81,7 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	passkeys: PasskeyCredentialSummary[] = [];
 	passkeyRpId = "";
 	passkeyUserId = "";
+	hasVerifiedBiometric = false;
 	canAddPasskey = false;
 	passkeySupportNote = "";
 	addingPasskey = false;
@@ -103,20 +120,27 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	dialogTotpCode = "";
 	private _pendingSessionTarget: AuthSessionRecord | null = null;
 	private _pendingPasskeyTarget: PasskeyCredentialSummary | null = null;
+	private _activeStepUpCleanup: (() => void) | null = null;
 
 	constructor(
 		private _route: ActivatedRoute,
 		private _authSessionService: AuthSessionV3Service,
 		private _passkeyService: PasskeyV3Service,
 		private _mfaService: MfaV3Service,
-		private _biometricSecurityService: BiometricSecurityService
+		private _biometricSecurityService: BiometricSecurityService,
+		private _stepUpService: StepUpV3Service
 	) {}
 
 	async ngOnInit(): Promise<void> {
 		const query = this._route.snapshot.queryParamMap;
-		const urlToken = query.get("token");
-		const storedToken = typeof localStorage !== "undefined" ? localStorage.getItem("accessToken") || "" : "";
-		this.sessionToken = (urlToken || storedToken || "").trim();
+		const urlToken = (query.get("token") || "").trim();
+		if (urlToken && typeof sessionStorage !== "undefined") {
+			sessionStorage.setItem(SECURITY_PORTAL_TOKEN_KEY, urlToken);
+		}
+		const sessionStoredToken =
+			typeof sessionStorage !== "undefined" ? sessionStorage.getItem(SECURITY_PORTAL_TOKEN_KEY) || "" : "";
+		const localStoredToken = typeof localStorage !== "undefined" ? localStorage.getItem("accessToken") || "" : "";
+		this.sessionToken = (urlToken || sessionStoredToken || localStoredToken || "").trim();
 
 		const requestedTab = query.get("tab") as SecurityPortalTab | null;
 		if (requestedTab && (requestedTab === "sessions" || requestedTab === "passkeys" || requestedTab === "mfa")) {
@@ -147,6 +171,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		if (this._bannerTimer) clearTimeout(this._bannerTimer);
 		if (this._copyTimer) clearTimeout(this._copyTimer);
+		if (this._activeStepUpCleanup) {
+			this._activeStepUpCleanup();
+			this._activeStepUpCleanup = null;
+		}
 	}
 
 	get accountLabel(): string {
@@ -159,6 +187,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 
 	get otherActiveSessionsCount(): number {
 		return this.sessions.filter((s) => s.status === "active" && !this.isCurrentSession(s)).length;
+	}
+
+	get isLastEnrolledAuthenticator(): boolean {
+		return this.passkeys.length <= 1 && !this.mfaStatus?.mfaEnabled && !this.hasVerifiedBiometric;
 	}
 
 	get canSubmitEnrollCode(): boolean {
@@ -235,6 +267,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			});
 			this.sessions = Array.isArray(res?.data) ? res.data : [];
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.sessionsError = this._extractErrorMessage(err, "Unable to load active sessions.");
 		} finally {
 			this.sessionsLoading = false;
@@ -300,20 +336,19 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	private async _executeRevokeAllOtherSessions(): Promise<void> {
 		this.revokingAllSessions = true;
 		try {
-			const otherSessions = this.sessions.filter((s) => s.status === "active" && !this.isCurrentSession(s));
-			if (this.userClaims.sid || this.userClaims.jti) {
-				await Promise.all(
-					otherSessions.map((s) =>
-						this._authSessionService.revokeSession(this.sessionToken, s._id, "user_revoked_other_sessions")
-					)
-				);
-			} else {
-				await this._authSessionService.revokeAllSessions(this.sessionToken, {
+			await this._runWithSelfStepUp("account.sessions.revoke_all", (proofToken) => {
+				const payload: AuthSessionRevokeAllPayload = {
+					excludeCurrent: true,
 					...(this.userClaims.sub ? { authUser: this.userClaims.sub } : {}),
 					reason: "user_revoked_other_sessions",
-				});
-			}
-			const otherIds = new Set(otherSessions.map((s) => s._id));
+				};
+				return proofToken
+					? this._authSessionService.revokeAllSessions(this.sessionToken, payload, proofToken)
+					: this._authSessionService.revokeAllSessions(this.sessionToken, payload);
+			});
+			const otherIds = new Set(
+				this.sessions.filter((s) => s.status === "active" && !this.isCurrentSession(s)).map((s) => s._id)
+			);
 			this.sessions = this.sessions.filter((s) => !otherIds.has(s._id));
 			this._showBanner("All other active sessions have been revoked.", "success");
 		} finally {
@@ -378,8 +413,13 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			this.passkeys = res.credentials.filter((c) => c.status !== "revoked");
 			this.passkeyRpId = res.rpId;
 			this.passkeyUserId = res.userId;
+			this.hasVerifiedBiometric = Boolean(res?.hasVerifiedBiometric);
 			await this.syncAcceptedCredentialsWithPasswordManager();
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.passkeysError = this._extractErrorMessage(err, "Unable to load passkeys.");
 		} finally {
 			this.passkeysLoading = false;
@@ -400,26 +440,63 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 		this.addingPasskey = true;
 		this.passkeysError = "";
 		try {
-			const trimmedName = this.newPasskeyName.trim();
-			const optsRes = await this._passkeyService.getRegistrationOptions(
+			await this._runAddPasskeyFlow();
+		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
+			if (this._isStepUpRequiredError(err)) {
+				try {
+					const actionType = this._extractStepUpActionType(err, "account.passkey.register");
+					const proofToken = await this._performSelfStepUp(actionType);
+					await this._runAddPasskeyFlow(proofToken);
+					return;
+				} catch (retryErr: any) {
+					if (this._isSessionInvalidError(retryErr)) {
+						this._handleSessionInvalid();
+						return;
+					}
+					this.passkeysError = this._extractErrorMessage(
+						retryErr,
+						"Passkey registration was cancelled or failed."
+					);
+					return;
+				}
+			}
+			this.passkeysError = this._extractErrorMessage(err, "Passkey registration was cancelled or failed.");
+		} finally {
+			this.addingPasskey = false;
+		}
+	}
+
+	private async _runAddPasskeyFlow(stepUpProof?: string): Promise<void> {
+		const trimmedName = this.newPasskeyName.trim();
+		const optsRes = stepUpProof
+			? await this._passkeyService.getRegistrationOptions(this.sessionToken, trimmedName || undefined, stepUpProof)
+			: await this._passkeyService.getRegistrationOptions(this.sessionToken, trimmedName || undefined);
+		const { challengeId, options } = optsRes.data;
+		const credential = await this._biometricSecurityService.startRegistration(options);
+		if (stepUpProof) {
+			await this._passkeyService.verifyRegistration(
 				this.sessionToken,
-				trimmedName || undefined
+				{
+					challengeId,
+					credential,
+					...(trimmedName ? { deviceName: trimmedName } : {}),
+				},
+				stepUpProof
 			);
-			const { challengeId, options } = optsRes.data;
-			const credential = await this._biometricSecurityService.startRegistration(options);
+		} else {
 			await this._passkeyService.verifyRegistration(this.sessionToken, {
 				challengeId,
 				credential,
 				...(trimmedName ? { deviceName: trimmedName } : {}),
 			});
-			this.newPasskeyName = "";
-			await this.loadPasskeys();
-			this._showBanner("Passkey added to your account.", "success");
-		} catch (err: any) {
-			this.passkeysError = this._extractErrorMessage(err, "Passkey registration was cancelled or failed.");
-		} finally {
-			this.addingPasskey = false;
 		}
+		this.newPasskeyName = "";
+		await this.loadPasskeys();
+		this._showBanner("Passkey added to your account.", "success");
 	}
 
 	startRenamePasskey(passkey: PasskeyCredentialSummary): void {
@@ -454,6 +531,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			this.cancelRenamePasskey();
 			this._showBanner("Passkey renamed.", "success");
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.passkeysError = this._extractErrorMessage(err, "Unable to rename passkey.");
 		} finally {
 			this.savingRenameId = "";
@@ -461,6 +542,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	}
 
 	promptDeletePasskey(passkey: PasskeyCredentialSummary): void {
+		if (this.isLastEnrolledAuthenticator) {
+			this.passkeysError = PORTAL_ERROR_MESSAGES.last_factor_cannot_be_removed;
+			return;
+		}
 		this._pendingPasskeyTarget = passkey;
 		this._openConfirmDialog({
 			mode: "delete-passkey",
@@ -474,7 +559,11 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	private async _executeDeletePasskey(passkey: PasskeyCredentialSummary): Promise<void> {
 		this.deletingPasskeyId = passkey._id;
 		try {
-			await this._passkeyService.revokePasskey(this.sessionToken, passkey._id);
+			await this._runWithSelfStepUp("account.passkey.delete", (proofToken) =>
+				proofToken
+					? this._passkeyService.revokePasskey(this.sessionToken, passkey._id, proofToken)
+					: this._passkeyService.revokePasskey(this.sessionToken, passkey._id)
+			);
 			this.passkeys = this.passkeys.filter((item) => item._id !== passkey._id);
 			await this.syncAcceptedCredentialsWithPasswordManager();
 			this._showBanner("Passkey deleted.", "success");
@@ -528,6 +617,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			const res = await this._mfaService.getStatus(this.sessionToken);
 			this.mfaStatus = res.data;
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.mfaError = this._extractErrorMessage(err, "Unable to load authenticator status.");
 		} finally {
 			this.mfaLoading = false;
@@ -546,6 +639,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			this.enrollQrDataUrl = await this._generateQrDataUrl(res.data.otpauthUri);
 			this.enrollPending = true;
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.mfaError = this._extractErrorMessage(err, "Unable to start authenticator setup.");
 		} finally {
 			this.submittingEnroll = false;
@@ -578,6 +675,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			await this.loadMfaStatus();
 			this._showBanner("Authenticator app enabled. Save your recovery codes now.", "success");
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.mfaError = this._extractErrorMessage(err, "Invalid verification code. Please check and try again.");
 		} finally {
 			this.submittingEnroll = false;
@@ -608,6 +709,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 			this.regenerateCode = "";
 			this._showBanner("New recovery codes generated. Previous unused codes are now invalid.", "success");
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				this._handleSessionInvalid();
+				return;
+			}
 			this.mfaError = this._extractErrorMessage(err, "Unable to regenerate recovery codes.");
 		} finally {
 			this.submittingRegenerate = false;
@@ -750,6 +855,16 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 				this._resetDialogState();
 			}
 		} catch (err: any) {
+			if (this._isSessionInvalidError(err)) {
+				const dialog = this.confirmDialogRef?.nativeElement;
+				if (dialog?.open) {
+					dialog.close("session_invalid");
+				} else {
+					this._resetDialogState();
+				}
+				this._handleSessionInvalid();
+				return;
+			}
 			this.dialogError = this._extractErrorMessage(err, "Action failed. Please try again.");
 		} finally {
 			this.dialogBusy = false;
@@ -800,11 +915,169 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	}
 
 	private _updateSessionToken(nextToken: string): void {
+		const previousToken = this.sessionToken;
 		this.sessionToken = nextToken;
 		this.userClaims = this._decodeJwtClaims(nextToken);
-		if (typeof localStorage !== "undefined" && localStorage.getItem("accessToken")) {
+		if (typeof sessionStorage !== "undefined" && sessionStorage.getItem(SECURITY_PORTAL_TOKEN_KEY)) {
+			sessionStorage.setItem(SECURITY_PORTAL_TOKEN_KEY, nextToken);
+		}
+		if (
+			typeof localStorage !== "undefined" &&
+			localStorage.getItem("accessToken") &&
+			(!previousToken || localStorage.getItem("accessToken") === previousToken)
+		) {
 			localStorage.setItem("accessToken", nextToken);
 		}
+	}
+
+	private async _runWithSelfStepUp<T>(
+		fallbackActionType: StepUpSelfActionType,
+		fn: (stepUpProof?: string) => Promise<T>
+	): Promise<T> {
+		try {
+			return await fn();
+		} catch (err: any) {
+			if (!this._isStepUpRequiredError(err)) {
+				throw err;
+			}
+			const actionType = this._extractStepUpActionType(err, fallbackActionType);
+			const proofToken = await this._performSelfStepUp(actionType);
+			return await fn(proofToken);
+		}
+	}
+
+	private async _performSelfStepUp(actionType: StepUpSelfActionType): Promise<string> {
+		const challengeRes = await this._stepUpService.createSelfChallenge(actionType, this.sessionToken);
+		const challengeId = challengeRes?.data?.challengeId;
+		if (!challengeId) {
+			throw new Error("Unable to initiate step-up verification challenge.");
+		}
+		if (typeof window === "undefined" || typeof window.open !== "function") {
+			throw new Error("Step-up verification popup requires a browser window.");
+		}
+
+		const stepUpUrl = `${window.location.origin}/step-up/${encodeURIComponent(challengeId)}?token=${encodeURIComponent(
+			this.sessionToken
+		)}`;
+		const popup = window.open(stepUpUrl, "verifik_step_up", "popup=yes,width=480,height=680");
+		if (!popup) {
+			throw new Error("Step-up verification popup was blocked. Allow popups for this site and try again.");
+		}
+
+		const expectedOrigin = window.location.origin;
+
+		return new Promise<string>((resolve, reject) => {
+			let settled = false;
+			let pollTimer: ReturnType<typeof setInterval> | null = null;
+			let timeoutTimer: ReturnType<typeof setTimeout> | null = null;
+
+			const cleanup = () => {
+				window.removeEventListener("message", onMessage);
+				if (pollTimer) {
+					clearInterval(pollTimer);
+					pollTimer = null;
+				}
+				if (timeoutTimer) {
+					clearTimeout(timeoutTimer);
+					timeoutTimer = null;
+				}
+				if (this._activeStepUpCleanup === cleanup) {
+					this._activeStepUpCleanup = null;
+				}
+			};
+
+			const finish = (cb: () => void) => {
+				if (settled) return;
+				settled = true;
+				cleanup();
+				try {
+					if (!popup.closed) popup.close();
+				} catch {
+					// Ignore popup close errors
+				}
+				cb();
+			};
+
+			const onMessage = (event: MessageEvent) => {
+				if (event.origin !== expectedOrigin) return;
+				const data = event.data as Record<string, unknown> | null;
+				if (!data || typeof data !== "object") return;
+				const proofToken = typeof data.proofToken === "string" ? data.proofToken.trim() : "";
+				if (!proofToken) return;
+				const msgChallengeId = typeof data.challengeId === "string" ? data.challengeId.trim() : "";
+				if (msgChallengeId && msgChallengeId !== challengeId) return;
+				finish(() => resolve(proofToken));
+			};
+
+			this._activeStepUpCleanup = () => {
+				finish(() => reject(new Error("Step-up verification was cancelled.")));
+			};
+
+			window.addEventListener("message", onMessage);
+
+			pollTimer = setInterval(() => {
+				if (popup.closed) {
+					finish(() => reject(new Error("Step-up verification was cancelled.")));
+				}
+			}, 400);
+
+			timeoutTimer = setTimeout(() => {
+				finish(() => reject(new Error("Step-up verification timed out. Please try again.")));
+			}, STEP_UP_POPUP_TIMEOUT_MS);
+		});
+	}
+
+	private _extractErrorCode(err: any): string {
+		const candidates = [err?.error?.code, err?.error?.message, err?.code, err?.message];
+		for (const candidate of candidates) {
+			if (typeof candidate !== "string") continue;
+			const trimmed = candidate.trim();
+			if (!trimmed) continue;
+			const normalized = trimmed.replace(/^\d{3}:/, "").trim();
+			if (normalized) return normalized;
+		}
+		return "";
+	}
+
+	private _isStepUpRequiredError(err: any): boolean {
+		const code = this._extractErrorCode(err);
+		return code === "step_up_required" || (err?.status === 403 && Boolean(err?.error?.action_type || err?.error?.actionType));
+	}
+
+	private _extractStepUpActionType(err: any, fallback: StepUpSelfActionType): StepUpSelfActionType {
+		const raw = err?.error?.action_type || err?.error?.actionType;
+		if (
+			raw === "account.sessions.revoke_all" ||
+			raw === "account.passkey.register" ||
+			raw === "account.passkey.delete"
+		) {
+			return raw;
+		}
+		return fallback;
+	}
+
+	private _isSessionInvalidError(err: any): boolean {
+		return err?.status === 401 || this._extractErrorCode(err) === "session_invalid";
+	}
+
+	private _handleSessionInvalid(): void {
+		const invalidToken = this.sessionToken;
+		this.sessionToken = "";
+		this.userClaims = this._decodeJwtClaims("");
+		this.sessions = [];
+		this.passkeys = [];
+		this.mfaStatus = null;
+		this.sessionsError = "";
+		this.passkeysError = "";
+		this.mfaError = "";
+
+		if (typeof sessionStorage !== "undefined") {
+			sessionStorage.removeItem(SECURITY_PORTAL_TOKEN_KEY);
+		}
+		if (typeof localStorage !== "undefined" && invalidToken && localStorage.getItem("accessToken") === invalidToken) {
+			localStorage.removeItem("accessToken");
+		}
+		this._showBanner(PORTAL_ERROR_MESSAGES.session_invalid, "error");
 	}
 
 	private _decodeJwtClaims(token: string): DecodedJwtClaims {
@@ -829,6 +1102,10 @@ export class SecurityPortalComponent implements OnInit, OnDestroy {
 	}
 
 	private _extractErrorMessage(err: any, fallback: string): string {
+		const code = this._extractErrorCode(err);
+		if (code && PORTAL_ERROR_MESSAGES[code]) {
+			return PORTAL_ERROR_MESSAGES[code];
+		}
 		const raw = err?.error?.message || err?.error?.code || err?.message || "";
 		if (typeof raw === "string" && raw.trim()) {
 			return raw.replace(/^\d{3}:/, "").replace(/_/g, " ").trim();

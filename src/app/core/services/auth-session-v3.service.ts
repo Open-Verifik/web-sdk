@@ -37,8 +37,10 @@ export interface AuthSessionListResponse {
 export interface AuthSessionRevokeAllPayload {
 	authUser?: string;
 	project?: string;
+	excludeCurrent?: boolean;
 	excludeSessionId?: string;
 	reason?: string;
+	stepUpProof?: string;
 }
 
 @Injectable({
@@ -49,10 +51,15 @@ export class AuthSessionV3Service {
 
 	constructor(private _http: HttpClient) {}
 
-	private _headers(token: string): HttpHeaders {
-		return new HttpHeaders({
+	private _headers(token: string, stepUpProof?: string): HttpHeaders {
+		const headers: Record<string, string> = {
 			Authorization: `Bearer ${token}`,
-		});
+		};
+		const trimmedProof = (stepUpProof || "").trim();
+		if (trimmedProof) {
+			headers["x-step-up-proof"] = trimmedProof;
+		}
+		return new HttpHeaders(headers);
 	}
 
 	listSessions(
@@ -85,13 +92,19 @@ export class AuthSessionV3Service {
 
 	revokeAllSessions(
 		token: string,
-		payload: AuthSessionRevokeAllPayload
+		payload: AuthSessionRevokeAllPayload,
+		stepUpProof?: string
 	): Promise<{ data: { revokedCount: number } }> {
+		const resolvedProof = (stepUpProof || payload?.stepUpProof || "").trim();
+		const body: AuthSessionRevokeAllPayload = {
+			...payload,
+			...(resolvedProof ? { stepUpProof: resolvedProof } : {}),
+		};
 		return firstValueFrom(
 			this._http.post<{ data: { revokedCount: number } }>(
 				`${this._baseUrl}/revoke-all`,
-				payload,
-				{ headers: this._headers(token) }
+				body,
+				{ headers: this._headers(token, resolvedProof) }
 			)
 		);
 	}
