@@ -1,0 +1,406 @@
+<div class="su-page">
+	<main class="su-card" aria-labelledby="step-up-heading">
+		<header class="su-header">
+			<img
+				*ngIf="challenge?.branding?.logo"
+				[src]="challenge?.branding?.logo"
+				alt="Project logo"
+				class="su-logo"
+			/>
+			<h1 id="step-up-heading" class="su-title">Additional Verification Required</h1>
+			<div *ngIf="!loading && isSandboxChallenge" class="su-sandbox-badge-wrap">
+				<span class="su-sandbox-badge" role="status">Demo / Sandbox</span>
+			</div>
+			<p class="su-subtitle" *ngIf="challenge">
+				Confirm <span class="su-action-chip">{{ challenge.actionType }}</span>
+				<span *ngIf="challenge.projectName"> for {{ challenge.projectName }}</span>
+			</p>
+		</header>
+
+		<div *ngIf="loading" class="py-8 text-center text-sm" style="color: var(--su-text-muted)" role="status" aria-live="polite">
+			Loading security challenge...
+		</div>
+
+		<div *ngIf="!loading && errorMessage" class="su-banner su-banner-error" role="alert">
+			{{ errorMessage }}
+		</div>
+
+		<div *ngIf="!loading && statusMessage && !errorMessage" class="su-banner su-banner-ok" role="status" aria-live="polite">
+			{{ statusMessage }}
+		</div>
+
+		<section *ngIf="!loading && completedProof" class="su-banner su-banner-ok text-center" aria-live="polite">
+			<p class="text-sm font-semibold">Verification Confirmed</p>
+			<p class="mt-1 text-xs">
+				Your action is authorized with an AAL2 cryptographic proof
+				<span *ngIf="completedMethodLabel">via {{ completedMethodLabel }}</span>.
+				You may return to the application.
+			</p>
+		</section>
+
+		<ng-container *ngIf="!loading && challenge && !completedProof">
+			<div *ngIf="allowedMethods.length === 0" class="su-banner su-banner-warn" role="alert">
+				No supported verification methods are enabled for this step-up challenge.
+			</div>
+
+			<ng-container *ngIf="allowedMethods.length > 0">
+				<div
+					class="su-tablist"
+					role="tablist"
+					aria-label="Step-up verification methods"
+					(keydown)="onTabListKeyDown($event)"
+				>
+					<button
+						*ngFor="let method of allowedMethods; let idx = index"
+						#tabButton
+						type="button"
+						role="tab"
+						class="su-tab"
+						[id]="'step-up-tab-' + method"
+						[attr.aria-selected]="activeMethod === method"
+						[attr.aria-controls]="'step-up-panel-' + method"
+						[attr.tabindex]="activeMethod === method ? 0 : -1"
+						(click)="selectMethod(method)"
+					>
+						<span
+							*ngIf="isMethodAvailable(method)"
+							class="su-tab-dot"
+							aria-hidden="true"
+							title="Available on your account"
+						></span>
+						<span>{{ getMethodLabel(method) }}</span>
+					</button>
+				</div>
+
+				<!-- PASSKEY TAB PANEL -->
+				<div
+					*ngIf="activeMethod === 'passkey'"
+					role="tabpanel"
+					id="step-up-panel-passkey"
+					aria-labelledby="step-up-tab-passkey"
+					tabindex="0"
+					class="su-tabpanel"
+				>
+					<div *ngIf="!isMethodAvailable('passkey')" class="su-banner su-banner-warn" role="status">
+						No active passkey was detected on your account for this project. Register a passkey in your account security settings or choose another verification method.
+					</div>
+					<p class="su-helper">
+						Confirm your identity using a passkey registered to your account (Touch ID, Face ID, Windows Hello, or security key).
+					</p>
+					<button
+						type="button"
+						class="su-btn-primary"
+						[style.backgroundColor]="primaryButtonColor"
+						[style.color]="primaryButtonTextColor"
+						[disabled]="submitting || !isMethodAvailable('passkey')"
+						(click)="verifyWithPasskey()"
+					>
+						{{ submitting && passkeyInFlight ? "Waiting for Passkey..." : "Verify with Passkey" }}
+					</button>
+					<button
+						*ngIf="passkeyInFlight"
+						type="button"
+						class="su-btn-secondary"
+						(click)="cancelPasskeyVerification()"
+					>
+						Cancel Passkey Prompt
+					</button>
+				</div>
+
+				<!-- TOTP TAB PANEL -->
+				<div
+					*ngIf="activeMethod === 'totp'"
+					role="tabpanel"
+					id="step-up-panel-totp"
+					aria-labelledby="step-up-tab-totp"
+					tabindex="0"
+					class="su-tabpanel"
+				>
+					<div *ngIf="!isMethodAvailable('totp')" class="su-banner su-banner-warn" role="status">
+						Authenticator (TOTP) is not enrolled on your account yet. Choose another verification method or enroll an authenticator first.
+					</div>
+					<form (ngSubmit)="verifyWithTotp()" class="space-y-3">
+						<div>
+							<label for="step-up-totp-input" class="su-label">
+								Authenticator 6-digit code or 8-character recovery code
+							</label>
+							<input
+								id="step-up-totp-input"
+								type="text"
+								name="code"
+								[(ngModel)]="totpCode"
+								autocomplete="one-time-code"
+								autocapitalize="characters"
+								spellcheck="false"
+								maxlength="16"
+								placeholder="123456 or ABCD1234"
+								class="su-input su-input-otp"
+							/>
+							<p class="su-helper mt-1.5">
+								Enter the 6-digit code from your authenticator app, or one of your 8-character recovery codes.
+							</p>
+						</div>
+						<button
+							type="submit"
+							class="su-btn-primary"
+							[style.backgroundColor]="primaryButtonColor"
+							[style.color]="primaryButtonTextColor"
+							[disabled]="submitting || !isTotpCodeValid || !isMethodAvailable('totp')"
+						>
+							{{ submitting ? "Verifying..." : "Confirm Code" }}
+						</button>
+					</form>
+				</div>
+
+				<!-- FACE LIVENESS TAB PANEL -->
+				<div
+					*ngIf="activeMethod === 'face_liveness'"
+					role="tabpanel"
+					id="step-up-panel-face_liveness"
+					aria-labelledby="step-up-tab-face_liveness"
+					tabindex="0"
+					class="su-tabpanel"
+				>
+					<div *ngIf="!isMethodAvailable('face_liveness')" class="su-banner su-banner-warn" role="status">
+						No enrolled face reference was found on your account for 1:1 liveness matching. Complete biometric onboarding first or choose another method.
+					</div>
+					<p class="su-helper">
+						Capture a live selfie to confirm liveness and verify your face against your enrolled profile.
+					</p>
+					<step-up-camera
+						[autoStart]="isMethodAvailable('face_liveness')"
+						[showSubmitButton]="true"
+						[submitting]="submitting"
+						[buttonColor]="primaryButtonColor"
+						[buttonTextColor]="primaryButtonTextColor"
+						hint="Center your face inside the oval guide"
+						submitLabel="Verify Face Liveness"
+						(submitted)="verifyWithFaceLiveness($event)"
+					></step-up-camera>
+				</div>
+
+				<!-- HUMAN ID TAB PANEL -->
+				<div
+					*ngIf="activeMethod === 'human_id'"
+					role="tabpanel"
+					id="step-up-panel-human_id"
+					aria-labelledby="step-up-tab-human_id"
+					tabindex="0"
+					class="su-tabpanel"
+				>
+					<p class="su-helper">
+						Verify with Zero-Knowledge HumanAuthn by decrypting your HumanID proof with a live selfie, or submit a fresh HumanID verification proof.
+					</p>
+
+					<div class="su-subtabs" role="group" aria-label="HumanID input mode">
+						<button
+							type="button"
+							class="su-subtab"
+							[class.su-subtab-active]="humanIdMode === 'enrolled'"
+							(click)="setHumanIdMode('enrolled')"
+						>
+							Enrolled HumanID
+						</button>
+						<button
+							type="button"
+							class="su-subtab"
+							[class.su-subtab-active]="humanIdMode === 'paste'"
+							(click)="setHumanIdMode('paste')"
+						>
+							Paste HumanID
+						</button>
+						<button
+							type="button"
+							class="su-subtab"
+							[class.su-subtab-active]="humanIdMode === 'qr_upload'"
+							(click)="setHumanIdMode('qr_upload')"
+						>
+							Upload QR Image
+						</button>
+						<button
+							type="button"
+							class="su-subtab"
+							[class.su-subtab-active]="humanIdMode === 'token'"
+							(click)="setHumanIdMode('token')"
+						>
+							Validation / Proof ID
+						</button>
+					</div>
+
+					<ng-container *ngIf="humanIdMode === 'enrolled'">
+						<div *ngIf="!isMethodAvailable('human_id')" class="su-banner su-banner-warn" role="status">
+							No enrolled HumanID was detected on your account. You can still paste your HumanID or upload your HumanID QR code.
+						</div>
+						<div *ngIf="isMethodAvailable('human_id')" class="su-banner su-banner-ok" role="status">
+							Enrolled HumanID detected. Capture a live selfie to verify your Zero-Knowledge proof.
+						</div>
+					</ng-container>
+
+					<div *ngIf="humanIdMode === 'paste'">
+						<label for="step-up-humanid-text" class="su-label">
+							HumanID Proof String or JSON
+						</label>
+						<textarea
+							id="step-up-humanid-text"
+							name="pastedHumanId"
+							rows="3"
+							[(ngModel)]="pastedHumanId"
+							(ngModelChange)="onHumanIdTextChange($event)"
+							placeholder="Paste your Base64 HumanID or JSON proof..."
+							class="su-textarea font-mono text-xs"
+						></textarea>
+						<p *ngIf="humanIdTextError" class="mt-1 text-xs font-medium" style="color: var(--su-error-text)">
+							{{ humanIdTextError }}
+						</p>
+					</div>
+
+					<div *ngIf="humanIdMode === 'qr_upload'" class="space-y-2">
+						<label class="su-dropzone">
+							<span class="font-semibold">
+								{{ humanIdQrDataUrl ? "Replace HumanID QR Image" : "Choose HumanID QR Code Image" }}
+							</span>
+							<span class="su-helper">PNG, JPG, or WEBP containing your HumanID QR code</span>
+							<input
+								type="file"
+								accept="image/*"
+								class="su-sr-only"
+								[disabled]="submitting || decodingQr"
+								(change)="onHumanIdQrSelected($event)"
+							/>
+						</label>
+						<div *ngIf="decodingQr" class="su-helper" role="status" aria-live="polite">
+							Decoding HumanID QR code...
+						</div>
+						<div *ngIf="humanIdQrDataUrl" class="flex items-center gap-3">
+							<img [src]="humanIdQrDataUrl" alt="Uploaded HumanID QR preview" class="su-qr-preview" />
+							<div class="su-helper">
+								<p class="font-semibold" style="color: var(--su-text)">
+									{{ humanIdDecodedQrToken ? "QR proof extracted" : "QR image ready for server extraction" }}
+								</p>
+								<p>Now capture your live selfie below.</p>
+							</div>
+						</div>
+					</div>
+
+					<div *ngIf="humanIdMode === 'token'" class="space-y-3">
+						<div>
+							<label for="step-up-hid-bv-id" class="su-label">
+								Biometric Validation ID
+							</label>
+							<input
+								id="step-up-hid-bv-id"
+								type="text"
+								name="humanIdBiometricValidationId"
+								[(ngModel)]="humanIdBiometricValidationId"
+								placeholder="24-char ObjectId"
+								class="su-input font-mono text-xs"
+							/>
+						</div>
+					</div>
+
+					<step-up-camera
+						*ngIf="humanIdMode !== 'token'"
+						[autoStart]="true"
+						[showSubmitButton]="false"
+						[submitting]="submitting"
+						[buttonColor]="primaryButtonColor"
+						[buttonTextColor]="primaryButtonTextColor"
+						hint="Look directly at the camera to unlock HumanID"
+						(imageChanged)="onHumanIdSelfieChanged($event)"
+					></step-up-camera>
+
+					<button
+						type="button"
+						class="su-btn-primary"
+						[style.backgroundColor]="primaryButtonColor"
+						[style.color]="primaryButtonTextColor"
+						[disabled]="submitting || !canSubmitHumanId"
+						(click)="verifyWithHumanId()"
+					>
+						{{ submitting ? "Verifying HumanID..." : "Verify with HumanID" }}
+					</button>
+				</div>
+
+				<!-- KYC TAB PANEL -->
+				<div
+					*ngIf="activeMethod === 'kyc'"
+					role="tabpanel"
+					id="step-up-panel-kyc"
+					aria-labelledby="step-up-tab-kyc"
+					tabindex="0"
+					class="su-tabpanel"
+				>
+					<div *ngIf="isMethodAvailable('kyc')" class="su-banner su-banner-ok" role="status">
+						Verified Government KYC record found on your account. Confirm below to complete step-up verification.
+					</div>
+					<div *ngIf="!isMethodAvailable('kyc')" class="su-banner su-banner-warn" role="status">
+						No fresh Government KYC record (completed within the last 15 minutes) was found on your account. Complete a fresh KYC verification or provide a recently verified KYC record ID below.
+					</div>
+
+					<form (ngSubmit)="verifyWithKyc()" class="space-y-3">
+						<div>
+							<label for="step-up-kyc-doc-number" class="su-label">
+								Document / ID Number Confirmation (optional)
+							</label>
+							<input
+								id="step-up-kyc-doc-number"
+								type="text"
+								name="kycDocumentNumber"
+								[(ngModel)]="kycDocumentNumber"
+								autocomplete="off"
+								placeholder="Enter document number if requested"
+								class="su-input"
+							/>
+							<p class="su-helper mt-1.5">
+								Optional: confirm the document number from your verified government ID.
+							</p>
+						</div>
+
+						<details class="su-details">
+							<summary class="su-details-summary">Advanced: Specify KYC Record ID (optional)</summary>
+							<div class="mt-3 space-y-2.5">
+								<div>
+									<label for="step-up-kyc-reg-id" class="su-label">App Registration ID</label>
+									<input
+										id="step-up-kyc-reg-id"
+										type="text"
+										name="kycAppRegistrationId"
+										[(ngModel)]="kycAppRegistrationId"
+										placeholder="AppRegistration ID"
+										class="su-input font-mono text-xs"
+									/>
+								</div>
+								<div>
+									<label for="step-up-kyc-dv-id" class="su-label">Document Validation ID</label>
+									<input
+										id="step-up-kyc-dv-id"
+										type="text"
+										name="kycDocumentValidationId"
+										[(ngModel)]="kycDocumentValidationId"
+										placeholder="DocumentValidation ID"
+										class="su-input font-mono text-xs"
+									/>
+								</div>
+							</div>
+						</details>
+
+						<button
+							type="submit"
+							class="su-btn-primary"
+							[style.backgroundColor]="primaryButtonColor"
+							[style.color]="primaryButtonTextColor"
+							[disabled]="submitting || (!isMethodAvailable('kyc') && !kycAppRegistrationId.trim() && !kycDocumentValidationId.trim())"
+						>
+							{{ submitting ? "Verifying KYC..." : "Verify Government KYC" }}
+						</button>
+					</form>
+				</div>
+			</ng-container>
+
+			<footer class="su-footer-meta">
+				<span>Challenge: <code class="font-mono">{{ challenge.challengeId }}</code></span>
+				<span *ngIf="expiresAtFormatted">Expires {{ expiresAtFormatted }}</span>
+			</footer>
+		</ng-container>
+	</main>
+</div>

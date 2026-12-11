@@ -40,13 +40,26 @@ export interface PasskeyVerifyAuthResponse {
 
 export interface PasskeyCredentialSummary {
 	_id: string;
+	id?: string;
 	credentialId: string;
 	deviceName?: string;
+	nickname?: string;
 	deviceType?: string;
 	backedUp?: boolean;
+	aaguid?: string;
+	rpId?: string;
+	registeredAt?: string;
 	lastUsedAt?: string | null;
 	status: "active" | "revoked";
 	createdAt?: string;
+}
+
+export interface PasskeyCredentialsListPayload {
+	rpId: string;
+	userId: string;
+	credentials: PasskeyCredentialSummary[];
+	total: number;
+	hasVerifiedBiometric?: boolean;
 }
 
 @Injectable({
@@ -57,10 +70,15 @@ export class PasskeyV3Service {
 
 	constructor(private _http: HttpClient) {}
 
-	private _authHeaders(token: string): HttpHeaders {
-		return new HttpHeaders({
+	private _authHeaders(token: string, stepUpProof?: string): HttpHeaders {
+		const headers: Record<string, string> = {
 			Authorization: `Bearer ${token}`,
-		});
+		};
+		const trimmedProof = (stepUpProof || "").trim();
+		if (trimmedProof) {
+			headers["x-step-up-proof"] = trimmedProof;
+		}
+		return new HttpHeaders(headers);
 	}
 
 	getAuthenticationOptions(
@@ -89,13 +107,18 @@ export class PasskeyV3Service {
 
 	getRegistrationOptions(
 		token: string,
-		deviceName?: string
+		deviceName?: string,
+		stepUpProof?: string
 	): Promise<PasskeyOptionsResponse<PublicKeyCredentialCreationOptionsJSON>> {
+		const trimmedProof = (stepUpProof || "").trim();
+		const body: Record<string, string> = {};
+		if (deviceName) body.deviceName = deviceName;
+		if (trimmedProof) body.stepUpProof = trimmedProof;
 		return firstValueFrom(
 			this._http.post<PasskeyOptionsResponse<PublicKeyCredentialCreationOptionsJSON>>(
 				`${this._baseUrl}/register/options`,
-				deviceName ? { deviceName } : {},
-				{ headers: this._authHeaders(token) }
+				body,
+				{ headers: this._authHeaders(token, trimmedProof) }
 			)
 		);
 	}
@@ -106,33 +129,90 @@ export class PasskeyV3Service {
 			challengeId: string;
 			credential: RegistrationResponseJSON;
 			deviceName?: string;
-		}
+			stepUpProof?: string;
+		},
+		stepUpProof?: string
 	): Promise<{ data: { registered: boolean; passkey: PasskeyCredentialSummary } }> {
+		const trimmedProof = (stepUpProof || payload?.stepUpProof || "").trim();
+		const body = {
+			...payload,
+			...(trimmedProof ? { stepUpProof: trimmedProof } : {}),
+		};
 		return firstValueFrom(
 			this._http.post<{ data: { registered: boolean; passkey: PasskeyCredentialSummary } }>(
 				`${this._baseUrl}/register/verify`,
-				payload,
-				{ headers: this._authHeaders(token) }
+				body,
+				{ headers: this._authHeaders(token, trimmedProof) }
 			)
 		);
 	}
 
 	listMyPasskeys(
 		token: string
-	): Promise<{ data: PasskeyCredentialSummary[]; total: number }> {
+	): Promise<{ data: PasskeyCredentialSummary[]; total: number; rpId?: string; userId?: string; credentials?: PasskeyCredentialSummary[] }> {
 		return firstValueFrom(
-			this._http.get<{ data: PasskeyCredentialSummary[]; total: number }>(
-				`${this._baseUrl}`,
+			this._http.get<{
+				data: PasskeyCredentialSummary[];
+				total: number;
+				rpId?: string;
+				userId?: string;
+				credentials?: PasskeyCredentialSummary[];
+			}>(`${this._baseUrl}`, { headers: this._authHeaders(token) })
+		);
+	}
+
+	async listCredentials(token: string): Promise<PasskeyCredentialsListPayload> {
+		const res: any = await firstValueFrom(
+			this._http.get<any>(`${this._baseUrl}`, {
+				headers: this._authHeaders(token),
+			})
+		);
+		const nested = res?.data && !Array.isArray(res.data) ? res.data : null;
+		const credentials: PasskeyCredentialSummary[] = Array.isArray(res?.credentials)
+			? res.credentials
+			: Array.isArray(nested?.credentials)
+				? nested.credentials
+				: Array.isArray(res?.data)
+					? res.data
+					: [];
+		const rpId = String(res?.rpId || nested?.rpId || credentials[0]?.rpId || "").trim();
+		const userId = String(res?.userId || nested?.userId || "").trim();
+		const rawBiometric = res?.hasVerifiedBiometric ?? nested?.hasVerifiedBiometric;
+		return {
+			rpId,
+			userId,
+			credentials,
+			total: typeof res?.total === "number" ? res.total : credentials.length,
+			...(rawBiometric !== undefined ? { hasVerifiedBiometric: Boolean(rawBiometric) } : {}),
+		};
+	}
+
+	renamePasskey(
+		token: string,
+		id: string,
+		nickname: string
+	): Promise<{ data: PasskeyCredentialSummary }> {
+		return firstValueFrom(
+			this._http.patch<{ data: PasskeyCredentialSummary }>(
+				`${environment.apiUrl}/v3/auth/passkeys/${encodeURIComponent(id)}`,
+				{ deviceName: nickname, nickname },
 				{ headers: this._authHeaders(token) }
 			)
 		);
 	}
 
-	revokePasskey(token: string, id: string): Promise<{ data: PasskeyCredentialSummary }> {
+	revokePasskey(token: string, id: string, stepUpProof?: string): Promise<{ data: PasskeyCredentialSummary }> {
+		const trimmedProof = (stepUpProof || "").trim();
+		const options: { headers: HttpHeaders; body?: { stepUpProof: string } } = {
+			headers: this._authHeaders(token, trimmedProof),
+		};
+		if (trimmedProof) {
+			options.body = { stepUpProof: trimmedProof };
+		}
 		return firstValueFrom(
 			this._http.delete<{ data: PasskeyCredentialSummary }>(
-				`${this._baseUrl}/${id}`,
-				{ headers: this._authHeaders(token) }
+				`${this._baseUrl}/${encodeURIComponent(id)}`,
+				options
 			)
 		);
 	}
