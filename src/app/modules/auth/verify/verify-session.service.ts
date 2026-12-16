@@ -10,11 +10,12 @@ import { FlowOrder, ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { DEFAULT_PHONE_COUNTRY_CODE } from "app/core/constants/phone-defaults";
 import { AuthService } from "app/core/auth/auth.service";
-import { redirectForCurrentHost } from "app/core/auth/panel-url";
 import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
 import {
+	clearAccessTokenIfAppRegistrationSession,
 	clearSignUpAppRegistrationToken,
+	isUnfinishedAppRegistrationToken,
 	isUsableAppRegistrationSessionToken,
 	readSignUpAppRegistrationToken,
 	saveSignUpAppRegistrationToken,
@@ -44,9 +45,11 @@ import {
 	needsPhoneCode,
 	resolveHandoffPhase,
 	resumeScreen,
+	shouldHoldOnboardingBridgeRedirect,
 	VerifyHandoffPhase,
 	VerifyScreen,
 	VerifySettings,
+	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
 import { VerifyStyleId } from "./verify-style";
 
@@ -183,6 +186,7 @@ export class VerifySessionService implements OnDestroy {
 	private _destroy$ = new Subject<void>();
 	private _device: any;
 	private _documentFailures = 0;
+	private _documentFaceRetakes = 0;
 	private _feedbackTimer: ReturnType<typeof setTimeout> | null = null;
 	private _handoffPollInFlight = false;
 	private _handoffPollTimer: ReturnType<typeof setInterval> | null = null;
@@ -204,6 +208,7 @@ export class VerifySessionService implements OnDestroy {
 	private _skippedLiveness = false;
 	private _token = "";
 	private _rawToken = "";
+	private _tokenLoadFailed = false;
 	private _userSelectedLang = false;
 	private _onVisibilityChange = (): void => {
 		if (typeof document !== "undefined" && document.visibilityState === "visible" && this.screen === "handoff") {
@@ -565,6 +570,7 @@ export class VerifySessionService implements OnDestroy {
 			image_too_large: "liveness.image_too_large",
 			liveness_failed: "errors.liveness_failed",
 			liveness_score_not_acceptable: "errors.Liveness_score_not_acceptable",
+			face_compare_failed: "verify.faceCompareFailed",
 		};
 
 		return knownQuality[key] || (key && !key.includes("unknown") ? `liveness.${key}` : "verify.retryBody");
@@ -580,6 +586,7 @@ export class VerifySessionService implements OnDestroy {
 			error_extracting_document_information: "id_scanning.error_extracting_document_information",
 			driver_license_not_allowed: "id_scanning.driver_license_not_allowed",
 			passport_not_allowed: "id_scanning.passport_not_allowed",
+			document_liveness_failed: "verify.documentLivenessFailed",
 		};
 
 		return knownDoc[key] || "verify.retryBody";
@@ -628,6 +635,7 @@ export class VerifySessionService implements OnDestroy {
 		const sameProject = this.projectId === projectId && this.projectFlow;
 		this._key = key;
 		this.projectId = projectId;
+		this._tokenLoadFailed = false;
 		this._setToken(token);
 
 		if (sameProject) {
@@ -666,15 +674,33 @@ export class VerifySessionService implements OnDestroy {
 			this.codeSentFeedback = false;
 		}
 
+		const wasError = this.screen === "error";
 		const previous = this.history.pop();
 
 		if (!previous) {
-			if (this.screen === "error") {
+			if (wasError) {
+				this.errorKey = "";
+				this.errorTitleKey = "verify.errorTitle";
+				this._seedPhoneGateway();
 				const first = contactScreens(this.settings)[0] || "consent";
 				this.screen = first;
+				this._clearStaleRegistrationToken();
 				this._touch();
 			}
 			return;
+		}
+
+		if (wasError) {
+			this.errorKey = "";
+			this.errorTitleKey = "verify.errorTitle";
+			if (previous === "signup" || !this.registration || this._tokenLoadFailed) {
+				this.history = [];
+				this._seedPhoneGateway();
+				this.screen = previous === "signup" ? "signup" : contactScreens(this.settings)[0] || "consent";
+				this._clearStaleRegistrationToken();
+				this._touch();
+				return;
+			}
 		}
 
 		this.screen = previous;
@@ -917,7 +943,7 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
-		const redirectUrl = redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || "");
+		const redirectUrl = this.projectFlow?.integrations?.redirectUrl;
 
 		if (redirectUrl) window.location.href = redirectUrl;
 	}
@@ -1283,6 +1309,12 @@ export class VerifySessionService implements OnDestroy {
 
 		if (!this.projectFlow || !token) return;
 
+		if (this._documentStepBlocksBridge(token)) {
+			this.redirectSeconds = 0;
+			this._openPendingDocumentStep();
+			return;
+		}
+
 		this._auth.handleRedirect(this.projectFlow, projectId, token, "onboarding", Boolean(this.project?.demoMode));
 	}
 
@@ -1435,12 +1467,16 @@ export class VerifySessionService implements OnDestroy {
 
 						this._startFresh();
 					},
-					error: () => {
+					error: (err) => {
 						if (this._token) {
+							this.isRepresentativeKyc = false;
 							this._fetchRegistrationByToken();
 							return;
 						}
-						this._startFresh();
+						this.isRepresentativeKyc = false;
+						this._tokenLoadFailed = true;
+						this.busy = false;
+						this._fail(err?.error?.message || "verify.errorBody");
 					},
 				});
 			return;
@@ -1462,6 +1498,7 @@ export class VerifySessionService implements OnDestroy {
 			.pipe(takeUntil(this._destroy$))
 			.subscribe({
 				next: (response) => {
+					this._tokenLoadFailed = false;
 					this.registration = response.data;
 					this._kyc.appRegistration = this.registration;
 					this._documentFailures = this.registration?.failedDocumentValidations?.length || 0;
@@ -1481,6 +1518,7 @@ export class VerifySessionService implements OnDestroy {
 						return;
 					}
 
+					this._tokenLoadFailed = true;
 					this.busy = false;
 					this._fail(error?.error?.message || "verify.errorBody");
 				},
@@ -1580,6 +1618,13 @@ export class VerifySessionService implements OnDestroy {
 			(!this.draft.countryCode || this.draft.countryCode === DEFAULT_PHONE_COUNTRY_CODE)
 		) {
 			this.draft.countryCode = this.registration.countryCode;
+		}
+
+		if (
+			screen === "submitted" &&
+			this._documentStepBlocksBridge(this.registration?.token || this._token)
+		) {
+			screen = "ready";
 		}
 
 		if (screen === "emailCode") this._sendEmailCode();
@@ -1694,6 +1739,7 @@ export class VerifySessionService implements OnDestroy {
 					// stays busy until the next screen shows, so the button keeps its spinner during the follow-up request
 					const token = response?.data?.token;
 
+					this._tokenLoadFailed = false;
 					this.registration = response?.data?.appRegistration;
 					if (this.registration) this.registration.token = token;
 					this._kyc.appRegistration = this.registration;
@@ -2183,6 +2229,22 @@ export class VerifySessionService implements OnDestroy {
 			}
 		}
 
+		// The compare step needs the portrait cropped from the front of the ID. If the crop could not be made, ask for a
+		// retake first (same UX as the "no face found in the ID document" error) instead of sending a scan that can only
+		// end in manual review or a 404 from /face-recognition/compare/app-registration.
+		if (
+			shouldRetakeForMissingDocumentFace({
+				side: back ? "back" : "front",
+				hasFace: Boolean(this.pending.face || this.frontDocumentFace),
+				retakesUsed: this._documentFaceRetakes,
+				attemptsLeft: attemptsRemaining(settings?.documentMaxAttempts || 3, failures),
+			})
+		) {
+			this._documentFaceRetakes += 1;
+			this._failAttempt("document", { message: "face_not_found" });
+			return;
+		}
+
 		const base64Image = this.pending.base64Image || this.pending.rawImage?.replace(/^data:.*;base64,/, "");
 
 		const body: any = {
@@ -2590,16 +2652,21 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
+		// Retryable anti-spoofing / face-compare rejections should prompt recapture (up to attemptLimit)
+		const isRetryableVerificationFailure =
+			parsed.reason === "document_liveness_failed" || parsed.reason === "face_compare_failed";
+
 		// Unrecoverable identity conflicts or fatal account/billing errors
 		if (
-			parsed.kind === "conflict" ||
-			parsed.kind === "billing" ||
-			parsed.reason.includes("linked_to_another") ||
-			parsed.reason.includes("already_set") ||
-			parsed.reason.includes("duplicated_person") ||
-			parsed.reason === "insufficient_credits" ||
-			parsed.reason === "reverify_document_mismatch" ||
-			parsed.reason === "existing_document_validation_with_document_number"
+			!isRetryableVerificationFailure &&
+			(parsed.kind === "conflict" ||
+				parsed.kind === "billing" ||
+				parsed.reason.includes("linked_to_another") ||
+				parsed.reason.includes("already_set") ||
+				parsed.reason.includes("duplicated_person") ||
+				parsed.reason === "insufficient_credits" ||
+				parsed.reason === "reverify_document_mismatch" ||
+				parsed.reason === "existing_document_validation_with_document_number")
 		) {
 			this._reportSmartLinkFailure(parsed.reason || "verification_error", kind);
 			this.errorTitleKey = parsed.kind === "conflict" ? "errors.conflict" : "verify.errorTitle";
@@ -2707,6 +2774,13 @@ export class VerifySessionService implements OnDestroy {
 		this.selfiePhase = "idle";
 		this.selfieDone$.next();
 		this._setToken(token);
+
+		if (this._documentStepBlocksBridge(token)) {
+			this.redirectSeconds = 0;
+			this._openPendingDocumentStep();
+			return;
+		}
+
 		this.history.push(this.screen);
 		this.screen = finalScreen(this.settings);
 		if (this._redirectTimer) {
@@ -2928,11 +3002,102 @@ export class VerifySessionService implements OnDestroy {
 		}
 	}
 
+	private _documentStepBlocksBridge(token?: string): boolean {
+		const document = this.registration?.documentValidation;
+
+		return shouldHoldOnboardingBridgeRedirect({
+			currentStep: this.registration?.currentStep,
+			documentFailed: document?.status === "FAILED",
+			documentStep: this.settings?.document,
+			hasDocument: Boolean(document),
+			requireKyc: this.requireKyc,
+			status: this.registration?.status,
+			unfinishedRegistrationToken: isUnfinishedAppRegistrationToken(token),
+		});
+	}
+
+	private _openPendingDocumentStep(): void {
+		const target: VerifyScreen = this.settings?.document && this.settings.document !== "skip" ? "ready" : "consent";
+
+		if (this.screen === target) {
+			this._touch();
+			return;
+		}
+
+		if (this.screen !== "loading") this.history.push(this.screen);
+
+		this.history = this.history.filter((screen) => screen !== "submitted" && screen !== "humanId");
+		this.screen = target;
+		this.sheet = null;
+		this.busy = false;
+		this.selfiePhase = "idle";
+		this._touch();
+	}
+
 	private _setToken(token?: string): void {
 		if (!token) return;
 
 		this._token = token;
 		localStorage.setItem("accessToken", token);
+	}
+
+	private _clearStaleRegistrationToken(): void {
+		const previousToken = this._token;
+		if (this.projectId) {
+			clearSignUpAppRegistrationToken(this.projectId);
+		}
+		clearAccessTokenIfAppRegistrationSession();
+		try {
+			if (previousToken && localStorage.getItem("accessToken") === previousToken) {
+				localStorage.removeItem("accessToken");
+			}
+		} catch {}
+
+		this._token = "";
+		this._rawToken = "";
+		this._tokenLoadFailed = false;
+		this.registration = null;
+		this._kyc.appRegistration = null;
+		this.isRepresentativeKyc = false;
+		this.repContext = null;
+		this._key = this.projectFlow ? `${this.projectId}:` : "";
+		this._stripTokenFromUrl();
+	}
+
+	private _stripTokenFromUrl(): void {
+		if (typeof window !== "undefined" && window.history?.replaceState) {
+			try {
+				const cleanParams = new URLSearchParams(window.location.search);
+				const hadToken = cleanParams.has("token");
+				const currentState = window.history.state;
+				const hasRedeemedToken = Boolean(
+					currentState && typeof currentState === "object" && "kybRedeemedToken" in currentState
+				);
+				if (hadToken || hasRedeemedToken) {
+					cleanParams.delete("token");
+					const nextState =
+						hasRedeemedToken && currentState && typeof currentState === "object"
+							? { ...currentState, kybRedeemedToken: undefined }
+							: currentState;
+					const qs = cleanParams.toString();
+					window.history.replaceState(
+						nextState,
+						"",
+						`${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash || ""}`
+					);
+				}
+			} catch {}
+		}
+
+		if (this.projectId && this._router?.navigate) {
+			try {
+				void this._router.navigate(["/verify", this.projectId], {
+					queryParams: { token: null },
+					queryParamsHandling: "merge",
+					replaceUrl: true,
+				});
+			} catch {}
+		}
 	}
 
 	private _watchLocation(): void {
@@ -3091,18 +3256,24 @@ const settingsFromFlow = (flow: ProjectFlow): VerifySettings => {
 	const liveness = settings.liveness || {};
 	const steps = settings.steps || ({} as VerifySettings);
 
-	const humanAuthn = flow.type === "humanAuthn" ? flow.humanAuthn : undefined;
+	const humanAuthn =
+		flow.type === "humanAuthn" || (flow.type === "onboarding" && flow.humanAuthn?.enabled)
+			? flow.humanAuthn
+			: undefined;
 
 	return {
 		additionalFields: Array.isArray(signUp.additionalFields) ? signUp.additionalFields : [],
 		humanAuthn: humanAuthn
 			? {
 					outputFormat: humanAuthn.outputFormat === "qrCode" ? "qrCode" : "string",
-					publicDataKeys: humanAuthn.publicDataKeys || [],
+					publicDataKeys: Array.isArray(humanAuthn.publicDataKeys)
+						? humanAuthn.publicDataKeys
+						: ["fullName", "email", "phone", "documentNumber"],
 					storage: flow.storage?.provider || "ipfs",
 				}
 			: undefined,
 		colombianBarcodeValidation: Boolean(document.colombianBarcodeValidation),
+		documentLiveness: Boolean(document.documentLiveness),
 		compareMinScore: calibrateArcFaceCompareThreshold(
 			document.compareMinScore ?? liveness.compareMinScore,
 			DEFAULT_ARCFACE_COMPARE_MIN_SCORE,
