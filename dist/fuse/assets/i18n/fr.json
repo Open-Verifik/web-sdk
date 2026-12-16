@@ -1322,7 +1322,9 @@
     "humanIdSelfieStepFinish": "Chiffrement de votre HumanID…",
     "humanIdUpgradeBody": "Ce projet ne dispose pas d’un forfait HumanAuthn actif ni de crédits disponibles.",
     "continue_to_sign_in": "Continuer vers la connexion",
-    "return_to_signin_hint": "Votre inscription est terminée. Continuez pour vous connecter à votre compte."
+    "return_to_signin_hint": "Votre inscription est terminée. Continuez pour vous connecter à votre compte.",
+    "documentLivenessFailed": "Nous n'avons pas pu vérifier qu'il s'agit d'un document physique original. Capturez directement le document réel, sans photo d'écran ni photocopie.",
+    "faceCompareFailed": "Votre selfie ne correspond pas à la photo de votre document. Réessayez avec un bon éclairage en regardant la caméra."
   },
   "verifyBusiness": {
     "stepCompany": "Profil de l'Entreprise",

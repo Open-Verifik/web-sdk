@@ -1322,7 +1322,9 @@
     "humanIdSelfieStepFinish": "Шифрование вашего HumanID…",
     "humanIdUpgradeBody": "У этого проекта нет активного тарифа HumanAuthn или доступных кредитов.",
     "continue_to_sign_in": "Продолжить вход",
-    "return_to_signin_hint": "Регистрация завершена. Продолжите, чтобы войти в свою учетную запись."
+    "return_to_signin_hint": "Регистрация завершена. Продолжите, чтобы войти в свою учетную запись.",
+    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "verifyBusiness": {
     "stepCompany": "Профиль компании",

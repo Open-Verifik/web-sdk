@@ -47,7 +47,10 @@ export class AuthService {
 		demoMode: boolean = false
 	): void {
 		if (!demoMode && this._smartLinkRuntime?.hasActiveSession()) {
-			const isHumanAuthn = (projectFlow as any)?.type === "humanAuthn" || (projectFlow as any)?.type === "humanId";
+			const isHumanAuthn =
+				(projectFlow as any)?.type === "humanAuthn" ||
+				(projectFlow as any)?.type === "humanId" ||
+				((projectFlow as any)?.type === "onboarding" && Boolean((projectFlow as any)?.humanAuthn?.enabled));
 			const outcomeType = type === "login" ? "access" : isHumanAuthn ? "human_id" : "kyc";
 			void this._smartLinkRuntime.finalizeAndHandoff({ outcomeType, token });
 			return;

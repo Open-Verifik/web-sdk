@@ -1322,7 +1322,9 @@
     "humanIdSelfieStepFinish": "आपका HumanID एन्क्रिप्ट किया जा रहा है…",
     "humanIdUpgradeBody": "इस प्रोजेक्ट के पास सक्रिय HumanAuthn प्लान या उपलब्ध क्रेडिट नहीं हैं।",
     "continue_to_sign_in": "साइन इन करने के लिए जारी रखें",
-    "return_to_signin_hint": "आपका नामांकन पूरा हो गया है। अपने खाते में साइन इन करने के लिए आगे बढ़ें।"
+    "return_to_signin_hint": "आपका नामांकन पूरा हो गया है। अपने खाते में साइन इन करने के लिए आगे बढ़ें।",
+    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "verifyBusiness": {
     "stepCompany": "कंपनी प्रोफ़ाइल",
