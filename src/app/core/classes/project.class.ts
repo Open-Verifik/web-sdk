@@ -1,6 +1,9 @@
 import { ProjectFlow } from "./project-flow.class";
 import { LegacyProject, LegacyBranding } from "../models/legacy-project.model";
 import { Branding, DataProtection, Project as ProjectInterface, ProjectTarget, SmartEnrollProjectFlow } from "../models/smart-enroll-project.model";
+import { parseHexRgb, resolveAccessibleTextColor } from "app/modules/auth/verify/verify-style";
+
+const LEGACY_PALE_BUTTON_COLORS = new Set(["#b2bdd3"]);
 
 export class Project {
     _id?: string;
@@ -47,9 +50,11 @@ export class Project {
         this.termsAndConditionsUrl = data.termsAndConditionsUrl;
         this.updatedAt = data.updatedAt;
 
-        if ("projectFlows" in data && data.projectFlows) {
-            this.projectFlows = data.projectFlows.map((flow: SmartEnrollProjectFlow) => new ProjectFlow(flow));
-        } else if ("projectFlow" in data && data.projectFlow) {
+        if ("projectFlows" in data && Array.isArray(data.projectFlows)) {
+            this.projectFlows = (data.projectFlows as unknown[])
+                .filter((flow): flow is SmartEnrollProjectFlow => Boolean(flow) && typeof flow === "object")
+                .map((flow) => new ProjectFlow(flow));
+        } else if ("projectFlow" in data && data.projectFlow && typeof data.projectFlow === "object") {
             this.projectFlows = [new ProjectFlow(data.projectFlow as SmartEnrollProjectFlow)];
         } else {
             this.projectFlows = [];
@@ -110,7 +115,7 @@ export class Project {
         };
     }
 
-    private _migrateBranding(branding: Branding | LegacyBranding): Branding {
+    private _migrateBranding(branding?: Branding | LegacyBranding | null): Branding {
         const defaultBranding: Branding = {
             backgroundColor: "#ffffff",
             buttonColor: "#3f3f46",
@@ -122,11 +127,18 @@ export class Project {
             titleColor: "#3f3f46",
         };
 
+        if (!branding || typeof branding !== "object") {
+            return defaultBranding;
+        }
+
         if ("backgroundColor" in branding) {
+            const buttonColor = this._sanitizeButtonColor(branding.buttonColor, defaultBranding.buttonColor!);
+            const buttonTextColor = this._sanitizeButtonTextColor(buttonColor, branding.buttonTextColor, defaultBranding.buttonTextColor!);
+
             return {
                 backgroundColor: branding.backgroundColor || defaultBranding.backgroundColor,
-                buttonColor: branding.buttonColor || defaultBranding.buttonColor,
-                buttonTextColor: branding.buttonTextColor || defaultBranding.buttonTextColor,
+                buttonColor,
+                buttonTextColor,
                 image: branding.image || defaultBranding.image,
                 imageBackgroundColor: branding.imageBackgroundColor || defaultBranding.imageBackgroundColor,
                 logo: branding.logo || defaultBranding.logo,
@@ -136,16 +148,34 @@ export class Project {
         }
 
         const legacyBranding = branding as LegacyBranding;
+        const buttonColor = this._sanitizeButtonColor(legacyBranding.buttonColor, defaultBranding.buttonColor!);
+        const buttonTextColor = this._sanitizeButtonTextColor(buttonColor, legacyBranding.buttonTxtColor, defaultBranding.buttonTextColor!);
 
         return {
             backgroundColor: legacyBranding.bgColor || defaultBranding.backgroundColor,
-            buttonColor: legacyBranding.buttonColor || defaultBranding.buttonColor,
-            buttonTextColor: legacyBranding.buttonTxtColor || defaultBranding.buttonTextColor,
+            buttonColor,
+            buttonTextColor,
             image: legacyBranding.rightImage || defaultBranding.image,
             imageBackgroundColor: legacyBranding.rightBackgroundColor || defaultBranding.imageBackgroundColor,
             logo: legacyBranding.logo || defaultBranding.logo,
             textColor: legacyBranding.txtColor || defaultBranding.textColor,
             titleColor: legacyBranding.titleColor || defaultBranding.titleColor,
         };
+    }
+
+    private _sanitizeButtonColor(rawColor: string | undefined, fallback: string): string {
+        const trimmed = String(rawColor ?? "").trim();
+        if (!trimmed || LEGACY_PALE_BUTTON_COLORS.has(trimmed.toLowerCase())) {
+            return fallback;
+        }
+        return trimmed;
+    }
+
+    private _sanitizeButtonTextColor(buttonColor: string, rawTextColor: string | undefined, fallback: string): string {
+        const trimmed = String(rawTextColor ?? "").trim();
+        if (!parseHexRgb(buttonColor)) {
+            return trimmed || fallback;
+        }
+        return resolveAccessibleTextColor(buttonColor, trimmed || null, fallback);
     }
 }
