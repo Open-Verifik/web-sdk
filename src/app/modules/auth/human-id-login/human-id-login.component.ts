@@ -20,6 +20,7 @@ import { ActivatedRoute, Router, RouterModule } from "@angular/router";
 import { FuseAlertComponent } from "@fuse/components/alert";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 import { Subject, takeUntil } from "rxjs";
+import { environment } from "environments/environment";
 
 import { AuthService } from "app/core/auth/auth.service";
 import { ProjectFlow } from "app/core/classes/project-flow.class";
@@ -195,6 +196,11 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 		return null;
 	}
 
+	/** True only in the dev build (src/environments/environment.ts). */
+	private _allowLocalDevAppOrigins(): boolean {
+		return environment.production !== true;
+	}
+
 	private _isTrustedMessageOrigin(origin: string): boolean {
 		if (typeof window !== "undefined" && origin === window.location.origin) {
 			return true;
@@ -207,13 +213,15 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			const parsed = new URL(origin);
 			const host = parsed.hostname.toLowerCase();
 			if (parsed.protocol !== "https:") return false;
+			if (host === "verifik.co" || host.endsWith(".verifik.co")) return true;
+			// Local Docker .app hosts are trusted only in the dev build (environment.production === false).
+			// Production and testing/staging builds accept only real *.verifik.co origins.
 			return (
-				host === "verifik.co" ||
-				host.endsWith(".verifik.co") ||
-				host === "verifik.app" ||
-				host.endsWith(".verifik.app") ||
-				host === "access.app" ||
-				host.endsWith(".access.app")
+				this._allowLocalDevAppOrigins() &&
+				(host === "verifik.app" ||
+					host.endsWith(".verifik.app") ||
+					host === "access.app" ||
+					host.endsWith(".access.app"))
 			);
 		} catch {
 			return false;
