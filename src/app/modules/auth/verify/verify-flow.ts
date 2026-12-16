@@ -47,6 +47,7 @@ export interface VerifySettings {
 	additionalFields?: string[];
 	humanAuthn?: HumanAuthnSettings;
 	colombianBarcodeValidation?: boolean;
+	documentLiveness?: boolean;
 	countryCode?: string;
 	email: boolean;
 	emailGateway: string;

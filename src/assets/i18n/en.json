@@ -249,7 +249,9 @@
     "humanIdSelfieStepFinish": "Encrypting your HumanID…",
     "humanIdUpgradeBody": "This project does not have an active HumanAuthn plan or available credits.",
     "continue_to_sign_in": "Continue to Sign In",
-    "return_to_signin_hint": "Your enrollment is complete. Continue to sign in to your account."
+    "return_to_signin_hint": "Your enrollment is complete. Continue to sign in to your account.",
+    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "previous": "Previous",
   "restart": "Restart",

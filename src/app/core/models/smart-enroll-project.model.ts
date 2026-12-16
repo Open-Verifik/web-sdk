@@ -195,6 +195,7 @@ export interface DocumentSettings {
 	colombianBarcodeValidation?: boolean;
 	compareMinScore?: number;
 	criminalEndpoints?: string[];
+	documentLiveness?: boolean;
 	fallbackValidationMethod?: "SCAN_ZERO" | "SCAN_PROMPT" | "SCAN_STUDIO";
 	maxAttempts?: number;
 	scanDocumentAllowed?: boolean;
@@ -250,6 +251,7 @@ export interface PersonalDocuments {
 	attemptLimit: number;
 	colombianBarcodeValidation?: boolean;
 	criminalHistoryVerification: boolean;
+	documentLiveness?: boolean;
 	documentTypes: PersonalDocumentType[];
 	informationVerification: boolean;
 	screening: boolean;

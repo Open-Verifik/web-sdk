@@ -22,6 +22,7 @@ import {
 	DEFAULT_VERIFY_LOGO_METRICS,
 	parseVerifyStyle,
 	resolveBrandAccent,
+	resolveBrandCta,
 	resolveBrandCtaShadow,
 	resolveLogoMetrics,
 	resolveSegmentOnText,
@@ -226,16 +227,32 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		return this.logoMetrics.shape !== "wide" && this.logoMetrics.shape !== "ultrawide";
 	}
 
+	get brandCtaColor(): string | null {
+		return resolveBrandCta(
+			this.styleId,
+			this.session.project?.branding?.buttonColor,
+			this.session.project?.branding?.buttonTextColor,
+		).background;
+	}
+
+	get brandCtaTextColor(): string | null {
+		return resolveBrandCta(
+			this.styleId,
+			this.session.project?.branding?.buttonColor,
+			this.session.project?.branding?.buttonTextColor,
+		).text;
+	}
+
 	get brandAccentColor(): string | null {
-		return resolveBrandAccent(this.styleId, this.session.project?.branding?.buttonColor);
+		return resolveBrandAccent(this.styleId, this.brandCtaColor);
 	}
 
 	get brandSegmentOnText(): string | null {
-		return resolveSegmentOnText(this.styleId, this.session.project?.branding?.buttonColor);
+		return resolveSegmentOnText(this.styleId, this.brandCtaColor);
 	}
 
 	get brandCtaShadow(): string | null {
-		return resolveBrandCtaShadow(this.styleId, this.session.project?.branding?.buttonColor);
+		return resolveBrandCtaShadow(this.styleId, this.brandCtaColor);
 	}
 
 	get showDeferredKycRow(): boolean {
