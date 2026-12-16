@@ -1322,7 +1322,9 @@
     "humanIdSelfieStepFinish": "Cifrando tu HumanID…",
     "humanIdUpgradeBody": "Este proyecto no tiene un plan HumanAuthn activo ni créditos disponibles.",
     "continue_to_sign_in": "Continuar a Iniciar sesión",
-    "return_to_signin_hint": "Tu registro está completo. Continúa para iniciar sesión en tu cuenta."
+    "return_to_signin_hint": "Tu registro está completo. Continúa para iniciar sesión en tu cuenta.",
+    "documentLivenessFailed": "No pudimos verificar este documento como un original físico. Captura tu documento real directamente: evita fotos de pantallas, fotocopias o imágenes editadas.",
+    "faceCompareFailed": "Tu selfie no coincidió con la foto de tu documento. Inténtalo de nuevo con buena iluminación mirando de frente a la cámara."
   },
   "verifyBusiness": {
     "stepCompany": "Perfil de Empresa",

@@ -5,15 +5,15 @@
 		[class.has-banner]="hasBanner"
 		[ngClass]="'style-' + styleId"
 		[attr.data-style]="styleId"
-		[style.--style-cta]="session.project?.branding?.buttonColor || null"
+		[style.--style-cta]="brandCtaColor"
 		[style.--style-cta-shadow]="brandCtaShadow"
 		[style.--accent]="brandAccentColor"
 		[style.--style-mark]="brandAccentColor"
 		[style.--style-progress-fill]="brandAccentColor"
 		[style.--style-focus]="brandAccentColor"
 		[style.--style-segment-on-text]="brandSegmentOnText"
-		[style.--style-cta-text]="session.project?.branding?.buttonTextColor || null"
-		[style.--accent-text]="session.project?.branding?.buttonTextColor || null"
+		[style.--style-cta-text]="brandCtaTextColor"
+		[style.--accent-text]="brandCtaTextColor"
 		[style.--title]="session.project?.branding?.titleColor || null"
 		[style.--style-ink]="session.project?.branding?.titleColor || null"
 		[style.--body]="session.project?.branding?.textColor || null"
@@ -27,7 +27,8 @@
 			class="lang-top"
 			*ngIf="session.screen !== 'loading' && session.languages.length > 1"
 			(click)="session.openSheet('language')"
-			[attr.aria-label]="t('verify.languageTitle')"
+			[attr.aria-label]="t('verify.languageTitle') + ': ' + languageLabel"
+			[attr.title]="languageLabel"
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -1925,21 +1926,6 @@
 						<span>{{ t("login.secured_by") }}</span>
 					</div>
 				</section>
-
-				<footer class="lang-foot" *ngIf="session.screen !== 'loading' && session.languages.length > 1">
-					<button type="button" class="lang-btn" (click)="session.openSheet('language')" [attr.aria-label]="t('verify.languageTitle')">
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-							<path
-								d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.5"
-							/>
-						</svg>
-						<span>{{ languageLabel }}</span>
-					</button>
-				</footer>
 			</div>
 
 			<!-- Right Panel: Decorative Banner Background -->
