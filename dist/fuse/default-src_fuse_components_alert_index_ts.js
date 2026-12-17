@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["default-src_fuse_components_alert_index_ts"],{
 
-/***/ 97081:
+/***/ 64343:
 /*!*******************************************************!*\
   !*** ./src/@fuse/components/alert/alert.component.ts ***!
   \*******************************************************/
@@ -11,17 +11,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   FuseAlertComponent: () => (/* binding */ FuseAlertComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/cdk/coercion */ 5019);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 91518);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var _fuse_components_alert_alert_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/components/alert/alert.service */ 46461);
-/* harmony import */ var _fuse_services_utils_utils_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fuse/services/utils/utils.service */ 95253);
+/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/cdk/coercion */ 14085);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 5964);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var _fuse_components_alert_alert_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/components/alert/alert.service */ 68559);
+/* harmony import */ var _fuse_services_utils_utils_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fuse/services/utils/utils.service */ 15987);
 
 
 
@@ -366,7 +366,7 @@ class FuseAlertComponent {
 
 /***/ }),
 
-/***/ 46461:
+/***/ 68559:
 /*!*****************************************************!*\
   !*** ./src/@fuse/components/alert/alert.service.ts ***!
   \*****************************************************/
@@ -376,8 +376,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   FuseAlertService: () => (/* binding */ FuseAlertService)
 /* harmony export */ });
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 36477);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 92771);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 class FuseAlertService {
@@ -445,7 +445,7 @@ class FuseAlertService {
 
 /***/ }),
 
-/***/ 27659:
+/***/ 60729:
 /*!***************************************************!*\
   !*** ./src/@fuse/components/alert/alert.types.ts ***!
   \***************************************************/
@@ -456,7 +456,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ 58250:
+/***/ 82056:
 /*!*********************************************!*\
   !*** ./src/@fuse/components/alert/index.ts ***!
   \*********************************************/
@@ -467,12 +467,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   FuseAlertComponent: () => (/* reexport safe */ _fuse_components_alert_public_api__WEBPACK_IMPORTED_MODULE_0__.FuseAlertComponent),
 /* harmony export */   FuseAlertService: () => (/* reexport safe */ _fuse_components_alert_public_api__WEBPACK_IMPORTED_MODULE_0__.FuseAlertService)
 /* harmony export */ });
-/* harmony import */ var _fuse_components_alert_public_api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/components/alert/public-api */ 33980);
+/* harmony import */ var _fuse_components_alert_public_api__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/components/alert/public-api */ 83538);
 
 
 /***/ }),
 
-/***/ 33980:
+/***/ 83538:
 /*!**************************************************!*\
   !*** ./src/@fuse/components/alert/public-api.ts ***!
   \**************************************************/
@@ -483,9 +483,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   FuseAlertComponent: () => (/* reexport safe */ _fuse_components_alert_alert_component__WEBPACK_IMPORTED_MODULE_0__.FuseAlertComponent),
 /* harmony export */   FuseAlertService: () => (/* reexport safe */ _fuse_components_alert_alert_service__WEBPACK_IMPORTED_MODULE_1__.FuseAlertService)
 /* harmony export */ });
-/* harmony import */ var _fuse_components_alert_alert_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/components/alert/alert.component */ 97081);
-/* harmony import */ var _fuse_components_alert_alert_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/components/alert/alert.service */ 46461);
-/* harmony import */ var _fuse_components_alert_alert_types__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fuse/components/alert/alert.types */ 27659);
+/* harmony import */ var _fuse_components_alert_alert_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/components/alert/alert.component */ 64343);
+/* harmony import */ var _fuse_components_alert_alert_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/components/alert/alert.service */ 68559);
+/* harmony import */ var _fuse_components_alert_alert_types__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fuse/components/alert/alert.types */ 60729);
 
 
 

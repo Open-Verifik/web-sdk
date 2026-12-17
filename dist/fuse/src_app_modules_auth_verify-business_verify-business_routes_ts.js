@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_verify-business_verify-business_routes_ts"],{
 
-/***/ 81093:
+/***/ 37171:
 /*!********************************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/components/business-company-form.component.ts ***!
   \********************************************************************************************/
@@ -11,14 +11,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BusinessCompanyFormComponent: () => (/* binding */ BusinessCompanyFormComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 36991);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 54906);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 94761);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 22100);
 
 
 
@@ -776,7 +776,7 @@ class BusinessCompanyFormComponent {
 
 /***/ }),
 
-/***/ 66261:
+/***/ 69807:
 /*!************************************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/components/business-documents-upload.component.ts ***!
   \************************************************************************************************/
@@ -787,14 +787,14 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   BusinessDocumentsUploadComponent: () => (/* binding */ BusinessDocumentsUploadComponent),
 /* harmony export */   SIGNATORY_POA_SLOT: () => (/* binding */ SIGNATORY_POA_SLOT)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 36991);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 54906);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 94761);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 22100);
 
 
 
@@ -2151,7 +2151,7 @@ class BusinessDocumentsUploadComponent {
 
 /***/ }),
 
-/***/ 16296:
+/***/ 17274:
 /*!*********************************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/components/business-rep-kyc-modal.component.ts ***!
   \*********************************************************************************************/
@@ -2161,11 +2161,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BusinessRepKycModalComponent: () => (/* binding */ BusinessRepKycModalComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 54906);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 22100);
 
 
 
@@ -2714,7 +2714,7 @@ class BusinessRepKycModalComponent {
 
 /***/ }),
 
-/***/ 37225:
+/***/ 23611:
 /*!***********************************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/components/business-representatives.component.ts ***!
   \***********************************************************************************************/
@@ -2724,12 +2724,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BusinessRepresentativesComponent: () => (/* binding */ BusinessRepresentativesComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 36991);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 54906);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 94761);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 22100);
 
 
 
@@ -3680,7 +3680,7 @@ class BusinessRepresentativesComponent {
 
 /***/ }),
 
-/***/ 41552:
+/***/ 406:
 /*!*********************************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/components/business-review-submit.component.ts ***!
   \*********************************************************************************************/
@@ -3690,12 +3690,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   BusinessReviewSubmitComponent: () => (/* binding */ BusinessReviewSubmitComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 36991);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 54906);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verify-business-flow */ 94761);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify-business-session.service */ 22100);
 
 
 
@@ -4540,7 +4540,7 @@ class BusinessReviewSubmitComponent {
 
 /***/ }),
 
-/***/ 36991:
+/***/ 94761:
 /*!**********************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/verify-business-flow.ts ***!
   \**********************************************************************/
@@ -5000,7 +5000,7 @@ function resolveResumeStep(currentStep, status) {
 
 /***/ }),
 
-/***/ 54906:
+/***/ 22100:
 /*!*********************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/verify-business-session.service.ts ***!
   \*********************************************************************************/
@@ -5011,22 +5011,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   DEFAULT_BUSINESS_FLOW_POLICY: () => (/* binding */ DEFAULT_BUSINESS_FLOW_POLICY),
 /* harmony export */   VerifyBusinessSessionService: () => (/* binding */ VerifyBusinessSessionService)
 /* harmony export */ });
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common/http */ 19956);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 39487);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 80963);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 76872);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 74689);
-/* harmony import */ var app_core_classes_project_class__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/classes/project.class */ 95198);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./verify-business-flow */ 36991);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var app_modules_auth_passwordless_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/modules/auth/passwordless.service */ 57732);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 40100);
-/* harmony import */ var app_core_embed_verifik_embed_bridge_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/embed/verifik-embed-bridge.service */ 35207);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common/http */ 21626);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 99437);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 7673);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 96354);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 62087);
+/* harmony import */ var app_core_classes_project_class__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/classes/project.class */ 32768);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./verify-business-flow */ 94761);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var app_modules_auth_passwordless_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/modules/auth/passwordless.service */ 1598);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 17258);
+/* harmony import */ var app_core_embed_verifik_embed_bridge_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/embed/verifik-embed-bridge.service */ 61741);
 
 
 
@@ -5906,7 +5906,7 @@ class VerifyBusinessSessionService {
 
 /***/ }),
 
-/***/ 70364:
+/***/ 87082:
 /*!*********************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/verify-business-shell.component.ts ***!
   \*********************************************************************************/
@@ -5916,23 +5916,23 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifyBusinessShellComponent: () => (/* binding */ VerifyBusinessShellComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 10854);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verify-business-session.service */ 54906);
-/* harmony import */ var _components_business_company_form_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/business-company-form.component */ 81093);
-/* harmony import */ var _components_business_documents_upload_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/business-documents-upload.component */ 66261);
-/* harmony import */ var _components_business_representatives_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/business-representatives.component */ 37225);
-/* harmony import */ var _components_business_rep_kyc_modal_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/business-rep-kyc-modal.component */ 16296);
-/* harmony import */ var _components_business_review_submit_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/business-review-submit.component */ 41552);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./verify-business-flow */ 36991);
-/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../verify/verify-style */ 14810);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 40100);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 84572);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verify-business-session.service */ 22100);
+/* harmony import */ var _components_business_company_form_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/business-company-form.component */ 37171);
+/* harmony import */ var _components_business_documents_upload_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/business-documents-upload.component */ 69807);
+/* harmony import */ var _components_business_representatives_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/business-representatives.component */ 23611);
+/* harmony import */ var _components_business_rep_kyc_modal_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/business-rep-kyc-modal.component */ 17274);
+/* harmony import */ var _components_business_review_submit_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/business-review-submit.component */ 406);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./verify-business-flow */ 94761);
+/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../verify/verify-style */ 29408);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 17258);
 
 
 
@@ -6434,7 +6434,7 @@ class VerifyBusinessShellComponent {
 
 /***/ }),
 
-/***/ 91524:
+/***/ 11810:
 /*!************************************************************************!*\
   !*** ./src/app/modules/auth/verify-business/verify-business.routes.ts ***!
   \************************************************************************/
@@ -6444,7 +6444,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _verify_business_shell_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verify-business-shell.component */ 70364);
+/* harmony import */ var _verify_business_shell_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verify-business-shell.component */ 87082);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ([{
   path: ":projectId",

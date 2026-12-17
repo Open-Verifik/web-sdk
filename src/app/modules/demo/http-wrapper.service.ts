@@ -1,7 +1,7 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { onHttpForbiddenClearAppRegistrationSession, shouldClearAppRegistrationSessionOnHttpForbidden } from "app/core/services/app-registration-session.storage";
-import { Observable, retry, finalize, catchError, throwError } from "rxjs";
+import { Observable, retry, finalize, catchError, throwError, timeout } from "rxjs";
 
 import { SmartEnrollService } from "../auth/smart-enroll/smart-enroll.service";
 
@@ -40,7 +40,7 @@ export class HttpWrapperService {
             baseHeaders["Authorization"] = `Bearer ${authToken}`;
         }
 
-        const { headers: optionHeaders, ...restOptions } = options || {};
+        const { headers: optionHeaders, clientTimeoutMs, ...restOptions } = options || {};
         let headers: Record<string, any> | HttpHeaders = baseHeaders;
 
         if (optionHeaders instanceof HttpHeaders) {
@@ -61,35 +61,48 @@ export class HttpWrapperService {
             headers = merged;
         }
 
+        const bounded = (source: Observable<any>): Observable<any> => {
+            const ms = Number(clientTimeoutMs);
+            return Number.isFinite(ms) && ms > 0 ? source.pipe(timeout(ms)) : source;
+        };
+
         switch (method) {
             case "get":
                 return this.request(
-                    this._http.get(url, {
-                        params,
-                        headers,
-                        ...restOptions,
-                    })
+                    bounded(
+                        this._http.get(url, {
+                            params,
+                            headers,
+                            ...restOptions,
+                        })
+                    )
                 );
             case "post":
                 return this.request(
-                    this._http.post(url, params, {
-                        headers,
-                        ...restOptions,
-                    })
+                    bounded(
+                        this._http.post(url, params, {
+                            headers,
+                            ...restOptions,
+                        })
+                    )
                 );
             case "put":
                 return this.request(
-                    this._http.put(url, params, {
-                        headers,
-                        ...restOptions,
-                    })
+                    bounded(
+                        this._http.put(url, params, {
+                            headers,
+                            ...restOptions,
+                        })
+                    )
                 );
             case "delete":
                 return this.request(
-                    this._http.delete(url, {
-                        headers,
-                        ...restOptions,
-                    })
+                    bounded(
+                        this._http.delete(url, {
+                            headers,
+                            ...restOptions,
+                        })
+                    )
                 );
             default:
                 throw "method not provided";

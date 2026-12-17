@@ -1,7 +1,7 @@
 "use strict";
-(self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["default-src_app_modules_auth_smart-enroll_smart-liveness_smart-liveness-demo_component_ts-src-ea4ca0"],{
+(self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["default-src_app_modules_auth_smart-enroll_smart-liveness_smart-liveness-demo_component_ts-src-535b86"],{
 
-/***/ 89412:
+/***/ 65710:
 /*!*****************************************!*\
   !*** ./src/app/media-stream.service.ts ***!
   \*****************************************/
@@ -11,8 +11,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   MediaStreamService: () => (/* binding */ MediaStreamService)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 class MediaStreamService {
@@ -21,7 +21,7 @@ class MediaStreamService {
   }
   startStream(constraints) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const stream = yield navigator.mediaDevices.getUserMedia(constraints);
       _this.activeStreams.push(stream);
       return stream;
@@ -53,7 +53,7 @@ class MediaStreamService {
 
 /***/ }),
 
-/***/ 73249:
+/***/ 72667:
 /*!***********************************************************************!*\
   !*** ./src/app/modules/auth/drag-and-drop/drag-and-drop.directive.ts ***!
   \***********************************************************************/
@@ -63,7 +63,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DragAndDropDirective: () => (/* binding */ DragAndDropDirective)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 class DragAndDropDirective {
@@ -119,7 +119,7 @@ class DragAndDropDirective {
 
 /***/ }),
 
-/***/ 28390:
+/***/ 11980:
 /*!********************************************************************!*\
   !*** ./src/app/modules/auth/drag-and-drop/drag-and-drop.module.ts ***!
   \********************************************************************/
@@ -129,8 +129,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DragAndDropModule: () => (/* binding */ DragAndDropModule)
 /* harmony export */ });
-/* harmony import */ var _drag_and_drop_directive__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./drag-and-drop.directive */ 73249);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var _drag_and_drop_directive__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./drag-and-drop.directive */ 72667);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 class DragAndDropModule {
@@ -152,7 +152,7 @@ class DragAndDropModule {
 
 /***/ }),
 
-/***/ 49972:
+/***/ 68122:
 /*!*******************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-liveness/smart-liveness-demo.component.ts ***!
   \*******************************************************************************************/
@@ -162,21 +162,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLivenessDemoComponent: () => (/* binding */ SmartLivenessDemoComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -488,7 +488,7 @@ class SmartLivenessDemoComponent {
   }
   _composeImages() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const canvas = _this.compositeCanvas.nativeElement;
       const ctx = canvas.getContext("2d");
       const viewportSize = 400;
@@ -539,7 +539,7 @@ class SmartLivenessDemoComponent {
   }
   captureImage() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this2.capturing) return;
       _this2.capturing = true;
       yield new Promise(resolve => setTimeout(resolve, 1000));
@@ -694,7 +694,7 @@ class SmartLivenessDemoComponent {
 
 /***/ }),
 
-/***/ 26856:
+/***/ 99422:
 /*!**************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-liveness/smart-liveness.component.ts ***!
   \**************************************************************************************/
@@ -704,27 +704,27 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLivenessComponent: () => (/* binding */ SmartLivenessComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/dialog */ 49836);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @vladmandic/face-api */ 80362);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _smart_scanner_smart_camera_resolution_detection_smart_camera_resolution_detection_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-scanner/smart-camera-resolution-detection/smart-camera-resolution-detection.component */ 85597);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var app_media_stream_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/media-stream.service */ 89412);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/dialog */ 34006);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _smart_scanner_smart_camera_resolution_detection_smart_camera_resolution_detection_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-scanner/smart-camera-resolution-detection/smart-camera-resolution-detection.component */ 89867);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var app_media_stream_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/media-stream.service */ 65710);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -1372,7 +1372,7 @@ class SmartLivenessComponent {
   }
   _findFace(canvas) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this.faceApiLoaded) return;
       const faceEngine = _this._demoService.faceEngine;
       const detections = yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__.detectAllFaces(canvas, faceEngine).withFaceLandmarks(!_this._demoService.useSsdMobilenetv1);
@@ -1642,7 +1642,7 @@ class SmartLivenessComponent {
    */
   _generateQRCode(canvas, text) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L",
@@ -1720,7 +1720,7 @@ class SmartLivenessComponent {
 
 /***/ }),
 
-/***/ 85597:
+/***/ 89867:
 /*!******************************************************************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-scanner/smart-camera-resolution-detection/smart-camera-resolution-detection.component.ts ***!
   \******************************************************************************************************************************************/
@@ -1730,12 +1730,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartCameraResolutionDetectionComponent: () => (/* binding */ SmartCameraResolutionDetectionComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var app_media_stream_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/media-stream.service */ 89412);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var app_media_stream_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/media-stream.service */ 65710);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
 
 
 
@@ -1820,7 +1820,7 @@ class SmartCameraResolutionDetectionComponent {
   }
   _cycleResolutions(resolutionIndex, index) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const key = _this.KEYS[index];
       const resolution = _this.lastAttempt ? {} : _this[key][resolutionIndex];
       if (!resolution) {
@@ -1857,7 +1857,7 @@ class SmartCameraResolutionDetectionComponent {
   }
   _findBestResolution(resolution) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const {
         facingMode,
         zoom
@@ -2077,7 +2077,7 @@ class SmartCameraResolutionDetectionComponent {
 
 /***/ }),
 
-/***/ 71900:
+/***/ 93682:
 /*!*****************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-scanner/smart-scanner-demo.component.ts ***!
   \*****************************************************************************************/
@@ -2087,22 +2087,22 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartScannerDemoComponent: () => (/* binding */ SmartScannerDemoComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @vladmandic/face-api */ 80362);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
 
 
 
@@ -2417,7 +2417,7 @@ class SmartScannerDemoComponent {
   }
   _composeImages() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this.compositeCanvas?.nativeElement) return;
       const canvas = _this.compositeCanvas.nativeElement;
       const ctx = canvas.getContext("2d");
@@ -2697,7 +2697,7 @@ class SmartScannerDemoComponent {
   }
   captureImage() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this2.capturing) return;
       _this2.capturing = true;
       yield new Promise(resolve => setTimeout(resolve, 1000));
@@ -2708,7 +2708,7 @@ class SmartScannerDemoComponent {
         const image = new Image();
         image.src = base64Image;
         yield new Promise(resolve => {
-          image.onload = /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+          image.onload = /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
             try {
               const faceEngine = _this2._demoService.faceEngine;
               const detections = yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_9__.detectAllFaces(image, faceEngine).withFaceLandmarks(!_this2._demoService.useSsdMobilenetv1);
@@ -2826,7 +2826,7 @@ class SmartScannerDemoComponent {
 
 /***/ }),
 
-/***/ 6544:
+/***/ 91126:
 /*!************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-scanner/smart-scanner.component.ts ***!
   \************************************************************************************/
@@ -2836,28 +2836,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartScannerComponent: () => (/* binding */ SmartScannerComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/checkbox */ 65223);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @vladmandic/face-api */ 80362);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _colombian_barcode_readiness_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../colombian-barcode-readiness.service */ 26663);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/flex-layout/flex */ 61170);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/checkbox */ 82765);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _colombian_barcode_readiness_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../colombian-barcode-readiness.service */ 74633);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/flex-layout/flex */ 52920);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -3566,7 +3566,7 @@ class SmartScannerComponent {
       }, detectionsPerSecond);
     };
     this._onIntervalDetect = /*#__PURE__*/function () {
-      var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (video) {
+      var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (video) {
         if (_this.calculating) return Promise.resolve();
         _this.calculating = true;
         _this.documentIsValid = true;
@@ -3606,7 +3606,7 @@ class SmartScannerComponent {
   }
   _detectFace(image) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this2._paintMaskCanvas();
       try {
         const faceEngine = _this2._demoService.faceEngine;
@@ -3679,7 +3679,7 @@ class SmartScannerComponent {
   }
   _generateQRCode(canvas, text) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -3999,7 +3999,7 @@ class SmartScannerComponent {
   }
   _sampleBarcode(video) {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield _this4._barcodeReadiness.sampleVideo(video);
       _this4._syncBarcodeHint();
     })();
@@ -4010,7 +4010,7 @@ class SmartScannerComponent {
   }
   takePicture() {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       clearInterval(_this5._detectionInterval);
       _this5._detectionInterval = null;
       const canvasToSend = _this5.toSendCanvas.nativeElement;
@@ -4121,7 +4121,7 @@ class SmartScannerComponent {
 
 /***/ }),
 
-/***/ 99080:
+/***/ 2830:
 /*!**********************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-upload/smart-upload.component.ts ***!
   \**********************************************************************************/
@@ -4131,28 +4131,28 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartUploadComponent: () => (/* binding */ SmartUploadComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_card__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/card */ 97290);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_bar__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/progress-bar */ 3549);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @vladmandic/face-api */ 80362);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var app_modules_auth_drag_and_drop_drag_and_drop_module__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/auth/drag-and-drop/drag-and-drop.module */ 28390);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _colombian_barcode_readiness_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../colombian-barcode-readiness.service */ 26663);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _drag_and_drop_drag_and_drop_directive__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../drag-and-drop/drag-and-drop.directive */ 73249);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_card__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/card */ 25596);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_bar__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/progress-bar */ 67575);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var app_modules_auth_drag_and_drop_drag_and_drop_module__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/auth/drag-and-drop/drag-and-drop.module */ 11980);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _colombian_barcode_readiness_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../colombian-barcode-readiness.service */ 74633);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _drag_and_drop_drag_and_drop_directive__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../drag-and-drop/drag-and-drop.directive */ 72667);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -4671,7 +4671,7 @@ class SmartUploadComponent {
   }
   _detectFace(image) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const faceEngine = _this._demoService.faceEngine;
       const faces = yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_12__.detectAllFaces(image, faceEngine).withFaceLandmarks(!_this._demoService.useSsdMobilenetv1);
       if (!faces.length) return;
@@ -4680,7 +4680,7 @@ class SmartUploadComponent {
   }
   _fileOnLoad(event, img) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         _this2.fileProgress += 10;
         _this2.base64Image = event.target.result;
@@ -4756,7 +4756,7 @@ class SmartUploadComponent {
     fileReader.onload = event => {
       const img = new Image();
       img.src = event.target.result;
-      img.onload = /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      img.onload = /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return yield _this3._fileOnLoad(event, img);
       });
     };
@@ -4764,7 +4764,7 @@ class SmartUploadComponent {
   }
   _loadDemoImage() {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const imagePath = _this4.side === "front" ? _this4.DEMO_DOC_IMAGE : _this4.DEMO_DOC_IMAGE;
       const response = yield fetch(imagePath);
       const blob = yield response.blob();
@@ -4776,7 +4776,7 @@ class SmartUploadComponent {
   }
   _setFaceToCanvas(img) {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const faces = yield _this5._detectFace(img);
       if (!faces) throw Error("face_not_found");
       const documentFace = _this5._demoService.getBiggestFace(faces);
@@ -4943,10 +4943,10 @@ class SmartUploadComponent {
 
 /***/ }),
 
-/***/ 97290:
-/*!******************************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@angular/material/fesm2022/card.mjs ***!
-  \******************************************************************************************************************/
+/***/ 25596:
+/*!**********************************************************!*\
+  !*** ./node_modules/@angular/material/fesm2022/card.mjs ***!
+  \**********************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -4968,9 +4968,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MatCardTitleGroup: () => (/* binding */ MatCardTitleGroup),
 /* harmony export */   MatCardXlImage: () => (/* binding */ MatCardXlImage)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/material/core */ 32957);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/material/core */ 3);
 
 
 
@@ -5493,10 +5493,10 @@ class MatCardModule {
 
 /***/ }),
 
-/***/ 40569:
-/*!*******************************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@angular/material/fesm2022/chips.mjs ***!
-  \*******************************************************************************************************************/
+/***/ 36471:
+/*!***********************************************************!*\
+  !*** ./node_modules/@angular/material/fesm2022/chips.mjs ***!
+  \***********************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
@@ -5523,21 +5523,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   MatChipTrailingIcon: () => (/* binding */ MatChipTrailingIcon),
 /* harmony export */   MatChipsModule: () => (/* binding */ MatChipsModule)
 /* harmony export */ });
-/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/cdk/coercion */ 5019);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/material/core */ 32957);
-/* harmony import */ var _angular_cdk_a11y__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/cdk/a11y */ 70799);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 3376);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs/operators */ 18943);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs/operators */ 93519);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs/operators */ 74622);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 59816);
-/* harmony import */ var _angular_cdk_keycodes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/cdk/keycodes */ 95510);
-/* harmony import */ var _angular_cdk_bidi__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/cdk/bidi */ 9565);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
+/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/cdk/coercion */ 14085);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/material/core */ 3);
+/* harmony import */ var _angular_cdk_a11y__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/cdk/a11y */ 18617);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 57786);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs/operators */ 96697);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs/operators */ 56977);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs/operators */ 99172);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 25558);
+/* harmony import */ var _angular_cdk_keycodes__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/cdk/keycodes */ 67336);
+/* harmony import */ var _angular_cdk_bidi__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/cdk/bidi */ 28203);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
 
 
 

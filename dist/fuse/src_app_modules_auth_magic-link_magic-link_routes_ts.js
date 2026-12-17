@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_magic-link_magic-link_routes_ts"],{
 
-/***/ 81729:
+/***/ 45675:
 /*!************************************************************************!*\
   !*** ./src/app/modules/auth/magic-link/magic-link-verify.component.ts ***!
   \************************************************************************/
@@ -11,21 +11,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   MagicLinkVerifyComponent: () => (/* binding */ MagicLinkVerifyComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _mfa_step_mfa_step_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../mfa-step/mfa-step.component */ 28343);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var app_core_services_magic_link_v3_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/services/magic-link-v3.service */ 59308);
-/* harmony import */ var app_core_services_mfa_v3_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/services/mfa-v3.service */ 8120);
-/* harmony import */ var app_core_services_oidc_v3_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/oidc-v3.service */ 19081);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var _fuse_services_splash_screen__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @fuse/services/splash-screen */ 91502);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _mfa_step_mfa_step_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../mfa-step/mfa-step.component */ 61921);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var app_core_services_magic_link_v3_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/services/magic-link-v3.service */ 98978);
+/* harmony import */ var app_core_services_mfa_v3_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/services/mfa-v3.service */ 83614);
+/* harmony import */ var app_core_services_oidc_v3_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/oidc-v3.service */ 79423);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var _fuse_services_splash_screen__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @fuse/services/splash-screen */ 50908);
 
 
 
@@ -335,7 +335,7 @@ class MagicLinkVerifyComponent {
   }
   ngOnInit() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this._splashScreenService.hide();
       const params = _this._route.snapshot.queryParamMap;
       _this.token = (params.get("token") || "").trim();
@@ -367,7 +367,7 @@ class MagicLinkVerifyComponent {
   }
   confirmAndSignIn(confirmed = true) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this2.token || _this2.state === "verifying") return;
       _this2.state = "verifying";
       _this2._cdr.markForCheck();
@@ -398,7 +398,7 @@ class MagicLinkVerifyComponent {
   }
   onMfaCompleted(finalToken) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield _this3._finalizeLogin(finalToken);
       } catch (err) {
@@ -408,7 +408,7 @@ class MagicLinkVerifyComponent {
   }
   _finalizeLogin(finalToken) {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const data = _this4._verifiedData;
       const finalProjectId = data?.projectId || _this4.projectId;
       const finalOidcRequestId = data?.oidcRequestId || _this4.oidcRequestId;
@@ -502,7 +502,7 @@ class MagicLinkVerifyComponent {
 
 /***/ }),
 
-/***/ 62902:
+/***/ 20308:
 /*!**************************************************************!*\
   !*** ./src/app/modules/auth/magic-link/magic-link.routes.ts ***!
   \**************************************************************/
@@ -512,7 +512,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _magic_link_verify_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./magic-link-verify.component */ 81729);
+/* harmony import */ var _magic_link_verify_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./magic-link-verify.component */ 45675);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ([{
   path: "verify",

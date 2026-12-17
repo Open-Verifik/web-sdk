@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_step-up_step-up_routes_ts"],{
 
-/***/ 44969:
+/***/ 80415:
 /*!******************************************************************!*\
   !*** ./src/app/modules/auth/step-up/step-up-camera.component.ts ***!
   \******************************************************************/
@@ -11,9 +11,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   StepUpCameraComponent: () => (/* binding */ StepUpCameraComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 
@@ -257,7 +257,7 @@ class StepUpCameraComponent {
   }
   startCamera() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this._destroyed) return;
       _this.stopCamera();
       _this.capturedImage = null;
@@ -437,7 +437,7 @@ class StepUpCameraComponent {
 
 /***/ }),
 
-/***/ 42379:
+/***/ 87129:
 /*!*********************************************************************!*\
   !*** ./src/app/modules/auth/step-up/step-up-challenge.component.ts ***!
   \*********************************************************************/
@@ -447,15 +447,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   StepUpChallengeComponent: () => (/* binding */ StepUpChallengeComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _simplewebauthn_browser__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @simplewebauthn/browser */ 80356);
-/* harmony import */ var _step_up_camera_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./step-up-camera.component */ 44969);
-/* harmony import */ var _step_up_human_id_util__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./step-up-human-id.util */ 80198);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var app_core_services_step_up_v3_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/services/step-up-v3.service */ 78594);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _simplewebauthn_browser__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @simplewebauthn/browser */ 68126);
+/* harmony import */ var _step_up_camera_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./step-up-camera.component */ 80415);
+/* harmony import */ var _step_up_human_id_util__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./step-up-human-id.util */ 52432);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var app_core_services_step_up_v3_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/services/step-up-v3.service */ 90224);
 
 
 
@@ -1257,7 +1257,7 @@ class StepUpChallengeComponent {
   }
   ngOnInit() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this.challengeId = _this._route.snapshot.paramMap.get("challengeId") || "";
       const query = _this._route.snapshot.queryParamMap;
       const urlToken = (query.get("token") || "").trim();
@@ -1356,7 +1356,7 @@ class StepUpChallengeComponent {
   }
   verifyWithPasskey() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this2.challenge || _this2.submitting) return;
       if (typeof navigator === "undefined" || typeof PublicKeyCredential === "undefined" || !navigator.credentials?.get) {
         _this2.errorMessage = "Passkeys are not supported in this browser or context.";
@@ -1445,7 +1445,7 @@ class StepUpChallengeComponent {
   }
   verifyWithTotp() {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this3.isTotpCodeValid || _this3.submitting) return;
       _this3.submitting = true;
       _this3.errorMessage = "";
@@ -1466,7 +1466,7 @@ class StepUpChallengeComponent {
   }
   verifyWithFaceLiveness(image) {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!image || _this4.submitting) return;
       _this4.submitting = true;
       _this4.errorMessage = "";
@@ -1503,7 +1503,7 @@ class StepUpChallengeComponent {
   }
   onHumanIdQrSelected(event) {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const input = event.target;
       const file = input.files?.[0];
       input.value = "";
@@ -1545,7 +1545,7 @@ class StepUpChallengeComponent {
   }
   verifyWithHumanId() {
     var _this6 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this6.canSubmitHumanId) return;
       _this6.submitting = true;
       _this6.errorMessage = "";
@@ -1601,7 +1601,7 @@ class StepUpChallengeComponent {
   }
   verifyWithKyc() {
     var _this7 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this7.submitting) return;
       _this7.submitting = true;
       _this7.errorMessage = "";
@@ -1649,7 +1649,7 @@ class StepUpChallengeComponent {
     }
   }
   _signalUnknownCredentialSafe(rpId, credentialId) {
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!rpId || !credentialId || !/^[A-Za-z0-9_-]+$/.test(credentialId)) return;
       const pkc = globalThis?.PublicKeyCredential;
       if (typeof pkc?.signalUnknownCredential !== "function") return;
@@ -1682,8 +1682,8 @@ class StepUpChallengeComponent {
   }
   _loadZxing() {
     if (!this._zxingReaderPromise) {
-      this._zxingReaderPromise = __webpack_require__.e(/*! import() */ "Users_user1_verifik_biometrics-javascript-sdk_node_modules_zxing-wasm_dist_es_reader_index_js").then(__webpack_require__.bind(__webpack_require__, /*! zxing-wasm/reader */ 90492)).then( /*#__PURE__*/function () {
-        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (mod) {
+      this._zxingReaderPromise = __webpack_require__.e(/*! import() */ "node_modules_zxing-wasm_dist_es_reader_index_js").then(__webpack_require__.bind(__webpack_require__, /*! zxing-wasm/reader */ 33626)).then( /*#__PURE__*/function () {
+        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (mod) {
           yield mod.prepareZXingModule({
             overrides: {
               locateFile: (path, prefix) => path.endsWith(".wasm") ? "assets/zxing_reader.wasm" : `${prefix}${path}`
@@ -1812,7 +1812,7 @@ class StepUpChallengeComponent {
 
 /***/ }),
 
-/***/ 80198:
+/***/ 52432:
 /*!***************************************************************!*\
   !*** ./src/app/modules/auth/step-up/step-up-human-id.util.ts ***!
   \***************************************************************/
@@ -1902,7 +1902,7 @@ function detectHumanIdOs() {
 
 /***/ }),
 
-/***/ 9820:
+/***/ 73978:
 /*!********************************************************!*\
   !*** ./src/app/modules/auth/step-up/step-up.routes.ts ***!
   \********************************************************/
@@ -1912,7 +1912,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _step_up_challenge_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./step-up-challenge.component */ 42379);
+/* harmony import */ var _step_up_challenge_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./step-up-challenge.component */ 87129);
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ([{
   path: ":challengeId",

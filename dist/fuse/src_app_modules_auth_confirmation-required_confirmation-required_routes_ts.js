@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_confirmation-required_confirmation-required_routes_ts"],{
 
-/***/ 81651:
+/***/ 41589:
 /*!***************************************************************************************!*\
   !*** ./src/app/modules/auth/confirmation-required/confirmation-required.component.ts ***!
   \***************************************************************************************/
@@ -11,34 +11,34 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AuthConfirmationRequiredComponent: () => (/* binding */ AuthConfirmationRequiredComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _project__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../project */ 36012);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/material/checkbox */ 65223);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/input */ 54040);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/material/select */ 32580);
-/* harmony import */ var _fuse_components_alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fuse/components/alert */ 58250);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs */ 44659);
-/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 51447);
-/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 78933);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../kyc.service */ 57533);
-/* harmony import */ var _fuse_services_splash_screen__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @fuse/services/splash-screen */ 91502);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var app_core_services_app_service__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! app/core/services/app.service */ 81997);
-/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/flex-layout/flex */ 61170);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _project__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../project */ 8634);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/material/checkbox */ 82765);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/input */ 59042);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/material/select */ 82798);
+/* harmony import */ var _fuse_components_alert__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @fuse/components/alert */ 82056);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! rxjs */ 40605);
+/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 99889);
+/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 45271);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../kyc.service */ 40031);
+/* harmony import */ var _fuse_services_splash_screen__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @fuse/services/splash-screen */ 50908);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var app_core_services_app_service__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! app/core/services/app.service */ 69915);
+/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/flex-layout/flex */ 52920);
 
 
 
@@ -843,7 +843,7 @@ class AuthConfirmationRequiredComponent {
     });
     this._demoService.geoLocation$.subscribe({
       next: function () {
-        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
+        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
           if (!response || _this.location) return;
           _this.location = yield _this._demoService.extractLocationFromLatLng(response.lat, response.lng);
           _this.location.os = _this.deviceDetails?.platform;
@@ -1222,7 +1222,7 @@ class AuthConfirmationRequiredComponent {
 
 /***/ }),
 
-/***/ 69420:
+/***/ 10226:
 /*!************************************************************************************!*\
   !*** ./src/app/modules/auth/confirmation-required/confirmation-required.routes.ts ***!
   \************************************************************************************/
@@ -1232,8 +1232,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var app_modules_auth_confirmation_required_confirmation_required_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/modules/auth/confirmation-required/confirmation-required.component */ 81651);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 4254);
+/* harmony import */ var app_modules_auth_confirmation_required_confirmation_required_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/modules/auth/confirmation-required/confirmation-required.component */ 41589);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 
 
 const defaultPath = window.location.hostname.includes("localhost") || window.location.hostname.includes("staging-access.verifik.co") ? `/sign-in/${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.sandboxProject}` : `/sign-in/${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.verifikProject}`;
@@ -1248,7 +1248,7 @@ const defaultPath = window.location.hostname.includes("localhost") || window.loc
 
 /***/ }),
 
-/***/ 36012:
+/***/ 8634:
 /*!*****************************************!*\
   !*** ./src/app/modules/auth/project.ts ***!
   \*****************************************/
