@@ -1,6 +1,6 @@
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_sign-up_sign-up_routes_ts"],{
 
-/***/ 23053:
+/***/ 26135:
 /*!**********************************************************************************************!*\
   !*** ./src/app/core/components/one-time-password-input/one-time-password-input.component.ts ***!
   \**********************************************************************************************/
@@ -11,11 +11,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   OneTimePasswordInputComponent: () => (/* binding */ OneTimePasswordInputComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
 
 
 
@@ -311,7 +311,7 @@ class OneTimePasswordInputComponent {
 
 /***/ }),
 
-/***/ 71149:
+/***/ 39431:
 /*!**************************************************************************************!*\
   !*** ./src/app/core/components/verifik-radio-group/verifik-radio-group.component.ts ***!
   \**************************************************************************************/
@@ -322,9 +322,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifikRadioGroupComponent: () => (/* binding */ VerifikRadioGroupComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 8824);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! rxjs */ 18530);
 
 
 
@@ -431,7 +431,7 @@ class VerifikRadioGroupComponent {
 
 /***/ }),
 
-/***/ 9371:
+/***/ 38621:
 /*!************************************************************************************!*\
   !*** ./src/app/core/components/verifik-radio-item/verifik-radio-item.component.ts ***!
   \************************************************************************************/
@@ -442,13 +442,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifikRadioItemComponent: () => (/* binding */ VerifikRadioItemComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 93519);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _verifik_radio_group_verifik_radio_group_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verifik-radio-group/verifik-radio-group.component */ 71149);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 56977);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _verifik_radio_group_verifik_radio_group_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../verifik-radio-group/verifik-radio-group.component */ 39431);
 
 
 
@@ -759,7 +759,7 @@ class VerifikRadioItemComponent {
 
 /***/ }),
 
-/***/ 4721:
+/***/ 57239:
 /*!****************************************************!*\
   !*** ./src/app/core/services/api-error.service.ts ***!
   \****************************************************/
@@ -770,7 +770,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ApiErrorService: () => (/* binding */ ApiErrorService)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
 
 class ApiErrorService {
   normalize(err) {
@@ -994,7 +994,7 @@ class ApiErrorService {
 
 /***/ }),
 
-/***/ 61729:
+/***/ 34011:
 /*!***********************************************!*\
   !*** ./src/app/core/validators/validators.ts ***!
   \***********************************************/
@@ -1118,7 +1118,7 @@ class CoreValidators {
 
 /***/ }),
 
-/***/ 78209:
+/***/ 30899:
 /*!*******************************************************************************************!*\
   !*** ./src/app/modules/auth/sign-up/sign-up-create-form/sign-up-create-form.component.ts ***!
   \*******************************************************************************************/
@@ -1129,34 +1129,34 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SignUpCreateFormComponent: () => (/* binding */ SignUpCreateFormComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/checkbox */ 65223);
-/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/core */ 32957);
-/* harmony import */ var _angular_material_datepicker__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/datepicker */ 94014);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/input */ 54040);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/material/select */ 32580);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ 26824);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/checkbox */ 82765);
+/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/core */ 3);
+/* harmony import */ var _angular_material_datepicker__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/datepicker */ 25084);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/input */ 59042);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/material/select */ 82798);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ 97586);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var app_core_constants_phone_defaults__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/core/constants/phone-defaults */ 14551);
-/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 78933);
-/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/services/api-error.service */ 4721);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../smart-enroll/smart-enroll.service */ 11305);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var app_core_constants_phone_defaults__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/core/constants/phone-defaults */ 10381);
+/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 45271);
+/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/services/api-error.service */ 57239);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../smart-enroll/smart-enroll.service */ 95279);
 
 
 
@@ -2582,7 +2582,7 @@ class SignUpCreateFormComponent {
 
 /***/ }),
 
-/***/ 55057:
+/***/ 70803:
 /*!*********************************************************************************************!*\
   !*** ./src/app/modules/auth/sign-up/sign-up-verification/sign-up-verification.component.ts ***!
   \*********************************************************************************************/
@@ -2593,32 +2593,32 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SignUpVerificationComponent: () => (/* binding */ SignUpVerificationComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_chips__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/chips */ 40569);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/input */ 54040);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/select */ 32580);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ 26824);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_chips__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/chips */ 36471);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/input */ 59042);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/select */ 82798);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! moment */ 97586);
 /* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 44659);
-/* harmony import */ var app_core_constants_phone_defaults__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/core/constants/phone-defaults */ 14551);
-/* harmony import */ var app_core_components_one_time_password_input_one_time_password_input_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/components/one-time-password-input/one-time-password-input.component */ 23053);
-/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 78933);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/api-error.service */ 4721);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../smart-enroll/smart-enroll.service */ 11305);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 40605);
+/* harmony import */ var app_core_constants_phone_defaults__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/core/constants/phone-defaults */ 10381);
+/* harmony import */ var app_core_components_one_time_password_input_one_time_password_input_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/components/one-time-password-input/one-time-password-input.component */ 26135);
+/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 45271);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/api-error.service */ 57239);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../smart-enroll/smart-enroll.service */ 95279);
 
 
 
@@ -3781,7 +3781,7 @@ class SignUpVerificationComponent {
 
 /***/ }),
 
-/***/ 59891:
+/***/ 66517:
 /*!***********************************************************!*\
   !*** ./src/app/modules/auth/sign-up/sign-up.component.ts ***!
   \***********************************************************/
@@ -3792,39 +3792,39 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AuthSignUpComponent: () => (/* binding */ AuthSignUpComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! rxjs */ 10854);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! rxjs */ 76872);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! rxjs */ 74689);
-/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 51447);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _core_classes_project_class__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../core/classes/project.class */ 95198);
-/* harmony import */ var _core_services_app_registration_session_storage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../core/services/app-registration-session.storage */ 58306);
-/* harmony import */ var _smart_enroll_smart_enroll_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../smart-enroll/smart-enroll.component */ 63109);
-/* harmony import */ var _kyc_country_restriction__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./kyc-country-restriction */ 76486);
-/* harmony import */ var _sign_up_create_form_sign_up_create_form_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./sign-up-create-form/sign-up-create-form.component */ 78209);
-/* harmony import */ var _sign_up_verification_sign_up_verification_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./sign-up-verification/sign-up-verification.component */ 55057);
-/* harmony import */ var _shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../shared/components/verifik-media-display */ 6946);
-/* harmony import */ var _core_services_app_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../core/services/app.service */ 81997);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../passwordless.service */ 57732);
-/* harmony import */ var _core_services_project_storage_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../../core/services/project-storage.service */ 34799);
-/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../smart-enroll/smart-enroll.service */ 11305);
-/* harmony import */ var _fuse_services_splash_screen_splash_screen_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @fuse/services/splash-screen/splash-screen.service */ 63757);
-/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @angular/flex-layout/flex */ 61170);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! rxjs */ 84572);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! rxjs */ 96354);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! rxjs */ 62087);
+/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 99889);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _core_classes_project_class__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../core/classes/project.class */ 32768);
+/* harmony import */ var _core_services_app_registration_session_storage__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../core/services/app-registration-session.storage */ 31968);
+/* harmony import */ var _smart_enroll_smart_enroll_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../smart-enroll/smart-enroll.component */ 56215);
+/* harmony import */ var _kyc_country_restriction__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./kyc-country-restriction */ 37548);
+/* harmony import */ var _sign_up_create_form_sign_up_create_form_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./sign-up-create-form/sign-up-create-form.component */ 30899);
+/* harmony import */ var _sign_up_verification_sign_up_verification_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./sign-up-verification/sign-up-verification.component */ 70803);
+/* harmony import */ var _shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../../shared/components/verifik-media-display */ 13456);
+/* harmony import */ var _core_services_app_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../../core/services/app.service */ 69915);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! ../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! ../passwordless.service */ 1598);
+/* harmony import */ var _core_services_project_storage_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../../core/services/project-storage.service */ 46405);
+/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../smart-enroll/smart-enroll.service */ 95279);
+/* harmony import */ var _fuse_services_splash_screen_splash_screen_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @fuse/services/splash-screen/splash-screen.service */ 91523);
+/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @angular/flex-layout/flex */ 52920);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -4460,7 +4460,7 @@ class AuthSignUpComponent {
     });
     this._demoService.geoLocation$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_21__.takeUntil)(this.unsubscriber$)).subscribe({
       next: function () {
-        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
+        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
           if (!response) return;
           if (response.errorMessage) return;
           _this.locationError = null;
@@ -4779,7 +4779,7 @@ class AuthSignUpComponent {
 
 /***/ }),
 
-/***/ 51148:
+/***/ 8658:
 /*!********************************************************!*\
   !*** ./src/app/modules/auth/sign-up/sign-up.routes.ts ***!
   \********************************************************/
@@ -4790,8 +4790,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var app_modules_auth_sign_up_sign_up_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/modules/auth/sign-up/sign-up.component */ 59891);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 4254);
+/* harmony import */ var app_modules_auth_sign_up_sign_up_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/modules/auth/sign-up/sign-up.component */ 66517);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 
 
 const defaultPath = window.location.hostname.includes("localhost") || window.location.hostname.includes("staging-access.verifik.co") ? `/sign-in/${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.sandboxProject}` : `/sign-in/${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.verifikProject}`;
@@ -4806,7 +4806,7 @@ const defaultPath = window.location.hostname.includes("localhost") || window.loc
 
 /***/ }),
 
-/***/ 80650:
+/***/ 45868:
 /*!*************************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-biometrics/neural-face/neural-face.component.ts ***!
   \*************************************************************************************************/
@@ -4817,9 +4817,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NeuralFaceComponent: () => (/* binding */ NeuralFaceComponent)
 /* harmony export */ });
-/* harmony import */ var three__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! three */ 2271);
-/* harmony import */ var three__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! three */ 30036);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var three__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! three */ 44701);
+/* harmony import */ var three__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! three */ 86354);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 const _c0 = ["container"];
@@ -5009,7 +5009,7 @@ class NeuralFaceComponent {
 
 /***/ }),
 
-/***/ 2488:
+/***/ 89774:
 /*!******************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-biometrics/smart-biometrics.component.ts ***!
   \******************************************************************************************/
@@ -5020,26 +5020,26 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartBiometricsComponent: () => (/* binding */ SmartBiometricsComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var _smart_error_display_smart_error_display_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../smart-error-display/smart-error-display.component */ 5556);
-/* harmony import */ var _smart_liveness_smart_liveness_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-liveness/smart-liveness.component */ 26856);
-/* harmony import */ var _smart_liveness_smart_liveness_demo_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../smart-liveness/smart-liveness-demo.component */ 49972);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _neural_face_neural_face_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./neural-face/neural-face.component */ 80650);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! app/core/services/api-error.service */ 4721);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var _smart_error_display_smart_error_display_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../smart-error-display/smart-error-display.component */ 56242);
+/* harmony import */ var _smart_liveness_smart_liveness_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-liveness/smart-liveness.component */ 99422);
+/* harmony import */ var _smart_liveness_smart_liveness_demo_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../smart-liveness/smart-liveness-demo.component */ 68122);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _neural_face_neural_face_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./neural-face/neural-face.component */ 45868);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! app/core/services/api-error.service */ 57239);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
 
 
 
@@ -5692,7 +5692,7 @@ class SmartBiometricsComponent {
    */
   _generateQRCode(canvas, text) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L",
@@ -5744,7 +5744,7 @@ class SmartBiometricsComponent {
 
 /***/ }),
 
-/***/ 46488:
+/***/ 60574:
 /*!******************************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-documents-review/smart-documents-review.component.ts ***!
   \******************************************************************************************************/
@@ -5755,26 +5755,26 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartDocumentsReviewComponent: () => (/* binding */ SmartDocumentsReviewComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_card__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/card */ 97290);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 74689);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 76872);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 39487);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 80963);
-/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 6946);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_card__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/card */ 25596);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 62087);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 96354);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 99437);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 7673);
+/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 13456);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -7373,7 +7373,7 @@ class SmartDocumentsReviewComponent {
 
 /***/ }),
 
-/***/ 46476:
+/***/ 40226:
 /*!****************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-documents/smart-documents.component.ts ***!
   \****************************************************************************************/
@@ -7384,44 +7384,44 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartDocumentsComponent: () => (/* binding */ SmartDocumentsComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_card__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @angular/material/card */ 97290);
-/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/dialog */ 49836);
-/* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! @angular/material/divider */ 81607);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @angular/material/input */ 54040);
-/* harmony import */ var _angular_material_list__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! @angular/material/list */ 87856);
-/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! @angular/material/select */ 32580);
-/* harmony import */ var _angular_material_tooltip__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! @angular/material/tooltip */ 96841);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 51447);
-/* harmony import */ var app_core_components_verifik_radio_group_verifik_radio_group_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/components/verifik-radio-group/verifik-radio-group.component */ 71149);
-/* harmony import */ var app_core_components_verifik_radio_item_verifik_radio_item_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/components/verifik-radio-item/verifik-radio-item.component */ 9371);
-/* harmony import */ var app_core_validators_validators__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/validators/validators */ 61729);
-/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 6946);
-/* harmony import */ var _smart_error_display_smart_error_display_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../smart-error-display/smart-error-display.component */ 5556);
-/* harmony import */ var _smart_scanner_smart_scanner_demo_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../smart-scanner/smart-scanner-demo.component */ 71900);
-/* harmony import */ var _smart_scanner_smart_scanner_mobile_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../smart-scanner/smart-scanner-mobile.component */ 82161);
-/* harmony import */ var _smart_scanner_smart_scanner_component__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../smart-scanner/smart-scanner.component */ 6544);
-/* harmony import */ var _smart_upload_smart_upload_component__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../smart-upload/smart-upload.component */ 99080);
-/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! app/core/services/api-error.service */ 4721);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
-/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! @angular/material/core */ 32957);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_card__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! @angular/material/card */ 25596);
+/* harmony import */ var _angular_material_dialog__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/dialog */ 34006);
+/* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! @angular/material/divider */ 71997);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @angular/material/input */ 59042);
+/* harmony import */ var _angular_material_list__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! @angular/material/list */ 3902);
+/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! @angular/material/select */ 82798);
+/* harmony import */ var _angular_material_tooltip__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! @angular/material/tooltip */ 14823);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 99889);
+/* harmony import */ var app_core_components_verifik_radio_group_verifik_radio_group_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/components/verifik-radio-group/verifik-radio-group.component */ 39431);
+/* harmony import */ var app_core_components_verifik_radio_item_verifik_radio_item_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/components/verifik-radio-item/verifik-radio-item.component */ 38621);
+/* harmony import */ var app_core_validators_validators__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/validators/validators */ 34011);
+/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 13456);
+/* harmony import */ var _smart_error_display_smart_error_display_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../smart-error-display/smart-error-display.component */ 56242);
+/* harmony import */ var _smart_scanner_smart_scanner_demo_component__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../smart-scanner/smart-scanner-demo.component */ 93682);
+/* harmony import */ var _smart_scanner_smart_scanner_mobile_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../smart-scanner/smart-scanner-mobile.component */ 71699);
+/* harmony import */ var _smart_scanner_smart_scanner_component__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../smart-scanner/smart-scanner.component */ 91126);
+/* harmony import */ var _smart_upload_smart_upload_component__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! ../smart-upload/smart-upload.component */ 2830);
+/* harmony import */ var app_core_services_api_error_service__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! app/core/services/api-error.service */ 57239);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
+/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! @angular/material/core */ 3);
 
 
 
@@ -8503,7 +8503,7 @@ class SmartDocumentsComponent {
     });
   }
   _generateQRCode(canvas, text) {
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -8869,7 +8869,7 @@ class SmartDocumentsComponent {
 
 /***/ }),
 
-/***/ 63109:
+/***/ 56215:
 /*!*********************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-enroll.component.ts ***!
   \*********************************************************************/
@@ -8880,26 +8880,26 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartEnrollComponent: () => (/* binding */ SmartEnrollComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 25036);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var _smart_biometrics_smart_biometrics_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./smart-biometrics/smart-biometrics.component */ 2488);
-/* harmony import */ var _smart_documents_review_smart_documents_review_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./smart-documents-review/smart-documents-review.component */ 46488);
-/* harmony import */ var _smart_documents_smart_documents_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-documents/smart-documents.component */ 46476);
-/* harmony import */ var _smart_instructions_smart_instructions_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./smart-instructions/smart-instructions.component */ 82360);
-/* harmony import */ var _smart_results_smart_results_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./smart-results/smart-results.component */ 75408);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./smart-enroll.service */ 11305);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../passwordless.service */ 57732);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 23294);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var _smart_biometrics_smart_biometrics_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./smart-biometrics/smart-biometrics.component */ 89774);
+/* harmony import */ var _smart_documents_review_smart_documents_review_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./smart-documents-review/smart-documents-review.component */ 60574);
+/* harmony import */ var _smart_documents_smart_documents_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-documents/smart-documents.component */ 40226);
+/* harmony import */ var _smart_instructions_smart_instructions_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./smart-instructions/smart-instructions.component */ 8702);
+/* harmony import */ var _smart_results_smart_results_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./smart-results/smart-results.component */ 76054);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./smart-enroll.service */ 95279);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../passwordless.service */ 1598);
 
 
 
@@ -9167,7 +9167,7 @@ class SmartEnrollComponent {
 
 /***/ }),
 
-/***/ 5556:
+/***/ 56242:
 /*!************************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-error-display/smart-error-display.component.ts ***!
   \************************************************************************************************/
@@ -9178,16 +9178,16 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartErrorDisplayComponent: () => (/* binding */ SmartErrorDisplayComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 41319);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 13961);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
 
 
 
@@ -9613,7 +9613,7 @@ class SmartErrorDisplayComponent {
 
 /***/ }),
 
-/***/ 82360:
+/***/ 8702:
 /*!**********************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-instructions/smart-instructions.component.ts ***!
   \**********************************************************************************************/
@@ -9624,21 +9624,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartInstructionsComponent: () => (/* binding */ SmartInstructionsComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 51447);
-/* harmony import */ var app_core_services_app_registration_session_storage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/core/services/app-registration-session.storage */ 58306);
-/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 6946);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 99889);
+/* harmony import */ var app_core_services_app_registration_session_storage__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/core/services/app-registration-session.storage */ 31968);
+/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 13456);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
 
 
 
@@ -10308,7 +10308,7 @@ class SmartInstructionsComponent {
 
 /***/ }),
 
-/***/ 75408:
+/***/ 76054:
 /*!************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-results/smart-results.component.ts ***!
   \************************************************************************************/
@@ -10319,24 +10319,24 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartResultsComponent: () => (/* binding */ SmartResultsComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/divider */ 81607);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var app_core_services_app_registration_session_storage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/services/app-registration-session.storage */ 58306);
-/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 51447);
-/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 6946);
-/* harmony import */ var _verify_verify_flow__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../verify/verify-flow */ 65283);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../kyc.service */ 57533);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/divider */ 71997);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var app_core_services_app_registration_session_storage__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! app/core/services/app-registration-session.storage */ 31968);
+/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 99889);
+/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 13456);
+/* harmony import */ var _verify_verify_flow__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../verify/verify-flow */ 12077);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _kyc_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../kyc.service */ 40031);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
 
 
 
@@ -11588,7 +11588,7 @@ class SmartResultsComponent {
   }
   _generateQRCode(canvas, text) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -11890,7 +11890,7 @@ class SmartResultsComponent {
 
 /***/ }),
 
-/***/ 82161:
+/***/ 71699:
 /*!*******************************************************************************************!*\
   !*** ./src/app/modules/auth/smart-enroll/smart-scanner/smart-scanner-mobile.component.ts ***!
   \*******************************************************************************************/
@@ -11901,31 +11901,31 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartScannerMobileComponent: () => (/* binding */ SmartScannerMobileComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_progress_bar__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/progress-bar */ 3549);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @vladmandic/face-api */ 80362);
-/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 94104);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-enroll.service */ 11305);
-/* harmony import */ var _smart_camera_resolution_detection_smart_camera_resolution_detection_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./smart-camera-resolution-detection/smart-camera-resolution-detection.component */ 85597);
-/* harmony import */ var _colombian_barcode_readiness_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../colombian-barcode-readiness.service */ 26663);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 57533);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../passwordless.service */ 57732);
-/* harmony import */ var app_media_stream_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! app/media-stream.service */ 89412);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/flex-layout/flex */ 61170);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_progress_bar__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! @angular/material/progress-bar */ 67575);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
+/* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! qrcode */ 68314);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _smart_enroll_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../smart-enroll.service */ 95279);
+/* harmony import */ var _smart_camera_resolution_detection_smart_camera_resolution_detection_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./smart-camera-resolution-detection/smart-camera-resolution-detection.component */ 89867);
+/* harmony import */ var _colombian_barcode_readiness_service__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../colombian-barcode-readiness.service */ 74633);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var app_modules_auth_kyc_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! app/modules/auth/kyc.service */ 40031);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../passwordless.service */ 1598);
+/* harmony import */ var app_media_stream_service__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! app/media-stream.service */ 65710);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/flex-layout/flex */ 52920);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -12601,7 +12601,7 @@ class SmartScannerMobileComponent {
           try {
             this.documentIsValid = true;
             faceDetectPromise = this.side === "front" ? this._detectFace(img) : Promise.resolve();
-            faceDetectPromise.then( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+            faceDetectPromise.then( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
               if (_this._shouldCheckBarcode()) {
                 yield _this._barcodeReadiness.sampleCanvas(videoCanvas);
                 _this._syncBarcodeHint();
@@ -12694,7 +12694,7 @@ class SmartScannerMobileComponent {
   }
   ngOnInit() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this2._mediaStreamService.stopAllStreams();
       _this2.camera.hasPermissions = true;
       _this2._loading({
@@ -12707,7 +12707,7 @@ class SmartScannerMobileComponent {
         _this2.requiresBack = (0,_smart_enroll_service__WEBPACK_IMPORTED_MODULE_4__.documentRequiresBackSide)(_this2.appRegistration.documentValidation);
       });
       _this2._demoService.faceapi$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_14__.takeUntil)(_this2.unsubscriber$)).subscribe( /*#__PURE__*/function () {
-        var _ref2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (isLoaded) {
+        var _ref2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (isLoaded) {
           _this2.camera.isLoading = !isLoaded;
         });
         return function (_x) {
@@ -12734,7 +12734,7 @@ class SmartScannerMobileComponent {
   }
   _detectFace(image) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const faceEngine = _this3._demoService.faceEngine;
         const detections = yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_15__.detectAllFaces(image, faceEngine).withFaceLandmarks(!_this3._demoService.useSsdMobilenetv1);
@@ -12857,7 +12857,7 @@ class SmartScannerMobileComponent {
   }
   _generateQRCode(canvas, text) {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -13071,7 +13071,7 @@ class SmartScannerMobileComponent {
   }
   _emitBackScan(rawBase64Image, fallbackImage) {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const decision = yield _this5._barcodeReadiness.evaluateShutter(rawBase64Image);
       _this5._syncBarcodeHint();
       if (!decision.accept) return;
@@ -13368,10 +13368,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 45314:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/af.js ***!
-  \**************************************************************************************************/
+/***/ 11544:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/af.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13380,7 +13380,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13451,10 +13451,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 94541:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar-dz.js ***!
-  \*****************************************************************************************************/
+/***/ 52155:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ar-dz.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13467,7 +13467,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13559,10 +13559,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 10877:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar-kw.js ***!
-  \*****************************************************************************************************/
+/***/ 53583:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ar-kw.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13571,7 +13571,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13627,10 +13627,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 25260:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar-ly.js ***!
-  \*****************************************************************************************************/
+/***/ 41638:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ar-ly.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13639,7 +13639,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13748,10 +13748,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 99933:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar-ma.js ***!
-  \*****************************************************************************************************/
+/***/ 87823:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ar-ma.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13761,7 +13761,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13817,10 +13817,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 55943:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar-sa.js ***!
-  \*****************************************************************************************************/
+/***/ 78261:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ar-sa.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13829,7 +13829,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13930,10 +13930,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 20273:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar-tn.js ***!
-  \*****************************************************************************************************/
+/***/ 56703:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ar-tn.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -13942,7 +13942,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -13998,10 +13998,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 85342:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ar.js ***!
-  \**************************************************************************************************/
+/***/ 33108:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ar.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14012,7 +14012,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14135,10 +14135,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 66038:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/az.js ***!
-  \**************************************************************************************************/
+/***/ 46508:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/az.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14147,7 +14147,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14249,10 +14249,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 79760:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/be.js ***!
-  \**************************************************************************************************/
+/***/ 16766:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/be.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14263,7 +14263,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14389,10 +14389,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 75962:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/bg.js ***!
-  \**************************************************************************************************/
+/***/ 28564:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/bg.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14401,7 +14401,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14490,10 +14490,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 80728:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/bm.js ***!
-  \**************************************************************************************************/
+/***/ 97462:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/bm.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14502,7 +14502,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14557,10 +14557,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 24076:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/bn-bd.js ***!
-  \*****************************************************************************************************/
+/***/ 43438:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/bn-bd.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14569,7 +14569,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14694,10 +14694,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 78705:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/bn.js ***!
-  \**************************************************************************************************/
+/***/ 17107:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/bn.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14706,7 +14706,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14819,10 +14819,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 10818:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/bo.js ***!
-  \**************************************************************************************************/
+/***/ 9004:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/bo.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14831,7 +14831,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -14946,10 +14946,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 89429:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/br.js ***!
-  \**************************************************************************************************/
+/***/ 50927:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/br.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -14958,7 +14958,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15087,10 +15087,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 97366:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/bs.js ***!
-  \**************************************************************************************************/
+/***/ 87768:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/bs.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15100,7 +15100,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15247,10 +15247,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 36469:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ca.js ***!
-  \**************************************************************************************************/
+/***/ 56291:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ca.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15259,7 +15259,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15341,10 +15341,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 48035:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/cs.js ***!
-  \**************************************************************************************************/
+/***/ 85301:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/cs.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15353,7 +15353,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15528,10 +15528,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 50096:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/cv.js ***!
-  \**************************************************************************************************/
+/***/ 66666:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/cv.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15540,7 +15540,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15600,10 +15600,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 84077:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/cy.js ***!
-  \**************************************************************************************************/
+/***/ 55163:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/cy.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15613,7 +15613,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15691,10 +15691,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 31286:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/da.js ***!
-  \**************************************************************************************************/
+/***/ 87360:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/da.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15703,7 +15703,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15760,10 +15760,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 21589:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/de-at.js ***!
-  \*****************************************************************************************************/
+/***/ 43248:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/de-at.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15775,7 +15775,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15850,10 +15850,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 51188:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/de-ch.js ***!
-  \*****************************************************************************************************/
+/***/ 83222:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/de-ch.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15862,7 +15862,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -15937,10 +15937,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 47242:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/de.js ***!
-  \**************************************************************************************************/
+/***/ 45932:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/de.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -15951,7 +15951,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16026,10 +16026,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 20551:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/dv.js ***!
-  \**************************************************************************************************/
+/***/ 6405:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/dv.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16038,7 +16038,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16112,10 +16112,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 35748:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/el.js ***!
-  \**************************************************************************************************/
+/***/ 60718:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/el.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16124,7 +16124,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16221,10 +16221,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32509:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-au.js ***!
-  \*****************************************************************************************************/
+/***/ 36319:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-au.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16233,7 +16233,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16294,10 +16294,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 27527:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-ca.js ***!
-  \*****************************************************************************************************/
+/***/ 80597:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-ca.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16306,7 +16306,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16361,10 +16361,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 49774:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-gb.js ***!
-  \*****************************************************************************************************/
+/***/ 51800:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-gb.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16373,7 +16373,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16434,10 +16434,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 31141:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-ie.js ***!
-  \*****************************************************************************************************/
+/***/ 807:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-ie.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16446,7 +16446,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16507,10 +16507,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32206:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-il.js ***!
-  \*****************************************************************************************************/
+/***/ 95960:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-il.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16519,7 +16519,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16574,10 +16574,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 17284:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-in.js ***!
-  \*****************************************************************************************************/
+/***/ 84418:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-in.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16586,7 +16586,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16647,10 +16647,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 78503:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-nz.js ***!
-  \*****************************************************************************************************/
+/***/ 46865:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-nz.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16659,7 +16659,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16720,10 +16720,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 309:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/en-sg.js ***!
-  \*****************************************************************************************************/
+/***/ 32647:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/en-sg.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16732,7 +16732,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16793,10 +16793,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 83629:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/eo.js ***!
-  \**************************************************************************************************/
+/***/ 61931:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/eo.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16808,7 +16808,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16878,10 +16878,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 17479:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/es-do.js ***!
-  \*****************************************************************************************************/
+/***/ 41805:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/es-do.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16889,7 +16889,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -16978,10 +16978,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 26779:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/es-mx.js ***!
-  \*****************************************************************************************************/
+/***/ 83445:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/es-mx.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -16990,7 +16990,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17080,10 +17080,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 33310:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/es-us.js ***!
-  \*****************************************************************************************************/
+/***/ 81516:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/es-us.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17093,7 +17093,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17182,10 +17182,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 70745:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/es.js ***!
-  \**************************************************************************************************/
+/***/ 46679:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/es.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17194,7 +17194,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17284,10 +17284,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 72780:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/et.js ***!
-  \**************************************************************************************************/
+/***/ 88150:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/et.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17297,7 +17297,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17373,10 +17373,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 78003:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/eu.js ***!
-  \**************************************************************************************************/
+/***/ 80757:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/eu.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17385,7 +17385,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17448,10 +17448,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 6184:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fa.js ***!
-  \**************************************************************************************************/
+/***/ 65742:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/fa.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17460,7 +17460,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17563,10 +17563,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 19040:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fi.js ***!
-  \**************************************************************************************************/
+/***/ 33958:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/fi.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17575,7 +17575,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17678,10 +17678,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 14758:
-/*!***************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fil.js ***!
-  \***************************************************************************************************/
+/***/ 46720:
+/*!*******************************************!*\
+  !*** ./node_modules/moment/locale/fil.js ***!
+  \*******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17691,7 +17691,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17750,10 +17750,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 33878:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fo.js ***!
-  \**************************************************************************************************/
+/***/ 98352:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/fo.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17763,7 +17763,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17820,10 +17820,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 38726:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fr-ca.js ***!
-  \*****************************************************************************************************/
+/***/ 42096:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/fr-ca.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17832,7 +17832,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17901,10 +17901,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 3469:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fr-ch.js ***!
-  \*****************************************************************************************************/
+/***/ 95759:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/fr-ch.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -17913,7 +17913,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -17988,10 +17988,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32113:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fr.js ***!
-  \**************************************************************************************************/
+/***/ 4059:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/fr.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18000,7 +18000,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18092,10 +18092,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 72816:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/fy.js ***!
-  \**************************************************************************************************/
+/***/ 15958:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/fy.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18104,7 +18104,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18175,10 +18175,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 1713:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ga.js ***!
-  \**************************************************************************************************/
+/***/ 94143:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ga.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18187,7 +18187,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18253,10 +18253,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 76046:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/gd.js ***!
-  \**************************************************************************************************/
+/***/ 67028:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/gd.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18265,7 +18265,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18331,10 +18331,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 73062:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/gl.js ***!
-  \**************************************************************************************************/
+/***/ 80428:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/gl.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18343,7 +18343,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18417,10 +18417,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 4855:
-/*!********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/gom-deva.js ***!
-  \********************************************************************************************************/
+/***/ 76861:
+/*!************************************************!*\
+  !*** ./node_modules/moment/locale/gom-deva.js ***!
+  \************************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18429,7 +18429,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18552,10 +18552,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 45832:
-/*!********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/gom-latn.js ***!
-  \********************************************************************************************************/
+/***/ 57718:
+/*!************************************************!*\
+  !*** ./node_modules/moment/locale/gom-latn.js ***!
+  \************************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18564,7 +18564,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18687,10 +18687,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 71837:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/gu.js ***!
-  \**************************************************************************************************/
+/***/ 26827:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/gu.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18699,7 +18699,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18819,10 +18819,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 5726:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/he.js ***!
-  \**************************************************************************************************/
+/***/ 21936:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/he.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18833,7 +18833,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -18925,10 +18925,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 37066:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/hi.js ***!
-  \**************************************************************************************************/
+/***/ 31332:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/hi.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -18937,7 +18937,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19068,10 +19068,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 74063:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/hr.js ***!
-  \**************************************************************************************************/
+/***/ 91957:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/hr.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19080,7 +19080,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19231,10 +19231,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 36206:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/hu.js ***!
-  \**************************************************************************************************/
+/***/ 48928:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/hu.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19244,7 +19244,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19351,10 +19351,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 49673:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/hy-am.js ***!
-  \*****************************************************************************************************/
+/***/ 78596:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/hy-am.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19363,7 +19363,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19455,10 +19455,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32528:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/id.js ***!
-  \**************************************************************************************************/
+/***/ 586:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/id.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19468,7 +19468,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19547,10 +19547,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 2549:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/is.js ***!
-  \**************************************************************************************************/
+/***/ 90211:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/is.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19559,7 +19559,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19687,10 +19687,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 72538:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/it-ch.js ***!
-  \*****************************************************************************************************/
+/***/ 22340:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/it-ch.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19699,7 +19699,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19765,10 +19765,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 59520:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/it.js ***!
-  \**************************************************************************************************/
+/***/ 70170:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/it.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19779,7 +19779,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -19853,10 +19853,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 45524:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ja.js ***!
-  \**************************************************************************************************/
+/***/ 39770:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ja.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -19865,7 +19865,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20007,10 +20007,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 38289:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/jv.js ***!
-  \**************************************************************************************************/
+/***/ 73875:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/jv.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20020,7 +20020,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20099,10 +20099,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 9293:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ka.js ***!
-  \**************************************************************************************************/
+/***/ 79499:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ka.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20111,7 +20111,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20193,10 +20193,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 49955:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/kk.js ***!
-  \**************************************************************************************************/
+/***/ 93573:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/kk.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20205,7 +20205,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20288,10 +20288,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 42953:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/km.js ***!
-  \**************************************************************************************************/
+/***/ 68807:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/km.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20300,7 +20300,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20403,10 +20403,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 92592:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/kn.js ***!
-  \**************************************************************************************************/
+/***/ 65082:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/kn.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20415,7 +20415,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20537,10 +20537,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 15815:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ko.js ***!
-  \**************************************************************************************************/
+/***/ 20137:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ko.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20550,7 +20550,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20626,10 +20626,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 12641:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ku.js ***!
-  \**************************************************************************************************/
+/***/ 70111:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ku.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20638,7 +20638,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20740,10 +20740,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 2261:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ky.js ***!
-  \**************************************************************************************************/
+/***/ 99187:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ky.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20752,7 +20752,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20835,10 +20835,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 90091:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/lb.js ***!
-  \**************************************************************************************************/
+/***/ 35969:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/lb.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20848,7 +20848,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -20981,10 +20981,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 38896:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/lo.js ***!
-  \**************************************************************************************************/
+/***/ 33526:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/lo.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -20993,7 +20993,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21058,10 +21058,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 41537:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/lt.js ***!
-  \**************************************************************************************************/
+/***/ 90411:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/lt.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21070,7 +21070,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21185,10 +21185,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 80703:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/lv.js ***!
-  \**************************************************************************************************/
+/***/ 32621:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/lv.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21198,7 +21198,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21291,10 +21291,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32219:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/me.js ***!
-  \**************************************************************************************************/
+/***/ 85869:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/me.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21303,7 +21303,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21403,10 +21403,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 37335:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/mi.js ***!
-  \**************************************************************************************************/
+/***/ 35881:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/mi.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21415,7 +21415,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21476,10 +21476,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 13977:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/mk.js ***!
-  \**************************************************************************************************/
+/***/ 92391:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/mk.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21489,7 +21489,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21576,10 +21576,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32364:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ml.js ***!
-  \**************************************************************************************************/
+/***/ 21126:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ml.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21588,7 +21588,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21662,10 +21662,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 44118:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/mn.js ***!
-  \**************************************************************************************************/
+/***/ 44892:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/mn.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21674,7 +21674,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21772,10 +21772,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 57570:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/mr.js ***!
-  \**************************************************************************************************/
+/***/ 59080:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/mr.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21785,7 +21785,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -21982,10 +21982,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 43756:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ms-my.js ***!
-  \*****************************************************************************************************/
+/***/ 25950:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ms-my.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -21995,7 +21995,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22074,10 +22074,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 25457:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ms.js ***!
-  \**************************************************************************************************/
+/***/ 70399:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ms.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22086,7 +22086,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22165,10 +22165,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 78980:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/mt.js ***!
-  \**************************************************************************************************/
+/***/ 79902:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/mt.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22177,7 +22177,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22234,10 +22234,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 33383:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/my.js ***!
-  \**************************************************************************************************/
+/***/ 72985:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/my.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22248,7 +22248,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22337,10 +22337,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 7609:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/nb.js ***!
-  \**************************************************************************************************/
+/***/ 67859:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/nb.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22351,7 +22351,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22412,10 +22412,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 6764:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ne.js ***!
-  \**************************************************************************************************/
+/***/ 13642:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ne.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22424,7 +22424,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22543,10 +22543,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 60181:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/nl-be.js ***!
-  \*****************************************************************************************************/
+/***/ 99875:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/nl-be.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22556,7 +22556,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22635,10 +22635,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 83323:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/nl.js ***!
-  \**************************************************************************************************/
+/***/ 65441:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/nl.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22648,7 +22648,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22729,10 +22729,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 47741:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/nn.js ***!
-  \**************************************************************************************************/
+/***/ 81311:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/nn.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22742,7 +22742,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22803,10 +22803,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 71165:
-/*!******************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/oc-lnc.js ***!
-  \******************************************************************************************************/
+/***/ 72567:
+/*!**********************************************!*\
+  !*** ./node_modules/moment/locale/oc-lnc.js ***!
+  \**********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22815,7 +22815,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -22886,10 +22886,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 88696:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/pa-in.js ***!
-  \*****************************************************************************************************/
+/***/ 56962:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/pa-in.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -22898,7 +22898,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23018,10 +23018,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 76573:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/pl.js ***!
-  \**************************************************************************************************/
+/***/ 61063:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/pl.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23030,7 +23030,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23151,10 +23151,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 92462:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/pt-br.js ***!
-  \*****************************************************************************************************/
+/***/ 97476:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/pt-br.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23163,7 +23163,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23220,10 +23220,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 96069:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/pt.js ***!
-  \**************************************************************************************************/
+/***/ 78719:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/pt.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23232,7 +23232,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23296,10 +23296,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 35666:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ro.js ***!
-  \**************************************************************************************************/
+/***/ 51004:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ro.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23310,7 +23310,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23384,10 +23384,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 35344:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ru.js ***!
-  \**************************************************************************************************/
+/***/ 51326:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ru.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23398,7 +23398,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23575,10 +23575,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 42266:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sd.js ***!
-  \**************************************************************************************************/
+/***/ 72608:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sd.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23587,7 +23587,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23660,10 +23660,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 89481:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/se.js ***!
-  \**************************************************************************************************/
+/***/ 13911:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/se.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23672,7 +23672,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23729,10 +23729,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 39469:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/si.js ***!
-  \**************************************************************************************************/
+/***/ 25147:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/si.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23741,7 +23741,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23808,10 +23808,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 63083:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sk.js ***!
-  \**************************************************************************************************/
+/***/ 23741:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sk.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23821,7 +23821,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -23979,10 +23979,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 19650:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sl.js ***!
-  \**************************************************************************************************/
+/***/ 93000:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sl.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -23991,7 +23991,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24159,10 +24159,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 74965:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sq.js ***!
-  \**************************************************************************************************/
+/***/ 60451:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sq.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24173,7 +24173,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24238,10 +24238,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 49251:
-/*!*******************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sr-cyrl.js ***!
-  \*******************************************************************************************************/
+/***/ 40905:
+/*!***********************************************!*\
+  !*** ./node_modules/moment/locale/sr-cyrl.js ***!
+  \***********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24251,7 +24251,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24364,10 +24364,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 68268:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sr.js ***!
-  \**************************************************************************************************/
+/***/ 55046:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sr.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24377,7 +24377,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24490,10 +24490,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 76371:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ss.js ***!
-  \**************************************************************************************************/
+/***/ 85765:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ss.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24502,7 +24502,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24587,10 +24587,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 58112:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sv.js ***!
-  \**************************************************************************************************/
+/***/ 99290:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sv.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24599,7 +24599,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24662,10 +24662,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 73239:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/sw.js ***!
-  \**************************************************************************************************/
+/***/ 53449:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/sw.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24674,7 +24674,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24730,10 +24730,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32422:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ta.js ***!
-  \**************************************************************************************************/
+/***/ 72688:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ta.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24742,7 +24742,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24868,10 +24868,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 32026:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/te.js ***!
-  \**************************************************************************************************/
+/***/ 32060:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/te.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24880,7 +24880,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -24966,10 +24966,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 98428:
-/*!***************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tet.js ***!
-  \***************************************************************************************************/
+/***/ 93290:
+/*!*******************************************!*\
+  !*** ./node_modules/moment/locale/tet.js ***!
+  \*******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -24980,7 +24980,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25041,10 +25041,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 11600:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tg.js ***!
-  \**************************************************************************************************/
+/***/ 8294:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/tg.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25053,7 +25053,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25168,10 +25168,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 45581:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/th.js ***!
-  \**************************************************************************************************/
+/***/ 1231:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/th.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25180,7 +25180,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25245,10 +25245,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 20996:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tk.js ***!
-  \**************************************************************************************************/
+/***/ 81365:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/tk.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25257,7 +25257,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25349,10 +25349,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 65882:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tl-ph.js ***!
-  \*****************************************************************************************************/
+/***/ 49040:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/tl-ph.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25361,7 +25361,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25420,10 +25420,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 64693:
-/*!***************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tlh.js ***!
-  \***************************************************************************************************/
+/***/ 17187:
+/*!*******************************************!*\
+  !*** ./node_modules/moment/locale/tlh.js ***!
+  \*******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25432,7 +25432,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25534,10 +25534,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 39955:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tr.js ***!
-  \**************************************************************************************************/
+/***/ 60153:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/tr.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25547,7 +25547,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25653,10 +25653,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 59255:
-/*!***************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tzl.js ***!
-  \***************************************************************************************************/
+/***/ 88521:
+/*!*******************************************!*\
+  !*** ./node_modules/moment/locale/tzl.js ***!
+  \*******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25666,7 +25666,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25754,10 +25754,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 51104:
-/*!********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tzm-latn.js ***!
-  \********************************************************************************************************/
+/***/ 22234:
+/*!************************************************!*\
+  !*** ./node_modules/moment/locale/tzm-latn.js ***!
+  \************************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25766,7 +25766,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25821,10 +25821,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 44128:
-/*!***************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/tzm.js ***!
-  \***************************************************************************************************/
+/***/ 18010:
+/*!*******************************************!*\
+  !*** ./node_modules/moment/locale/tzm.js ***!
+  \*******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25833,7 +25833,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -25888,10 +25888,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 53355:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ug-cn.js ***!
-  \*****************************************************************************************************/
+/***/ 63349:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/ug-cn.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -25900,7 +25900,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26005,10 +26005,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 76737:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/uk.js ***!
-  \**************************************************************************************************/
+/***/ 68479:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/uk.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26018,7 +26018,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26161,10 +26161,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 59834:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ur.js ***!
-  \**************************************************************************************************/
+/***/ 43024:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/ur.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26174,7 +26174,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26247,10 +26247,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 37602:
-/*!*******************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/uz-latn.js ***!
-  \*******************************************************************************************************/
+/***/ 72376:
+/*!***********************************************!*\
+  !*** ./node_modules/moment/locale/uz-latn.js ***!
+  \***********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26259,7 +26259,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26314,10 +26314,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 53570:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/uz.js ***!
-  \**************************************************************************************************/
+/***/ 19800:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/uz.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26326,7 +26326,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26381,10 +26381,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 88016:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/vi.js ***!
-  \**************************************************************************************************/
+/***/ 89366:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/vi.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26394,7 +26394,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26472,10 +26472,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 81463:
-/*!********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/x-pseudo.js ***!
-  \********************************************************************************************************/
+/***/ 69702:
+/*!************************************************!*\
+  !*** ./node_modules/moment/locale/x-pseudo.js ***!
+  \************************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26484,7 +26484,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26546,10 +26546,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 46273:
-/*!**************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/yo.js ***!
-  \**************************************************************************************************/
+/***/ 72655:
+/*!******************************************!*\
+  !*** ./node_modules/moment/locale/yo.js ***!
+  \******************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26558,7 +26558,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26615,10 +26615,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 69829:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/zh-cn.js ***!
-  \*****************************************************************************************************/
+/***/ 575:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/zh-cn.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26629,7 +26629,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26749,10 +26749,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 53097:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/zh-hk.js ***!
-  \*****************************************************************************************************/
+/***/ 18351:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/zh-hk.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26764,7 +26764,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26862,10 +26862,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 7036:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/zh-mo.js ***!
-  \*****************************************************************************************************/
+/***/ 51626:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/zh-mo.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26876,7 +26876,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -26974,10 +26974,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 64193:
-/*!*****************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/zh-tw.js ***!
-  \*****************************************************************************************************/
+/***/ 8887:
+/*!*********************************************!*\
+  !*** ./node_modules/moment/locale/zh-tw.js ***!
+  \*********************************************/
 /***/ (function(__unused_webpack_module, __unused_webpack_exports, __webpack_require__) {
 
 //! moment.js locale configuration
@@ -26987,7 +26987,7 @@ class SmartScannerMobileComponent {
 
 ;
 (function (global, factory) {
-   true ? factory(__webpack_require__(/*! ../moment */ 26824)) : 0;
+   true ? factory(__webpack_require__(/*! ../moment */ 97586)) : 0;
 })(this, function (moment) {
   'use strict';
 
@@ -27085,10 +27085,10 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 26824:
-/*!***********************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/moment.js ***!
-  \***********************************************************************************************/
+/***/ 97586:
+/*!***************************************!*\
+  !*** ./node_modules/moment/moment.js ***!
+  \***************************************/
 /***/ (function(module, __unused_webpack_exports, __webpack_require__) {
 
 /* module decorator */ module = __webpack_require__.nmd(module);
@@ -28779,7 +28779,7 @@ class SmartScannerMobileComponent {
       try {
         oldLocale = globalLocale._abbr;
         aliasedRequire = undefined;
-        __webpack_require__(93895)("./" + name);
+        __webpack_require__(35358)("./" + name);
         getSetGlobalLocale(oldLocale);
       } catch (e) {
         // mark as not found to avoid repeating expensive file require call causing high CPU
@@ -31620,283 +31620,283 @@ class SmartScannerMobileComponent {
 
 /***/ }),
 
-/***/ 93895:
-/*!***********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/moment/locale/ sync ^\.\/.*$ ***!
-  \***********************************************************************************************************/
+/***/ 35358:
+/*!***************************************************!*\
+  !*** ./node_modules/moment/locale/ sync ^\.\/.*$ ***!
+  \***************************************************/
 /***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
 var map = {
-	"./af": 45314,
-	"./af.js": 45314,
-	"./ar": 85342,
-	"./ar-dz": 94541,
-	"./ar-dz.js": 94541,
-	"./ar-kw": 10877,
-	"./ar-kw.js": 10877,
-	"./ar-ly": 25260,
-	"./ar-ly.js": 25260,
-	"./ar-ma": 99933,
-	"./ar-ma.js": 99933,
-	"./ar-sa": 55943,
-	"./ar-sa.js": 55943,
-	"./ar-tn": 20273,
-	"./ar-tn.js": 20273,
-	"./ar.js": 85342,
-	"./az": 66038,
-	"./az.js": 66038,
-	"./be": 79760,
-	"./be.js": 79760,
-	"./bg": 75962,
-	"./bg.js": 75962,
-	"./bm": 80728,
-	"./bm.js": 80728,
-	"./bn": 78705,
-	"./bn-bd": 24076,
-	"./bn-bd.js": 24076,
-	"./bn.js": 78705,
-	"./bo": 10818,
-	"./bo.js": 10818,
-	"./br": 89429,
-	"./br.js": 89429,
-	"./bs": 97366,
-	"./bs.js": 97366,
-	"./ca": 36469,
-	"./ca.js": 36469,
-	"./cs": 48035,
-	"./cs.js": 48035,
-	"./cv": 50096,
-	"./cv.js": 50096,
-	"./cy": 84077,
-	"./cy.js": 84077,
-	"./da": 31286,
-	"./da.js": 31286,
-	"./de": 47242,
-	"./de-at": 21589,
-	"./de-at.js": 21589,
-	"./de-ch": 51188,
-	"./de-ch.js": 51188,
-	"./de.js": 47242,
-	"./dv": 20551,
-	"./dv.js": 20551,
-	"./el": 35748,
-	"./el.js": 35748,
-	"./en-au": 32509,
-	"./en-au.js": 32509,
-	"./en-ca": 27527,
-	"./en-ca.js": 27527,
-	"./en-gb": 49774,
-	"./en-gb.js": 49774,
-	"./en-ie": 31141,
-	"./en-ie.js": 31141,
-	"./en-il": 32206,
-	"./en-il.js": 32206,
-	"./en-in": 17284,
-	"./en-in.js": 17284,
-	"./en-nz": 78503,
-	"./en-nz.js": 78503,
-	"./en-sg": 309,
-	"./en-sg.js": 309,
-	"./eo": 83629,
-	"./eo.js": 83629,
-	"./es": 70745,
-	"./es-do": 17479,
-	"./es-do.js": 17479,
-	"./es-mx": 26779,
-	"./es-mx.js": 26779,
-	"./es-us": 33310,
-	"./es-us.js": 33310,
-	"./es.js": 70745,
-	"./et": 72780,
-	"./et.js": 72780,
-	"./eu": 78003,
-	"./eu.js": 78003,
-	"./fa": 6184,
-	"./fa.js": 6184,
-	"./fi": 19040,
-	"./fi.js": 19040,
-	"./fil": 14758,
-	"./fil.js": 14758,
-	"./fo": 33878,
-	"./fo.js": 33878,
-	"./fr": 32113,
-	"./fr-ca": 38726,
-	"./fr-ca.js": 38726,
-	"./fr-ch": 3469,
-	"./fr-ch.js": 3469,
-	"./fr.js": 32113,
-	"./fy": 72816,
-	"./fy.js": 72816,
-	"./ga": 1713,
-	"./ga.js": 1713,
-	"./gd": 76046,
-	"./gd.js": 76046,
-	"./gl": 73062,
-	"./gl.js": 73062,
-	"./gom-deva": 4855,
-	"./gom-deva.js": 4855,
-	"./gom-latn": 45832,
-	"./gom-latn.js": 45832,
-	"./gu": 71837,
-	"./gu.js": 71837,
-	"./he": 5726,
-	"./he.js": 5726,
-	"./hi": 37066,
-	"./hi.js": 37066,
-	"./hr": 74063,
-	"./hr.js": 74063,
-	"./hu": 36206,
-	"./hu.js": 36206,
-	"./hy-am": 49673,
-	"./hy-am.js": 49673,
-	"./id": 32528,
-	"./id.js": 32528,
-	"./is": 2549,
-	"./is.js": 2549,
-	"./it": 59520,
-	"./it-ch": 72538,
-	"./it-ch.js": 72538,
-	"./it.js": 59520,
-	"./ja": 45524,
-	"./ja.js": 45524,
-	"./jv": 38289,
-	"./jv.js": 38289,
-	"./ka": 9293,
-	"./ka.js": 9293,
-	"./kk": 49955,
-	"./kk.js": 49955,
-	"./km": 42953,
-	"./km.js": 42953,
-	"./kn": 92592,
-	"./kn.js": 92592,
-	"./ko": 15815,
-	"./ko.js": 15815,
-	"./ku": 12641,
-	"./ku.js": 12641,
-	"./ky": 2261,
-	"./ky.js": 2261,
-	"./lb": 90091,
-	"./lb.js": 90091,
-	"./lo": 38896,
-	"./lo.js": 38896,
-	"./lt": 41537,
-	"./lt.js": 41537,
-	"./lv": 80703,
-	"./lv.js": 80703,
-	"./me": 32219,
-	"./me.js": 32219,
-	"./mi": 37335,
-	"./mi.js": 37335,
-	"./mk": 13977,
-	"./mk.js": 13977,
-	"./ml": 32364,
-	"./ml.js": 32364,
-	"./mn": 44118,
-	"./mn.js": 44118,
-	"./mr": 57570,
-	"./mr.js": 57570,
-	"./ms": 25457,
-	"./ms-my": 43756,
-	"./ms-my.js": 43756,
-	"./ms.js": 25457,
-	"./mt": 78980,
-	"./mt.js": 78980,
-	"./my": 33383,
-	"./my.js": 33383,
-	"./nb": 7609,
-	"./nb.js": 7609,
-	"./ne": 6764,
-	"./ne.js": 6764,
-	"./nl": 83323,
-	"./nl-be": 60181,
-	"./nl-be.js": 60181,
-	"./nl.js": 83323,
-	"./nn": 47741,
-	"./nn.js": 47741,
-	"./oc-lnc": 71165,
-	"./oc-lnc.js": 71165,
-	"./pa-in": 88696,
-	"./pa-in.js": 88696,
-	"./pl": 76573,
-	"./pl.js": 76573,
-	"./pt": 96069,
-	"./pt-br": 92462,
-	"./pt-br.js": 92462,
-	"./pt.js": 96069,
-	"./ro": 35666,
-	"./ro.js": 35666,
-	"./ru": 35344,
-	"./ru.js": 35344,
-	"./sd": 42266,
-	"./sd.js": 42266,
-	"./se": 89481,
-	"./se.js": 89481,
-	"./si": 39469,
-	"./si.js": 39469,
-	"./sk": 63083,
-	"./sk.js": 63083,
-	"./sl": 19650,
-	"./sl.js": 19650,
-	"./sq": 74965,
-	"./sq.js": 74965,
-	"./sr": 68268,
-	"./sr-cyrl": 49251,
-	"./sr-cyrl.js": 49251,
-	"./sr.js": 68268,
-	"./ss": 76371,
-	"./ss.js": 76371,
-	"./sv": 58112,
-	"./sv.js": 58112,
-	"./sw": 73239,
-	"./sw.js": 73239,
-	"./ta": 32422,
-	"./ta.js": 32422,
-	"./te": 32026,
-	"./te.js": 32026,
-	"./tet": 98428,
-	"./tet.js": 98428,
-	"./tg": 11600,
-	"./tg.js": 11600,
-	"./th": 45581,
-	"./th.js": 45581,
-	"./tk": 20996,
-	"./tk.js": 20996,
-	"./tl-ph": 65882,
-	"./tl-ph.js": 65882,
-	"./tlh": 64693,
-	"./tlh.js": 64693,
-	"./tr": 39955,
-	"./tr.js": 39955,
-	"./tzl": 59255,
-	"./tzl.js": 59255,
-	"./tzm": 44128,
-	"./tzm-latn": 51104,
-	"./tzm-latn.js": 51104,
-	"./tzm.js": 44128,
-	"./ug-cn": 53355,
-	"./ug-cn.js": 53355,
-	"./uk": 76737,
-	"./uk.js": 76737,
-	"./ur": 59834,
-	"./ur.js": 59834,
-	"./uz": 53570,
-	"./uz-latn": 37602,
-	"./uz-latn.js": 37602,
-	"./uz.js": 53570,
-	"./vi": 88016,
-	"./vi.js": 88016,
-	"./x-pseudo": 81463,
-	"./x-pseudo.js": 81463,
-	"./yo": 46273,
-	"./yo.js": 46273,
-	"./zh-cn": 69829,
-	"./zh-cn.js": 69829,
-	"./zh-hk": 53097,
-	"./zh-hk.js": 53097,
-	"./zh-mo": 7036,
-	"./zh-mo.js": 7036,
-	"./zh-tw": 64193,
-	"./zh-tw.js": 64193
+	"./af": 11544,
+	"./af.js": 11544,
+	"./ar": 33108,
+	"./ar-dz": 52155,
+	"./ar-dz.js": 52155,
+	"./ar-kw": 53583,
+	"./ar-kw.js": 53583,
+	"./ar-ly": 41638,
+	"./ar-ly.js": 41638,
+	"./ar-ma": 87823,
+	"./ar-ma.js": 87823,
+	"./ar-sa": 78261,
+	"./ar-sa.js": 78261,
+	"./ar-tn": 56703,
+	"./ar-tn.js": 56703,
+	"./ar.js": 33108,
+	"./az": 46508,
+	"./az.js": 46508,
+	"./be": 16766,
+	"./be.js": 16766,
+	"./bg": 28564,
+	"./bg.js": 28564,
+	"./bm": 97462,
+	"./bm.js": 97462,
+	"./bn": 17107,
+	"./bn-bd": 43438,
+	"./bn-bd.js": 43438,
+	"./bn.js": 17107,
+	"./bo": 9004,
+	"./bo.js": 9004,
+	"./br": 50927,
+	"./br.js": 50927,
+	"./bs": 87768,
+	"./bs.js": 87768,
+	"./ca": 56291,
+	"./ca.js": 56291,
+	"./cs": 85301,
+	"./cs.js": 85301,
+	"./cv": 66666,
+	"./cv.js": 66666,
+	"./cy": 55163,
+	"./cy.js": 55163,
+	"./da": 87360,
+	"./da.js": 87360,
+	"./de": 45932,
+	"./de-at": 43248,
+	"./de-at.js": 43248,
+	"./de-ch": 83222,
+	"./de-ch.js": 83222,
+	"./de.js": 45932,
+	"./dv": 6405,
+	"./dv.js": 6405,
+	"./el": 60718,
+	"./el.js": 60718,
+	"./en-au": 36319,
+	"./en-au.js": 36319,
+	"./en-ca": 80597,
+	"./en-ca.js": 80597,
+	"./en-gb": 51800,
+	"./en-gb.js": 51800,
+	"./en-ie": 807,
+	"./en-ie.js": 807,
+	"./en-il": 95960,
+	"./en-il.js": 95960,
+	"./en-in": 84418,
+	"./en-in.js": 84418,
+	"./en-nz": 46865,
+	"./en-nz.js": 46865,
+	"./en-sg": 32647,
+	"./en-sg.js": 32647,
+	"./eo": 61931,
+	"./eo.js": 61931,
+	"./es": 46679,
+	"./es-do": 41805,
+	"./es-do.js": 41805,
+	"./es-mx": 83445,
+	"./es-mx.js": 83445,
+	"./es-us": 81516,
+	"./es-us.js": 81516,
+	"./es.js": 46679,
+	"./et": 88150,
+	"./et.js": 88150,
+	"./eu": 80757,
+	"./eu.js": 80757,
+	"./fa": 65742,
+	"./fa.js": 65742,
+	"./fi": 33958,
+	"./fi.js": 33958,
+	"./fil": 46720,
+	"./fil.js": 46720,
+	"./fo": 98352,
+	"./fo.js": 98352,
+	"./fr": 4059,
+	"./fr-ca": 42096,
+	"./fr-ca.js": 42096,
+	"./fr-ch": 95759,
+	"./fr-ch.js": 95759,
+	"./fr.js": 4059,
+	"./fy": 15958,
+	"./fy.js": 15958,
+	"./ga": 94143,
+	"./ga.js": 94143,
+	"./gd": 67028,
+	"./gd.js": 67028,
+	"./gl": 80428,
+	"./gl.js": 80428,
+	"./gom-deva": 76861,
+	"./gom-deva.js": 76861,
+	"./gom-latn": 57718,
+	"./gom-latn.js": 57718,
+	"./gu": 26827,
+	"./gu.js": 26827,
+	"./he": 21936,
+	"./he.js": 21936,
+	"./hi": 31332,
+	"./hi.js": 31332,
+	"./hr": 91957,
+	"./hr.js": 91957,
+	"./hu": 48928,
+	"./hu.js": 48928,
+	"./hy-am": 78596,
+	"./hy-am.js": 78596,
+	"./id": 586,
+	"./id.js": 586,
+	"./is": 90211,
+	"./is.js": 90211,
+	"./it": 70170,
+	"./it-ch": 22340,
+	"./it-ch.js": 22340,
+	"./it.js": 70170,
+	"./ja": 39770,
+	"./ja.js": 39770,
+	"./jv": 73875,
+	"./jv.js": 73875,
+	"./ka": 79499,
+	"./ka.js": 79499,
+	"./kk": 93573,
+	"./kk.js": 93573,
+	"./km": 68807,
+	"./km.js": 68807,
+	"./kn": 65082,
+	"./kn.js": 65082,
+	"./ko": 20137,
+	"./ko.js": 20137,
+	"./ku": 70111,
+	"./ku.js": 70111,
+	"./ky": 99187,
+	"./ky.js": 99187,
+	"./lb": 35969,
+	"./lb.js": 35969,
+	"./lo": 33526,
+	"./lo.js": 33526,
+	"./lt": 90411,
+	"./lt.js": 90411,
+	"./lv": 32621,
+	"./lv.js": 32621,
+	"./me": 85869,
+	"./me.js": 85869,
+	"./mi": 35881,
+	"./mi.js": 35881,
+	"./mk": 92391,
+	"./mk.js": 92391,
+	"./ml": 21126,
+	"./ml.js": 21126,
+	"./mn": 44892,
+	"./mn.js": 44892,
+	"./mr": 59080,
+	"./mr.js": 59080,
+	"./ms": 70399,
+	"./ms-my": 25950,
+	"./ms-my.js": 25950,
+	"./ms.js": 70399,
+	"./mt": 79902,
+	"./mt.js": 79902,
+	"./my": 72985,
+	"./my.js": 72985,
+	"./nb": 67859,
+	"./nb.js": 67859,
+	"./ne": 13642,
+	"./ne.js": 13642,
+	"./nl": 65441,
+	"./nl-be": 99875,
+	"./nl-be.js": 99875,
+	"./nl.js": 65441,
+	"./nn": 81311,
+	"./nn.js": 81311,
+	"./oc-lnc": 72567,
+	"./oc-lnc.js": 72567,
+	"./pa-in": 56962,
+	"./pa-in.js": 56962,
+	"./pl": 61063,
+	"./pl.js": 61063,
+	"./pt": 78719,
+	"./pt-br": 97476,
+	"./pt-br.js": 97476,
+	"./pt.js": 78719,
+	"./ro": 51004,
+	"./ro.js": 51004,
+	"./ru": 51326,
+	"./ru.js": 51326,
+	"./sd": 72608,
+	"./sd.js": 72608,
+	"./se": 13911,
+	"./se.js": 13911,
+	"./si": 25147,
+	"./si.js": 25147,
+	"./sk": 23741,
+	"./sk.js": 23741,
+	"./sl": 93000,
+	"./sl.js": 93000,
+	"./sq": 60451,
+	"./sq.js": 60451,
+	"./sr": 55046,
+	"./sr-cyrl": 40905,
+	"./sr-cyrl.js": 40905,
+	"./sr.js": 55046,
+	"./ss": 85765,
+	"./ss.js": 85765,
+	"./sv": 99290,
+	"./sv.js": 99290,
+	"./sw": 53449,
+	"./sw.js": 53449,
+	"./ta": 72688,
+	"./ta.js": 72688,
+	"./te": 32060,
+	"./te.js": 32060,
+	"./tet": 93290,
+	"./tet.js": 93290,
+	"./tg": 8294,
+	"./tg.js": 8294,
+	"./th": 1231,
+	"./th.js": 1231,
+	"./tk": 81365,
+	"./tk.js": 81365,
+	"./tl-ph": 49040,
+	"./tl-ph.js": 49040,
+	"./tlh": 17187,
+	"./tlh.js": 17187,
+	"./tr": 60153,
+	"./tr.js": 60153,
+	"./tzl": 88521,
+	"./tzl.js": 88521,
+	"./tzm": 18010,
+	"./tzm-latn": 22234,
+	"./tzm-latn.js": 22234,
+	"./tzm.js": 18010,
+	"./ug-cn": 63349,
+	"./ug-cn.js": 63349,
+	"./uk": 68479,
+	"./uk.js": 68479,
+	"./ur": 43024,
+	"./ur.js": 43024,
+	"./uz": 19800,
+	"./uz-latn": 72376,
+	"./uz-latn.js": 72376,
+	"./uz.js": 19800,
+	"./vi": 89366,
+	"./vi.js": 89366,
+	"./x-pseudo": 69702,
+	"./x-pseudo.js": 69702,
+	"./yo": 72655,
+	"./yo.js": 72655,
+	"./zh-cn": 575,
+	"./zh-cn.js": 575,
+	"./zh-hk": 18351,
+	"./zh-hk.js": 18351,
+	"./zh-mo": 51626,
+	"./zh-mo.js": 51626,
+	"./zh-tw": 8887,
+	"./zh-tw.js": 8887
 };
 
 
@@ -31917,14 +31917,14 @@ webpackContext.keys = function webpackContextKeys() {
 };
 webpackContext.resolve = webpackContextResolve;
 module.exports = webpackContext;
-webpackContext.id = 93895;
+webpackContext.id = 35358;
 
 /***/ }),
 
-/***/ 94014:
-/*!************************************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@angular/material/fesm2022/datepicker.mjs ***!
-  \************************************************************************************************************************/
+/***/ 25084:
+/*!****************************************************************!*\
+  !*** ./node_modules/@angular/material/fesm2022/datepicker.mjs ***!
+  \****************************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -31971,29 +31971,29 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   yearsPerPage: () => (/* binding */ yearsPerPage),
 /* harmony export */   yearsPerRow: () => (/* binding */ yearsPerRow)
 /* harmony export */ });
-/* harmony import */ var _angular_cdk_a11y__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/cdk/a11y */ 70799);
-/* harmony import */ var _angular_cdk_overlay__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/cdk/overlay */ 77265);
-/* harmony import */ var _angular_cdk_portal__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/cdk/portal */ 96273);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_cdk_scrolling__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/cdk/scrolling */ 36624);
-/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/material/core */ 32957);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 41319);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! rxjs */ 3376);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 80963);
-/* harmony import */ var _angular_cdk_keycodes__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/cdk/keycodes */ 95510);
-/* harmony import */ var _angular_cdk_bidi__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/cdk/bidi */ 9565);
-/* harmony import */ var _angular_cdk_platform__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/cdk/platform */ 84894);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 18943);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs/operators */ 74622);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! rxjs/operators */ 91518);
-/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/cdk/coercion */ 5019);
-/* harmony import */ var _angular_animations__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/animations */ 79691);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
-/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/input */ 54040);
+/* harmony import */ var _angular_cdk_a11y__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/cdk/a11y */ 18617);
+/* harmony import */ var _angular_cdk_overlay__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/cdk/overlay */ 47987);
+/* harmony import */ var _angular_cdk_portal__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/cdk/portal */ 76939);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_cdk_scrolling__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! @angular/cdk/scrolling */ 65478);
+/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/material/core */ 3);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 13961);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! rxjs */ 57786);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! rxjs */ 7673);
+/* harmony import */ var _angular_cdk_keycodes__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/cdk/keycodes */ 67336);
+/* harmony import */ var _angular_cdk_bidi__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/cdk/bidi */ 28203);
+/* harmony import */ var _angular_cdk_platform__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/cdk/platform */ 36860);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! rxjs/operators */ 96697);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs/operators */ 99172);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! rxjs/operators */ 5964);
+/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/cdk/coercion */ 14085);
+/* harmony import */ var _angular_animations__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/animations */ 49969);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
+/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! @angular/material/input */ 59042);
 
 
 
@@ -37970,10 +37970,10 @@ class MatDatepickerModule {
 
 /***/ }),
 
-/***/ 87856:
-/*!******************************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@angular/material/fesm2022/list.mjs ***!
-  \******************************************************************************************************************/
+/***/ 3902:
+/*!**********************************************************!*\
+  !*** ./node_modules/@angular/material/fesm2022/list.mjs ***!
+  \**********************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -38000,21 +38000,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   SELECTION_LIST: () => (/* binding */ SELECTION_LIST),
 /* harmony export */   _MatListItemGraphicBase: () => (/* binding */ _MatListItemGraphicBase)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/platform-browser/animations */ 34587);
-/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/cdk/coercion */ 5019);
-/* harmony import */ var _angular_cdk_platform__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/cdk/platform */ 84894);
-/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/material/core */ 32957);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 41319);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 3376);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var _angular_cdk_observers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/cdk/observers */ 55372);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/divider */ 81607);
-/* harmony import */ var _angular_cdk_a11y__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/cdk/a11y */ 70799);
-/* harmony import */ var _angular_cdk_collections__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/cdk/collections */ 20858);
-/* harmony import */ var _angular_cdk_keycodes__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/cdk/keycodes */ 95510);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 93519);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/platform-browser/animations */ 17705);
+/* harmony import */ var _angular_cdk_coercion__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/cdk/coercion */ 14085);
+/* harmony import */ var _angular_cdk_platform__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/cdk/platform */ 36860);
+/* harmony import */ var _angular_material_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/material/core */ 3);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 13961);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 57786);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var _angular_cdk_observers__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/cdk/observers */ 72318);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/divider */ 71997);
+/* harmony import */ var _angular_cdk_a11y__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/cdk/a11y */ 18617);
+/* harmony import */ var _angular_cdk_collections__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/cdk/collections */ 45024);
+/* harmony import */ var _angular_cdk_keycodes__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/cdk/keycodes */ 67336);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var rxjs_operators__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs/operators */ 56977);
 
 
 
@@ -39949,10 +39949,10 @@ class MatListModule {
 
 /***/ }),
 
-/***/ 2271:
-/*!********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/three/build/three.core.js ***!
-  \********************************************************************************************************/
+/***/ 44701:
+/*!************************************************!*\
+  !*** ./node_modules/three/build/three.core.js ***!
+  \************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -40398,7 +40398,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   warn: () => (/* binding */ warn),
 /* harmony export */   warnOnce: () => (/* binding */ warnOnce)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 
 /**
  * @license
@@ -79023,7 +79023,7 @@ class ObjectLoader extends Loader {
    */
   loadAsync(url, onProgress) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const scope = _this;
       const path = _this.path === '' ? LoaderUtils.extractUrlBase(url) : _this.path;
       _this.resourcePath = _this.resourcePath || path;
@@ -79086,7 +79086,7 @@ class ObjectLoader extends Loader {
    */
   parseAsync(json) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const animations = _this2.parseAnimations(json.animations);
       const shapes = _this2.parseShapes(json.shapes);
       const geometries = _this2.parseGeometries(json.geometries, shapes);
@@ -79254,7 +79254,7 @@ class ObjectLoader extends Loader {
   }
   parseImagesAsync(json) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const scope = _this3;
       const images = {};
       let loader;
@@ -79262,7 +79262,7 @@ class ObjectLoader extends Loader {
         return _deserializeImage.apply(this, arguments);
       }
       function _deserializeImage() {
-        _deserializeImage = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (image) {
+        _deserializeImage = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (image) {
           if (typeof image === 'string') {
             const url = image;
             const path = /^(\/\/)|([a-z]+:(\/\/)?)/i.test(url) ? url : scope.resourcePath + url;
@@ -87405,10 +87405,10 @@ if (typeof window !== 'undefined') {
 
 /***/ }),
 
-/***/ 30036:
-/*!**********************************************************************************************************!*\
-  !*** ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/three/build/three.module.js ***!
-  \**********************************************************************************************************/
+/***/ 86354:
+/*!**************************************************!*\
+  !*** ./node_modules/three/build/three.module.js ***!
+  \**************************************************/
 /***/ ((__unused_webpack___webpack_module__, __webpack_exports__, __webpack_require__) => {
 
 "use strict";
@@ -87851,8 +87851,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   warn: () => (/* reexport safe */ _three_core_js__WEBPACK_IMPORTED_MODULE_1__.warn),
 /* harmony export */   warnOnce: () => (/* reexport safe */ _three_core_js__WEBPACK_IMPORTED_MODULE_1__.warnOnce)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _three_core_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./three.core.js */ 2271);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _three_core_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./three.core.js */ 44701);
 
 /**
  * @license
@@ -96811,7 +96811,7 @@ class WebXRManager extends _three_core_js__WEBPACK_IMPORTED_MODULE_1__.EventDisp
      * @return {Promise} A Promise that resolves when the session has been set.
      */
     this.setSession = /*#__PURE__*/function () {
-      var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (value) {
+      var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (value) {
         session = value;
         if (session !== null) {
           initialRenderTarget = renderer.getRenderTarget();
@@ -99999,7 +99999,7 @@ class WebGLRenderer {
      * @return {Promise<TypedArray>} A Promise that resolves when the read has been finished. The resolve provides the read data as a typed array.
      */
     this.readRenderTargetPixelsAsync = /*#__PURE__*/function () {
-      var _ref2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (renderTarget, x, y, width, height, buffer, activeCubeFaceIndex, textureIndex = 0) {
+      var _ref2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (renderTarget, x, y, width, height, buffer, activeCubeFaceIndex, textureIndex = 0) {
         if (!(renderTarget && renderTarget.isWebGLRenderTarget)) {
           throw new Error('THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.');
         }

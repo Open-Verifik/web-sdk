@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_sign-in_sign-in_routes_ts"],{
 
-/***/ 26783:
+/***/ 63033:
 /*!***************************************************************************!*\
   !*** ./src/app/modules/auth/passkey-success/passkey-success.component.ts ***!
   \***************************************************************************/
@@ -11,11 +11,11 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   PasskeySuccessComponent: () => (/* binding */ PasskeySuccessComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
 
 
 
@@ -89,7 +89,7 @@ class PasskeySuccessComponent {
 
 /***/ }),
 
-/***/ 73015:
+/***/ 8769:
 /*!***********************************************************!*\
   !*** ./src/app/modules/auth/sign-in/sign-in.component.ts ***!
   \***********************************************************/
@@ -99,51 +99,51 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AuthSignInComponent: () => (/* binding */ AuthSignInComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! @angular/material/button */ 21516);
-/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! @angular/material/checkbox */ 65223);
-/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! @angular/material/form-field */ 57277);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! @angular/material/input */ 54040);
-/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! @angular/material/progress-spinner */ 20213);
-/* harmony import */ var _angular_material_tooltip__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! @angular/material/tooltip */ 96841);
-/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! @angular/material/select */ 32580);
-/* harmony import */ var _angular_material_tabs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! @angular/material/tabs */ 25360);
-/* harmony import */ var app_core_constants_phone_defaults__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/core/constants/phone-defaults */ 14551);
-/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fuse/animations */ 39004);
-/* harmony import */ var _fuse_components_alert__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fuse/components/alert */ 58250);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../verify/verify-style */ 14810);
-/* harmony import */ var app_core_classes_project_flow_class__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/classes/project-flow.class */ 8735);
-/* harmony import */ var app_core_classes_project_class__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/classes/project.class */ 95198);
-/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 78933);
-/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 51447);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _passkey_success_passkey_success_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../passkey-success/passkey-success.component */ 26783);
-/* harmony import */ var _mfa_step_mfa_step_component__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../mfa-step/mfa-step.component */ 28343);
-/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 6946);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var app_core_services_app_service__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! app/core/services/app.service */ 81997);
-/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! app/core/auth/auth.service */ 60374);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
-/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../passwordless.service */ 57732);
-/* harmony import */ var app_core_services_project_storage_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! app/core/services/project-storage.service */ 34799);
-/* harmony import */ var _fuse_services_splash_screen__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @fuse/services/splash-screen */ 91502);
-/* harmony import */ var app_core_services_passkey_v3_service__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! app/core/services/passkey-v3.service */ 8346);
-/* harmony import */ var app_core_services_oidc_v3_service__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! app/core/services/oidc-v3.service */ 19081);
-/* harmony import */ var app_core_services_biometric_security_service__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! app/core/services/biometric-security.service */ 84069);
-/* harmony import */ var app_core_services_magic_link_v3_service__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! app/core/services/magic-link-v3.service */ 59308);
-/* harmony import */ var app_core_services_mfa_v3_service__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! app/core/services/mfa-v3.service */ 8120);
-/* harmony import */ var app_core_services_anti_bot_challenge_service__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! app/core/services/anti-bot-challenge.service */ 68090);
-/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 40100);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_31__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_36__ = __webpack_require__(/*! @angular/material/button */ 88834);
+/* harmony import */ var _angular_material_checkbox__WEBPACK_IMPORTED_MODULE_37__ = __webpack_require__(/*! @angular/material/checkbox */ 82765);
+/* harmony import */ var _angular_material_form_field__WEBPACK_IMPORTED_MODULE_38__ = __webpack_require__(/*! @angular/material/form-field */ 53719);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_39__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_material_input__WEBPACK_IMPORTED_MODULE_40__ = __webpack_require__(/*! @angular/material/input */ 59042);
+/* harmony import */ var _angular_material_progress_spinner__WEBPACK_IMPORTED_MODULE_41__ = __webpack_require__(/*! @angular/material/progress-spinner */ 9183);
+/* harmony import */ var _angular_material_tooltip__WEBPACK_IMPORTED_MODULE_44__ = __webpack_require__(/*! @angular/material/tooltip */ 14823);
+/* harmony import */ var _angular_material_select__WEBPACK_IMPORTED_MODULE_42__ = __webpack_require__(/*! @angular/material/select */ 82798);
+/* harmony import */ var _angular_material_tabs__WEBPACK_IMPORTED_MODULE_43__ = __webpack_require__(/*! @angular/material/tabs */ 96850);
+/* harmony import */ var app_core_constants_phone_defaults__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! app/core/constants/phone-defaults */ 10381);
+/* harmony import */ var _fuse_animations__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @fuse/animations */ 87122);
+/* harmony import */ var _fuse_components_alert__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @fuse/components/alert */ 82056);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_33__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_29__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_30__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../verify/verify-style */ 29408);
+/* harmony import */ var app_core_classes_project_flow_class__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/classes/project-flow.class */ 20193);
+/* harmony import */ var app_core_classes_project_class__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! app/core/classes/project.class */ 32768);
+/* harmony import */ var app_core_components_country_code_select_country_code_select_component__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! app/core/components/country-code-select/country-code-select.component */ 45271);
+/* harmony import */ var app_layout_common_languages_languages_component__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! app/layout/common/languages/languages.component */ 99889);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _passkey_success_passkey_success_component__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! ../passkey-success/passkey-success.component */ 63033);
+/* harmony import */ var _mfa_step_mfa_step_component__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! ../mfa-step/mfa-step.component */ 61921);
+/* harmony import */ var app_shared_components_verifik_media_display__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! app/shared/components/verifik-media-display */ 13456);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_32__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var app_core_services_app_service__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! app/core/services/app.service */ 69915);
+/* harmony import */ var app_core_auth_auth_service__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! app/core/auth/auth.service */ 35524);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
+/* harmony import */ var _passwordless_service__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! ../passwordless.service */ 1598);
+/* harmony import */ var app_core_services_project_storage_service__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! app/core/services/project-storage.service */ 46405);
+/* harmony import */ var _fuse_services_splash_screen__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @fuse/services/splash-screen */ 50908);
+/* harmony import */ var app_core_services_passkey_v3_service__WEBPACK_IMPORTED_MODULE_20__ = __webpack_require__(/*! app/core/services/passkey-v3.service */ 17720);
+/* harmony import */ var app_core_services_oidc_v3_service__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! app/core/services/oidc-v3.service */ 79423);
+/* harmony import */ var app_core_services_biometric_security_service__WEBPACK_IMPORTED_MODULE_22__ = __webpack_require__(/*! app/core/services/biometric-security.service */ 43971);
+/* harmony import */ var app_core_services_magic_link_v3_service__WEBPACK_IMPORTED_MODULE_23__ = __webpack_require__(/*! app/core/services/magic-link-v3.service */ 98978);
+/* harmony import */ var app_core_services_mfa_v3_service__WEBPACK_IMPORTED_MODULE_24__ = __webpack_require__(/*! app/core/services/mfa-v3.service */ 83614);
+/* harmony import */ var app_core_services_anti_bot_challenge_service__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! app/core/services/anti-bot-challenge.service */ 7668);
+/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_26__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 17258);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_35__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 
@@ -1977,7 +1977,7 @@ class AuthSignInComponent {
    */
   _offerPasskeyRegistration(token, contact) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this.projectFlow?.loginSettings?.allowPasskeys) return false;
       const isSupported = yield _this._biometricSecurityService.isPasskeySupported();
       if (!isSupported) return false;
@@ -2000,7 +2000,7 @@ class AuthSignInComponent {
   }
   setupPasskey() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this2.loading || !_this2.appLoginToken || !_this2._pendingPasskeyIdentifier) return;
       yield _this2._registerPasskey(_this2.appLoginToken, _this2._pendingPasskeyIdentifier);
     })();
@@ -2012,7 +2012,7 @@ class AuthSignInComponent {
   }
   _registerPasskey(token, contact) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this3.loading = true;
       _this3._changeDetectorRef.markForCheck();
       try {
@@ -2045,7 +2045,7 @@ class AuthSignInComponent {
   }
   _checkAndLoginWithPasskey(contact) {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this4.projectFlow?.loginSettings?.allowPasskeys || !_this4.project?._id) return false;
       _this4.lastPasskeyAttemptFound = false;
       try {
@@ -2195,7 +2195,7 @@ class AuthSignInComponent {
     this._ensureLanguageSync();
     this._demoService.geoLocation$.subscribe({
       next: function () {
-        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
+        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
           if (!response) return;
           _this5.location = yield _this5._demoService.extractLocationFromLatLng(response.lat, response.lng);
           _this5.location.countryCode = _this5._countryService.findCountryCodeByName(_this5.location.country);
@@ -2335,7 +2335,7 @@ class AuthSignInComponent {
   }
   _initPasskeyUi() {
     var _this6 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_28__.isPlatformBrowser)(_this6.platformId) || !_this6.canOfferPasskey) return;
       _this6.passkeySupported = yield _this6._biometricSecurityService.isPasskeySupported();
       _this6._changeDetectorRef.markForCheck();
@@ -2346,7 +2346,7 @@ class AuthSignInComponent {
   }
   _startConditionalPasskeyUi() {
     var _this7 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this7.project?._id || !_this7.canOfferPasskey || _this7.showPasskeyEnrollStep || _this7.showPasskeySuccess) return;
       try {
         const optsRes = yield _this7._passkeyV3Service.getAuthenticationOptions({
@@ -2584,7 +2584,7 @@ class AuthSignInComponent {
   }
   _completeOidcAndRedirect(token) {
     var _this8 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const requestId = _this8.oidcRequestId;
       if (!requestId) {
         _this8._authService.handleRedirect(_this8.projectFlow, _this8.project._id, token, "login");
@@ -2630,7 +2630,7 @@ class AuthSignInComponent {
   }
   sendOTP(event, gateway) {
     var _this9 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       event.preventDefault();
       _this9._stopWebOtpListener();
       _this9._resetV2OtpDigits();
@@ -2733,7 +2733,7 @@ class AuthSignInComponent {
   }
   sendMagicLink(event) {
     var _this10 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       event?.preventDefault();
       if (!_this10.canSendMagicLink() || !_this10.project?._id) return;
       const email = `${_this10.signInForm.get("email")?.value || ""}`.trim().toLowerCase();
@@ -2805,7 +2805,7 @@ class AuthSignInComponent {
    */
   signInWithPasskey() {
     var _this11 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this11.loading || !_this11.canOfferPasskey) return;
       const identifier = _this11.typeLogin === "email" ? `${_this11.signInForm.value.email || ""}`.trim() : `${_this11.signInForm.value.phone ? `${_this11.signInForm.value.countryCode || ""}${_this11.signInForm.value.phone}` : ""}`.trim();
       _this11.loading = true;
@@ -2896,7 +2896,7 @@ class AuthSignInComponent {
   }
   _startWebOtpListener() {
     var _this12 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_28__.isPlatformBrowser)(_this12.platformId) || typeof window === "undefined") return;
       if (!("OTPCredential" in window) || !navigator.credentials) return;
       _this12._stopWebOtpListener();
@@ -2963,7 +2963,7 @@ class AuthSignInComponent {
   }
   _prepareAntiBotChallenge() {
     var _this13 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_28__.isPlatformBrowser)(_this13.platformId) || !_this13.project?._id) return null;
       try {
         const headers = yield _this13._antiBotChallengeService.prepareVerificationHeaders(_this13.project._id);
@@ -3076,7 +3076,7 @@ class AuthSignInComponent {
 
 /***/ }),
 
-/***/ 78912:
+/***/ 53134:
 /*!********************************************************!*\
   !*** ./src/app/modules/auth/sign-in/sign-in.routes.ts ***!
   \********************************************************/
@@ -3086,8 +3086,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var app_modules_auth_sign_in_sign_in_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/modules/auth/sign-in/sign-in.component */ 73015);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 4254);
+/* harmony import */ var app_modules_auth_sign_in_sign_in_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/modules/auth/sign-in/sign-in.component */ 8769);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 
 
 const defaultPath = window.location.hostname.includes("localhost") || window.location.hostname.includes("staging-access.verifik.co") ? `/sign-in/${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.sandboxProject}` : `/sign-in/${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.verifikProject}`;
@@ -3101,7 +3101,7 @@ const defaultPath = window.location.hostname.includes("localhost") || window.loc
   pathMatch: "full"
 }, {
   path: ":id/human-id",
-  loadComponent: () => Promise.all(/*! import() */[__webpack_require__.e("default-src_app_modules_auth_verify_verify-selfie_component_ts"), __webpack_require__.e("src_app_modules_auth_human-id-login_human-id-login_component_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../human-id-login/human-id-login.component */ 29779)).then(m => m.HumanIdLoginComponent)
+  loadComponent: () => Promise.all(/*! import() */[__webpack_require__.e("default-src_app_modules_auth_verify_verify-selfie_component_ts"), __webpack_require__.e("src_app_modules_auth_human-id-login_human-id-login_component_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! ../human-id-login/human-id-login.component */ 72637)).then(m => m.HumanIdLoginComponent)
 }, {
   path: ":id",
   component: app_modules_auth_sign_in_sign_in_component__WEBPACK_IMPORTED_MODULE_0__.AuthSignInComponent

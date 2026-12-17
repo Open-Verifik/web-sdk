@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["src_app_modules_auth_smart-link_smart-link_routes_ts"],{
 
-/***/ 48444:
+/***/ 40374:
 /*!*************************************************************************!*\
   !*** ./src/app/modules/auth/smart-link/smart-link-receipt.component.ts ***!
   \*************************************************************************/
@@ -11,18 +11,18 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLinkReceiptComponent: () => (/* binding */ SmartLinkReceiptComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 82201);
-/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify/verify-style */ 14810);
-/* harmony import */ var _smart_link_ui_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./smart-link-ui.helper */ 43925);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-link-runtime.service */ 40100);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 54843);
+/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify/verify-style */ 29408);
+/* harmony import */ var _smart_link_ui_helper__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./smart-link-ui.helper */ 29463);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-link-runtime.service */ 17258);
 
 
 
@@ -476,7 +476,7 @@ class SmartLinkReceiptComponent {
   }
   _loadReceipt(shortCode) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const tokenFromQuery = (_this._route.snapshot.queryParamMap.get("t") || "").trim();
       if (tokenFromQuery) {
         _this._smartLink.saveAccessToken(shortCode, tokenFromQuery);
@@ -541,7 +541,7 @@ class SmartLinkReceiptComponent {
 
 /***/ }),
 
-/***/ 71642:
+/***/ 35772:
 /*!**************************************************************************!*\
   !*** ./src/app/modules/auth/smart-link/smart-link-resolver.component.ts ***!
   \**************************************************************************/
@@ -551,21 +551,21 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLinkResolverComponent: () => (/* binding */ SmartLinkResolverComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/forms */ 10843);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 8824);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 93519);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 10854);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 82201);
-/* harmony import */ var _verify_verify_selfie_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify/verify-selfie.component */ 84122);
-/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../verify/verify-style */ 14810);
-/* harmony import */ var _smart_link_ui_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-link-ui.helper */ 43925);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/router */ 54711);
-/* harmony import */ var _smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./smart-link-runtime.service */ 40100);
-/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/country.service */ 60816);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 84572);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 54843);
+/* harmony import */ var _verify_verify_selfie_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../verify/verify-selfie.component */ 33480);
+/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../verify/verify-style */ 29408);
+/* harmony import */ var _smart_link_ui_helper__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-link-ui.helper */ 29463);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./smart-link-runtime.service */ 17258);
+/* harmony import */ var app_core_services_country_service__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! app/core/services/country.service */ 77414);
 
 
 
@@ -1518,7 +1518,7 @@ class SmartLinkResolverComponent {
   }
   onIdentifierFormSubmit() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this.config || _this.submitting) return;
       _this.submitAttempted = true;
       if (_this.identifierChannel === "phone" && _this.identifier.trim().startsWith("+")) {
@@ -1546,7 +1546,7 @@ class SmartLinkResolverComponent {
   }
   sendOtpCode(preferredPhoneGateway) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this2.config || _this2.submitting) return;
       _this2._abortWebOtp();
       const cleanId = _this2.identifier.trim();
@@ -1629,7 +1629,7 @@ class SmartLinkResolverComponent {
   }
   submitOtp() {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this3.config || _this3.submitting) return;
       _this3._abortWebOtp();
       _this3.otpSubmitAttempted = true;
@@ -1674,7 +1674,7 @@ class SmartLinkResolverComponent {
   }
   resendOtp(preferredPhoneGateway) {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this4.otpResendCooldown > 0 || _this4.submitting) return;
       yield _this4.sendOtpCode(preferredPhoneGateway);
     })();
@@ -1691,7 +1691,7 @@ class SmartLinkResolverComponent {
   }
   proceedLookup() {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this5.config || _this5.submitting) return;
       _this5.submitAttempted = true;
       if (_this5.identifierChannel === "phone" && _this5.identifier.trim().startsWith("+")) {
@@ -1841,7 +1841,7 @@ class SmartLinkResolverComponent {
   }
   onSelfieCaptured(scan) {
     var _this6 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this6.config || _this6.verifyingFace) return;
       const faceBase64 = (scan.face || scan.base64Image || "").trim();
       if (!faceBase64) {
@@ -1903,7 +1903,7 @@ class SmartLinkResolverComponent {
   }
   _resolveLink(slugOrToken, query) {
     var _this7 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this7.loading = true;
       _this7.errorCode = null;
       _this7._cdr.markForCheck();
@@ -2100,7 +2100,7 @@ class SmartLinkResolverComponent {
 
 /***/ }),
 
-/***/ 88170:
+/***/ 14480:
 /*!**************************************************************!*\
   !*** ./src/app/modules/auth/smart-link/smart-link.routes.ts ***!
   \**************************************************************/
@@ -2110,8 +2110,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   "default": () => (__WEBPACK_DEFAULT_EXPORT__)
 /* harmony export */ });
-/* harmony import */ var _smart_link_receipt_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./smart-link-receipt.component */ 48444);
-/* harmony import */ var _smart_link_resolver_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./smart-link-resolver.component */ 71642);
+/* harmony import */ var _smart_link_receipt_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./smart-link-receipt.component */ 40374);
+/* harmony import */ var _smart_link_resolver_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./smart-link-resolver.component */ 35772);
 
 
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ([{

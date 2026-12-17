@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["default-src_app_core_services_project-storage_service_ts-src_app_shared_components_verifik-me-e01de7"],{
 
-/***/ 34799:
+/***/ 46405:
 /*!**********************************************************!*\
   !*** ./src/app/core/services/project-storage.service.ts ***!
   \**********************************************************/
@@ -11,9 +11,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ProjectStorageService: () => (/* binding */ ProjectStorageService)
 /* harmony export */ });
-/* harmony import */ var _classes_project_class__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../classes/project.class */ 95198);
-/* harmony import */ var _classes_project_flow_class__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../classes/project-flow.class */ 8735);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 34587);
+/* harmony import */ var _classes_project_class__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../classes/project.class */ 32768);
+/* harmony import */ var _classes_project_flow_class__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../classes/project-flow.class */ 20193);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
 
 
 
@@ -83,7 +83,7 @@ class ProjectStorageService {
 
 /***/ }),
 
-/***/ 6946:
+/***/ 13456:
 /*!******************************************************************!*\
   !*** ./src/app/shared/components/verifik-media-display/index.ts ***!
   \******************************************************************/
@@ -93,12 +93,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifikMediaDisplayComponent: () => (/* reexport safe */ _verifik_media_display_component__WEBPACK_IMPORTED_MODULE_0__.VerifikMediaDisplayComponent)
 /* harmony export */ });
-/* harmony import */ var _verifik_media_display_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verifik-media-display.component */ 58179);
+/* harmony import */ var _verifik_media_display_component__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verifik-media-display.component */ 52433);
 
 
 /***/ }),
 
-/***/ 58179:
+/***/ 52433:
 /*!********************************************************************************************!*\
   !*** ./src/app/shared/components/verifik-media-display/verifik-media-display.component.ts ***!
   \********************************************************************************************/
@@ -108,12 +108,12 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifikMediaDisplayComponent: () => (/* binding */ VerifikMediaDisplayComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/flex-layout */ 73050);
-/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/material/icon */ 27975);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/flex-layout/flex */ 61170);
-/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/flex-layout/extended */ 51264);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
+/* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/material/icon */ 99213);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_flex_layout_flex__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/flex-layout/flex */ 52920);
+/* harmony import */ var _angular_flex_layout_extended__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @angular/flex-layout/extended */ 16038);
 
 
 

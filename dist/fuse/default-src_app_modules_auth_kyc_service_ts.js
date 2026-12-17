@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["default-src_app_modules_auth_kyc_service_ts"],{
 
-/***/ 57533:
+/***/ 40031:
 /*!*********************************************!*\
   !*** ./src/app/modules/auth/kyc.service.ts ***!
   \*********************************************/
@@ -11,19 +11,19 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   KYCService: () => (/* binding */ KYCService)
 /* harmony export */ });
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 23794);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 15163);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 39487);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 80963);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 59816);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 76872);
-/* harmony import */ var app_core_classes_project_class__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/classes/project.class */ 95198);
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 4254);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _demo_http_wrapper_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../demo/http-wrapper.service */ 11457);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/common/http */ 19956);
-/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-enroll/smart-enroll.service */ 11305);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 84412);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 88141);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! rxjs */ 99437);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! rxjs */ 7673);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! rxjs */ 25558);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! rxjs */ 96354);
+/* harmony import */ var app_core_classes_project_class__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/classes/project.class */ 32768);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _demo_http_wrapper_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../demo/http-wrapper.service */ 13543);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/common/http */ 21626);
+/* harmony import */ var _smart_enroll_smart_enroll_service__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./smart-enroll/smart-enroll.service */ 95279);
 
 
 
@@ -32,6 +32,7 @@ __webpack_require__.r(__webpack_exports__);
 
 
 
+const OTP_CLIENT_TIMEOUT_MS = 30000;
 class KYCService {
   get backgroundCheckProgress() {
     return this._backgroundCheckProgress$.value;
@@ -116,6 +117,8 @@ class KYCService {
       type: "onboarding",
       validationMethod: "verificationCode",
       language: this._translocoService.getActiveLang()
+    }, {
+      clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS
     }).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_5__.tap)(response => {}));
   }
   sendPhoneValidation(countryCode, phone, phoneGateway) {
@@ -142,6 +145,8 @@ class KYCService {
       validationMethod: "verificationCode",
       language: this._translocoService.getActiveLang(),
       phoneGateway: phoneGateway || "sms"
+    }, {
+      clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS
     }).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_5__.tap)(response => {}));
   }
   confirmEmailValidation(email, otp) {
@@ -152,6 +157,8 @@ class KYCService {
       type: "onboarding",
       project: this.currentProject._id,
       projectFlow: this.currentProjectFlow._id
+    }, {
+      clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS
     });
   }
   confirmPhoneValidation(countryCode, phone, otp) {
@@ -162,6 +169,8 @@ class KYCService {
       otp,
       project: this.currentProject._id,
       projectFlow: this.currentProjectFlow._id
+    }, {
+      clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS
     });
   }
   updateAppRegistration(data) {

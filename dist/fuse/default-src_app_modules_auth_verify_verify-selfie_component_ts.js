@@ -1,7 +1,7 @@
 "use strict";
 (self["webpackChunkfuse"] = self["webpackChunkfuse"] || []).push([["default-src_app_modules_auth_verify_verify-selfie_component_ts"],{
 
-/***/ 33730:
+/***/ 58636:
 /*!****************************************************!*\
   !*** ./src/app/modules/auth/verify/verify-scan.ts ***!
   \****************************************************/
@@ -465,7 +465,7 @@ const judgeSelfie = ({
 
 /***/ }),
 
-/***/ 84122:
+/***/ 33480:
 /*!****************************************************************!*\
   !*** ./src/app/modules/auth/verify/verify-selfie.component.ts ***!
   \****************************************************************/
@@ -475,13 +475,13 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifySelfieComponent: () => (/* binding */ VerifySelfieComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../../../Users/user1/verifik/biometrics-javascript-sdk/node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 49000);
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/common */ 75203);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 34587);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ngneat/transloco */ 76106);
-/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @vladmandic/face-api */ 80362);
-/* harmony import */ var _verify_scan__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./verify-scan */ 33730);
-/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 66344);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
+/* harmony import */ var _verify_scan__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./verify-scan */ 58636);
+/* harmony import */ var app_modules_demo_demo_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/demo/demo.service */ 61566);
 
 
 
@@ -668,7 +668,7 @@ class VerifySelfieComponent {
   }
   _start() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield _this._demo.loadModels();
       } catch {
@@ -711,7 +711,7 @@ class VerifySelfieComponent {
     var _this2 = this;
     if (!this._alive || this._capturing) return;
     const delay = Math.min(650, Math.max(240, this._avgMs * 1.8));
-    this._timer = setTimeout( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    this._timer = setTimeout( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const started = performance.now();
       if (!document.hidden) yield _this2._watch();
       _this2._avgMs = _this2._avgMs * 0.7 + (performance.now() - started) * 0.3;
@@ -720,7 +720,7 @@ class VerifySelfieComponent {
   }
   _watch() {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this3._alive || _this3._capturing || _this3._detecting) return;
       _this3._detecting = true;
       try {
@@ -740,7 +740,7 @@ class VerifySelfieComponent {
   }
   _judge() {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const canvas = _this4._drawStill();
       if (!canvas) return {
         state: "starting",
