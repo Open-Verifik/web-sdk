@@ -3,7 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
 import * as faceapi from "@vladmandic/face-api";
-import { catchError, Observable, of, shareReplay, Subject, switchMap, take, takeUntil } from "rxjs";
+import { catchError, Observable, of, shareReplay, Subject, switchMap, take, takeUntil, timeout } from "rxjs";
 import { environment } from "environments/environment";
 
 import { FlowOrder, ProjectFlow } from "app/core/classes/project-flow.class";
@@ -27,6 +27,7 @@ import { KYCService } from "app/modules/auth/kyc.service";
 import { PasswordlessService } from "app/modules/auth/passwordless.service";
 import { DemoService } from "app/modules/demo/demo.service";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
+import { OTP_CLIENT_TIMEOUT_MS, resolveOtpConfirmError, resolveOtpSendError } from "./verify-otp";
 import {
 	attemptsRemaining,
 	calibrateArcFaceCompareThreshold,
@@ -171,6 +172,8 @@ export class VerifySessionService implements OnDestroy {
 	resendingCode = false;
 	codeSentFeedback = false;
 	otpErrorKey = "";
+	/** Short confirmation shown on the screen that follows a successful OTP. */
+	verifiedNoticeKey = "";
 	previewStyle: VerifyStyleId | null = null;
 	/** `?order=a|b` from the URL; wins over the order saved on the project so both can be compared. */
 	orderOverride: FlowOrder | null = null;
@@ -410,6 +413,20 @@ export class VerifySessionService implements OnDestroy {
 
 	get isContactOnly(): boolean {
 		return Boolean(this.settings && !cameraStepsAhead(this.settings));
+	}
+
+	/** Verifik's own signup (and its sandbox twin). Other clients keep their existing finish copy. */
+	get isVerifikSignup(): boolean {
+		return this._passwordless.isVerifikProject;
+	}
+
+	get showAccountCreated(): boolean {
+		return (
+			this.isVerifikSignup &&
+			!this.reverifyMode &&
+			!this.isRepresentativeKyc &&
+			this.registration?.status !== "FAILED"
+		);
 	}
 
 	/** True when neither document nor liveness is mandatory (and at least one is optional), allowing the user to defer KYC. */
@@ -672,6 +689,7 @@ export class VerifySessionService implements OnDestroy {
 			this._stopResendCountdown();
 			this.otpErrorKey = "";
 			this.codeSentFeedback = false;
+			this.verifiedNoticeKey = "";
 		}
 
 		const wasError = this.screen === "error";
@@ -731,11 +749,17 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
+		if (this.registration?._id && this._token) {
+			this._continueExistingRegistration();
+			return;
+		}
+
 		this._createRegistration();
 	}
 
 	setGateway(gateway: string): void {
 		this.draft.phoneGateway = gateway;
+		this._persistPhoneGateway(gateway);
 		this._touch();
 	}
 
@@ -1545,7 +1569,49 @@ export class VerifySessionService implements OnDestroy {
 	private _seedPhoneGateway(): void {
 		const gateway = this.settings?.phoneGateway;
 
-		if (gateway === "sms" || gateway === "whatsapp") this.draft.phoneGateway = gateway;
+		if (gateway === "sms" || gateway === "whatsapp") {
+			this.draft.phoneGateway = gateway;
+			return;
+		}
+
+		this._restoreChosenPhoneGateway();
+	}
+
+	private _phoneGatewayStorageKey(): string {
+		return `verifik_otp_gateway_${this.projectId}`;
+	}
+
+	private _readStoredPhoneGateway(): string {
+		try {
+			return sessionStorage.getItem(this._phoneGatewayStorageKey()) || "";
+		} catch {
+			return "";
+		}
+	}
+
+	private _persistPhoneGateway(gateway: string): void {
+		if (gateway !== "sms" && gateway !== "whatsapp") return;
+		try {
+			sessionStorage.setItem(this._phoneGatewayStorageKey(), gateway);
+		} catch {
+			// Session storage can be blocked. The in-memory choice still applies for this page.
+		}
+	}
+
+	/** Keep SMS vs WhatsApp when a "both" project resumes a saved signup. */
+	private _restoreChosenPhoneGateway(): void {
+		if (this.settings?.phoneGateway !== "both") return;
+
+		const fromRecord = [this.registration?.phoneGateway, this.registration?.phoneValidation?.phoneGateway].find(
+			(value) => value === "sms" || value === "whatsapp"
+		);
+		const chosen = this._readStoredPhoneGateway() || fromRecord;
+
+		if (chosen === "sms" || chosen === "whatsapp") this.draft.phoneGateway = chosen;
+	}
+
+	private _activePhoneGateway(): "sms" | "whatsapp" {
+		return this.draft.phoneGateway === "whatsapp" ? "whatsapp" : "sms";
 	}
 
 	private _applyResume(): void {
@@ -1627,6 +1693,7 @@ export class VerifySessionService implements OnDestroy {
 			screen = "ready";
 		}
 
+		this._seedPhoneGateway();
 		if (screen === "emailCode") this._sendEmailCode();
 		if (screen === "phoneCode") this._sendPhoneCode();
 		if (screen === "submitted" || screen === "humanId") {
@@ -1767,25 +1834,8 @@ export class VerifySessionService implements OnDestroy {
 		this._touch();
 		const targetEmail = this.activeEmailTarget;
 		this._afterSend(this._emailSend$, () => this._kyc.confirmEmailValidation(targetEmail, this.draft.otp)).subscribe({
-			next: () => {
-				this.draft.otp = "";
-				this.otpErrorKey = "";
-				this._stopResendCountdown();
-				if (this.registration?.emailValidation) this.registration.emailValidation.status = "validated";
-				if (needsPhoneCode(this.settings, this.registration?.phoneValidation?.status === "validated")) {
-					this._sendPhoneCode();
-					this._push("phoneCode");
-					return;
-				}
-
-				this._syncContact();
-			},
-			error: () => {
-				this.busy = false;
-				this.draft.otp = "";
-				this.otpErrorKey = "signup.invalid_otp";
-				this._touch();
-			},
+			next: () => this._completeConfirmedChannel("email"),
+			error: (error) => this._handleConfirmError("email", error),
 		});
 	}
 
@@ -1798,20 +1848,171 @@ export class VerifySessionService implements OnDestroy {
 		this._afterSend(this._phoneSend$, () =>
 			this._kyc.confirmPhoneValidation(countryCode, phone, this.draft.otp)
 		).subscribe({
-			next: () => {
-				this.draft.otp = "";
-				this.otpErrorKey = "";
-				this._stopResendCountdown();
-				if (this.registration?.phoneValidation) this.registration.phoneValidation.status = "validated";
-				this._syncContact();
-			},
-			error: () => {
-				this.busy = false;
-				this.draft.otp = "";
-				this.otpErrorKey = "signup.invalid_otp";
-				this._touch();
-			},
+			next: () => this._completeConfirmedChannel("phone"),
+			error: (error) => this._handleConfirmError("phone", error),
 		});
+	}
+
+	private _completeConfirmedChannel(channel: "email" | "phone"): void {
+		this.draft.otp = "";
+		this.otpErrorKey = "";
+		this.verifiedNoticeKey = channel === "email" ? "verify.emailVerified" : "verify.phoneVerified";
+		this._stopResendCountdown();
+
+		if (channel === "email") {
+			if (this.registration) {
+				this.registration.emailValidation = { ...(this.registration.emailValidation || {}), status: "validated" };
+			}
+			if (this.settings && needsPhoneCode(this.settings, this.registration?.phoneValidation?.status === "validated")) {
+				this._sendPhoneCode();
+				this._push("phoneCode");
+				return;
+			}
+		} else if (this.registration) {
+			this.registration.phoneValidation = { ...(this.registration.phoneValidation || {}), status: "validated" };
+		}
+
+		this._syncContact();
+	}
+
+	private _handleConfirmError(channel: "email" | "phone", error: unknown): void {
+		const resolution = resolveOtpConfirmError(error);
+
+		if (resolution.continueFlow) {
+			this._recoverValidatedChannel(channel);
+			return;
+		}
+
+		if (resolution.probeValidated) {
+			this._recoverValidatedChannel(channel, () => this._showConfirmError(resolution));
+			return;
+		}
+
+		this._showConfirmError(resolution);
+	}
+
+	private _showConfirmError(resolution: { messageKey: string; offerResend: boolean; keepCode: boolean }): void {
+		this.busy = false;
+		if (!resolution.keepCode) this.draft.otp = "";
+		this.otpErrorKey = resolution.messageKey;
+		if (resolution.offerResend) {
+			this.resendSecondsLeft = 0;
+			this._stopResendCountdown();
+		}
+		this._touch();
+	}
+
+	/**
+	 * A repeated confirm must not start another signup. If the channel is already
+	 * verified, continue this registration. Otherwise show the fallback.
+	 */
+	private _recoverValidatedChannel(channel: "email" | "phone", onNotValidated?: () => void): void {
+		this._kyc
+			.getAppRegistration({ populates: ["emailValidation", "phoneValidation"] })
+			.pipe(timeout(OTP_CLIENT_TIMEOUT_MS), catchError(() => of(null)), takeUntil(this._destroy$))
+			.subscribe((response) => {
+				const reg = response?.data;
+				const validated =
+					channel === "email" ? reg?.emailValidation?.status === "validated" : reg?.phoneValidation?.status === "validated";
+
+				if (reg && validated) {
+					this.registration = { ...this.registration, ...reg, token: this.registration?.token || reg.token };
+					this._kyc.appRegistration = this.registration;
+					this._completeConfirmedChannel(channel);
+					return;
+				}
+
+				if (onNotValidated) {
+					onNotValidated();
+					return;
+				}
+
+				this._completeConfirmedChannel(channel);
+			});
+	}
+
+	private _continueExistingRegistration(): void {
+		const settings = this.settings;
+		if (!settings || !this.registration?._id) {
+			this._createRegistration();
+			return;
+		}
+
+		const patch: Record<string, unknown> = { _id: this.registration._id };
+		let changed = false;
+		const email = (this.draft.email || "").trim().toLowerCase();
+		const currentEmail = String(this.registration.email || "").trim().toLowerCase();
+
+		if (settings.email && email && email !== currentEmail) {
+			patch.email = email;
+			patch.replaceEmail = true;
+			changed = true;
+			if (this.registration.emailValidation) this.registration.emailValidation = { status: "pending" };
+		}
+
+		const phone = (this.draft.phone || "").replace(/\D/g, "");
+		const currentPhone = String(this.registration.phone || "").replace(/\D/g, "");
+		const countryCode = this.draft.countryCode || DEFAULT_PHONE_COUNTRY_CODE;
+		const gateway = this._activePhoneGateway();
+		const savedGateway = this.registration.phoneGateway || this.registration.phoneValidation?.phoneGateway;
+		const gatewayChanged = savedGateway === "sms" || savedGateway === "whatsapp" ? savedGateway !== gateway : false;
+
+		if (settings.phone && phone && (phone !== currentPhone || countryCode !== this.registration.countryCode || gatewayChanged)) {
+			patch.countryCode = countryCode;
+			patch.phone = phone;
+			patch.replacePhone = true;
+			patch.phoneGateway = gateway;
+			changed = true;
+			if (this.registration.phoneValidation) this.registration.phoneValidation = { status: "pending" };
+		}
+
+		if (!changed) {
+			this._enterPendingContactCode(false);
+			return;
+		}
+
+		this.busy = true;
+		this._touch();
+		this._kyc
+			.updateAppRegistration(patch)
+			.pipe(timeout(OTP_CLIENT_TIMEOUT_MS), takeUntil(this._destroy$))
+			.subscribe({
+				next: (res) => {
+					if (res?.data) {
+						this.registration = { ...this.registration, ...res.data, token: this.registration?.token || res.data.token };
+						this._kyc.appRegistration = this.registration;
+					}
+					this._enterPendingContactCode(true);
+				},
+				error: () => {
+					this.busy = false;
+					this._fail("verify.errorBody");
+				},
+			});
+	}
+
+	private _enterPendingContactCode(forceSend: boolean): void {
+		const settings = this.settings;
+		if (!settings) {
+			this.busy = false;
+			this._touch();
+			return;
+		}
+
+		if (needsEmailCode(settings, this.registration?.emailValidation?.status === "validated")) {
+			if (forceSend || !this._emailSend$ || this.resendSecondsLeft <= 0) this._sendEmailCode();
+			this._push("emailCode");
+			return;
+		}
+
+		if (needsPhoneCode(settings, this.registration?.phoneValidation?.status === "validated")) {
+			this._restoreChosenPhoneGateway();
+			if (forceSend || !this._phoneSend$ || this.resendSecondsLeft <= 0) this._sendPhoneCode();
+			this._push("phoneCode");
+			return;
+		}
+
+		this._syncContact();
 	}
 
 	private _startResendCountdown(seconds = 120): void {
@@ -1863,7 +2064,8 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _sendPhoneCode(showFeedback = false): void {
-		const gateway = this.draft.phoneGateway === "both" ? "sms" : this.draft.phoneGateway || "sms";
+		const gateway = this._activePhoneGateway();
+		this._persistPhoneGateway(gateway);
 		this.editingContact = false;
 		this.otpErrorKey = "";
 		if (showFeedback) {
@@ -1884,9 +2086,12 @@ export class VerifySessionService implements OnDestroy {
 
 	private _rememberSend(send$: Observable<unknown>, showFeedback = false): Observable<unknown> {
 		let failed = false;
+		let failure: unknown = null;
 		const remembered = send$.pipe(
-			catchError(() => {
+			timeout(OTP_CLIENT_TIMEOUT_MS),
+			catchError((error) => {
 				failed = true;
+				failure = error;
 				return of(null);
 			}),
 			shareReplay(1)
@@ -1895,8 +2100,9 @@ export class VerifySessionService implements OnDestroy {
 		remembered.pipe(takeUntil(this._destroy$)).subscribe(() => {
 			this.resendingCode = false;
 			if (failed) {
-				if (showFeedback) {
-					this.otpErrorKey = "verify.resendError";
+				const sendError = resolveOtpSendError(failure);
+				this.otpErrorKey = sendError.messageKey;
+				if (sendError.offerResend) {
 					this.resendSecondsLeft = 0;
 					this._stopResendCountdown();
 				}
@@ -1916,7 +2122,8 @@ export class VerifySessionService implements OnDestroy {
 	private _afterSend<T>(send$: Observable<unknown> | null, confirm: () => Observable<T>): Observable<T> {
 		return (send$ || of(null)).pipe(
 			take(1),
-			switchMap(() => confirm())
+			timeout(OTP_CLIENT_TIMEOUT_MS),
+			switchMap(() => confirm().pipe(timeout(OTP_CLIENT_TIMEOUT_MS)))
 		);
 	}
 
@@ -2880,7 +3087,8 @@ export class VerifySessionService implements OnDestroy {
 		if (settings?.phone && this.draft.phone) {
 			payload.countryCode = this.draft.countryCode || DEFAULT_PHONE_COUNTRY_CODE;
 			payload.phone = this.draft.phone.replace(/\D/g, "");
-			payload.phoneGateway = this.draft.phoneGateway === "both" ? "sms" : this.draft.phoneGateway;
+			payload.phoneGateway = this._activePhoneGateway();
+			this._persistPhoneGateway(payload.phoneGateway);
 		}
 		if ((settings?.showTerms || settings?.showPrivacy) && this.draft.agreements) payload.agreements = true;
 
