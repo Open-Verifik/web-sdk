@@ -424,7 +424,7 @@
 									[class.loading]="session.busy"
 									[attr.aria-busy]="session.busy"
 								>
-									{{ t("verify.continue") }}
+									{{ session.otpErrorKey === "verify.otpRetry" ? t("verify.tryAgain") : t("verify.continue") }}
 								</button>
 							</ng-container>
 
@@ -490,6 +490,25 @@
 										})
 									}}
 								</p>
+								<div
+									*ngIf="session.verifiedNoticeKey === 'verify.emailVerified'"
+									class="otp-feedback-banner is-success"
+									role="status"
+									aria-live="polite"
+								>
+									<svg viewBox="0 0 20 20" aria-hidden="true">
+										<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+										<path
+											d="m6.5 10.2 2.3 2.3 4.8-4.8"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.8"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+									<span>{{ t(session.verifiedNoticeKey) }}</span>
+								</div>
 
 								<div class="otp-contact-card">
 									<div class="otp-contact-info">
@@ -612,7 +631,7 @@
 									[class.loading]="session.busy"
 									[attr.aria-busy]="session.busy"
 								>
-									{{ t("verify.continue") }}
+									{{ session.otpErrorKey === "verify.otpRetry" ? t("verify.tryAgain") : t("verify.continue") }}
 								</button>
 							</ng-container>
 
@@ -663,6 +682,20 @@
 						</form>
 
 						<div *ngSwitchCase="'kycPrompt'" class="center kyc-prompt-view">
+							<div *ngIf="session.verifiedNoticeKey" class="otp-feedback-banner is-success" role="status" aria-live="polite">
+								<svg viewBox="0 0 20 20" aria-hidden="true">
+									<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+									<path
+										d="m6.5 10.2 2.3 2.3 4.8-4.8"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+								<span>{{ t(session.verifiedNoticeKey) }}</span>
+							</div>
 							<span class="kyc-optional-pill">{{ t("verify.optionalBadge") }}</span>
 							<h1>{{ t("verify.kycPromptTitle") }}</h1>
 							<p class="kyc-prompt-desc">
@@ -748,6 +781,20 @@
 						</div>
 
 						<div *ngSwitchCase="'consent'" class="center">
+							<div *ngIf="session.verifiedNoticeKey" class="otp-feedback-banner is-success" role="status" aria-live="polite">
+								<svg viewBox="0 0 20 20" aria-hidden="true">
+									<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+									<path
+										d="m6.5 10.2 2.3 2.3 4.8-4.8"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+								<span>{{ t(session.verifiedNoticeKey) }}</span>
+							</div>
 							<h1>{{ t(session.settings?.humanAuthn ? "verify.humanIdConsentTitle" : "verify.consentTitle") }}</h1>
 							<ul class="rows consent-rows" role="list">
 								<li *ngIf="session.settings?.document !== 'skip' || session.settings?.humanAuthn">
@@ -1659,6 +1706,8 @@
 								<p class="submitted-subtitle">
 									{{ t(submittedSubtitleKey) }}
 								</p>
+								<p class="submitted-subtitle" *ngIf="session.verifiedNoticeKey">{{ t(session.verifiedNoticeKey) }}</p>
+								<p class="submitted-subtitle" *ngIf="session.showAccountCreated">{{ t("verify.accountCreated") }}</p>
 							</div>
 
 							<!-- Trust and verification summary card filling the middle void -->
