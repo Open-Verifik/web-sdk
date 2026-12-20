@@ -63,6 +63,7 @@ describe("auth local-dev .app hosts", () => {
 	describe("allowBridgeUrl", () => {
 		it("drops .app bridge URLs when production is true", () => {
 			expect(allowBridgeUrl(LOCAL_BRIDGE, true)).toBe("");
+			expect(allowBridgeUrl("//verifik.app/bridge", true)).toBe("");
 			expect(allowBridgeUrl("https://portal.verifik.app/bridge", true)).toBe("");
 			expect(allowBridgeUrl("https://kyc.access.app/bridge", true)).toBe("");
 			expect(allowBridgeUrl("https://access.app.evil.com/bridge", true)).toBe("https://access.app.evil.com/bridge");

@@ -5,7 +5,6 @@ import { UserService } from "app/core/user/user.service";
 import { environment } from "environments/environment";
 import { catchError, Observable, of, switchMap, throwError } from "rxjs";
 import { ProjectFlow } from "../classes/project-flow.class";
-import { redirectForCurrentHost } from "./panel-url";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { SmartLinkRuntimeService } from "app/modules/auth/smart-link/smart-link-runtime.service";
 
@@ -31,7 +30,9 @@ export class AuthService {
 	get baseAppUrl(): string {
 		const origin = window.location.origin;
 
-		if (origin.includes("sandbox-auth.verifik.co") || origin.includes("sandbox-access.verifik.co")) {
+		if (origin.includes("staging-access.verifik.co")) {
+			return `${environment.stagingUrl}`;
+		} else if (origin.includes("testing-access.verifik.co")) {
 			return `${environment.sandboxUrl}`;
 		} else {
 			return `${environment.appUrl}`;
@@ -46,7 +47,10 @@ export class AuthService {
 		demoMode: boolean = false
 	): void {
 		if (!demoMode && this._smartLinkRuntime?.hasActiveSession()) {
-			const isHumanAuthn = (projectFlow as any)?.type === "humanAuthn" || (projectFlow as any)?.type === "humanId";
+			const isHumanAuthn =
+				(projectFlow as any)?.type === "humanAuthn" ||
+				(projectFlow as any)?.type === "humanId" ||
+				((projectFlow as any)?.type === "onboarding" && Boolean((projectFlow as any)?.humanAuthn?.enabled));
 			const outcomeType = type === "login" ? "access" : isHumanAuthn ? "human_id" : "kyc";
 			void this._smartLinkRuntime.finalizeAndHandoff({ outcomeType, token });
 			return;
@@ -69,8 +73,7 @@ export class AuthService {
 		// access.app.evil.com must not select the sandbox project in any build.
 		const verifikProject =
 			selectsLocalDevSandboxProject(hostname, environment.production) ||
-			hostname.includes("sandbox-auth.verifik.co") ||
-			hostname.includes("sandbox-access.verifik.co")
+			hostname.includes("staging-access.verifik.co")
 				? environment.sandboxProject
 				: environment.verifikProject;
 
@@ -85,7 +88,7 @@ export class AuthService {
 			return;
 		}
 
-		const integrationsRedirect = redirectForCurrentHost((projectFlow.integrations?.redirectUrl ?? "").trim());
+		const integrationsRedirect = (projectFlow.integrations?.redirectUrl ?? "").trim();
 		const smartAgentBridge = this._resolveSmartAgentBridgeUrl();
 
 		if (projectId !== verifikProject) {
@@ -256,8 +259,8 @@ export class AuthService {
 	private _resolveSmartAgentBridgeUrl(): string {
 		const hostname = window.location.hostname.toLowerCase();
 
-		if (hostname.includes("sandbox-auth.verifik.co") || hostname.includes("sandbox-access.verifik.co")) {
-			return "https://sandbox.verifik.co/bridge";
+		if (hostname.includes("staging-access.verifik.co") || hostname.includes("testing-access.verifik.co")) {
+			return "https://staging.verifik.co/bridge";
 		}
 
 		const fromEnv = allowBridgeUrl(environment.smartAgentBridgeUrl, environment.production);
@@ -274,7 +277,7 @@ export class AuthService {
 		try {
 			const url = new URL(integrationsRedirect);
 			const path = url.pathname.replace(/\/+$/, "") || "/";
-			const isVerifikPanelHost = /^(staging\.verifik\.co|testing\.verifik\.co|app\.verifik\.co|sandbox\.verifik\.co)$/i.test(url.hostname);
+			const isVerifikPanelHost = /^(staging\.verifik\.co|testing\.verifik\.co|app\.verifik\.co)$/i.test(url.hostname);
 
 			return isVerifikPanelHost && path === "/sign-in";
 		} catch {
@@ -309,7 +312,7 @@ export function isLocalhostHost(hostname: string): boolean {
 
 export function bridgeUrlUsesLocalDevAppHost(bridgeUrl: string): boolean {
 	try {
-		return isLocalDevAppHostname(new URL(bridgeUrl).hostname);
+		return isLocalDevAppHostname(new URL(bridgeUrl, "https://invalid.local").hostname);
 	} catch {
 		return false;
 	}
