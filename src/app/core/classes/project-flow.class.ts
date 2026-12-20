@@ -33,7 +33,9 @@ import { calibrateArcFaceCompareThreshold, DEFAULT_ARCFACE_COMPARE_MIN_SCORE } f
 export type HumanAuthnPublicDataKey = "fullName" | "email" | "phone" | "documentNumber";
 
 export interface HumanAuthnSettings {
+	enabled?: boolean;
 	compareMinScore?: number;
+	livenessAtCreation?: boolean;
 	mode?: "standard" | "active_user";
 	outputFormat?: "string" | "qrCode";
 	publicDataKeys?: HumanAuthnPublicDataKey[];
@@ -139,6 +141,7 @@ export class ProjectFlow {
 				document: {
 					colombianBarcodeValidation: false,
 					compareMinScore,
+					documentLiveness: false,
 					maxAttempts: this.representatives?.documents?.attemptLimit || documents?.attemptLimit || 3,
 					scanDocumentAllowed: true,
 					uploadDocumentAllowed: true,
@@ -191,6 +194,7 @@ export class ProjectFlow {
 			},
 			document: {
 				colombianBarcodeValidation: documents?.colombianBarcodeValidation || false,
+				documentLiveness: Boolean(documents?.documentLiveness),
 				// Mirror backend resolveCompareMinScoreFromProjectFlow:
 				// v3 reads liveness.compareMinScore first, then onboardingSettings.document.compareMinScore,
 				// calibrating legacy OpenCV thresholds (>0.75..0.95) to native ArcFace (0.65..0.75, default 0.70).
@@ -328,29 +332,53 @@ export class ProjectFlow {
 		this.linkedProjectsMeta = (data as LoginProjectFlow).linkedProjectsMeta || [];
 		this.security = (data as LoginProjectFlow).security;
 
-		if (data.type === ("humanAuthn" as typeof data.type)) this._applyHumanAuthn(data as any);
+		const isLegacyHumanAuthn = data.type === ("humanAuthn" as typeof data.type);
+		const isUnifiedHumanAuthn = data.type === "onboarding" && Boolean((data as any).humanAuthn?.enabled);
+		if (isLegacyHumanAuthn || isUnifiedHumanAuthn) {
+			this._applyHumanAuthn(data as any, isLegacyHumanAuthn);
+		}
 	}
 
 	/**
-	 * HumanAuthn flows have no liveness block: the selfie is always required and is checked while the
-	 * HumanID is created, so liveness is mandatory and scored with sensible defaults.
+	 * Applies HumanID settings for both legacy `type: "humanAuthn"` and unified SmartEnroll
+	 * `type: "onboarding"` flows with `humanAuthn.enabled = true`. Legacy flows keep fixed
+	 * mandatory liveness defaults; unified flows preserve their configured liveness thresholds.
 	 */
-	private _applyHumanAuthn(data: { humanAuthn?: HumanAuthnSettings; storage?: { provider?: "ipfs" | "cloud" | "none" } }): void {
+	private _applyHumanAuthn(
+		data: { humanAuthn?: HumanAuthnSettings; storage?: { provider?: "ipfs" | "cloud" | "none" } },
+		isLegacy = true,
+	): void {
 		const humanAuthn = data.humanAuthn || {};
+		const defaultPublicKeys: HumanAuthnPublicDataKey[] = ["fullName", "email", "phone", "documentNumber"];
 
 		this.humanAuthn = {
+			enabled: true,
 			compareMinScore:
 				humanAuthn.compareMinScore != null
 					? calibrateArcFaceCompareThreshold(humanAuthn.compareMinScore, DEFAULT_ARCFACE_COMPARE_MIN_SCORE)
 					: DEFAULT_ARCFACE_COMPARE_MIN_SCORE,
+			livenessAtCreation: humanAuthn.livenessAtCreation !== false,
 			mode: humanAuthn.mode === "active_user" ? "active_user" : "standard",
 			outputFormat: humanAuthn.outputFormat === "qrCode" ? "qrCode" : "string",
-			publicDataKeys: Array.isArray(humanAuthn.publicDataKeys) ? humanAuthn.publicDataKeys : ["fullName"],
+			publicDataKeys: Array.isArray(humanAuthn.publicDataKeys) ? humanAuthn.publicDataKeys : defaultPublicKeys,
 			tolerance: humanAuthn.tolerance,
 		};
 		this.storage = { provider: data.storage?.provider || "ipfs" };
-		this.steps = { ...(this.steps as PersonalSteps), liveness: "mandatory" } as PersonalSteps;
-		this.liveness = { ...(this.liveness || {}), attemptLimit: 3, minScore: 0.65 } as PersonalLiveness;
+		if (isLegacy) {
+			this.steps = { ...(this.steps as PersonalSteps), liveness: "mandatory" } as PersonalSteps;
+			this.liveness = { ...(this.liveness || {}), attemptLimit: 3, minScore: 0.65 } as PersonalLiveness;
+		} else {
+			const currentSteps = (this.steps as PersonalSteps) || ({} as PersonalSteps);
+			this.steps = {
+				...currentSteps,
+				liveness: currentSteps.liveness && currentSteps.liveness !== "skip" ? currentSteps.liveness : "mandatory",
+			} as PersonalSteps;
+			this.liveness = {
+				attemptLimit: 3,
+				minScore: 0.65,
+				...(this.liveness || {}),
+			} as PersonalLiveness;
+		}
 	}
 
 	private _migrateIntegrations(data: LegacyProjectFlow): PersonalIntegrations | BusinessIntegrations {

@@ -1293,6 +1293,16 @@
     "sendingCode": "Sending new code…",
     "codeSentBanner": "New verification code sent to {{target}}",
     "resendError": "Could not send a new code. Please try again.",
+    "otpWrong": "That code is incorrect. Try again.",
+    "otpExpired": "This code has expired. Request a new one.",
+    "otpMissing": "There's no active code. Request a new one.",
+    "otpLocked": "Too many attempts. Please wait and try again later.",
+    "otpRetry": "We couldn't verify the code. Check your connection and try again.",
+    "otpSendFailed": "We couldn't send the code. You can request a new one.",
+    "otpUnavailable": "We couldn't complete this verification. Please try again later.",
+    "emailVerified": "Your email is verified.",
+    "phoneVerified": "Your phone number is verified.",
+    "accountCreated": "Your account has been created.",
     "humanIdTitle": "Handa na ang iyong HumanID",
     "humanIdSubtitle": "Ito ang susi mo para bumalik. Hindi iniimbak ng Verifik ang mukha mo.",
     "humanIdKeyLabel": "Ang iyong HumanID",
@@ -1322,7 +1332,9 @@
     "humanIdSelfieStepFinish": "Ini-encrypt ang iyong HumanID…",
     "humanIdUpgradeBody": "Walang aktibong HumanAuthn plan o available credits ang proyektong ito.",
     "continue_to_sign_in": "Magpatuloy sa Pag-sign In",
-    "return_to_signin_hint": "Kumpleto na ang iyong pagpaparehistro. Magpatuloy upang mag-sign in sa iyong account."
+    "return_to_signin_hint": "Kumpleto na ang iyong pagpaparehistro. Magpatuloy upang mag-sign in sa iyong account.",
+    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "verifyBusiness": {
     "stepCompany": "Profile ng Kompanya",

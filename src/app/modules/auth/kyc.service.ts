@@ -3,6 +3,8 @@ import { Injectable, Optional } from "@angular/core";
 import { TranslocoService } from "@ngneat/transloco";
 import { BehaviorSubject, catchError, map, Observable, of, switchMap, tap } from "rxjs";
 
+const OTP_CLIENT_TIMEOUT_MS = 30_000;
+
 import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { environment } from "environments/environment";
@@ -127,14 +129,19 @@ export class KYCService {
 		this._validateProjectData();
 
 		return this._httpWrapper
-			.sendRequest("post", `${this.baseUrl}/v2/email-validations/app-registration`, {
-				email,
-				project: this.currentProject._id,
-				projectFlow: this.currentProjectFlow._id,
-				type: "onboarding",
-				validationMethod: "verificationCode",
-				language: this._translocoService.getActiveLang(),
-			})
+			.sendRequest(
+				"post",
+				`${this.baseUrl}/v2/email-validations/app-registration`,
+				{
+					email,
+					project: this.currentProject._id,
+					projectFlow: this.currentProjectFlow._id,
+					type: "onboarding",
+					validationMethod: "verificationCode",
+					language: this._translocoService.getActiveLang(),
+				},
+				{ clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS }
+			)
 			.pipe(tap((response: any) => {}));
 	}
 
@@ -159,41 +166,56 @@ export class KYCService {
 		this._validateProjectData();
 
 		return this._httpWrapper
-			.sendRequest("post", `${this.baseUrl}/v2/phone-validations/app-registration`, {
-				countryCode,
-				phone,
-				project: this.currentProject._id,
-				projectFlow: this.currentProjectFlow._id,
-				type: "onboarding",
-				validationMethod: "verificationCode",
-				language: this._translocoService.getActiveLang(),
-				phoneGateway: phoneGateway || "sms",
-			})
+			.sendRequest(
+				"post",
+				`${this.baseUrl}/v2/phone-validations/app-registration`,
+				{
+					countryCode,
+					phone,
+					project: this.currentProject._id,
+					projectFlow: this.currentProjectFlow._id,
+					type: "onboarding",
+					validationMethod: "verificationCode",
+					language: this._translocoService.getActiveLang(),
+					phoneGateway: phoneGateway || "sms",
+				},
+				{ clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS }
+			)
 			.pipe(tap((response: any) => {}));
 	}
 
 	confirmEmailValidation(email: string, otp: string): Observable<any> {
 		this._validateProjectData();
 
-		return this._httpWrapper.sendRequest("post", `${this.baseUrl}/v2/email-validations/validate`, {
-			email,
-			otp,
-			type: "onboarding",
-			project: this.currentProject._id,
-			projectFlow: this.currentProjectFlow._id,
-		});
+		return this._httpWrapper.sendRequest(
+			"post",
+			`${this.baseUrl}/v2/email-validations/validate`,
+			{
+				email,
+				otp,
+				type: "onboarding",
+				project: this.currentProject._id,
+				projectFlow: this.currentProjectFlow._id,
+			},
+			{ clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS }
+		);
 	}
 
 	confirmPhoneValidation(countryCode: string, phone: string, otp: string): Observable<any> {
 		this._validateProjectData();
 
-		return this._httpWrapper.sendRequest("post", `${this.baseUrl}/v2/phone-validations/validate`, {
-			countryCode,
-			phone,
-			otp,
-			project: this.currentProject._id,
-			projectFlow: this.currentProjectFlow._id,
-		});
+		return this._httpWrapper.sendRequest(
+			"post",
+			`${this.baseUrl}/v2/phone-validations/validate`,
+			{
+				countryCode,
+				phone,
+				otp,
+				project: this.currentProject._id,
+				projectFlow: this.currentProjectFlow._id,
+			},
+			{ clientTimeoutMs: OTP_CLIENT_TIMEOUT_MS }
+		);
 	}
 
 	updateAppRegistration(data: any): Observable<any> {

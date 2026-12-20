@@ -1293,6 +1293,16 @@
     "sendingCode": "Invio del nuovo codice…",
     "codeSentBanner": "Nuovo codice inviato a {{target}}",
     "resendError": "Impossibile inviare un nuovo codice. Riprova.",
+    "otpWrong": "Il codice non è corretto. Riprova.",
+    "otpExpired": "Questo codice è scaduto. Richiedine uno nuovo.",
+    "otpMissing": "Non c'è un codice attivo. Richiedine uno nuovo.",
+    "otpLocked": "Troppi tentativi. Attendi e riprova più tardi.",
+    "otpRetry": "Non siamo riusciti a verificare il codice. Controlla la connessione e riprova.",
+    "otpSendFailed": "Non siamo riusciti a inviare il codice. Puoi richiederne uno nuovo.",
+    "otpUnavailable": "Non siamo riusciti a completare questa verifica. Riprova più tardi.",
+    "emailVerified": "La tua email è verificata.",
+    "phoneVerified": "Il tuo numero di telefono è verificato.",
+    "accountCreated": "Il tuo account è stato creato.",
     "humanIdTitle": "Il tuo HumanID è pronto",
     "humanIdSubtitle": "È la tua chiave per tornare. Verifik non conserva il tuo volto.",
     "humanIdKeyLabel": "Il tuo HumanID",
@@ -1322,7 +1332,9 @@
     "humanIdSelfieStepFinish": "Crittografia del tuo HumanID…",
     "humanIdUpgradeBody": "Questo progetto non ha un piano HumanAuthn attivo o crediti disponibili.",
     "continue_to_sign_in": "Continua per accedere",
-    "return_to_signin_hint": "La tua registrazione è completa. Continua per accedere al tuo account."
+    "return_to_signin_hint": "La tua registrazione è completa. Continua per accedere al tuo account.",
+    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "verifyBusiness": {
     "stepCompany": "Profilo Aziendale",

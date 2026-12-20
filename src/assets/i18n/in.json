@@ -1293,6 +1293,16 @@
     "sendingCode": "Sending new code…",
     "codeSentBanner": "New verification code sent to {{target}}",
     "resendError": "Could not send a new code. Please try again.",
+    "otpWrong": "That code is incorrect. Try again.",
+    "otpExpired": "This code has expired. Request a new one.",
+    "otpMissing": "There's no active code. Request a new one.",
+    "otpLocked": "Too many attempts. Please wait and try again later.",
+    "otpRetry": "We couldn't verify the code. Check your connection and try again.",
+    "otpSendFailed": "We couldn't send the code. You can request a new one.",
+    "otpUnavailable": "We couldn't complete this verification. Please try again later.",
+    "emailVerified": "Your email is verified.",
+    "phoneVerified": "Your phone number is verified.",
+    "accountCreated": "Your account has been created.",
     "humanIdTitle": "आपका HumanID तैयार है",
     "humanIdSubtitle": "यह वापस आने की आपकी चाबी है। Verifik आपका चेहरा सुरक्षित नहीं रखता।",
     "humanIdKeyLabel": "आपका HumanID",
@@ -1322,7 +1332,9 @@
     "humanIdSelfieStepFinish": "आपका HumanID एन्क्रिप्ट किया जा रहा है…",
     "humanIdUpgradeBody": "इस प्रोजेक्ट के पास सक्रिय HumanAuthn प्लान या उपलब्ध क्रेडिट नहीं हैं।",
     "continue_to_sign_in": "साइन इन करने के लिए जारी रखें",
-    "return_to_signin_hint": "आपका नामांकन पूरा हो गया है। अपने खाते में साइन इन करने के लिए आगे बढ़ें।"
+    "return_to_signin_hint": "आपका नामांकन पूरा हो गया है। अपने खाते में साइन इन करने के लिए आगे बढ़ें।",
+    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "verifyBusiness": {
     "stepCompany": "कंपनी प्रोफ़ाइल",
