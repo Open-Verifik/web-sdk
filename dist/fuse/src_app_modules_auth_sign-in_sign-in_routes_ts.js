@@ -99,7 +99,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AuthSignInComponent: () => (/* binding */ AuthSignInComponent)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_27__ = __webpack_require__(/*! @angular/core */ 17705);
 /* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_34__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
@@ -1977,7 +1977,7 @@ class AuthSignInComponent {
    */
   _offerPasskeyRegistration(token, contact) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this.projectFlow?.loginSettings?.allowPasskeys) return false;
       const isSupported = yield _this._biometricSecurityService.isPasskeySupported();
       if (!isSupported) return false;
@@ -2000,7 +2000,7 @@ class AuthSignInComponent {
   }
   setupPasskey() {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this2.loading || !_this2.appLoginToken || !_this2._pendingPasskeyIdentifier) return;
       yield _this2._registerPasskey(_this2.appLoginToken, _this2._pendingPasskeyIdentifier);
     })();
@@ -2012,7 +2012,7 @@ class AuthSignInComponent {
   }
   _registerPasskey(token, contact) {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this3.loading = true;
       _this3._changeDetectorRef.markForCheck();
       try {
@@ -2045,7 +2045,7 @@ class AuthSignInComponent {
   }
   _checkAndLoginWithPasskey(contact) {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this4.projectFlow?.loginSettings?.allowPasskeys || !_this4.project?._id) return false;
       _this4.lastPasskeyAttemptFound = false;
       try {
@@ -2195,7 +2195,7 @@ class AuthSignInComponent {
     this._ensureLanguageSync();
     this._demoService.geoLocation$.subscribe({
       next: function () {
-        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
+        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
           if (!response) return;
           _this5.location = yield _this5._demoService.extractLocationFromLatLng(response.lat, response.lng);
           _this5.location.countryCode = _this5._countryService.findCountryCodeByName(_this5.location.country);
@@ -2335,7 +2335,7 @@ class AuthSignInComponent {
   }
   _initPasskeyUi() {
     var _this6 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_28__.isPlatformBrowser)(_this6.platformId) || !_this6.canOfferPasskey) return;
       _this6.passkeySupported = yield _this6._biometricSecurityService.isPasskeySupported();
       _this6._changeDetectorRef.markForCheck();
@@ -2346,7 +2346,7 @@ class AuthSignInComponent {
   }
   _startConditionalPasskeyUi() {
     var _this7 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this7.project?._id || !_this7.canOfferPasskey || _this7.showPasskeyEnrollStep || _this7.showPasskeySuccess) return;
       try {
         const optsRes = yield _this7._passkeyV3Service.getAuthenticationOptions({
@@ -2584,7 +2584,7 @@ class AuthSignInComponent {
   }
   _completeOidcAndRedirect(token) {
     var _this8 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const requestId = _this8.oidcRequestId;
       if (!requestId) {
         _this8._authService.handleRedirect(_this8.projectFlow, _this8.project._id, token, "login");
@@ -2630,7 +2630,7 @@ class AuthSignInComponent {
   }
   sendOTP(event, gateway) {
     var _this9 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       event.preventDefault();
       _this9._stopWebOtpListener();
       _this9._resetV2OtpDigits();
@@ -2733,7 +2733,7 @@ class AuthSignInComponent {
   }
   sendMagicLink(event) {
     var _this10 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       event?.preventDefault();
       if (!_this10.canSendMagicLink() || !_this10.project?._id) return;
       const email = `${_this10.signInForm.get("email")?.value || ""}`.trim().toLowerCase();
@@ -2805,7 +2805,7 @@ class AuthSignInComponent {
    */
   signInWithPasskey() {
     var _this11 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this11.loading || !_this11.canOfferPasskey) return;
       const identifier = _this11.typeLogin === "email" ? `${_this11.signInForm.value.email || ""}`.trim() : `${_this11.signInForm.value.phone ? `${_this11.signInForm.value.countryCode || ""}${_this11.signInForm.value.phone}` : ""}`.trim();
       _this11.loading = true;
@@ -2896,7 +2896,7 @@ class AuthSignInComponent {
   }
   _startWebOtpListener() {
     var _this12 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_28__.isPlatformBrowser)(_this12.platformId) || typeof window === "undefined") return;
       if (!("OTPCredential" in window) || !navigator.credentials) return;
       _this12._stopWebOtpListener();
@@ -2963,7 +2963,7 @@ class AuthSignInComponent {
   }
   _prepareAntiBotChallenge() {
     var _this13 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_28__.isPlatformBrowser)(_this13.platformId) || !_this13.project?._id) return null;
       try {
         const headers = yield _this13._antiBotChallengeService.prepareVerificationHeaders(_this13.project._id);

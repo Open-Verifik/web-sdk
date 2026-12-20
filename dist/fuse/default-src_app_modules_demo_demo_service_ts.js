@@ -27,7 +27,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   DemoService: () => (/* binding */ DemoService)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_cdk_layout__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! @angular/cdk/layout */ 99327);
 /* harmony import */ var _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! @vladmandic/face-api */ 23472);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! rxjs */ 84412);
@@ -125,7 +125,7 @@ class DemoService {
   }
   _initializeDeviceAndModels() {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this.webGLSupported = yield _this._checkWebGLSupport();
       _this.useSsdMobilenetv1 = _this._canUseSsdModelMobilenetv1();
       yield _this.loadModels();
@@ -166,7 +166,7 @@ class DemoService {
     return lowEndIndicators.some(indicator => userAgent.includes(indicator));
   }
   _checkWebGLSupport() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
@@ -178,11 +178,11 @@ class DemoService {
   }
   _prepareFaceDetection() {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const image = new Image();
       image.src = "/assets/images/face.jpg";
       const promise = new Promise((resolve, reject) => {
-        image.onload = /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+        image.onload = /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
           try {
             const faceEngine = _this2.faceEngine;
             const result = yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_7__.detectAllFaces(image, faceEngine).withFaceLandmarks(!_this2.useSsdMobilenetv1);
@@ -197,7 +197,7 @@ class DemoService {
   }
   _loadLandmarkModel() {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this3.useSsdMobilenetv1) {
         yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_7__.nets.faceLandmark68Net.loadFromUri("assets/models");
       } else {
@@ -207,7 +207,7 @@ class DemoService {
   }
   _loadFaceModels() {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this4.useSsdMobilenetv1) {
         yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_7__.nets.ssdMobilenetv1.loadFromUri("assets/models");
       } else {
@@ -217,7 +217,7 @@ class DemoService {
   }
   loadModels() {
     var _this5 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const promises = [];
         promises.push(_this5._loadFaceModels());
@@ -451,7 +451,7 @@ class DemoService {
     }
   }
   reverseGeocodeWithOSM(lat, lng) {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const endpoint = `https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}`;
       try {
         const response = yield fetch(endpoint);
@@ -466,7 +466,7 @@ class DemoService {
   }
   getAddress() {
     var _this6 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const lat = _this6.demoData.lat || localStorage.getItem("lat");
       const lng = _this6.demoData.lng || localStorage.getItem("lng");
       if (!lat || !lng) return null;
@@ -493,7 +493,7 @@ class DemoService {
   }
   extractLocationFromLatLng(lat, lng) {
     var _this7 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const appLocation = localStorage.getItem("appLocation");
       if (appLocation) return JSON.parse(appLocation);
       const location = yield _this7.reverseGeocodeWithOSM(lat, lng);
@@ -993,7 +993,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   validateConfig: () => (/* binding */ DD),
 /* harmony export */   version: () => (/* binding */ cFe)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 
 /*
   Face-API
@@ -4686,7 +4686,7 @@ var jk = "tfjsflags",
     }
     getAsync(e) {
       var _this = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return e in _this.flags ? _this.flags[e] : (_this.flags[e] = yield _this.evaluateFlag(e), _this.flags[e]);
       })();
     }
@@ -5517,7 +5517,7 @@ var Ce = class {
   }
   buffer() {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let e = yield _this2.data();
       return Sl.buffer(_this2.shape, _this2.dtype, e);
     })();
@@ -5527,7 +5527,7 @@ var Ce = class {
   }
   array() {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let e = yield _this3.data();
       return El(_this3.shape, e, _this3.dtype === "complex64");
     })();
@@ -5537,7 +5537,7 @@ var Ce = class {
   }
   data() {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this4.throwIfDisposed();
       let e = za().read(_this4.dataId);
       if (_this4.dtype === "string") {
@@ -5566,7 +5566,7 @@ var Ce = class {
   }
   bytes() {
     var _this5 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this5.throwIfDisposed();
       let e = yield za().read(_this5.dataId);
       return _this5.dtype === "string" ? e : new Uint8Array(e.buffer);
@@ -5727,7 +5727,7 @@ var Yk = class {
     }
     ready() {
       var _this6 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this6.pendingBackendInit != null) return _this6.pendingBackendInit.then(() => {});
         if (_this6.backendInstance != null) return;
         let t = _this6.getSortedBackends();
@@ -5776,7 +5776,7 @@ var Yk = class {
     }
     setBackend(t) {
       var _this7 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this7.registryFactory[t] == null) throw new Error(`Backend name '${t}' not found in registry`);
         if (_this7.backendName = t, _this7.registry[t] == null) {
           _this7.backendInstance = null;
@@ -6085,7 +6085,7 @@ var Yk = class {
     }
     profile(t) {
       var _this8 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this8.state.profiling = !0;
         let n = _this8.state.numBytes,
           a = _this8.state.numTensors;
@@ -6198,7 +6198,7 @@ var Yk = class {
     }
     time(t) {
       var _this9 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let n = gc(),
           a = yield _this9.backend.time(t);
         return a.wallMs = gc() - n, a;
@@ -6523,7 +6523,7 @@ function oO(_x2, _x3) {
   return _oO.apply(this, arguments);
 }
 function _oO() {
-  _oO = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _oO = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = [],
       a = [],
       r = Array.isArray(e) ? e.map(i => i.name) : Object.keys(e);
@@ -6538,7 +6538,7 @@ function _oO() {
       };
       if (l.dtype === "string") {
         let p = new Promise( /*#__PURE__*/function () {
-          var _ref31 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (d) {
+          var _ref31 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (d) {
             let c = yield l.bytes(),
               h = c.reduce((g, b) => g + b.length, 0) + ls * c.length,
               m = new Uint8Array(h),
@@ -6593,7 +6593,7 @@ function uO(_x4, _x5) {
   return _uO.apply(this, arguments);
 }
 function _uO() {
-  _uO = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _uO = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = ot(e.shape),
       a;
     if ("quantization" in e) {
@@ -6670,7 +6670,7 @@ function Jk(_x6, _x7, _x8) {
   return _Jk.apply(this, arguments);
 }
 function _Jk() {
-  _Jk = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
+  _Jk = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
     let a = new Uint8Array(t);
     for (; a.byteLength < n;) {
       let {
@@ -6692,13 +6692,13 @@ function pN(_x9, _x10) {
   return _pN.apply(this, arguments);
 }
 function _pN() {
-  _pN = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _pN = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = {},
       a = e.getReader(),
       r = new ArrayBuffer(0);
     for (let s of t) {
       let i = yield uO(s, /*#__PURE__*/function () {
-        var _ref32 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (u, p) {
+        var _ref32 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (u, p) {
           return r = yield Jk(a, r, p), r.slice(u, p);
         });
         return function (_x117, _x118) {
@@ -6789,7 +6789,7 @@ function Mv(_x11, _x12) {
   return _Mv.apply(this, arguments);
 }
 function _Mv() {
-  _Mv = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _Mv = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n, a;
     return e.weightsManifest != null && ([n, a] = yield t(e.weightsManifest)), dN(e, n, a);
   });
@@ -6907,14 +6907,14 @@ var pi = class {
   }
   save(e) {
     var _this10 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (e.modelTopology instanceof ArrayBuffer) throw new Error("BrowserLocalStorage.save() does not support saving model topology in binary formats yet.");
       return _this10.databaseAction(_this10.modelPath, e);
     })();
   }
   load() {
     var _this11 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this11.databaseAction(_this11.modelPath);
     })();
   }
@@ -6989,7 +6989,7 @@ var SO = class {
     }
     listModels() {
       var _this12 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return new Promise((e, t) => {
           let n = _this12.indexedDB.open(Ax, Fx);
           n.onupgradeneeded = () => $x(n), n.onsuccess = () => {
@@ -7007,7 +7007,7 @@ var SO = class {
     }
     removeModel(e) {
       var _this13 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return e = IO(e), new Promise((t, n) => {
           let a = _this13.indexedDB.open(Ax, Fx);
           a.onupgradeneeded = () => $x(a), a.onsuccess = () => {
@@ -7070,7 +7070,7 @@ var ci = class {
   }
   save(e) {
     var _this14 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (e.modelTopology instanceof ArrayBuffer) throw new Error("BrowserLocalStorage.save() does not support saving model topology in binary formats yet.");
       {
         let t = JSON.stringify(e.modelTopology),
@@ -7100,7 +7100,7 @@ var ci = class {
   }
   load() {
     var _this15 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let e = JSON.parse(_this15.LS.getItem(_this15.keys.info));
       if (e == null) throw new Error(`In local storage, there is no model with name '${_this15.modelPath}'`);
       if (e.modelTopologyType !== "JSON") throw new Error("BrowserLocalStorage does not support loading non-JSON model topology yet.");
@@ -7135,7 +7135,7 @@ var $O = class {
     }
     listModels() {
       var _this16 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = {},
           t = Nl + Tr,
           n = Tr + fN;
@@ -7151,7 +7151,7 @@ var $O = class {
     }
     removeModel(e) {
       var _this17 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e = AO(e);
         let t = gN(e);
         if (_this17.LS.getItem(t.info) == null) throw new Error(`Cannot find model at path '${e}'`);
@@ -7193,7 +7193,7 @@ function xN(_x13, _x14) {
   return _xN.apply(this, arguments);
 }
 function _xN() {
-  _xN = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n = !1) {
+  _xN = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n = !1) {
     A(e !== t, () => `Old path and new path are the same: '${e}'`);
     let a = ga.getLoadHandlers(e);
     A(a.length > 0, () => `Copying failed because no load handler is found for source URL ${e}.`), A(a.length < 2, () => `Copying failed because more than one (${a.length}) load handlers for source URL ${e}.`);
@@ -7215,7 +7215,7 @@ function DO() {
   return _DO.apply(this, arguments);
 }
 function _DO() {
-  _DO = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+  _DO = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
     let e = us.getSchemes(),
       t = {};
     for (let n of e) {
@@ -7233,7 +7233,7 @@ function RO(_x15) {
   return _RO.apply(this, arguments);
 }
 function _RO() {
-  _RO = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _RO = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     let t = Rh(e);
     return us.getManager(t.scheme).removeModel(t.path);
   });
@@ -7243,7 +7243,7 @@ function MO(_x16, _x17) {
   return _MO.apply(this, arguments);
 }
 function _MO() {
-  _MO = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _MO = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     return xN(e, t, !1);
   });
   return _MO.apply(this, arguments);
@@ -7252,7 +7252,7 @@ function OO(_x18, _x19) {
   return _OO.apply(this, arguments);
 }
 function _OO() {
-  _OO = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _OO = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     return xN(e, t, !0);
   });
   return _OO.apply(this, arguments);
@@ -9772,7 +9772,7 @@ function OL(_x20) {
   return _OL.apply(this, arguments);
 }
 function _OL() {
-  _OL = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _OL = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     yield e.play(), "requestVideoFrameCallback" in e && (yield new Promise(t => {
       e.requestVideoFrameCallback(t);
     }));
@@ -10016,7 +10016,7 @@ function az(_x21, _x22) {
   return _az.apply(this, arguments);
 }
 function _az() {
-  _az = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _az = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = E(e, "x", "setdiff1d"),
       a = E(t, "y", "setdiff1d");
     A(n.dtype === a.dtype, () => `x and y should have the same dtype, but got x (${n.dtype}) and y (${a.dtype}).`), A(n.rank === 1, () => `x should be 1D tensor, but got x (${n.shape}).`), A(a.rank === 1, () => `y should be 1D tensor, but got y (${a.shape}).`);
@@ -10467,7 +10467,7 @@ function _z(_x23) {
   return _z2.apply(this, arguments);
 }
 function _z2() {
-  _z2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _z2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     let t = E(e, "condition", "whereAsync", "bool"),
       n = yield t.data(),
       a = hT(t.shape, n);
@@ -10480,7 +10480,7 @@ function Az(_x24, _x25, _x26) {
   return _Az.apply(this, arguments);
 }
 function _Az() {
-  _Az = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
+  _Az = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
     let a = E(e, "tensor", "boolMask"),
       r = E(t, "mask", "boolMask", "bool"),
       s = n == null ? 0 : n,
@@ -10636,7 +10636,7 @@ function zz(_x27, _x28) {
   return _zz.apply(this, arguments);
 }
 function _zz() {
-  _zz = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n = 1) {
+  _zz = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n = 1) {
     let a = E(e, "predictions", "inTopK"),
       r = E(t, "targets", "inTopK");
     A(a.rank > 1, () => `inTopK() expects the predictions to be of rank 2 or higher, but got ${a.rank}`), A(a.rank - 1 === r.rank, () => `predictions rank should be 1 larger than targets rank, but got predictions rank ${a.rank} and targets rank ${r.rank}`), Nn(a.shape.slice(0, a.shape.length - 1), r.shape, "predictions's shape should be align with the targets' shape, except the last dimension.");
@@ -11243,7 +11243,7 @@ function xW(_x29, _x30, _x31) {
   return _xW.apply(this, arguments);
 }
 function _xW() {
-  _xW = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a = .5, r = Number.NEGATIVE_INFINITY) {
+  _xW = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a = .5, r = Number.NEGATIVE_INFINITY) {
     let s = E(e, "boxes", "nonMaxSuppressionAsync"),
       i = E(t, "scores", "nonMaxSuppressionAsync"),
       o = ap(s, i, n, a, r);
@@ -11287,7 +11287,7 @@ function IW(_x32, _x33, _x34) {
   return _IW.apply(this, arguments);
 }
 function _IW() {
-  _IW = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a = .5, r = Number.NEGATIVE_INFINITY, s = 0) {
+  _IW = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a = .5, r = Number.NEGATIVE_INFINITY, s = 0) {
     let i = E(e, "boxes", "nonMaxSuppressionAsync"),
       o = E(t, "scores", "nonMaxSuppressionAsync"),
       l = ap(i, o, n, a, r, s);
@@ -11337,7 +11337,7 @@ function CW(_x35, _x36, _x37) {
   return _CW.apply(this, arguments);
 }
 function _CW() {
-  _CW = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a = .5, r = Number.NEGATIVE_INFINITY, s = !1) {
+  _CW = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a = .5, r = Number.NEGATIVE_INFINITY, s = !1) {
     let i = E(e, "boxes", "nonMaxSuppressionAsync"),
       o = E(t, "scores", "nonMaxSuppressionAsync"),
       l = ap(i, o, n, a, r, null),
@@ -12029,7 +12029,7 @@ var Rr = class extends RT {
   }
   saveIterations() {
     var _this18 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this18.iterations_ == null && (_this18.iterations_ = 0), {
         name: "iter",
         tensor: xe(_this18.iterations_, "int32")
@@ -12037,19 +12037,19 @@ var Rr = class extends RT {
     })();
   }
   getWeights() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       throw new Error("getWeights() is not implemented for this optimizer yet.");
     })();
   }
   setWeights(e) {
     var _this19 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       throw new Error(`setWeights() is not implemented for this optimizer class ${_this19.getClassName()}`);
     })();
   }
   extractIterations(e) {
     var _this20 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this20.iterations_ = (yield e[0].tensor.data())[0], e.slice(1);
     })();
   }
@@ -12094,7 +12094,7 @@ var Vw = class extends Rr {
     }
     getWeights() {
       var _this21 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = [..._this21.accumulatedGrads, ..._this21.accumulatedUpdates];
         return [yield _this21.saveIterations()].concat(e.map(t => ({
           name: t.originalName,
@@ -12104,7 +12104,7 @@ var Vw = class extends Rr {
     }
     setWeights(e) {
       var _this22 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e = yield _this22.extractIterations(e);
         let t = e.length / 2,
           n = !1;
@@ -12158,7 +12158,7 @@ var Vw = class extends Rr {
     }
     getWeights() {
       var _this23 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return [yield _this23.saveIterations()].concat(_this23.accumulatedGrads.map(e => ({
           name: e.originalName,
           tensor: e.variable
@@ -12167,7 +12167,7 @@ var Vw = class extends Rr {
     }
     setWeights(e) {
       var _this24 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e = yield _this24.extractIterations(e);
         let t = !1;
         _this24.accumulatedGrads = e.map(n => ({
@@ -12229,7 +12229,7 @@ var Vw = class extends Rr {
     }
     getWeights() {
       var _this25 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = [..._this25.accumulatedFirstMoment, ..._this25.accumulatedSecondMoment];
         return [yield _this25.saveIterations()].concat(e.map(t => ({
           name: t.originalName,
@@ -12239,7 +12239,7 @@ var Vw = class extends Rr {
     }
     setWeights(e) {
       var _this26 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e = yield _this26.extractIterations(e), O(() => {
           _this26.accBeta1.assign(ur(_this26.beta1, _this26.iterations_ + 1)), _this26.accBeta2.assign(ur(_this26.beta2, _this26.iterations_ + 1));
         });
@@ -12308,12 +12308,12 @@ var Vw = class extends Rr {
       this.accBeta1.dispose(), this.iteration.dispose(), this.accumulatedFirstMoment != null && Ee(this.accumulatedFirstMoment.map(e => e.variable)), this.accumulatedWeightedInfNorm != null && Ee(this.accumulatedWeightedInfNorm.map(e => e.variable));
     }
     getWeights() {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         throw new Error("getWeights() is not implemented for Adamax yet.");
       })();
     }
     setWeights(e) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         throw new Error("setWeights() is not implemented for Adamax yet.");
       })();
     }
@@ -12356,13 +12356,13 @@ var Vw = class extends Rr {
     }
     getWeights() {
       var _this27 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return [yield _this27.saveIterations()];
       })();
     }
     setWeights(e) {
       var _this28 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (e = yield _this28.extractIterations(e), e.length !== 0) throw new Error("SGD optimizer does not have settable weights.");
       })();
     }
@@ -12406,7 +12406,7 @@ var Vw = class extends Rr {
     }
     getWeights() {
       var _this29 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return [yield _this29.saveIterations()].concat(_this29.accumulations.map(e => ({
           name: e.originalName,
           tensor: e.variable
@@ -12415,7 +12415,7 @@ var Vw = class extends Rr {
     }
     setWeights(e) {
       var _this30 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e = yield _this30.extractIterations(e);
         let t = !1;
         _this30.accumulations = e.map(n => ({
@@ -12485,7 +12485,7 @@ var Vw = class extends Rr {
     }
     getWeights() {
       var _this31 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = [..._this31.accumulatedMeanSquares, ..._this31.accumulatedMoments];
         return _this31.centered && e.push(..._this31.accumulatedMeanGrads), [yield _this31.saveIterations()].concat(e.map(t => ({
           name: t.originalName,
@@ -12495,7 +12495,7 @@ var Vw = class extends Rr {
     }
     setWeights(e) {
       var _this32 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e = yield _this32.extractIterations(e);
         let t = _this32.centered ? e.length / 3 : e.length / 2,
           n = !1;
@@ -12571,7 +12571,7 @@ var Yh = class Ox {
   }
   save(t) {
     var _this33 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (typeof document == "undefined") throw new Error("Browser downloads are not supported in this environment since `document` is not present");
       let n = Fr.join(t.weightData),
         a = window.URL.createObjectURL(new Blob([n], {
@@ -12607,7 +12607,7 @@ var AB = class {
     }
     load() {
       var _this34 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return new Promise((e, t) => {
           let n = new FileReader();
           n.onload = a => {
@@ -12691,7 +12691,7 @@ function PT(_x38, _x39) {
   return _PT.apply(this, arguments);
 }
 function _PT() {
-  _PT = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _PT = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     t == null && (t = {});
     let n = t.fetchFunc == null ? G().platform.fetch : t.fetchFunc,
       a = e.map(s => n(s, t.requestInit, {
@@ -12709,7 +12709,7 @@ function RB(e, t) {
     s;
   return (n = t.onProgress) === null || n === void 0 || n.call(t, 0), new ReadableStream({
     pull: function () {
-      var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (i) {
+      var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (i) {
         for (var o; r < e.length;) {
           s || (s = (yield a(e[r], t.requestInit, {
             isBinary: !0
@@ -12737,7 +12737,7 @@ function MB(_x41) {
   return _MB.apply(this, arguments);
 }
 function _MB() {
-  _MB = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = "", n, a) {
+  _MB = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = "", n, a) {
     return LT(r => PT(r, {
       requestInit: a
     }))(e, t, n);
@@ -12746,7 +12746,7 @@ function _MB() {
 }
 function LT(e) {
   return /*#__PURE__*/function () {
-    var _ref2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (t, n = "", a) {
+    var _ref2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (t, n = "", a) {
       let r = t.map(() => !1),
         s = {},
         i = a != null ? a.map(() => !1) : [],
@@ -12807,7 +12807,7 @@ var OB = "application/octet-stream",
     }
     save(e) {
       var _this35 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (e.modelTopology instanceof ArrayBuffer) throw new Error("BrowserHTTPRequest.save() does not support saving model topology in binary formats yet.");
         let t = Object.assign({
           method: _this35.DEFAULT_METHOD
@@ -12836,7 +12836,7 @@ var OB = "application/octet-stream",
     }
     loadModelJSON() {
       var _this36 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this36.fetch(_this36.path, _this36.requestInit);
         if (!e.ok) throw new Error(`Request to ${_this36.path} failed with status code ${e.status}. Please verify this URL points to the model JSON of the model to load.`);
         let t;
@@ -12854,7 +12854,7 @@ var OB = "application/octet-stream",
     }
     load() {
       var _this37 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this37.loadOptions.streamWeights) return _this37.loadStream();
         let e = yield _this37.loadModelJSON();
         return Mv(e, t => _this37.loadWeights(t));
@@ -12862,7 +12862,7 @@ var OB = "application/octet-stream",
     }
     loadStream() {
       var _this38 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this38.loadModelJSON(),
           t = yield _this38.getWeightUrls(e.weightsManifest),
           n = _x(e.weightsManifest),
@@ -12875,7 +12875,7 @@ var OB = "application/octet-stream",
     }
     getWeightUrls(e) {
       var _this39 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = Array.isArray(_this39.path) ? _this39.path[1] : _this39.path,
           [n, a] = LB(t),
           r = _this39.weightPathPrefix || n,
@@ -12887,7 +12887,7 @@ var OB = "application/octet-stream",
     }
     loadWeights(e) {
       var _this40 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this40.getWeightUrls(e),
           n = _x(e),
           a = yield PT(t, _this40.loadOptions);
@@ -13042,7 +13042,7 @@ function YB(_x43) {
   return _YB.apply(this, arguments);
 }
 function _YB() {
-  _YB = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = 3) {
+  _YB = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = 3) {
     let n = null;
     if (G().getBool("WRAP_TO_IMAGEBITMAP") && XB(e)) {
       let a;
@@ -13073,7 +13073,7 @@ function JB(_x44, _x45) {
   return _JB.apply(this, arguments);
 }
 function _JB() {
-  _JB = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _JB = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = E(e, "img", "toPixels");
     if (!(e instanceof Ce)) {
       let u = n;
@@ -17537,7 +17537,7 @@ function Kr(_x46) {
   return _Kr.apply(this, arguments);
 }
 function _Kr() {
-  _Kr = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _Kr = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     if (e == null) return;
     let t = [],
       n = [],
@@ -17576,22 +17576,22 @@ var bH = 125,
       this.params = e;
     }
     onEpochBegin(e, t) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
     }
     onEpochEnd(e, t) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
     }
     onBatchBegin(e, t) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
     }
     onBatchEnd(e, t) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
     }
     onTrainBegin(e) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
     }
     onTrainEnd(e) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {})();
     }
     setModel(e) {}
   },
@@ -17610,42 +17610,42 @@ var bH = 125,
     }
     onEpochBegin(e, t) {
       var _this41 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         t == null && (t = {});
         for (let n of _this41.callbacks) yield n.onEpochBegin(e, t);
       })();
     }
     onEpochEnd(e, t) {
       var _this42 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         t == null && (t = {});
         for (let n of _this42.callbacks) yield n.onEpochEnd(e, t);
       })();
     }
     onBatchBegin(e, t) {
       var _this43 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         t == null && (t = {});
         for (let n of _this43.callbacks) yield n.onBatchBegin(e, t);
       })();
     }
     onBatchEnd(e, t) {
       var _this44 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         t == null && (t = {});
         for (let n of _this44.callbacks) yield n.onBatchEnd(e, t);
       })();
     }
     onTrainBegin(e) {
       var _this45 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e == null && (e = {});
         for (let t of _this45.callbacks) yield t.onTrainBegin(e);
       })();
     }
     onTrainEnd(e) {
       var _this46 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         e == null && (e = {});
         for (let t of _this46.callbacks) yield t.onTrainEnd(e);
       })();
@@ -17657,13 +17657,13 @@ var bH = 125,
     }
     onEpochBegin(e) {
       var _this47 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this47.seen = 0, _this47.totals = {};
       })();
     }
     onBatchEnd(e, t) {
       var _this48 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         t == null && (t = {});
         let n = t.size == null ? 0 : t.size;
         _this48.seen += n;
@@ -17680,7 +17680,7 @@ var bH = 125,
     }
     onEpochEnd(e, t) {
       var _this49 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (t != null) for (let n of _this49.params.metrics) _this49.totals[n] != null && (typeof _this49.totals[n] == "number" ? t[n] = _this49.totals[n] / _this49.seen : O(() => {
           let a = z(he(1, _this49.seen), _this49.totals[n]);
           t[n] = a, _this49.totals[n].dispose(), Ht(t[n]);
@@ -17691,20 +17691,20 @@ var bH = 125,
   F2 = class extends Gl {
     onTrainBegin(e) {
       var _this50 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this50.epoch = [], _this50.history = {};
       })();
     }
     onEpochEnd(e, t) {
       var _this51 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         t == null && (t = {}), _this51.epoch.push(e);
         for (let n in t) _this51.history[n] == null && (_this51.history[n] = []), _this51.history[n].push(t[n]);
       })();
     }
     syncData() {
       var _this52 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = [],
           t = [],
           n = [];
@@ -17727,46 +17727,46 @@ var bH = 125,
     }
     maybeWait(e, t, n) {
       var _this53 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let a = [];
         _this53.yield != null && (yield Kr(n), a.push(_this53.yield(e, t, n))), a.push(_this53.nextFrameFunc()), yield Promise.all(a);
       })();
     }
     onEpochBegin(e, t) {
       var _this54 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this54.currentEpoch = e, _this54.epochBegin != null && (yield Kr(t), yield _this54.epochBegin(e, t));
       })();
     }
     onEpochEnd(e, t) {
       var _this55 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let n = [];
         _this55.epochEnd != null && (yield Kr(t), n.push(_this55.epochEnd(e, t))), _this55.yieldEvery === "epoch" && n.push(_this55.nextFrameFunc()), yield Promise.all(n);
       })();
     }
     onBatchBegin(e, t) {
       var _this56 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this56.batchBegin != null && (yield Kr(t), yield _this56.batchBegin(e, t));
       })();
     }
     onBatchEnd(e, t) {
       var _this57 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let n = [];
         _this57.batchEnd != null && (yield Kr(t), n.push(_this57.batchEnd(e, t))), _this57.yieldEvery === "batch" ? n.push(_this57.nextFrameFunc()) : w.isNumber(_this57.yieldEvery) && n.push(_this57.maybeWait(_this57.currentEpoch, e, t)), yield Promise.all(n);
       })();
     }
     onTrainBegin(e) {
       var _this58 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this58.trainBegin != null && (yield Kr(e), yield _this58.trainBegin(e));
       })();
     }
     onTrainEnd(e) {
       var _this59 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this59.trainEnd != null && (yield Kr(e), yield _this59.trainEnd(e));
       })();
     }
@@ -18748,7 +18748,7 @@ function V2(_x47, _x48, _x49, _x50) {
   return _V2.apply(this, arguments);
 }
 function _V2() {
-  _V2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a) {
+  _V2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a) {
     if (t != null || a != null) throw new Error("Support sampleWeight is not implemented yet");
     if (n != null) {
       let r = O(() => {
@@ -18813,7 +18813,7 @@ function ZH(_x51, _x52, _x53) {
   return _ZH.apply(this, arguments);
 }
 function _ZH() {
-  _ZH = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
+  _ZH = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
     let a = n.batchesPerEpoch != null;
     if (w.assert(e.optimizer != null, () => "You must compile a model before training/testing. Use LayersModel.compile(modelCompileConfig)."), w.assert(n != null, () => "For fitDataset(), the 2nd argument (config) is required, but it is not provided in this call."), w.assert(n.epochs != null && n.epochs > 0 && Number.isInteger(n.epochs), () => `For fitDataset(), config.epochs is expected to be a positive integer, but got ${n.epochs}`), w.assert(!a || n.batchesPerEpoch > 0 && Number.isInteger(n.batchesPerEpoch), () => `For fitDataset(), config.batchesPerEpoch is expected to be a positive integer if specified, but got ${n.batchesPerEpoch}`), w.assert(n.validationSplit == null, () => "`validationSplit` is not supported by `fitDataset()`. Use validationData instead."), e.isTraining) throw new Error("Cannot start training because another fit() call is ongoing.");
     e.isTraining = !0;
@@ -18909,7 +18909,7 @@ function ej(_x54, _x55, _x56) {
   return _ej.apply(this, arguments);
 }
 function _ej() {
-  _ej = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
+  _ej = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
     n = n || {};
     let a = n.batches != null,
       r = e.testFunction,
@@ -19202,7 +19202,7 @@ var sj = "layers-model",
     }
     evaluateDataset(e, t) {
       var _this60 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this60.makeTestFunction(), ej(_this60, e, t);
       })();
     }
@@ -19301,7 +19301,7 @@ var sj = "layers-model",
     }
     standardizeUserData(e, t, n, a, r = !0, s) {
       var _this61 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let [i, o] = _this61.standardizeUserDataXY(e, t, r, s);
         if (n != null) throw new Error("sample weight is not supported yet.");
         let l = null;
@@ -19424,7 +19424,7 @@ var sj = "layers-model",
     }
     fit(e, t, n = {}) {
       var _this62 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this62.isTraining) throw new Error("Cannot start training because another fit() call is ongoing.");
         _this62.isTraining = !0;
         let a, r, s, i, o, l, u, p, d;
@@ -19461,7 +19461,7 @@ var sj = "layers-model",
     }
     fitLoop(e, t, n, a, r, s, i, o, l, u, p, d, c, h) {
       var _this63 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         a == null && (a = 32), r == null && (r = 1), u == null && (u = !0), d == null && (d = 0);
         let m = !1;
         if (o != null && l != null && (m = !0), h != null && (m = !0, c == null)) throw new V("Can only use `validationSteps` when doing step-wise training, i.e., `stepsPerEpoch` must be set.");
@@ -19515,13 +19515,13 @@ var sj = "layers-model",
     }
     fitDataset(e, t) {
       var _this64 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return ZH(_this64, e, t);
       })();
     }
     trainOnBatch(e, t) {
       var _this65 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let n = yield _this65.standardizeUserData(e, t),
           a = n[0],
           r = n[1],
@@ -19621,7 +19621,7 @@ var sj = "layers-model",
     }
     save(e, t) {
       var _this66 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (typeof e == "string") {
           let r = jt.getSaveHandlers(e);
           if (r.length === 0) throw new V(`Cannot find any save handlers for URL '${e}'`);
@@ -19664,7 +19664,7 @@ function ij(_x57, _x58) {
   return _ij.apply(this, arguments);
 }
 function _ij() {
-  _ij = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _ij = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     "modelTopology" in e || (e = {
       modelTopology: e
     }), e = e;
@@ -19686,7 +19686,7 @@ function oj(_x59, _x60) {
   return _oj.apply(this, arguments);
 }
 function _oj() {
-  _oj = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _oj = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     if (t == null && (t = {}), typeof e == "string") {
       let n = jt.getLoadHandlers(e, t);
       if (n.length === 0) n.push(jt.browserHTTPRequest(e, t));else if (n.length > 1) throw new V(`Found more than one (${n.length}) load handlers for URL '${e}'`);
@@ -19700,7 +19700,7 @@ function lj(_x61, _x62, _x63) {
   return _lj.apply(this, arguments);
 }
 function _lj() {
-  _lj = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
+  _lj = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
     if (n == null && (n = {}), e.load == null) throw new V("Cannot proceed with model loading because the IOHandler provided does not have the `load` method implemented.");
     let a = yield e.load(),
       r = a.modelTopology;
@@ -19819,7 +19819,7 @@ var Ef = class Kx extends Er {
   }
   evaluateDataset(t, n) {
     var _this67 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this67.built) throw new ar("The model needs to be compiled before being used.");
       return _this67.model.evaluateDataset(t, n);
     })();
@@ -19841,21 +19841,21 @@ var Ef = class Kx extends Er {
   }
   fit(t, n, a = {}) {
     var _this68 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this68.built) throw new ar("The model needs to be compiled before being used.");
       return _this68.model.fit(t, n, a);
     })();
   }
   fitDataset(t, n) {
     var _this69 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this69.built) throw new ar("The model needs to be compiled before being used.");
       return _this69.model.fitDataset(t, n);
     })();
   }
   trainOnBatch(t, n) {
     var _this70 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this70.model.trainOnBatch(t, n);
     })();
   }
@@ -23564,13 +23564,13 @@ var LC = class extends PC {
   }
   onTrainBegin(e) {
     var _this71 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this71.wait = 0, _this71.stoppedEpoch = 0, _this71.baseline != null ? _this71.best = _this71.baseline : _this71.best = _this71.monitorFunc === Nh ? 1 / 0 : -1 / 0;
     })();
   }
   onEpochEnd(e, t) {
     var _this72 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield Kr(t);
       let n = _this72.getMonitorValue(t);
       n != null && (_this72.monitorFunc(n - _this72.minDelta, _this72.best) ? (_this72.best = n, _this72.wait = 0) : (_this72.wait++, _this72.wait >= _this72.patience && (_this72.stoppedEpoch = e, _this72.model.stopTraining = !0)));
@@ -23578,7 +23578,7 @@ var LC = class extends PC {
   }
   onTrainEnd(e) {
     var _this73 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this73.stoppedEpoch > 0 && _this73.verbose && console.log(`Epoch ${_this73.stoppedEpoch}: early stopping.`);
     })();
   }
@@ -29302,7 +29302,7 @@ function Uq(e, t, n) {
   return u;
 }
 var Gq = /*#__PURE__*/function () {
-  var _ref3 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
+  var _ref3 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n) {
     switch (e.op) {
       case "If":
       case "StatelessIf":
@@ -29818,7 +29818,7 @@ function gx(e, t, n) {
   };
 }
 var qq = /*#__PURE__*/function () {
-    var _ref4 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a, r = on) {
+    var _ref4 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a, r = on) {
       switch (e.op) {
         case "NonMaxSuppressionV5":
           {
@@ -29974,7 +29974,7 @@ var qq = /*#__PURE__*/function () {
     }
     import(e, t) {
       var _this74 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this74.checkKeyAndValueTensor(e, t);
         let n = yield e.data();
         return _this74.tensorMap.forEach(a => a.dispose()), _this74.tensorMap.clear(), O(() => {
@@ -29993,7 +29993,7 @@ var qq = /*#__PURE__*/function () {
     }
     find(e, t) {
       var _this75 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this75.checkKeyAndValueTensor(e, t);
         let n = yield e.data();
         return O(() => {
@@ -30017,7 +30017,7 @@ var qq = /*#__PURE__*/function () {
     }
   },
   Zq = /*#__PURE__*/function () {
-    var _ref5 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a) {
+    var _ref5 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a) {
       switch (e.op) {
         case "HashTable":
         case "HashTableV2":
@@ -30942,7 +30942,7 @@ var jI = class oE {
     }
     executeAsync(t, n) {
       var _this76 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this76._executeAsync(t, n);
       })();
     }
@@ -30956,7 +30956,7 @@ var jI = class oE {
     }
     _executeAsync(t, n, a = !1, r = {}, s = {}) {
       var _this77 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this77.disposeIntermediateTensors(), a || (t = _this77.mapInputs(t), _this77.checkInputs(t), _this77.checkInputShapeAndType(t), n = _this77.mapOutputs(n), _this77.checkOutputs(n));
         try {
           _this77.keepIntermediateTensors = G().getBool("KEEP_INTERMEDIATE_TENSORS");
@@ -30979,14 +30979,14 @@ var jI = class oE {
     }
     executeFunctionAsync(t, n, a) {
       var _this78 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let r = t.reduce((s, i, o) => (s[_this78.inputs[o].name] = i, s), {});
         return _this78._executeAsync(r, _this78.outputNodes, !0, n, a);
       })();
     }
     executeWithControlFlow(t, n, a, r) {
       var _this79 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let s = Object.keys(t),
           i = s.map(v => _this79.graph.nodes[Xn(v)[0]]),
           o = a.map(v => Xn(v)[0]),
@@ -31168,7 +31168,7 @@ var jI = class oE {
     }
     loadStreaming(e) {
       var _this80 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (e.getWeightStream == null) throw new Error("Model artifacts missing streamWeights function");
         let t = yield pN(e.getWeightStream(), e.weightSpecs);
         return _this80.loadWithWeightMap(e, t);
@@ -31190,7 +31190,7 @@ var jI = class oE {
     }
     save(e, t) {
       var _this81 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (typeof e == "string") {
           let n = _this81.io.getSaveHandlers(e);
           if (n.length === 0) throw new Error(`Cannot find any save handlers for URL '${e}'`);
@@ -31215,7 +31215,7 @@ var jI = class oE {
     }
     predictAsync(e, t) {
       var _this82 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let n = yield _this82.executeAsync(e, _this82.outputNodes);
         return _this82.addStructuredOutputNames(n);
       })();
@@ -31248,7 +31248,7 @@ var jI = class oE {
     }
     executeInitializerGraphAsync() {
       var _this83 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this83.initializer == null ? [] : _this83.initializerSignature == null ? _this83.initializer.executeAsync({}, []) : _this83.initializer.executeAsync({}, Object.keys(_this83.initializerSignature.outputs));
       })();
     }
@@ -31270,7 +31270,7 @@ var jI = class oE {
     }
     executeAsync(e, t) {
       var _this84 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this84.resourceIdToCapturedInput == null && _this84.setResourceIdToCapturedInput(yield _this84.executeInitializerGraphAsync()), e = _this84.normalizeInputs(e), t = _this84.normalizeOutputs(t);
         let n = yield _this84.executor.executeAsync(e, t);
         return n.length > 1 ? n : n[0];
@@ -31293,7 +31293,7 @@ function w5(_x75) {
   return _w2.apply(this, arguments);
 }
 function _w2() {
-  _w2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = {}, n = jt) {
+  _w2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = {}, n = jt) {
     if (e == null) throw new Error("modelUrl in loadGraphModel() cannot be null. Please provide a url or an IOHandler that loads the model");
     t == null && (t = {}), t.fromTFHub && typeof e == "string" && (e = I5(e));
     let a = new F1(e, t, n);
@@ -31396,7 +31396,7 @@ function cE(_x76, _x77) {
   return _cE.apply(this, arguments);
 }
 function _cE() {
-  _cE = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _cE = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = new Map();
     om(e, t, n);
     for (let a of Array.from(n.keys())) {
@@ -31535,7 +31535,7 @@ function R5(e, t = es.FAIL) {
 var sn = class {
     toArray() {
       var _this85 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = [],
           t = yield _this85.next();
         for (; !t.done;) e.push(t.value), t = yield _this85.next();
@@ -31544,7 +31544,7 @@ var sn = class {
     }
     toArrayForTest() {
       var _this86 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = _this86.prefetch(100),
           t = [],
           n = yield e.next();
@@ -31554,14 +31554,14 @@ var sn = class {
     }
     resolveFully() {
       var _this87 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this87.next();
         for (; !e.done;) e = yield _this87.next();
       })();
     }
     resolveWhile(e) {
       var _this88 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this88.next(),
           n = e(t.value);
         for (; !t.done && n;) t = yield _this88.next(), n = e(t.value);
@@ -31587,13 +31587,13 @@ var sn = class {
     }
     forEachAsync(e) {
       var _this89 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this89.map(e).resolveFully();
       })();
     }
     serialForEach(e) {
       var _this90 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this90.serialMapAsync(e).resolveWhile(t => t === !0);
       })();
     }
@@ -31631,7 +31631,7 @@ var sn = class {
     }
     next() {
       var _this91 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this91.trav >= _this91.items.length) return {
           value: null,
           done: !0
@@ -31653,7 +31653,7 @@ var sn = class {
     }
     next() {
       var _this92 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         try {
           return _this92.nextFn();
         } catch (e) {
@@ -31674,13 +31674,13 @@ var sn = class {
     }
     next() {
       var _this93 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this93.lastRead = _this93.lastRead.then(() => _this93.serialNext()), _this93.lastRead;
       })();
     }
     serialNext() {
       var _this94 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this94.upstream.next();
       })();
     }
@@ -31697,13 +31697,13 @@ var sn = class {
     }
     next() {
       var _this95 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this95.lastRead = _this95.lastRead.then(() => _this95.serialNext()), _this95.lastRead;
       })();
     }
     serialNext() {
       var _this96 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         for (; _this96.count++ < _this96.maxCount;) {
           let e = yield _this96.upstream.next();
           if (e.done) return e;
@@ -31722,7 +31722,7 @@ var sn = class {
     }
     next() {
       var _this97 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this97.count++ >= _this97.maxCount ? {
           value: null,
           done: !0
@@ -31742,13 +31742,13 @@ var sn = class {
     }
     next() {
       var _this98 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this98.lastRead = _this98.lastRead.then(() => _this98.serialNext()), _this98.lastRead;
       })();
     }
     serialNext() {
       var _this99 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = [];
         for (; e.length < _this99.batchSize;) {
           let t = yield _this99.upstream.next();
@@ -31780,13 +31780,13 @@ var sn = class {
     }
     next() {
       var _this100 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this100.lastRead = _this100.lastRead.then(() => _this100.serialNext()), _this100.lastRead;
       })();
     }
     serialNext() {
       var _this101 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         for (;;) {
           let e = yield _this101.upstream.next();
           if (e.done || _this101.predicate(e.value)) return e;
@@ -31804,7 +31804,7 @@ var sn = class {
     }
     next() {
       var _this102 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this102.upstream.next();
         if (e.done) return {
           value: null,
@@ -31833,13 +31833,13 @@ var sn = class {
     }
     next() {
       var _this103 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this103.lastRead = _this103.lastRead.then(() => _this103.serialNext()), _this103.lastRead;
       })();
     }
     serialNext() {
       var _this104 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         for (;;) try {
           return yield _this104.upstream.next();
         } catch (e) {
@@ -31860,7 +31860,7 @@ var sn = class {
     }
     next() {
       var _this105 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this105.upstream.next();
         if (e.done) return {
           value: null,
@@ -31886,13 +31886,13 @@ var sn = class {
     }
     next() {
       var _this106 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this106.lastRead = _this106.lastRead.then(() => _this106.serialNext()), _this106.lastRead;
       })();
     }
     serialNext() {
       var _this107 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         for (; _this107.outputQueue.length() === 0;) if (!(yield _this107.pump())) return {
           value: null,
           done: !0
@@ -31913,7 +31913,7 @@ var sn = class {
     }
     pump() {
       var _this108 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this108.upstream.next();
         if (e.done) return !1;
         let t = Wa.getTensorsInContainer(e.value),
@@ -31934,13 +31934,13 @@ var sn = class {
     }
     next() {
       var _this109 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this109.lastRead = _this109.readFromChain(_this109.lastRead), _this109.lastRead;
       })();
     }
     readFromChain(e) {
       var _this110 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (yield e, _this110.iterator == null) {
           let n = yield _this110.moreIterators.next();
           if (n.done) return {
@@ -31967,7 +31967,7 @@ var H5 = class extends sn {
     }
     nextState(e) {
       var _this111 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         yield e;
         let t = 0,
           n = 0;
@@ -32004,7 +32004,7 @@ var H5 = class extends sn {
     }
     next() {
       var _this112 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this112.currentPromise = _this112.nextState(_this112.currentPromise), _this112.currentPromise;
       })();
     }
@@ -32035,7 +32035,7 @@ var H5 = class extends sn {
     }
     next() {
       var _this113 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this113.lastRead = _this113.lastRead.then(() => _this113.serialNext()), _this113.lastRead;
       })();
     }
@@ -32047,7 +32047,7 @@ var H5 = class extends sn {
     }
     serialNext() {
       var _this114 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         for (_this114.upstreamExhausted || _this114.refill(); !_this114.buffer.isEmpty();) {
           let e = _this114.chooseIndex(),
             t = yield _this114.buffer.shuffleExcise(e);
@@ -32069,54 +32069,54 @@ var H5 = class extends sn {
       w.assert(e > 0, () => `batchSize needs to be positive, but it is
       ${e}`);
       let a;
-      return this.size === 1 / 0 || this.size == null ? a = this.size : t ? a = Math.ceil(this.size / e) : a = Math.floor(this.size / e), Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return this.size === 1 / 0 || this.size == null ? a = this.size : t ? a = Math.ceil(this.size / e) : a = Math.floor(this.size / e), Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield n.iterator()).columnMajorBatch(e, t, X5);
       }), a);
     }
     concatenate(e) {
       let t = this,
         n;
-      return this.size === 1 / 0 || e.size === 1 / 0 ? n = 1 / 0 : this.size != null && e.size != null ? n = this.size + e.size : n = null, Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return this.size === 1 / 0 || e.size === 1 / 0 ? n = 1 / 0 : this.size != null && e.size != null ? n = this.size + e.size : n = null, Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).concatenate(yield e.iterator());
       }), n);
     }
     filter(e) {
       let t = this,
         n;
-      return this.size === 1 / 0 ? n = 1 / 0 : n = null, Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return this.size === 1 / 0 ? n = 1 / 0 : n = null, Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).filter(a => O(() => e(a)));
       }), n);
     }
     forEachAsync(e) {
       var _this115 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield _this115.iterator()).forEachAsync(e);
       })();
     }
     map(e) {
       let t = this;
-      return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).map(n => O(() => e(n)));
       }), this.size);
     }
     mapAsync(e) {
       let t = this;
-      return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).mapAsync(e);
       }), this.size);
     }
     prefetch(e) {
       if (e == null) throw new RangeError("`Dataset.prefetch()` requires bufferSize to be specified.");
       let t = this;
-      return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).prefetch(e);
       }), this.size);
     }
     repeat(e) {
       let t = this,
         n;
-      return this.size != null && e > 0 ? n = this.size * e : e === 0 ? n = 0 : this.size != null && (e === void 0 || e < 0) ? n = 1 / 0 : n = null, Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
-        let a = $1( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return this.size != null && e > 0 ? n = this.size * e : e === 0 ? n = 0 : this.size != null && (e === void 0 || e < 0) ? n = 1 / 0 : n = null, Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+        let a = $1( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
           return {
             value: yield t.iterator(),
             done: !1
@@ -32128,7 +32128,7 @@ var H5 = class extends sn {
     skip(e) {
       let t = this,
         n;
-      return this.size != null && e >= 0 && this.size >= e ? n = this.size - e : this.size != null && (this.size < e || e === void 0 || e < 0) ? n = 0 : n = null, Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return this.size != null && e >= 0 && this.size >= e ? n = this.size - e : this.size != null && (this.size < e || e === void 0 || e < 0) ? n = 0 : n = null, Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).skip(e);
       }), n);
     }
@@ -32136,7 +32136,7 @@ var H5 = class extends sn {
       if (e == null || e < 0) throw this.size == null ? new RangeError("`Dataset.shuffle()` requires bufferSize to be specified.") : new RangeError(`\`Dataset.shuffle()\` requires bufferSize to be specified.  If your data fits in main memory (for regular JS objects), and/or GPU memory (for \`tf.Tensor\`s), consider setting bufferSize to the dataset size (${this.size} elements)`);
       let a = this,
         r = N5.alea(t || w.now().toString());
-      return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let s = r.int32();
         return n && (s += r.int32()), (yield a.iterator()).shuffle(e, s.toString());
       }), this.size);
@@ -32144,20 +32144,20 @@ var H5 = class extends sn {
     take(e) {
       let t = this,
         n;
-      return this.size != null && this.size > e ? n = e : this.size != null && this.size <= e ? n = this.size : n = null, Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return this.size != null && this.size > e ? n = e : this.size != null && this.size <= e ? n = this.size : n = null, Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield t.iterator()).take(e);
       }), n);
     }
     toArray() {
       var _this116 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this116.size === 1 / 0) throw new Error("Can not convert infinite data stream to array.");
         return (yield _this116.iterator()).toArray();
       })();
     }
     toArrayForTest() {
       var _this117 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this117.size === 1 / 0) throw new Error("Can not convert infinite data stream to array.");
         return (yield _this117.iterator()).toArrayForTest();
       })();
@@ -32170,14 +32170,14 @@ function Kn(e, t = null) {
       super(...arguments), this.size = t;
     }
     iterator() {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return e();
       })();
     }
   }();
 }
 function q5(e) {
-  return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+  return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
     return fE(e);
   }), e.length);
 }
@@ -32185,7 +32185,7 @@ function K5(e) {
   if (!Hl(e)) throw new Error("The argument to zip() must be an object or array.");
   let t;
   if (Array.isArray(e)) for (let n = 0; n < e.length; n++) t = t == null ? e[n].size : Math.min(t, e[n].size);else if (e instanceof Object) for (let n in e) t = t == null ? e[n].size : Math.min(t, e[n].size);
-  return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+  return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
     let n = yield cE(e, a => {
       if (a instanceof ip) return {
         value: a.iterator(),
@@ -32221,7 +32221,7 @@ var yE = class extends ip {
     }
     iterator() {
       var _this118 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield _this118.input.iterator()).decodeUTF8().split(`
 `).map(e => (e.endsWith("\r") && (e = e.slice(0, -1)), e));
       })();
@@ -32236,13 +32236,13 @@ var yE = class extends ip {
   xE = class extends ip {
     columnNames() {
       var _this119 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this119.columnNamesValidated || (yield _this119.setColumnNames()), _this119.configuredColumnsOnly ? Object.keys(_this119.columnConfigs) : _this119.fullColumnNames;
       })();
     }
     setColumnNames() {
       var _this120 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this120.maybeReadHeaderLine();
         if (!_this120.fullColumnNames && !e) throw new Error("Column names must be provided if there is no header line.");
         _this120.fullColumnNames && e && w.assert(e.length === _this120.fullColumnNames.length, () => "The length of provided columnNames (" + _this120.fullColumnNames.length.toString() + ") does not match the length of the header line read from file (" + e.length.toString() + ")."), _this120.fullColumnNames || (_this120.fullColumnNames = e);
@@ -32256,7 +32256,7 @@ var yE = class extends ip {
     }
     maybeReadHeaderLine() {
       var _this121 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this121.hasHeader) {
           let e = yield (yield _this121.base.iterator()).next();
           if (e.done) throw new Error("No data was found for CSV parsing.");
@@ -32270,7 +32270,7 @@ var yE = class extends ip {
     }
     iterator() {
       var _this122 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this122.columnNamesValidated || (yield _this122.setColumnNames());
         let e = yield _this122.base.iterator();
         return _this122.hasHeader && (e = e.skip(1)), e.map(t => _this122.makeDataElement(t));
@@ -32392,7 +32392,7 @@ var yE = class extends ip {
       return "microphone";
     }
     static create(t = {}) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (!G().get("IS_BROWSER")) throw new Error("microphone API is only supported in browser environment.");
         let n = new vE(t);
         return yield n.start(), n;
@@ -32400,7 +32400,7 @@ var yE = class extends ip {
     }
     start() {
       var _this123 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         try {
           _this123.stream = yield navigator.mediaDevices.getUserMedia({
             audio: _this123.audioTrackConstraints == null ? !0 : _this123.audioTrackConstraints,
@@ -32418,7 +32418,7 @@ var yE = class extends ip {
     }
     next() {
       var _this124 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this124.isClosed) return {
           value: null,
           done: !0
@@ -32445,13 +32445,13 @@ var yE = class extends ip {
     }
     capture() {
       var _this125 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield _this125.next()).value;
       })();
     }
     getAudioData() {
       var _this126 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = [],
           n = [],
           a = 0;
@@ -32503,7 +32503,7 @@ var yE = class extends ip {
       return "webcam";
     }
     static create(t, n = {}) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (!G().get("IS_BROWSER")) throw new Error("tf.data.webcam is only supported in browser environment.");
         if (!t) {
           if (t = document.createElement("video"), !n.resizeWidth || !n.resizeHeight) throw new Error("Please provide webcam video element, or resizeWidth and resizeHeight to create a hidden video element.");
@@ -32515,7 +32515,7 @@ var yE = class extends ip {
     }
     start() {
       var _this127 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         _this127.webcamConfig.facingMode && w.assert(_this127.webcamConfig.facingMode === "user" || _this127.webcamConfig.facingMode === "environment", () => `Invalid webcam facing mode: ${_this127.webcamConfig.facingMode}. Please provide 'user' or 'environment'`);
         try {
           _this127.stream = yield navigator.mediaDevices.getUserMedia({
@@ -32544,7 +32544,7 @@ var yE = class extends ip {
     }
     next() {
       var _this128 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (_this128.isClosed) return {
           value: null,
           done: !0
@@ -32584,7 +32584,7 @@ var yE = class extends ip {
     }
     capture() {
       var _this129 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return (yield _this129.next()).value;
       })();
     }
@@ -32616,7 +32616,7 @@ var yE = class extends ip {
     }
     next() {
       var _this130 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this130.impl.next();
       })();
     }
@@ -32630,7 +32630,7 @@ var yE = class extends ip {
     }
     pump() {
       var _this131 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this131.upstream.next();
         if (e.done) return _this131.carryover === "" ? !1 : (_this131.outputQueue.push(_this131.carryover), _this131.carryover = "", !0);
         let t = e.value.split(_this131.separator);
@@ -32654,7 +32654,7 @@ var yE = class extends ip {
     }
     next() {
       var _this132 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this132.impl.next();
       })();
     }
@@ -32673,7 +32673,7 @@ var yE = class extends ip {
     }
     pump() {
       var _this133 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let e = yield _this133.upstream.next(),
           t;
         if (e.done) return !1;
@@ -32694,7 +32694,7 @@ var yE = class extends ip {
     }
     next() {
       var _this134 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this134.offset >= (_this134.file instanceof Uint8Array ? _this134.file.byteLength : _this134.file.size) ? {
           value: null,
           done: !0
@@ -32722,7 +32722,7 @@ function r8(_x78) {
   return _r2.apply(this, arguments);
 }
 function _r2() {
-  _r2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = {}, n) {
+  _r2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = {}, n) {
     let a, r;
     typeof e == "string" ? a = e : (a = e.url, r = s8(e));
     let s = yield (n || w.fetch)(a, r);
@@ -32753,7 +32753,7 @@ var TE = class extends kE {
     }
     iterator() {
       var _this135 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         if (NE(_this135.input) && G().get("IS_NODE")) {
           let e = Iv();
           _this135.input = e.readFileSync(_this135.input.slice(7));
@@ -32768,7 +32768,7 @@ var TE = class extends kE {
     }
     iterator() {
       var _this136 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return NE(_this136.url) ? new TE(_this136.url, _this136.fileOptions).iterator() : r8(_this136.url, _this136.fileOptions);
       })();
     }
@@ -32778,12 +32778,12 @@ function i8(e, t = {}) {
 }
 function o8(e) {
   let t = $1(e);
-  return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+  return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
     return t;
   }));
 }
 function l8(e) {
-  return Kn( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+  return Kn( /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
     let t = yield e();
     return $1(() => t.next());
   }));
@@ -32792,7 +32792,7 @@ function u8(_x79, _x80) {
   return _u2.apply(this, arguments);
 }
 function _u2() {
-  _u2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _u2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     return J5.create(e, t);
   });
   return _u2.apply(this, arguments);
@@ -32801,7 +32801,7 @@ function p8(_x81) {
   return _p2.apply(this, arguments);
 }
 function _p2() {
-  _p2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _p2 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     return Z5.create(e);
   });
   return _p2.apply(this, arguments);
@@ -32871,7 +32871,7 @@ Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dram
     }
     read(t) {
       var _this137 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this137.readSync(t);
       })();
     }
@@ -32914,7 +32914,7 @@ Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dram
       this.disposeData(t.dataId);
     }
     time(t) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let n = w.now();
         return t(), {
           kernelMs: w.now() - n
@@ -43065,7 +43065,7 @@ var Wh = class {
   }
   waitForQueryAndGetTime(e) {
     var _this138 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return yield w.repeatedTry(() => _this138.disposed || _this138.isQueryAvailable(e, G().getNumber("WEBGL_DISJOINT_QUERY_TIMER_EXTENSION_VERSION"))), _this138.getQueryTime(e, G().getNumber("WEBGL_DISJOINT_QUERY_TIMER_EXTENSION_VERSION"));
     })();
   }
@@ -43653,7 +43653,7 @@ var lk = class FA extends Fc {
   }
   read(t) {
     var _this139 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this139.pendingRead.has(t)) {
         let m = _this139.pendingRead.get(t);
         return new Promise(f => m.push(f));
@@ -43796,7 +43796,7 @@ var lk = class FA extends Fc {
       kernelMs: null,
       wallMs: null
     };
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (G().getNumber("WEBGL_DISJOINT_QUERY_TIMER_EXTENSION_RELIABLE") > 0) {
         let l = yield Promise.all(s);
         o.kernelMs = w.sum(l), o.getExtraProfileInfo = () => l.map((u, p) => ({
@@ -43828,7 +43828,7 @@ var lk = class FA extends Fc {
   }
   getQueryTime(t) {
     var _this141 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (G().getNumber("WEBGL_DISJOINT_QUERY_TIMER_EXTENSION_RELIABLE") > 0) return _this141.gpgpu.waitForQueryAndGetTime(t);
       let n = t;
       return n.endMs - n.startMs;
@@ -44103,7 +44103,7 @@ var lk = class FA extends Fc {
   }
   checkCompileCompletionAsync() {
     var _this142 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let t = [];
       if (_this142.gpgpu.parallelCompilationExtension) {
         for (let [, n] of Object.entries(_this142.binaryCache)) t.push(_this142.checkCompletionAsync_(n));
@@ -44125,7 +44125,7 @@ var lk = class FA extends Fc {
   }
   checkCompletionAsync_(t) {
     var _this143 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this143.gpgpu.gl.getProgramParameter(t.webGLProgram, _this143.gpgpu.parallelCompilationExtension.COMPLETION_STATUS_KHR) ? _this143.checkCompletion_(t) : (yield Zw(), _this143.checkCompletionAsync_(t));
     })();
   }
@@ -59050,14 +59050,14 @@ var yfe = {
   xfe = [eue, tue, nue, aue, sue, lue, gue, xue, vue, wue, kue, Iue, Sue, Nue, Tue, _ue, Lue, $ue, Mue, Vue, Kue, Zue, Que, tpe, npe, ape, ipe, ope, ppe, hpe, gpe, xpe, kpe, Ipe, Spe, Cpe, Ape, Dpe, Ope, zpe, Vpe, Hpe, Kpe, Zpe, ece, tce, rce, ice, oce, lce, uce, pce, cce, mce, fce, bce, vce, Ice, Tce, _ce, $ce, Rce, Oce, uue, Pce, Lce, zce, Vce, Gce, jce, Xce, Zce, Yce, Qce, ede, nde, rde, ode, pde, hde, fde, yde, wde, Sde, Cde, Ade, Dde, Ode, Lde, Bde, jde, qde, Xde, Yde, Qde, nhe, she, ohe, phe, dhe, mhe, d$, yhe, whe, She, The, Ehe, _he, Ahe, Fhe, zue, Rhe, Phe, Whe, Uhe, jhe, Xhe, Yhe, Zhe, eme, ame, ime, ome, pme, cme, dme, hme, jue, Ude, mme, gme, xme, kme, Sme, Tme, _me, Fme, $me, Dme, Mme, Lme, Bme, Ume, Hme, qme, Xme, Jme, Qme, efe, afe, ife, ufe, dfe, hue, mfe, gfe, yfe];
 for (let e of xfe) ed(e);
 var vv = G();
-vv.registerFlag("WASM_HAS_SIMD_SUPPORT", /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+vv.registerFlag("WASM_HAS_SIMD_SUPPORT", /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
   try {
     return WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 10, 9, 1, 7, 0, 65, 0, 253, 15, 26, 11]));
   } catch (e) {
     return !1;
   }
 }));
-vv.registerFlag("WASM_HAS_MULTITHREAD_SUPPORT", /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+vv.registerFlag("WASM_HAS_MULTITHREAD_SUPPORT", /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
   if (vv.get("IS_NODE")) return !1;
   try {
     return new MessageChannel().port1.postMessage(new SharedArrayBuffer(1)), WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 4, 1, 96, 0, 0, 3, 2, 1, 0, 5, 4, 1, 3, 1, 1, 10, 11, 1, 9, 0, 65, 0, 254, 16, 2, 0, 26, 11]));
@@ -59084,7 +59084,7 @@ var TS = xs(VR()),
       return this.dataIdMap.numDataIds();
     }
     time(e) {
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = w.now();
         return e(), {
           kernelMs: w.now() - t
@@ -59118,7 +59118,7 @@ var TS = xs(VR()),
     }
     read(e) {
       var _this144 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         return _this144.readSync(e);
       })();
     }
@@ -59228,7 +59228,7 @@ function Ife() {
   return _Ife.apply(this, arguments);
 }
 function _Ife() {
-  _Ife = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+  _Ife = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
     let [e, t] = yield Promise.all([G().getAsync("WASM_HAS_SIMD_SUPPORT"), G().getAsync("WASM_HAS_MULTITHREAD_SUPPORT")]);
     return new Promise((n, a) => {
       let r = {};
@@ -59311,7 +59311,7 @@ function _fe() {
 }
 var Afe = "4.22.0",
   Ffe = 2;
-Om("wasm", /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+Om("wasm", /*#__PURE__*/(0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
   let {
     wasm: e
   } = yield Ife();
@@ -60297,7 +60297,7 @@ function X$(_x82, _x83) {
   return _X$.apply(this, arguments);
 }
 function _X$() {
-  _X$ = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _X$ = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let n = t || at.getEnv().createCanvasElement(),
       [a, r, s] = e.shape.slice(wa(e) ? 1 : 0),
       i = O(() => e.as3D(a, r, s).toInt());
@@ -60421,7 +60421,7 @@ function vt(_x84) {
   return _vt.apply(this, arguments);
 }
 function _vt() {
-  _vt = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _vt = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     if (e instanceof Wr) return e;
     let t = Array.isArray(e) ? e : [e];
     if (!t.length) throw new Error("toNetInput - empty array passed as input");
@@ -60441,7 +60441,7 @@ function Pd(_x85, _x86) {
   return _Pd.apply(this, arguments);
 }
 function _Pd() {
-  _Pd = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _Pd = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let {
         Canvas: n
       } = at.getEnv(),
@@ -60472,7 +60472,7 @@ function Ld(_x87, _x88) {
   return _Ld.apply(this, arguments);
 }
 function _Ld() {
-  _Ld = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _Ld = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     if (!Lr(e) && !wa(e)) throw new Error("extractFaceTensors - expected image tensor to be 3D or 4D");
     if (wa(e) && e.shape[0] > 1) throw new Error("extractFaceTensors - batchSize > 1 not supported");
     return O(() => {
@@ -60491,7 +60491,7 @@ function Ms(_x89, _x90) {
   return _Ms.apply(this, arguments);
 }
 function _Ms() {
-  _Ms = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _Ms = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let {
         fetch: n
       } = at.getEnv(),
@@ -60505,7 +60505,7 @@ function sIe(_x91) {
   return _sIe.apply(this, arguments);
 }
 function _sIe() {
-  _sIe = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _sIe = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     let t = yield Ms(e),
       n = yield t.blob();
     if (!n.type.startsWith("image/")) throw new Error(`fetchImage - expected blob type to be of type image/*, instead have: ${n.type}, for url: ${t.url}`);
@@ -60517,7 +60517,7 @@ function Z$(_x92) {
   return _Z$.apply(this, arguments);
 }
 function _Z$() {
-  _Z$ = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _Z$ = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     return (yield Ms(e)).json();
   });
   return _Z$.apply(this, arguments);
@@ -60526,7 +60526,7 @@ function pIe(_x93) {
   return _pIe.apply(this, arguments);
 }
 function _pIe() {
-  _pIe = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _pIe = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     return new Float32Array(yield (yield Ms(e)).arrayBuffer());
   });
   return _pIe.apply(this, arguments);
@@ -60542,7 +60542,7 @@ function gIe(_x94) {
   return _gIe.apply(this, arguments);
 }
 function _gIe() {
-  _gIe = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
+  _gIe = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e) {
     let t = yield Ms(e),
       n = yield t.blob();
     if (!n.type.startsWith("video/")) throw new Error(`fetchVideo - expected blob type to be of type video/*, instead have: ${n.type}, for url: ${t.url}`);
@@ -60574,7 +60574,7 @@ function Q$(_x95, _x96) {
   return _Q$.apply(this, arguments);
 }
 function _Q$() {
-  _Q$ = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _Q$ = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     let {
         manifestUri: n,
         modelBaseUri: a
@@ -60667,7 +60667,7 @@ var fn = class {
   }
   load(t) {
     var _this145 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (t instanceof Float32Array) {
         _this145.extractWeights(t);
         return;
@@ -60677,7 +60677,7 @@ var fn = class {
   }
   loadFromUri(t) {
     var _this146 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (t && typeof t != "string") throw new Error(`${_this146._name}.loadFromUri - expected model uri`);
       let n = yield Q$(t, _this146.getDefaultModelName());
       _this146.loadFromWeightMap(n);
@@ -60685,7 +60685,7 @@ var fn = class {
   }
   loadFromDisk(t) {
     var _this147 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (t && typeof t != "string") throw new Error(`${_this147._name}.loadFromDisk - expected model file path`);
       let {
           readFile: n
@@ -60987,7 +60987,7 @@ var _p = class extends fn {
   }
   forward(t) {
     var _this148 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this148.forwardInput(yield vt(t));
     })();
   }
@@ -61126,17 +61126,17 @@ var sg = class extends Ap {
   }
   forward(t) {
     var _this149 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this149.forwardInput(yield vt(t));
     })();
   }
   predictExpressions(t) {
     var _this150 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let n = yield vt(t),
         a = yield _this150.forwardInput(n),
         r = yield Promise.all(dt(a).map( /*#__PURE__*/function () {
-          var _ref25 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (i) {
+          var _ref25 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (i) {
             let o = i.dataSync();
             return i.dispose(), o;
           });
@@ -61449,7 +61449,7 @@ var lg = class extends fn {
   }
   forward(t) {
     var _this151 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this151.forwardInput(yield vt(t));
     })();
   }
@@ -61543,13 +61543,13 @@ var ug = class extends fn {
   }
   forward(t) {
     var _this152 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this152.forwardInput(yield vt(t));
     })();
   }
   predictAgeAndGender(t) {
     var _this153 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let n = yield vt(t),
         a = yield _this153.forwardInput(n),
         r = dt(a.age),
@@ -61559,7 +61559,7 @@ var ug = class extends fn {
           genderTensor: s[u]
         })),
         o = yield Promise.all(i.map( /*#__PURE__*/function () {
-          var _ref26 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* ({
+          var _ref26 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* ({
             ageTensor: l,
             genderTensor: u
           }) {
@@ -61648,17 +61648,17 @@ var $p = class extends Ap {
   }
   forward(t) {
     var _this154 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this154.forwardInput(yield vt(t));
     })();
   }
   detectLandmarks(t) {
     var _this155 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let n = yield vt(t),
         a = O(() => dt(_this155.forwardInput(n))),
         r = yield Promise.all(a.map( /*#__PURE__*/function () {
-          var _ref27 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (s, i) {
+          var _ref27 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (s, i) {
             let o = Array.from(s.dataSync()),
               l = o.filter((p, d) => Hf(d)),
               u = o.filter((p, d) => !Hf(d));
@@ -61744,7 +61744,7 @@ var pg = class extends fn {
   }
   forward(t) {
     var _this156 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this156.forwardInput(yield vt(t));
     })();
   }
@@ -62019,13 +62019,13 @@ var Rp = class extends fn {
   }
   forward(t) {
     var _this157 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this157.forwardInput(yield vt(t));
     })();
   }
   computeFaceDescriptor(t) {
     var _this158 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       var s;
       if ((s = t == null ? void 0 : t.shape) != null && s.some(i => i <= 0)) return new Float32Array(128);
       let n = yield vt(t),
@@ -62545,13 +62545,13 @@ var ll = class extends fn {
   }
   forward(t) {
     var _this159 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this159.forwardInput(yield vt(t));
     })();
   }
   locateFaces(t, n = {}) {
     var _this160 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let {
           maxResults: a,
           minConfidence: r
@@ -62844,13 +62844,13 @@ var mg = class mg extends fn {
   }
   forward(t, n) {
     var _this161 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return _this161.forwardInput(yield vt(t), n);
     })();
   }
   detect(t, n = {}) {
     var _this162 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let {
           inputSize: a,
           scoreThreshold: r
@@ -62885,7 +62885,7 @@ var mg = class mg extends fn {
   }
   extractBoxes(t, n, a) {
     var _this163 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let {
           width: r,
           height: s
@@ -62940,7 +62940,7 @@ var mg = class mg extends fn {
   }
   extractPredictedClass(t, n) {
     var _this164 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       let {
           row: a,
           col: r,
@@ -62980,7 +62980,7 @@ var Pp = class extends Op {
   }
   locateFaces(t, n) {
     var _this165 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return (yield _this165.detect(t, n)).map(r => new Ft(r.score, r.relativeBox, {
         width: r.imageWidth,
         height: r.imageHeight
@@ -63007,12 +63007,12 @@ var fg = class extends yr {
 var Oa = class {
   then(t) {
     var _this166 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return t(yield _this166.run());
     })();
   }
   run() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       throw new Error("ComposableTask - run is not implemented");
     })();
   }
@@ -63021,7 +63021,7 @@ function ul(_x101, _x102, _x103, _x104) {
   return _ul.apply(this, arguments);
 }
 function _ul() {
-  _ul = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a, r = ({
+  _ul = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a, r = ({
     alignedRect: s
   }) => s) {
     let s = e.map(l => Fp(l) ? r(l) : l.detection),
@@ -63035,9 +63035,9 @@ function Lp(_x105, _x106, _x107, _x108, _x109) {
   return _Lp.apply(this, arguments);
 }
 function _Lp() {
-  _Lp = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a, r) {
+  _Lp = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t, n, a, r) {
     return ul([e], t, /*#__PURE__*/function () {
-      var _ref33 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (s) {
+      var _ref33 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (s) {
         return n(s[0]);
       });
       return function (_x119) {
@@ -63068,7 +63068,7 @@ var zp = class extends Op {
   }
   locateFaces(t, n) {
     var _this167 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return (yield _this167.detect(t, n)).map(r => new Ft(r.score, r.relativeBox, {
         width: r.imageWidth,
         height: r.imageHeight
@@ -63122,10 +63122,10 @@ var gg = class extends Oa {
   pl = class extends gg {
     run() {
       var _this168 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this168.parentTask,
           n = yield ul(t, _this168.input, /*#__PURE__*/function () {
-            var _ref28 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (a) {
+            var _ref28 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (a) {
               return Promise.all(a.map(r => rt.faceExpressionNet.predictExpressions(r)));
             });
             return function (_x110) {
@@ -63142,7 +63142,7 @@ var gg = class extends Oa {
   cl = class extends gg {
     run() {
       var _this169 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this169.parentTask;
         if (!t) return;
         let n = yield Lp(t, _this169.input, a => rt.faceExpressionNet.predictExpressions(a), _this169.extractedFaces);
@@ -63180,10 +63180,10 @@ var bg = class extends Oa {
   dl = class extends bg {
     run() {
       var _this170 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this170.parentTask,
           n = yield ul(t, _this170.input, /*#__PURE__*/function () {
-            var _ref29 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (a) {
+            var _ref29 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (a) {
               return Promise.all(a.map(r => rt.ageGenderNet.predictAgeAndGender(r)));
             });
             return function (_x111) {
@@ -63207,7 +63207,7 @@ var bg = class extends Oa {
   hl = class extends bg {
     run() {
       var _this171 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this171.parentTask;
         if (!t) return;
         let {
@@ -63248,7 +63248,7 @@ var yg = class extends Oa {
   Bs = class extends yg {
     run() {
       var _this172 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this172.parentTask;
         return (yield ul(t, _this172.input, a => Promise.all(a.map(r => rt.faceRecognitionNet.computeFaceDescriptor(r))), null, a => a.landmarks.align(null, {
           useDlibAlignment: !0
@@ -63265,7 +63265,7 @@ var yg = class extends Oa {
   Vs = class extends yg {
     run() {
       var _this173 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this173.parentTask;
         if (!t) return;
         let n = yield Lp(t, _this173.input, a => rt.faceRecognitionNet.computeFaceDescriptor(a), null, a => a.landmarks.align(null, {
@@ -63295,7 +63295,7 @@ var xg = class extends Oa {
   vg = class extends xg {
     run() {
       var _this174 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this174.parentTask,
           n = t.map(i => i.detection),
           a = _this174.input instanceof Ce ? yield Ld(_this174.input, n) : yield Pd(_this174.input, n),
@@ -63316,7 +63316,7 @@ var xg = class extends Oa {
   wg = class extends xg {
     run() {
       var _this175 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield _this175.parentTask;
         if (!t) return;
         let {
@@ -63347,7 +63347,7 @@ var kg = class extends Oa {
   Gd = class extends kg {
     run() {
       var _this176 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let {
             input: t,
             options: n
@@ -63375,7 +63375,7 @@ var kg = class extends Oa {
   Ig = class extends kg {
     run() {
       var _this177 = this;
-      return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+      return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
         let t = yield new Gd(_this177.input, _this177.options),
           n = t[0];
         return t.forEach(a => {
@@ -63386,7 +63386,7 @@ var kg = class extends Oa {
     runAndExtendWithFaceDetection() {
       var _this178 = this;
       return new Promise( /*#__PURE__*/function () {
-        var _ref30 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (t) {
+        var _ref30 = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (t) {
           let n = yield _this178.run();
           t(n ? wp({}, n) : void 0);
         });
@@ -63415,7 +63415,7 @@ function mge(_x113, _x114) {
   return _mge.apply(this, arguments);
 }
 function _mge() {
-  _mge = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
+  _mge = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t) {
     return Dk(e, new Ma(t ? {
       minConfidence: t
     } : {})).withFaceLandmarks().withFaceDescriptors();
@@ -63426,7 +63426,7 @@ function MAe(_x115) {
   return _MAe.apply(this, arguments);
 }
 function _MAe() {
-  _MAe = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = {}) {
+  _MAe = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (e, t = {}) {
     return Dk(e, new yr(t)).withFaceLandmarks().withFaceDescriptors();
   });
   return _MAe.apply(this, arguments);

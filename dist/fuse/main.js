@@ -7408,7 +7408,14 @@ const provideAuth = () => {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   AuthService: () => (/* binding */ AuthService)
+/* harmony export */   AuthService: () => (/* binding */ AuthService),
+/* harmony export */   allowBridgeUrl: () => (/* binding */ allowBridgeUrl),
+/* harmony export */   bridgeUrlUsesLocalDevAppHost: () => (/* binding */ bridgeUrlUsesLocalDevAppHost),
+/* harmony export */   isExactAccessAppHost: () => (/* binding */ isExactAccessAppHost),
+/* harmony export */   isLocalDevAppHostname: () => (/* binding */ isLocalDevAppHostname),
+/* harmony export */   isLocalhostHost: () => (/* binding */ isLocalhostHost),
+/* harmony export */   resolveEmptySmartAgentBridge: () => (/* binding */ resolveEmptySmartAgentBridge),
+/* harmony export */   selectsLocalDevSandboxProject: () => (/* binding */ selectsLocalDevSandboxProject)
 /* harmony export */ });
 /* harmony import */ var app_core_auth_auth_utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/auth/auth.utils */ 48410);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
@@ -7474,7 +7481,10 @@ class AuthService {
       });
       return;
     }
-    const verifikProject = window.location.hostname.includes("localhost") || window.location.hostname.includes("access.app") || window.location.hostname.includes("staging-access.verifik.co") ? environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.sandboxProject : environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.verifikProject;
+    const hostname = window.location.hostname.toLowerCase();
+    // access.app is an exact local-dev host only. Substring matches such as
+    // access.app.evil.com must not select the sandbox project in any build.
+    const verifikProject = selectsLocalDevSandboxProject(hostname, environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.production) || hostname.includes("staging-access.verifik.co") ? environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.sandboxProject : environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.verifikProject;
     // Only redirect to smart-enroll-preview if demoMode is true AND it's not a main project
     const isMainProject = projectId === verifikProject || projectId === environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.verifikProject || projectId === environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.sandboxProject;
     if (demoMode && !isMainProject) {
@@ -7494,7 +7504,7 @@ class AuthService {
         return;
       }
     }
-    const bridgeUrl = smartAgentBridge || environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.smartAgentBridgeUrl || `${this.baseAppUrl}/bridge`;
+    const bridgeUrl = smartAgentBridge || allowBridgeUrl(environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.smartAgentBridgeUrl, environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.production) || allowBridgeUrl(`${this.baseAppUrl}/bridge`, environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.production);
     if (bridgeUrl) {
       window.location.href = `${bridgeUrl}?type=${type}&token=${token}`;
       return;
@@ -7598,19 +7608,13 @@ class AuthService {
     return parts.length === 3 && parts.every(part => part.length > 0);
   }
   _resolveSmartAgentBridgeUrl() {
-    const hostname = window.location.hostname;
+    const hostname = window.location.hostname.toLowerCase();
     if (hostname.includes("staging-access.verifik.co") || hostname.includes("testing-access.verifik.co")) {
       return "https://staging.verifik.co/bridge";
     }
-    const fromEnv = typeof environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.smartAgentBridgeUrl === "string" ? environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.smartAgentBridgeUrl.trim() : "";
+    const fromEnv = allowBridgeUrl(environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.smartAgentBridgeUrl, environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.production);
     if (fromEnv) return fromEnv;
-    if (hostname.includes("access.verifik.co") || hostname.includes("access.app")) {
-      return "https://verifik.app/bridge";
-    }
-    if (hostname === "localhost" || hostname === "127.0.0.1") {
-      return "https://verifik.app/bridge";
-    }
-    return "";
+    return resolveEmptySmartAgentBridge(hostname, environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.production);
   }
   /** Legacy Smart Access handoff pointed at client-panel /sign-in; use Smart-Agent /bridge instead. */
   _shouldUseSmartAgentBridge(integrationsRedirect) {
@@ -7634,6 +7638,53 @@ class AuthService {
   });
 }
 
+const PROD_SMART_AGENT_BRIDGE = "https://ai.verifik.co/bridge";
+const LOCAL_DEV_SMART_AGENT_BRIDGE = "https://verifik.app/bridge";
+function normalizeHostname(hostname) {
+  return hostname.trim().toLowerCase().replace(/\.$/, "");
+}
+/** verifik.app / access.app and their subdomains. Unregistered local Docker hosts. */
+function isLocalDevAppHostname(hostname) {
+  const host = normalizeHostname(hostname);
+  return host === "verifik.app" || host.endsWith(".verifik.app") || host === "access.app" || host.endsWith(".access.app");
+}
+function isExactAccessAppHost(hostname) {
+  return normalizeHostname(hostname) === "access.app";
+}
+function isLocalhostHost(hostname) {
+  const host = normalizeHostname(hostname);
+  return host === "localhost" || host.endsWith(".localhost");
+}
+function bridgeUrlUsesLocalDevAppHost(bridgeUrl) {
+  try {
+    return isLocalDevAppHostname(new URL(bridgeUrl, "https://invalid.local").hostname);
+  } catch {
+    return false;
+  }
+}
+/**
+ * Production and staging builds set environment.production. Those builds must not
+ * navigate to verifik.app or access.app, even if an env value still names them.
+ */
+function allowBridgeUrl(bridgeUrl, production) {
+  const trimmed = typeof bridgeUrl === "string" ? bridgeUrl.trim() : "";
+  if (!trimmed) return "";
+  if (production === true && bridgeUrlUsesLocalDevAppHost(trimmed)) return "";
+  return trimmed;
+}
+/** Sandbox project for localhost and, in the dev build only, the exact host access.app. */
+function selectsLocalDevSandboxProject(hostname, production) {
+  return isLocalhostHost(hostname) || production !== true && isExactAccessAppHost(hostname);
+}
+/** Fallback used only when smartAgentBridgeUrl is empty. */
+function resolveEmptySmartAgentBridge(hostname, production) {
+  const host = normalizeHostname(hostname);
+  if (host === "access.verifik.co") return PROD_SMART_AGENT_BRIDGE;
+  if (production !== true && (host === "access.app" || host === "localhost" || host === "127.0.0.1")) {
+    return LOCAL_DEV_SMART_AGENT_BRIDGE;
+  }
+  return "";
+}
 
 /***/ }),
 
@@ -8303,7 +8354,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AntiBotChallengeService: () => (/* binding */ AntiBotChallengeService)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 54843);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
@@ -8375,7 +8426,7 @@ class AntiBotChallengeService {
    */
   getOrPrepareVerificationHeaders(projectId) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const stored = _this.consumeStoredHeaders(projectId);
       if (stored) {
         return stored;
@@ -8388,7 +8439,7 @@ class AntiBotChallengeService {
    */
   requestChallenge(projectId, clientSessionId) {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const url = `${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.apiUrl}/v2/anti-bot/challenge`;
       const body = {
         projectId,
@@ -8404,7 +8455,7 @@ class AntiBotChallengeService {
    */
   solvePoW(nonce, difficulty = 4, maxIterations = 2000000) {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return new Promise((resolve, reject) => {
         const worker = _this3._getOrCreateWorker();
         const onMessage = event => {
@@ -8442,7 +8493,7 @@ class AntiBotChallengeService {
    */
   collectHardwareAttestation() {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const [canvasHash, audioHash, webgl] = yield Promise.all([_this4._getCanvasFingerprint(), _this4._getAudioFingerprint(), _this4._getWebGLRendererInfo()]);
       return {
         canvasFingerprint: canvasHash,
@@ -8471,7 +8522,7 @@ class AntiBotChallengeService {
    */
   prepareVerificationHeaders(projectId) {
     var _this5 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const ticket = yield _this5.requestChallenge(projectId);
       const [proof, attestation] = yield Promise.all([_this5.solvePoW(ticket.nonce, ticket.difficulty), _this5.collectHardwareAttestation()]);
       return {
@@ -8507,7 +8558,7 @@ class AntiBotChallengeService {
    */
   handleTurnstileFallback(siteKey, targetContainer) {
     var _this6 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield _this6._loadTurnstileScript();
       return new Promise((resolve, reject) => {
         let container;
@@ -8809,7 +8860,7 @@ class AntiBotChallengeService {
   }
   _getCanvasFingerprint() {
     var _this7 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         canvas.width = 200;
@@ -8832,7 +8883,7 @@ class AntiBotChallengeService {
     })();
   }
   _getWebGLRendererInfo() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
@@ -8870,7 +8921,7 @@ class AntiBotChallengeService {
     })();
   }
   _getAudioFingerprint() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return "audio-unsupported";
@@ -8902,7 +8953,7 @@ class AntiBotChallengeService {
     })();
   }
   _loadTurnstileScript() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (window.turnstile) return;
       return new Promise((resolve, reject) => {
         const existing = document.querySelector('script[src*="turnstile/v0/api.js"]');
@@ -36884,7 +36935,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLinkRuntimeService: () => (/* binding */ SmartLinkRuntimeService)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common/http */ 21626);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 96354);
@@ -37213,7 +37264,7 @@ class SmartLinkRuntimeService {
   }
   completeHandoffFromResult(shortCode, result, fallbackCompletionMode) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const cleanShortCode = (shortCode || "").trim();
       if (!cleanShortCode) return false;
       const active = _this.getActiveSession();
@@ -37245,7 +37296,7 @@ class SmartLinkRuntimeService {
   }
   finalizeAndHandoff(payload) {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const active = _this2.captureFromUrl() || _this2.getActiveSession();
       if (!active?.shortCode) return false;
       try {

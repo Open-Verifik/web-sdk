@@ -11,7 +11,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   ColombianBarcodeReadinessService: () => (/* binding */ ColombianBarcodeReadinessService)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _colombian_pdf417_parser__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./colombian-pdf417-parser */ 81347);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
 /* harmony import */ var app_modules_auth_passwordless_service__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! app/modules/auth/passwordless.service */ 1598);
@@ -58,7 +58,7 @@ class ColombianBarcodeReadinessService {
   }
   sampleVideo(video) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!video.videoWidth || !video.videoHeight) return;
       const canvas = _this._drawingCanvas(video.videoWidth, video.videoHeight);
       const context = canvas.getContext("2d", {
@@ -71,7 +71,7 @@ class ColombianBarcodeReadinessService {
   }
   sampleCanvas(source) {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const context = source.getContext("2d", {
         willReadFrequently: true
       });
@@ -81,7 +81,7 @@ class ColombianBarcodeReadinessService {
   }
   evaluateStill(image) {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const documentNumber = yield _this3._decodeBase64(image);
       if (documentNumber) {
         _this3._attempts += 1;
@@ -102,7 +102,7 @@ class ColombianBarcodeReadinessService {
   }
   evaluateShutter(image) {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (_this4.ready && _this4._lastGoodFrame) {
         _this4._attempts += 1;
         _this4.hintKey = "smart_enroll.barcode.readable";
@@ -143,7 +143,7 @@ class ColombianBarcodeReadinessService {
   }
   _noteCanvas(canvas, context) {
     var _this5 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const direct = yield _this5._readImageData(context.getImageData(0, 0, canvas.width, canvas.height));
       const documentNumber = direct || (yield _this5._readScaled(canvas));
       const frame = documentNumber ? stripDataUrl(canvas.toDataURL("image/jpeg", 0.92)) : null;
@@ -185,7 +185,7 @@ class ColombianBarcodeReadinessService {
   }
   _decodeBase64(image) {
     var _this6 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const canvas = yield loadImage(image);
       if (!canvas) return null;
       const context = canvas.getContext("2d", {
@@ -198,7 +198,7 @@ class ColombianBarcodeReadinessService {
   }
   _readScaled(canvas) {
     var _this7 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this7._scaledCanvas) _this7._scaledCanvas = document.createElement("canvas");
       const scaled = _this7._scaledCanvas;
       scaled.width = canvas.width * 2;
@@ -215,7 +215,7 @@ class ColombianBarcodeReadinessService {
   }
   _readImageData(imageData) {
     var _this8 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const reader = yield _this8._loadReader();
         const results = yield reader.readBarcodesFromImageData({
@@ -236,7 +236,7 @@ class ColombianBarcodeReadinessService {
   _loadReader() {
     if (!this._reader) {
       this._reader = __webpack_require__.e(/*! import() */ "node_modules_zxing-wasm_dist_es_reader_index_js").then(__webpack_require__.bind(__webpack_require__, /*! zxing-wasm/reader */ 33626)).then( /*#__PURE__*/function () {
-        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (mod) {
+        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (mod) {
           const reader = mod;
           yield reader.prepareZXingModule({
             overrides: {
