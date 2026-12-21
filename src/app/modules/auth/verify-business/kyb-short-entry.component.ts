@@ -3,6 +3,7 @@ import { HttpClient } from "@angular/common/http";
 import { Component, OnInit } from "@angular/core";
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { ActivatedRoute, Router } from "@angular/router";
+import { parseOptionalSdkField, sdkLocaleSchema, sdkShortCodeSchema, sdkStyleSchema } from "app/core/validation";
 import { environment } from "environments/environment";
 import { firstValueFrom } from "rxjs";
 
@@ -59,11 +60,12 @@ export class KybShortEntryComponent implements OnInit {
 	}
 
 	async ngOnInit(): Promise<void> {
-		const code = (this._route.snapshot.paramMap.get("code") || "").trim();
-		if (!SHORT_CODE_PATTERN.test(code)) {
+		const parsedCode = sdkShortCodeSchema.safeParse(this._route.snapshot.paramMap.get("code") || "");
+		if (!parsedCode.success || !SHORT_CODE_PATTERN.test(parsedCode.data)) {
 			this.errorMessage = DEFAULT_ERROR_MESSAGE;
 			return;
 		}
+		const code = parsedCode.data;
 
 		try {
 			const apiBase = this._getApiBase();
@@ -81,9 +83,9 @@ export class KybShortEntryComponent implements OnInit {
 
 			const query = this._route.snapshot.queryParamMap;
 			const optionalQueryParams: Record<string, string> = {};
-			const locale = query.get("locale")?.trim();
+			const locale = parseOptionalSdkField(sdkLocaleSchema, query.get("locale"));
 			if (locale) optionalQueryParams["locale"] = locale;
-			const style = query.get("style")?.trim();
+			const style = parseOptionalSdkField(sdkStyleSchema, query.get("style"));
 			if (style) optionalQueryParams["style"] = style;
 
 			const mergedQueryParams: Record<string, string> = {

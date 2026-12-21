@@ -5,6 +5,7 @@ import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
 import { VerifikEmbedBridgeService, VerifikEmbedMode } from "app/core/embed/verifik-embed-bridge.service";
+import { parseSessionEntry } from "app/core/validation";
 import { environment } from "environments/environment";
 import { firstValueFrom } from "rxjs";
 
@@ -54,15 +55,25 @@ export class SessionEntryComponent implements OnInit {
 	) {}
 
 	async ngOnInit(): Promise<void> {
-		const sessionToken = this._route.snapshot.paramMap.get("sessionToken") || "";
 		const query = this._route.snapshot.queryParamMap;
-		const modeParam = (query.get("embed") || query.get("mode") || "").trim().toLowerCase();
-		const parentOrigin = query.get("parentOrigin");
+		const parsedEntry = parseSessionEntry({
+			sessionToken: this._route.snapshot.paramMap.get("sessionToken") || "",
+			embed: query.get("embed"),
+			mode: query.get("mode"),
+			parentOrigin: query.get("parentOrigin"),
+			locale: query.get("locale"),
+			style: query.get("style"),
+		});
 
-		if (!sessionToken) {
-			this.errorMessage = "Missing session token.";
+		if (parsedEntry.success !== true) {
+			const missingToken = !(this._route.snapshot.paramMap.get("sessionToken") || "").trim();
+			this.errorMessage = missingToken ? "Missing session token." : "This verification link is invalid or has expired.";
 			return;
 		}
+
+		const sessionToken = parsedEntry.data.sessionToken;
+		const modeParam = (parsedEntry.data.embed || parsedEntry.data.mode || "").trim().toLowerCase();
+		const parentOrigin = parsedEntry.data.parentOrigin;
 
 		try {
 			const apiBase = (environment.apiUrl || "").replace(/\/+$/, "");
@@ -99,10 +110,10 @@ export class SessionEntryComponent implements OnInit {
 				sessionId: session.session_id,
 				parentOrigin: parentOrigin || session.allowed_origins?.[0] || null,
 				vendorData: session.vendor_data || null,
-				locale: session.locale || query.get("locale") || null,
+				locale: session.locale || parsedEntry.data.locale || null,
 			});
 
-			const locale = session.locale || query.get("locale");
+			const locale = session.locale || parsedEntry.data.locale;
 			if (locale) {
 				this._transloco.setActiveLang(locale);
 			}
@@ -118,7 +129,7 @@ export class SessionEntryComponent implements OnInit {
 			if (isEmbedded) forwardParams["embed"] = mode;
 			if (parentOrigin) forwardParams["parentOrigin"] = parentOrigin;
 			if (locale) forwardParams["locale"] = locale;
-			const style = query.get("style");
+			const style = parsedEntry.data.style;
 			if (style) forwardParams["style"] = style;
 
 			await this._router.navigate([session.target_route], {
