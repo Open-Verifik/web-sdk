@@ -26,10 +26,6 @@ export function buildAppRoutes(isProduction: boolean, defaultPath: string, devTe
             },
             children: [
                 {
-                    path: "confirmation-required",
-                    loadChildren: () => import("app/modules/auth/confirmation-required/confirmation-required.routes"),
-                },
-                {
                     path: "reset-password",
                     loadChildren: () => import("app/modules/auth/reset-password/reset-password.routes"),
                 },

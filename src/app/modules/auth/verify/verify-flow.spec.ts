@@ -15,6 +15,7 @@ import {
 	isContactOnlyFlow,
 	isTerminalStatus,
 	needsEmailCode,
+	needsPhoneCode,
 	progressIndex,
 	progressSegments,
 	resolveHandoffPhase,
@@ -268,7 +269,7 @@ describe("verify-flow", () => {
 		expect(flowOrderFromQuery("x")).toBeUndefined();
 	});
 
-	it("maps document verificationMethods for both v3 and legacy v2 flows", () => {
+	it("maps document verificationMethods for V3 flows", () => {
 		const both = new ProjectFlow({
 			version: 3,
 			documents: { verificationMethods: ["upload", "scan"], documentTypes: [] },
@@ -291,15 +292,30 @@ describe("verify-flow", () => {
 		} as any);
 		expect(scanOnly.documentScanAllowed).toBeTrue();
 		expect(scanOnly.documentUploadAllowed).toBeFalse();
+	});
 
-		const legacyUploadOnly = new ProjectFlow({
-			version: 2,
-			onboardingSettings: {
-				document: { scanDocumentAllowed: false, uploadDocumentAllowed: true },
+	it("keeps unvalidated email and phone when the V3 gateway is none", () => {
+		const flow = new ProjectFlow({
+			version: 3,
+			type: "onboarding",
+			target: "personal",
+			signUpForm: {
+				email: true,
+				emailGateway: "none",
+				phone: true,
+				phoneGateway: "none",
+				fullNameStyle: "together",
 			},
+			steps: { document: "mandatory", liveness: "mandatory" },
+			documents: { documentTypes: [], verificationMethods: ["scan", "upload"] },
 		} as any);
-		expect(legacyUploadOnly.documentScanAllowed).toBeFalse();
-		expect(legacyUploadOnly.documentUploadAllowed).toBeTrue();
+
+		expect(flow.onboardingSettings.signUpForm.email).toBeTrue();
+		expect(flow.onboardingSettings.signUpForm.emailGateway).toBe("none");
+		expect(flow.onboardingSettings.signUpForm.phone).toBeTrue();
+		expect(flow.onboardingSettings.signUpForm.phoneGateway).toBe("none");
+		expect(needsEmailCode({ ...settings(), email: true, emailGateway: "none" }, false)).toBeFalse();
+		expect(needsPhoneCode({ ...settings(), phone: true, phoneGateway: "none" }, false)).toBeFalse();
 	});
 
 	it("skips redundant consent on mobile handoff or when currentStep is instructions", () => {

@@ -11,7 +11,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   HumanIdLoginComponent: () => (/* binding */ HumanIdLoginComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/core */ 17705);
 /* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/forms */ 89417);
@@ -798,7 +798,7 @@ class HumanIdLoginComponent {
   // ------------------------------------------------------------------------
   _startQrCameraMode() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!(0,_angular_common__WEBPACK_IMPORTED_MODULE_16__.isPlatformBrowser)(_this.platformId) || typeof navigator === "undefined" || !navigator.mediaDevices) return;
       _this._stopQrCamera();
       _this.qrCameraReady = false;
@@ -818,7 +818,7 @@ class HumanIdLoginComponent {
   }
   _initMediaDevices() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const devices = yield navigator.mediaDevices.enumerateDevices();
         _this2.availableCameras = devices.filter(d => d.kind === "videoinput");
@@ -837,7 +837,7 @@ class HumanIdLoginComponent {
   }
   _startCameraStream() {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this3._stopCameraTracks();
       const videoConstraints = {};
       if (_this3.availableCameras.length > 1 && _this3.availableCameras[_this3.selectedCameraIndex]?.deviceId) {
@@ -878,7 +878,7 @@ class HumanIdLoginComponent {
   }
   _scanCurrentFrame() {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const video = _this4.qrVideoRef?.nativeElement;
       if (!video || video.readyState < 2 || !video.videoWidth) return;
       const canvas = _this4._offscreenCanvas || (_this4._offscreenCanvas = document.createElement("canvas"));
@@ -924,7 +924,7 @@ class HumanIdLoginComponent {
   _loadZxing() {
     if (!this._zxingReaderPromise) {
       this._zxingReaderPromise = __webpack_require__.e(/*! import() */ "node_modules_zxing-wasm_dist_es_reader_index_js").then(__webpack_require__.bind(__webpack_require__, /*! zxing-wasm/reader */ 33626)).then( /*#__PURE__*/function () {
-        var _ref = (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (mod) {
+        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (mod) {
           yield mod.prepareZXingModule({
             overrides: {
               locateFile: (path, prefix) => path.endsWith(".wasm") ? "assets/zxing_reader.wasm" : `${prefix}${path}`
@@ -969,7 +969,7 @@ class HumanIdLoginComponent {
   }
   _processUploadedFile(file) {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!file.type.startsWith("image/")) {
         _this5.uploadErrorKey = "human_id_login.invalid_qr";
         _this5._cdr.markForCheck();
@@ -1117,7 +1117,7 @@ class HumanIdLoginComponent {
   // ------------------------------------------------------------------------
   _resolveAntiBotHeaders() {
     var _this6 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this6.projectId) return undefined;
       if ((0,_angular_common__WEBPACK_IMPORTED_MODULE_16__.isPlatformBrowser)(_this6.platformId) && typeof sessionStorage !== "undefined") {
         const storageKey = `verifik_antibot_headers_${_this6.projectId}`;
@@ -1147,7 +1147,7 @@ class HumanIdLoginComponent {
   }
   _submitLogin() {
     var _this7 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this7.faceBase64) return;
       const payload = {
         projectId: _this7.projectId,
@@ -1215,7 +1215,7 @@ class HumanIdLoginComponent {
   }
   _handleTurnstileFallbackAndRetry(payload, err) {
     var _this8 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const fallbackData = _this8._antiBotChallengeService.extractFallbackData(err);
         if (!fallbackData?.turnstileSiteKey) {
