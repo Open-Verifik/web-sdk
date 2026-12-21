@@ -7176,14 +7176,11 @@ function buildAppRoutes(isProduction, defaultPath, devTestRoute) {
       layout: "empty"
     },
     children: [{
-      path: "confirmation-required",
-      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_core_classes_project_class_ts-src_app_modules_demo_http-wrapper_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_fuse_components_alert_index_ts"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts"), __webpack_require__.e("default-src_app_core_components_country-code-select_country-code-select_component_ts"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_confirmation-required_confirmation-required_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/confirmation-required/confirmation-required.routes */ 10226))
-    }, {
       path: "reset-password",
       loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-src_fuse_components_alert_index_ts"), __webpack_require__.e("src_app_modules_auth_reset-password_reset-password_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/reset-password/reset-password.routes */ 68862))
     }, {
       path: "sign-in",
-      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_core_classes_project_class_ts-src_app_modules_demo_http-wrapper_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_fuse_components_alert_index_ts"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("default-node_modules_simplewebauthn_browser_esm_index_js"), __webpack_require__.e("default-src_app_core_components_country-code-select_country-code-select_component_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_tabs_mjs"), __webpack_require__.e("default-src_app_core_services_magic-link-v3_service_ts-src_app_core_services_oidc-v3_service_-593537"), __webpack_require__.e("default-src_app_core_services_project-storage_service_ts-src_app_shared_components_verifik-me-e01de7"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_sign-in_sign-in_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/sign-in/sign-in.routes */ 53134))
+      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_fuse_components_alert_index_ts"), __webpack_require__.e("default-node_modules_simplewebauthn_browser_esm_index_js"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_tabs_mjs"), __webpack_require__.e("default-src_app_core_components_country-code-select_country-code-select_component_ts-src_app_-6cb8fa"), __webpack_require__.e("default-src_app_core_services_magic-link-v3_service_ts-src_app_core_services_oidc-v3_service_-593537"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_sign-in_sign-in_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/sign-in/sign-in.routes */ 53134))
     }, {
       path: "magic-link",
       loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_core_services_magic-link-v3_service_ts-src_app_core_services_oidc-v3_service_-593537"), __webpack_require__.e("src_app_modules_auth_magic-link_magic-link_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/magic-link/magic-link.routes */ 20308))
@@ -7195,7 +7192,7 @@ function buildAppRoutes(isProduction, defaultPath, devTestRoute) {
       loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-node_modules_simplewebauthn_browser_esm_index_js"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_account_security_security_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/account/security/security.routes */ 29157))
     }, {
       path: "sign-up",
-      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_core_classes_project_class_ts-src_app_modules_demo_http-wrapper_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts"), __webpack_require__.e("default-src_app_core_components_country-code-select_country-code-select_component_ts"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_colombian-barcode-readiness_service_ts"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_smart-liveness_smart-liveness-demo_component_ts-src-535b86"), __webpack_require__.e("default-src_app_core_services_project-storage_service_ts-src_app_shared_components_verifik-me-e01de7"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_sign-up_sign-up_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/sign-up/sign-up.routes */ 8658))
+      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts-src_app_modules_auth_smart-enroll_colombian-barco-020df9"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_smart-liveness_smart-liveness-demo_component_ts-src-535b86"), __webpack_require__.e("default-src_app_core_components_country-code-select_country-code-select_component_ts-src_app_-6cb8fa"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_sign-up_sign-up_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/sign-up/sign-up.routes */ 8658))
     }, {
       path: "s",
       loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("src_app_modules_session-entry_session-entry_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/session-entry/session-entry.routes */ 68883))
@@ -7204,10 +7201,10 @@ function buildAppRoutes(isProduction, defaultPath, devTestRoute) {
       loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("src_app_modules_auth_verify-business_kyb-short-entry_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/verify-business/kyb-short-entry.routes */ 4872))
     }, {
       path: "verify",
-      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_core_classes_project_class_ts-src_app_modules_demo_http-wrapper_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts"), __webpack_require__.e("default-src_app_modules_auth_verify_verify-selfie_component_ts"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_colombian-barcode-readiness_service_ts"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_verify_verify_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/verify/verify.routes */ 89158))
+      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-src_app_core_services_country_service_ts"), __webpack_require__.e("default-src_app_modules_auth_verify_verify-selfie_component_ts"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts-src_app_modules_auth_smart-enroll_colombian-barco-020df9"), __webpack_require__.e("default-src_app_core_services_app_service_ts"), __webpack_require__.e("common"), __webpack_require__.e("src_app_modules_auth_verify_verify_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/verify/verify.routes */ 89158))
     }, {
       path: "verify-business",
-      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_core_classes_project_class_ts-src_app_modules_demo_http-wrapper_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("src_app_modules_auth_verify-business_verify-business_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/verify-business/verify-business.routes */ 11810))
+      loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("src_app_modules_auth_verify-business_verify-business_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/auth/verify-business/verify-business.routes */ 11810))
     }, {
       path: "business",
       redirectTo: "verify-business"
@@ -7260,7 +7257,7 @@ const devTestRoute = !environments_environment__WEBPACK_IMPORTED_MODULE_3__.envi
   },
   children: [{
     path: "",
-    loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_core_classes_project_class_ts-src_app_modules_demo_http-wrapper_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_colombian-barcode-readiness_service_ts"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_smart-liveness_smart-liveness-demo_component_ts-src-535b86"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_tabs_mjs"), __webpack_require__.e("src_app_modules_dev-test_dev-test_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/dev-test/dev-test.routes */ 52489))
+    loadChildren: () => Promise.all(/*! import() */[__webpack_require__.e("default-node_modules_angular_material_fesm2022_progress-spinner_mjs"), __webpack_require__.e("default-node_modules_qrcode_lib_browser_js"), __webpack_require__.e("default-src_app_modules_demo_demo_service_ts"), __webpack_require__.e("default-src_app_modules_auth_passwordless_service_ts"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_checkbox_mjs-node_modules_angular_material_fes-a13e92"), __webpack_require__.e("default-src_app_modules_auth_kyc_service_ts-src_app_modules_auth_smart-enroll_colombian-barco-020df9"), __webpack_require__.e("default-src_app_modules_auth_smart-enroll_smart-liveness_smart-liveness-demo_component_ts-src-535b86"), __webpack_require__.e("default-node_modules_angular_material_fesm2022_tabs_mjs"), __webpack_require__.e("src_app_modules_dev-test_dev-test_routes_ts")]).then(__webpack_require__.bind(__webpack_require__, /*! app/modules/dev-test/dev-test.routes */ 52489))
   }]
 } : undefined;
 const appRoutes = buildAppRoutes(environments_environment__WEBPACK_IMPORTED_MODULE_3__.environment.production, defaultPath, devTestRoute);
@@ -8354,7 +8351,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AntiBotChallengeService: () => (/* binding */ AntiBotChallengeService)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 54843);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
@@ -8426,7 +8423,7 @@ class AntiBotChallengeService {
    */
   getOrPrepareVerificationHeaders(projectId) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const stored = _this.consumeStoredHeaders(projectId);
       if (stored) {
         return stored;
@@ -8439,7 +8436,7 @@ class AntiBotChallengeService {
    */
   requestChallenge(projectId, clientSessionId) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const url = `${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.apiUrl}/v2/anti-bot/challenge`;
       const body = {
         projectId,
@@ -8455,7 +8452,7 @@ class AntiBotChallengeService {
    */
   solvePoW(nonce, difficulty = 4, maxIterations = 2000000) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return new Promise((resolve, reject) => {
         const worker = _this3._getOrCreateWorker();
         const onMessage = event => {
@@ -8493,7 +8490,7 @@ class AntiBotChallengeService {
    */
   collectHardwareAttestation() {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const [canvasHash, audioHash, webgl] = yield Promise.all([_this4._getCanvasFingerprint(), _this4._getAudioFingerprint(), _this4._getWebGLRendererInfo()]);
       return {
         canvasFingerprint: canvasHash,
@@ -8522,7 +8519,7 @@ class AntiBotChallengeService {
    */
   prepareVerificationHeaders(projectId) {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const ticket = yield _this5.requestChallenge(projectId);
       const [proof, attestation] = yield Promise.all([_this5.solvePoW(ticket.nonce, ticket.difficulty), _this5.collectHardwareAttestation()]);
       return {
@@ -8558,7 +8555,7 @@ class AntiBotChallengeService {
    */
   handleTurnstileFallback(siteKey, targetContainer) {
     var _this6 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield _this6._loadTurnstileScript();
       return new Promise((resolve, reject) => {
         let container;
@@ -8860,7 +8857,7 @@ class AntiBotChallengeService {
   }
   _getCanvasFingerprint() {
     var _this7 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         canvas.width = 200;
@@ -8883,7 +8880,7 @@ class AntiBotChallengeService {
     })();
   }
   _getWebGLRendererInfo() {
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
@@ -8921,7 +8918,7 @@ class AntiBotChallengeService {
     })();
   }
   _getAudioFingerprint() {
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return "audio-unsupported";
@@ -8953,7 +8950,7 @@ class AntiBotChallengeService {
     })();
   }
   _loadTurnstileScript() {
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (window.turnstile) return;
       return new Promise((resolve, reject) => {
         const existing = document.querySelector('script[src*="turnstile/v0/api.js"]');
@@ -36935,7 +36932,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLinkRuntimeService: () => (/* binding */ SmartLinkRuntimeService)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common/http */ 21626);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 96354);
@@ -37264,7 +37261,7 @@ class SmartLinkRuntimeService {
   }
   completeHandoffFromResult(shortCode, result, fallbackCompletionMode) {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const cleanShortCode = (shortCode || "").trim();
       if (!cleanShortCode) return false;
       const active = _this.getActiveSession();
@@ -37296,7 +37293,7 @@ class SmartLinkRuntimeService {
   }
   finalizeAndHandoff(payload) {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const active = _this2.captureFromUrl() || _this2.getActiveSession();
       if (!active?.shortCode) return false;
       try {

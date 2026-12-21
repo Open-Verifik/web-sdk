@@ -22,7 +22,7 @@ import { Subject, takeUntil } from "rxjs";
         MatIconModule,
         NgFor,
         FuseVerticalNavigationBasicItemComponent,
-        FuseVerticalNavigationCollapsableItemComponent,
+        forwardRef(() => FuseVerticalNavigationCollapsableItemComponent),
         FuseVerticalNavigationDividerItemComponent,
         forwardRef(() => FuseVerticalNavigationGroupItemComponent),
         FuseVerticalNavigationSpacerItemComponent,

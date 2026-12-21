@@ -1,7 +1,5 @@
 import { PromptTemplate } from "./prompt-template.model";
 
-export { LegacyProject, LegacyProjectFlow } from "./legacy-project.model";
-
 export const isProject = (project: any): project is Project => {
 	return project && "_id" in project;
 };

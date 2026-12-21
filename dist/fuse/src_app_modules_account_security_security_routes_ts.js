@@ -326,7 +326,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SecurityPortalComponent: () => (/* binding */ SecurityPortalComponent)
 /* harmony export */ });
-/* harmony import */ var _Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! @angular/forms */ 89417);
 /* harmony import */ var qrcode__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! qrcode */ 68314);
@@ -1397,7 +1397,7 @@ class SecurityPortalComponent {
   }
   ngOnInit() {
     var _this = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const query = _this._route.snapshot.queryParamMap;
       const urlToken = (query.get("token") || "").trim();
       if (urlToken && typeof sessionStorage !== "undefined") {
@@ -1494,7 +1494,7 @@ class SecurityPortalComponent {
   // =========================================================================
   loadSessions() {
     var _this2 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this2.sessionToken) return;
       _this2.sessionsLoading = true;
       _this2.sessionsError = "";
@@ -1560,7 +1560,7 @@ class SecurityPortalComponent {
   }
   _executeRevokeSession(session) {
     var _this3 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this3.sessionsBusyId = session._id;
       try {
         yield _this3._authSessionService.revokeSession(_this3.sessionToken, session._id, "user_revoked");
@@ -1573,7 +1573,7 @@ class SecurityPortalComponent {
   }
   _executeRevokeAllOtherSessions() {
     var _this4 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this4.revokingAllSessions = true;
       try {
         yield _this4._runWithSelfStepUp("account.sessions.revoke_all", proofToken => {
@@ -1599,7 +1599,7 @@ class SecurityPortalComponent {
   // =========================================================================
   detectPasskeyCapabilities() {
     var _this5 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (typeof PublicKeyCredential === "undefined" || typeof navigator === "undefined" || !navigator.credentials) {
         _this5.canAddPasskey = false;
         _this5.passkeySupportNote = "Passkeys are not supported in this browser.";
@@ -1632,7 +1632,7 @@ class SecurityPortalComponent {
   }
   loadPasskeys() {
     var _this6 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this6.sessionToken) return;
       _this6.passkeysLoading = true;
       _this6.passkeysError = "";
@@ -1663,7 +1663,7 @@ class SecurityPortalComponent {
   }
   addPasskey() {
     var _this7 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this7.sessionToken || !_this7.canAddPasskey || _this7.addingPasskey) return;
       _this7.addingPasskey = true;
       _this7.passkeysError = "";
@@ -1697,7 +1697,7 @@ class SecurityPortalComponent {
   }
   _runAddPasskeyFlow(stepUpProof) {
     var _this8 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const trimmedName = _this8.newPasskeyName.trim();
       const optsRes = stepUpProof ? yield _this8._passkeyService.getRegistrationOptions(_this8.sessionToken, trimmedName || undefined, stepUpProof) : yield _this8._passkeyService.getRegistrationOptions(_this8.sessionToken, trimmedName || undefined);
       const {
@@ -1738,7 +1738,7 @@ class SecurityPortalComponent {
   }
   saveRenamePasskey(passkey) {
     var _this9 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const nextName = _this9.renameDraft.trim();
       if (!nextName || _this9.savingRenameId) return;
       _this9.savingRenameId = passkey._id;
@@ -1781,7 +1781,7 @@ class SecurityPortalComponent {
   }
   _executeDeletePasskey(passkey) {
     var _this10 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this10.deletingPasskeyId = passkey._id;
       try {
         yield _this10._runWithSelfStepUp("account.passkey.delete", proofToken => proofToken ? _this10._passkeyService.revokePasskey(_this10.sessionToken, passkey._id, proofToken) : _this10._passkeyService.revokePasskey(_this10.sessionToken, passkey._id));
@@ -1795,7 +1795,7 @@ class SecurityPortalComponent {
   }
   syncAcceptedCredentialsWithPasswordManager() {
     var _this11 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         if (typeof PublicKeyCredential === "undefined") return;
         const pkc = PublicKeyCredential;
@@ -1821,7 +1821,7 @@ class SecurityPortalComponent {
   // =========================================================================
   loadMfaStatus() {
     var _this12 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this12.sessionToken) return;
       _this12.mfaLoading = true;
       _this12.mfaError = "";
@@ -1841,7 +1841,7 @@ class SecurityPortalComponent {
   }
   startTotpEnrollment() {
     var _this13 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this13.sessionToken || _this13.submittingEnroll) return;
       _this13.mfaError = "";
       _this13.submittingEnroll = true;
@@ -1872,7 +1872,7 @@ class SecurityPortalComponent {
   }
   confirmTotpEnrollment() {
     var _this14 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this14.canSubmitEnrollCode) return;
       _this14.submittingEnroll = true;
       _this14.mfaError = "";
@@ -1907,7 +1907,7 @@ class SecurityPortalComponent {
   }
   submitRegenerateRecoveryCodes() {
     var _this15 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this15.canSubmitRegenerateCode) return;
       _this15.submittingRegenerate = true;
       _this15.mfaError = "";
@@ -1950,7 +1950,7 @@ class SecurityPortalComponent {
   }
   _executeDisableTotp() {
     var _this16 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const cleanCode = _this16.dialogTotpCode.replace(/[\s-]+/g, "");
       yield _this16._mfaService.disableTotp(_this16.sessionToken, cleanCode);
       _this16.revealedRecoveryCodes = [];
@@ -1961,7 +1961,7 @@ class SecurityPortalComponent {
   }
   copyManualSecret() {
     var _this17 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this17.enrollSecret || typeof navigator === "undefined" || !navigator.clipboard) return;
       yield navigator.clipboard.writeText(_this17.enrollSecret);
       _this17.secretCopied = true;
@@ -1973,7 +1973,7 @@ class SecurityPortalComponent {
   }
   copyRecoveryCodes() {
     var _this18 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this18.revealedRecoveryCodes.length || typeof navigator === "undefined" || !navigator.clipboard) return;
       yield navigator.clipboard.writeText(_this18.revealedRecoveryCodes.join("\n"));
       _this18.codesCopied = true;
@@ -2039,7 +2039,7 @@ class SecurityPortalComponent {
   }
   confirmDialogAction() {
     var _this19 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!_this19.canSubmitDialogConfirm || !_this19.dialogMode) return;
       _this19.dialogBusy = true;
       _this19.dialogError = "";
@@ -2100,7 +2100,7 @@ class SecurityPortalComponent {
     });
   }
   _generateQrDataUrl(otpauthUri) {
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (!otpauthUri) return "";
       if (typeof qrcode__WEBPACK_IMPORTED_MODULE_1__.toDataURL === "function") {
         return qrcode__WEBPACK_IMPORTED_MODULE_1__.toDataURL(otpauthUri, {
@@ -2136,7 +2136,7 @@ class SecurityPortalComponent {
   }
   _runWithSelfStepUp(fallbackActionType, fn) {
     var _this20 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         return yield fn();
       } catch (err) {
@@ -2151,7 +2151,7 @@ class SecurityPortalComponent {
   }
   _performSelfStepUp(actionType) {
     var _this21 = this;
-    return (0,_Users_user1_verifik_biometrics_javascript_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const challengeRes = yield _this21._stepUpService.createSelfChallenge(actionType, _this21.sessionToken);
       const challengeId = challengeRes?.data?.challengeId;
       if (!challengeId) {
