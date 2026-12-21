@@ -8,6 +8,7 @@ import { SmartLinkRuntimeService } from "./smart-link-runtime.service";
 import { SmartLinkCompleteResponse } from "./smart-link.types";
 import {
 	extractApiErrorCode,
+	getAvailableSmartLinkLanguages,
 	mapSmartLinkInlineErrorKey,
 	mapSmartLinkTerminalErrorKeys,
 	normalizeSupportedSmartLinkLang,
@@ -551,6 +552,27 @@ describe("SmartLinkUiHelper", () => {
 		expect(normalizeSupportedSmartLinkLang("zh-CN", fakeTransloco)).toBe("cn");
 		expect(normalizeSupportedSmartLinkLang("ko", fakeTransloco)).toBe("kr");
 		expect(normalizeSupportedSmartLinkLang("xx-UNKNOWN", fakeTransloco)).toBeNull();
+	});
+
+	it("translates SmartLink language selector labels into the active language", () => {
+		const fakeTransloco: any = {
+			getActiveLang: () => "en",
+			getAvailableLangs: () => [
+				{ id: "en", label: "English" },
+				{ id: "es", label: "Español" },
+				{ id: "br", label: "Português" },
+				{ id: "fr", label: "Français" },
+			],
+		};
+		const inSpanish = getAvailableSmartLinkLanguages(fakeTransloco, "es");
+		expect(inSpanish.find((l) => l.id === "en")?.label.toLowerCase()).toContain("ingl");
+		expect(inSpanish.find((l) => l.id === "es")?.label.toLowerCase()).toContain("espa");
+		expect(inSpanish.find((l) => l.id === "fr")?.label.toLowerCase()).toContain("franc");
+
+		const inEnglish = getAvailableSmartLinkLanguages(fakeTransloco, "en");
+		expect(inEnglish.find((l) => l.id === "es")?.label).toBe("Spanish");
+		expect(inEnglish.find((l) => l.id === "br")?.label).toBe("Portuguese");
+		expect(inEnglish.find((l) => l.id === "fr")?.label).toBe("French");
 	});
 
 	it("resolves theme dark surface and right banner image cleanly across styles A-F", () => {
