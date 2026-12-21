@@ -12,6 +12,7 @@ import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 import { Subject, combineLatest, takeUntil } from "rxjs";
 
+import { parseOptionalSdkField, parseVerifyEntry, sdkTokenSchema } from "app/core/validation";
 import { VerifyBusinessSessionService } from "./verify-business-session.service";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { BusinessCompanyFormComponent } from "./components/business-company-form.component";
@@ -98,21 +99,33 @@ export class VerifyBusinessShellComponent implements OnInit, OnDestroy {
 		combineLatest([this._route.paramMap, this._route.queryParamMap])
 			.pipe(takeUntil(this._destroy$))
 			.subscribe(([params, query]) => {
-				const projectId = params.get("projectId") || "";
-				const smartLinkCode = query.get("smartLink") || query.get("smartLinkSession");
-				const smartLinkToken = query.get("smartLinkToken") || (smartLinkCode ? query.get("t") : null);
+				const parsedEntry = parseVerifyEntry({
+					projectId: params.get("projectId") || "",
+					token: query.get("token"),
+					style: query.get("style"),
+					smartLink: query.get("smartLink"),
+					smartLinkSession: query.get("smartLinkSession"),
+					smartLinkToken: query.get("smartLinkToken"),
+					t: query.get("t"),
+				});
+				if (!parsedEntry.success) {
+					return;
+				}
+				const projectId = parsedEntry.data.projectId;
+				const smartLinkCode = parsedEntry.data.smartLink;
+				const smartLinkToken = parsedEntry.data.smartLinkToken || null;
 				if (smartLinkCode) {
 					const slParams = new URLSearchParams();
 					slParams.set("smartLink", smartLinkCode);
 					if (smartLinkToken) slParams.set("smartLinkToken", smartLinkToken);
 					this._smartLink?.captureFromUrl(`?${slParams.toString()}`);
 				}
-				this._preview = query.get("style");
+				this._preview = parsedEntry.data.style || null;
 				this.session.previewStyle = parseVerifyStyle(this._preview);
 				this._applyStyle();
 				const redeemedToken =
 					typeof history !== "undefined" ? (history.state?.kybRedeemedToken as string | undefined) : undefined;
-				const incomingToken = redeemedToken || query.get("token") || undefined;
+				const incomingToken = parseOptionalSdkField(sdkTokenSchema, redeemedToken) || parsedEntry.data.token || undefined;
 				this.session.open(projectId, incomingToken);
 			});
 	}
