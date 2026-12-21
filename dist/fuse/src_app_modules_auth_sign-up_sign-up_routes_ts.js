@@ -3668,7 +3668,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AuthSignUpComponent: () => (/* binding */ AuthSignUpComponent)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_19__ = __webpack_require__(/*! @angular/core */ 17705);
 /* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_28__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
@@ -4336,7 +4336,7 @@ class AuthSignUpComponent {
     });
     this._demoService.geoLocation$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_21__.takeUntil)(this.unsubscriber$)).subscribe({
       next: function () {
-        var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
+        var _ref = (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (response) {
           if (!response) return;
           if (response.errorMessage) return;
           _this.locationError = null;
@@ -4896,7 +4896,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartBiometricsComponent: () => (/* binding */ SmartBiometricsComponent)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/button */ 88834);
 /* harmony import */ var _angular_material_icon__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/material/icon */ 99213);
@@ -5568,7 +5568,7 @@ class SmartBiometricsComponent {
    */
   _generateQRCode(canvas, text) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L",
@@ -7260,7 +7260,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartDocumentsComponent: () => (/* binding */ SmartDocumentsComponent)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_21__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/core */ 17705);
 /* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_25__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
@@ -8377,7 +8377,7 @@ class SmartDocumentsComponent {
     });
   }
   _generateQRCode(canvas, text) {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -10193,7 +10193,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartResultsComponent: () => (/* binding */ SmartResultsComponent)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_material_button__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/material/button */ 88834);
 /* harmony import */ var _angular_material_divider__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/material/divider */ 71997);
@@ -11462,7 +11462,7 @@ class SmartResultsComponent {
   }
   _generateQRCode(canvas, text) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -11767,7 +11767,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartScannerMobileComponent: () => (/* binding */ SmartScannerMobileComponent)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/common */ 60177);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! @angular/core */ 17705);
 /* harmony import */ var _angular_flex_layout__WEBPACK_IMPORTED_MODULE_18__ = __webpack_require__(/*! @angular/flex-layout */ 90608);
@@ -12467,7 +12467,7 @@ class SmartScannerMobileComponent {
           try {
             this.documentIsValid = true;
             faceDetectPromise = this.side === "front" ? this._detectFace(img) : Promise.resolve();
-            faceDetectPromise.then( /*#__PURE__*/(0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+            faceDetectPromise.then( /*#__PURE__*/(0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
               if (_this._shouldCheckBarcode()) {
                 yield _this._barcodeReadiness.sampleCanvas(videoCanvas);
                 _this._syncBarcodeHint();
@@ -12560,7 +12560,7 @@ class SmartScannerMobileComponent {
   }
   ngOnInit() {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       _this2._mediaStreamService.stopAllStreams();
       _this2.camera.hasPermissions = true;
       _this2._loading({
@@ -12573,7 +12573,7 @@ class SmartScannerMobileComponent {
         _this2.requiresBack = (0,_smart_enroll_service__WEBPACK_IMPORTED_MODULE_4__.documentRequiresBackSide)(_this2.appRegistration.documentValidation);
       });
       _this2._demoService.faceapi$.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_14__.takeUntil)(_this2.unsubscriber$)).subscribe( /*#__PURE__*/function () {
-        var _ref2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (isLoaded) {
+        var _ref2 = (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (isLoaded) {
           _this2.camera.isLoading = !isLoaded;
         });
         return function (_x) {
@@ -12600,7 +12600,7 @@ class SmartScannerMobileComponent {
   }
   _detectFace(image) {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const faceEngine = _this3._demoService.faceEngine;
         const detections = yield _vladmandic_face_api__WEBPACK_IMPORTED_MODULE_15__.detectAllFaces(image, faceEngine).withFaceLandmarks(!_this3._demoService.useSsdMobilenetv1);
@@ -12723,7 +12723,7 @@ class SmartScannerMobileComponent {
   }
   _generateQRCode(canvas, text) {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         yield qrcode__WEBPACK_IMPORTED_MODULE_2__.toCanvas(canvas, text, {
           errorCorrectionLevel: "L"
@@ -12937,7 +12937,7 @@ class SmartScannerMobileComponent {
   }
   _emitBackScan(rawBase64Image, fallbackImage) {
     var _this5 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const decision = yield _this5._barcodeReadiness.evaluateShutter(rawBase64Image);
       _this5._syncBarcodeHint();
       if (!decision.accept) return;
@@ -40289,7 +40289,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   warn: () => (/* binding */ warn),
 /* harmony export */   warnOnce: () => (/* binding */ warnOnce)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 
 /**
  * @license
@@ -78914,7 +78914,7 @@ class ObjectLoader extends Loader {
    */
   loadAsync(url, onProgress) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const scope = _this;
       const path = _this.path === '' ? LoaderUtils.extractUrlBase(url) : _this.path;
       _this.resourcePath = _this.resourcePath || path;
@@ -78977,7 +78977,7 @@ class ObjectLoader extends Loader {
    */
   parseAsync(json) {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const animations = _this2.parseAnimations(json.animations);
       const shapes = _this2.parseShapes(json.shapes);
       const geometries = _this2.parseGeometries(json.geometries, shapes);
@@ -79145,7 +79145,7 @@ class ObjectLoader extends Loader {
   }
   parseImagesAsync(json) {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const scope = _this3;
       const images = {};
       let loader;
@@ -79153,7 +79153,7 @@ class ObjectLoader extends Loader {
         return _deserializeImage.apply(this, arguments);
       }
       function _deserializeImage() {
-        _deserializeImage = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (image) {
+        _deserializeImage = (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (image) {
           if (typeof image === 'string') {
             const url = image;
             const path = /^(\/\/)|([a-z]+:(\/\/)?)/i.test(url) ? url : scope.resourcePath + url;
@@ -87742,7 +87742,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */   warn: () => (/* reexport safe */ _three_core_js__WEBPACK_IMPORTED_MODULE_1__.warn),
 /* harmony export */   warnOnce: () => (/* reexport safe */ _three_core_js__WEBPACK_IMPORTED_MODULE_1__.warnOnce)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _three_core_js__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./three.core.js */ 44701);
 
 /**
@@ -96702,7 +96702,7 @@ class WebXRManager extends _three_core_js__WEBPACK_IMPORTED_MODULE_1__.EventDisp
      * @return {Promise} A Promise that resolves when the session has been set.
      */
     this.setSession = /*#__PURE__*/function () {
-      var _ref = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (value) {
+      var _ref = (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (value) {
         session = value;
         if (session !== null) {
           initialRenderTarget = renderer.getRenderTarget();
@@ -99890,7 +99890,7 @@ class WebGLRenderer {
      * @return {Promise<TypedArray>} A Promise that resolves when the read has been finished. The resolve provides the read data as a typed array.
      */
     this.readRenderTargetPixelsAsync = /*#__PURE__*/function () {
-      var _ref2 = (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (renderTarget, x, y, width, height, buffer, activeCubeFaceIndex, textureIndex = 0) {
+      var _ref2 = (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* (renderTarget, x, y, width, height, buffer, activeCubeFaceIndex, textureIndex = 0) {
         if (!(renderTarget && renderTarget.isWebGLRenderTarget)) {
           throw new Error('THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.');
         }

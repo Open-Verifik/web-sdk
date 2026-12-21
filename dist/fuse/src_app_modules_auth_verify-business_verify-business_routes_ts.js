@@ -5916,23 +5916,25 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifyBusinessShellComponent: () => (/* binding */ VerifyBusinessShellComponent)
 /* harmony export */ });
-/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @angular/common */ 60177);
-/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/forms */ 89417);
-/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! rxjs */ 18530);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 56977);
-/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 84572);
-/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./verify-business-session.service */ 22100);
-/* harmony import */ var _components_business_company_form_component__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./components/business-company-form.component */ 37171);
-/* harmony import */ var _components_business_documents_upload_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/business-documents-upload.component */ 69807);
-/* harmony import */ var _components_business_representatives_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/business-representatives.component */ 23611);
-/* harmony import */ var _components_business_rep_kyc_modal_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/business-rep-kyc-modal.component */ 17274);
-/* harmony import */ var _components_business_review_submit_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/business-review-submit.component */ 406);
-/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./verify-business-flow */ 94761);
-/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../verify/verify-style */ 29408);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! @angular/core */ 17705);
-/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! @angular/router */ 7901);
-/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 17258);
+/* harmony import */ var _angular_common__WEBPACK_IMPORTED_MODULE_16__ = __webpack_require__(/*! @angular/common */ 60177);
+/* harmony import */ var _angular_forms__WEBPACK_IMPORTED_MODULE_17__ = __webpack_require__(/*! @angular/forms */ 89417);
+/* harmony import */ var _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__ = __webpack_require__(/*! @ngneat/transloco */ 20464);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(/*! rxjs */ 18530);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(/*! rxjs */ 56977);
+/* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(/*! rxjs */ 84572);
+/* harmony import */ var app_core_validation__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/validation */ 61102);
+/* harmony import */ var _verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./verify-business-session.service */ 22100);
+/* harmony import */ var _components_business_company_form_component__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./components/business-company-form.component */ 37171);
+/* harmony import */ var _components_business_documents_upload_component__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./components/business-documents-upload.component */ 69807);
+/* harmony import */ var _components_business_representatives_component__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./components/business-representatives.component */ 23611);
+/* harmony import */ var _components_business_rep_kyc_modal_component__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./components/business-rep-kyc-modal.component */ 17274);
+/* harmony import */ var _components_business_review_submit_component__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./components/business-review-submit.component */ 406);
+/* harmony import */ var _verify_business_flow__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./verify-business-flow */ 94761);
+/* harmony import */ var _verify_verify_style__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../verify/verify-style */ 29408);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var _angular_router__WEBPACK_IMPORTED_MODULE_14__ = __webpack_require__(/*! @angular/router */ 7901);
+/* harmony import */ var _smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../smart-link/smart-link-runtime.service */ 17258);
+
 
 
 
@@ -5953,301 +5955,301 @@ __webpack_require__.r(__webpack_exports__);
 
 function VerifyBusinessShellComponent_ng_container_0_header_7_button_1_Template(rf, ctx) {
   if (rf & 1) {
-    const _r17 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "button", 19);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵlistener"]("click", function VerifyBusinessShellComponent_ng_container_0_header_7_button_1_Template_button_click_0_listener() {
-      _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵrestoreView"](_r17);
-      const ctx_r16 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](3);
-      return _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵresetView"](ctx_r16.session.back());
+    const _r17 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "button", 19);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵlistener"]("click", function VerifyBusinessShellComponent_ng_container_0_header_7_button_1_Template_button_click_0_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵrestoreView"](_r17);
+      const ctx_r16 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](3);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵresetView"](ctx_r16.session.back());
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](1, "svg", 20);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](2, "path", 21);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnamespaceSVG"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](1, "svg", 20);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](2, "path", 21);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](2).$implicit;
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵattribute"]("aria-label", t_r1("verifyBusiness.back"));
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](2).$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵattribute"]("aria-label", t_r1("verifyBusiness.back"));
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_header_7_img_3_Template(rf, ctx) {
   if (rf & 1) {
-    const _r20 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "img", 22);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵlistener"]("load", function VerifyBusinessShellComponent_ng_container_0_header_7_img_3_Template_img_load_0_listener($event) {
-      _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵrestoreView"](_r20);
-      const ctx_r19 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](3);
-      return _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵresetView"](ctx_r19.onLogoLoad($event));
+    const _r20 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "img", 22);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵlistener"]("load", function VerifyBusinessShellComponent_ng_container_0_header_7_img_3_Template_img_load_0_listener($event) {
+      _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵrestoreView"](_r20);
+      const ctx_r19 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](3);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵresetView"](ctx_r19.onLogoLoad($event));
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
-    const ctx_r15 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("src", ctx_r15.session.project == null ? null : ctx_r15.session.project.branding == null ? null : ctx_r15.session.project.branding.logo, _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵsanitizeUrl"])("alt", ctx_r15.projectName)("ngClass", "logo-" + ctx_r15.logoMetrics.shape);
+    const ctx_r15 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("src", ctx_r15.session.project == null ? null : ctx_r15.session.project.branding == null ? null : ctx_r15.session.project.branding.logo, _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵsanitizeUrl"])("alt", ctx_r15.projectName)("ngClass", "logo-" + ctx_r15.logoMetrics.shape);
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_header_7_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "header", 13);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](1, VerifyBusinessShellComponent_ng_container_0_header_7_button_1_Template, 3, 1, "button", 14);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](2, "div", 15);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](3, VerifyBusinessShellComponent_ng_container_0_header_7_img_3_Template, 1, 3, "img", 16);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](4, "span", 17);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](6, "div", 18)(7, "span");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](8, "KYB SmartBusiness");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "header", 13);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](1, VerifyBusinessShellComponent_ng_container_0_header_7_button_1_Template, 3, 1, "button", 14);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](2, "div", 15);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](3, VerifyBusinessShellComponent_ng_container_0_header_7_img_3_Template, 1, 3, "img", 16);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](4, "span", 17);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](6, "div", 18)(7, "span");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](8, "KYB SmartBusiness");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()()();
   }
   if (rf & 2) {
-    const ctx_r2 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r2.session.history.length > 0);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵstyleProp"]("--logo-h", ctx_r2.logoMetrics.heightPx, "px")("--logo-max-w", ctx_r2.logoMetrics.maxWidthPx, "px");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵattribute"]("data-logo-shape", ctx_r2.logoMetrics.shape);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r2.session.project == null ? null : ctx_r2.session.project.branding == null ? null : ctx_r2.session.project.branding.logo);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](ctx_r2.projectName);
+    const ctx_r2 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r2.session.history.length > 0);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵstyleProp"]("--logo-h", ctx_r2.logoMetrics.heightPx, "px")("--logo-max-w", ctx_r2.logoMetrics.maxWidthPx, "px");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵattribute"]("data-logo-shape", ctx_r2.logoMetrics.shape);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r2.session.project == null ? null : ctx_r2.session.project.branding == null ? null : ctx_r2.session.project.branding.logo);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](ctx_r2.projectName);
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_nav_8_li_2_Template(rf, ctx) {
   if (rf & 1) {
-    const _r25 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "li", 28)(1, "button", 29);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵlistener"]("click", function VerifyBusinessShellComponent_ng_container_0_nav_8_li_2_Template_button_click_1_listener() {
-      const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵrestoreView"](_r25);
+    const _r25 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "li", 28)(1, "button", 29);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵlistener"]("click", function VerifyBusinessShellComponent_ng_container_0_nav_8_li_2_Template_button_click_1_listener() {
+      const restoredCtx = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵrestoreView"](_r25);
       const seg_r22 = restoredCtx.$implicit;
-      const ctx_r24 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](3);
-      return _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵresetView"](ctx_r24.session.jumpToStep(seg_r22.id));
+      const ctx_r24 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](3);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵresetView"](ctx_r24.session.jumpToStep(seg_r22.id));
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](2, "span", 30);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](4, "span", 31);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](2, "span", 30);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](4, "span", 31);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()()();
   }
   if (rf & 2) {
     const seg_r22 = ctx.$implicit;
     const i_r23 = ctx.index;
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](2).$implicit;
-    const ctx_r21 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵclassProp"]("filled", i_r23 <= ctx_r21.progressAt)("current", i_r23 === ctx_r21.progressAt);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵattribute"]("aria-current", i_r23 === ctx_r21.progressAt ? "step" : null);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](seg_r22.number);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](ctx_r21.getSegmentLabel(seg_r22, t_r1));
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](2).$implicit;
+    const ctx_r21 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵclassProp"]("filled", i_r23 <= ctx_r21.progressAt)("current", i_r23 === ctx_r21.progressAt);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵattribute"]("aria-current", i_r23 === ctx_r21.progressAt ? "step" : null);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](seg_r22.number);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](ctx_r21.getSegmentLabel(seg_r22, t_r1));
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_nav_8_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "nav", 23)(1, "ol", 24);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](2, VerifyBusinessShellComponent_ng_container_0_nav_8_li_2_Template, 6, 7, "li", 25);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](3, "div", 26);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](4, "div", 27);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "nav", 23)(1, "ol", 24);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](2, VerifyBusinessShellComponent_ng_container_0_nav_8_li_2_Template, 6, 7, "li", 25);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](3, "div", 26);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](4, "div", 27);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]().$implicit;
-    const ctx_r3 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵattribute"]("aria-label", t_r1("verifyBusiness.progressNavLabel") || "Business verification steps");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngForOf", ctx_r3.segments);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵstyleProp"]("width", (ctx_r3.progressAt + 1) / ctx_r3.segments.length * 100, "%");
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]().$implicit;
+    const ctx_r3 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵattribute"]("aria-label", t_r1("verifyBusiness.progressNavLabel") || "Business verification steps");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngForOf", ctx_r3.segments);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵstyleProp"]("width", (ctx_r3.progressAt + 1) / ctx_r3.segments.length * 100, "%");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_div_10_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "div", 32);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](1, "div", 33);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](2, "p", 34);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "div", 32);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](1, "div", 33);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](2, "p", 34);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]().$implicit;
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](t_r1("verifyBusiness.loadingConfig") || "Cargando flujo de verificaci\u00F3n empresarial...");
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]().$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](t_r1("verifyBusiness.loadingConfig") || "Cargando flujo de verificaci\u00F3n empresarial...");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_div_11_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "div", 32)(1, "div", 35);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](2, "svg", 36);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](3, "path", 37);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnamespaceHTML"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](4, "h1", 38);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](6, "p");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "div", 32)(1, "div", 35);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnamespaceSVG"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](2, "svg", 36);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](3, "path", 37);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnamespaceHTML"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](4, "h1", 38);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](6, "p");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
   }
   if (rf & 2) {
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]().$implicit;
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](t_r1("verifyBusiness.upgradeTitle") || "Plan Inactivo");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](t_r1("verifyBusiness.upgradeBody") || "Este proyecto requiere cr\u00E9ditos o un plan empresarial activo para procesar registros corporativos.");
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]().$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](t_r1("verifyBusiness.upgradeTitle") || "Plan Inactivo");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](t_r1("verifyBusiness.upgradeBody") || "Este proyecto requiere cr\u00E9ditos o un plan empresarial activo para procesar registros corporativos.");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_div_12_button_10_Template(rf, ctx) {
   if (rf & 1) {
-    const _r32 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵgetCurrentView"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "button", 44);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵlistener"]("click", function VerifyBusinessShellComponent_ng_container_0_div_12_button_10_Template_button_click_0_listener() {
-      _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵrestoreView"](_r32);
-      const ctx_r31 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](3);
-      return _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵresetView"](ctx_r31.session.back());
+    const _r32 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵgetCurrentView"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "button", 44);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵlistener"]("click", function VerifyBusinessShellComponent_ng_container_0_div_12_button_10_Template_button_click_0_listener() {
+      _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵrestoreView"](_r32);
+      const ctx_r31 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](3);
+      return _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵresetView"](ctx_r31.session.back());
     });
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](2).$implicit;
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate1"](" ", t_r1("verifyBusiness.back") || "Regresar", " ");
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](2).$implicit;
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate1"](" ", t_r1("verifyBusiness.back") || "Regresar", " ");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_div_12_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "div", 32)(1, "div", 39);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnamespaceSVG"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](2, "svg", 36);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](3, "circle", 40)(4, "line", 41)(5, "line", 42);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnamespaceHTML"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](6, "h1", 38);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](8, "p");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](9);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](10, VerifyBusinessShellComponent_ng_container_0_div_12_button_10_Template, 2, 1, "button", 43);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "div", 32)(1, "div", 39);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnamespaceSVG"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](2, "svg", 36);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](3, "circle", 40)(4, "line", 41)(5, "line", 42);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnamespaceHTML"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](6, "h1", 38);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](8, "p");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](9);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](10, VerifyBusinessShellComponent_ng_container_0_div_12_button_10_Template, 2, 1, "button", 43);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
-    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]().$implicit;
-    const ctx_r6 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](t_r1("verifyBusiness.errorTitle") || "Ha Ocurrido un Error");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](ctx_r6.session.error || t_r1("verifyBusiness.errorDesc") || "No se pudo continuar con el registro. Por favor intente nuevamente.");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r6.session.history.length > 0);
+    const t_r1 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]().$implicit;
+    const ctx_r6 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](t_r1("verifyBusiness.errorTitle") || "Ha Ocurrido un Error");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](ctx_r6.session.error || t_r1("verifyBusiness.errorDesc") || "No se pudo continuar con el registro. Por favor intente nuevamente.");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r6.session.history.length > 0);
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_business_company_form_13_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](0, "business-company-form");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](0, "business-company-form");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_business_documents_upload_14_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](0, "business-documents-upload");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](0, "business-documents-upload");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_business_representatives_15_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](0, "business-representatives");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](0, "business-representatives");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_business_review_submit_16_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](0, "business-review-submit");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](0, "business-review-submit");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_business_review_submit_17_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](0, "business-review-submit");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](0, "business-review-submit");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_aside_18_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](0, "aside", 45);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](1, "div", 46);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](0, "aside", 45);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](1, "div", 46);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
   }
   if (rf & 2) {
-    const ctx_r12 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵstyleProp"]("background-color", ctx_r12.bannerBgColor);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵstyleProp"]("background-image", "url(" + ctx_r12.bannerImage + ")");
+    const ctx_r12 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵstyleProp"]("background-color", ctx_r12.bannerBgColor);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵstyleProp"]("background-image", "url(" + ctx_r12.bannerImage + ")");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_business_rep_kyc_modal_19_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelement"](0, "business-rep-kyc-modal");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelement"](0, "business-rep-kyc-modal");
   }
 }
 function VerifyBusinessShellComponent_ng_container_0_Template(rf, ctx) {
   if (rf & 1) {
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementContainerStart"](0);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](1, "div", 1)(2, "div", 2)(3, "div", 3)(4, "section", 4)(5, "div", 5);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtext"](6);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](7, VerifyBusinessShellComponent_ng_container_0_header_7_Template, 9, 8, "header", 6);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](8, VerifyBusinessShellComponent_ng_container_0_nav_8_Template, 5, 4, "nav", 7);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementStart"](9, "div", 8);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](10, VerifyBusinessShellComponent_ng_container_0_div_10_Template, 4, 1, "div", 9);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](11, VerifyBusinessShellComponent_ng_container_0_div_11_Template, 8, 2, "div", 9);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](12, VerifyBusinessShellComponent_ng_container_0_div_12_Template, 11, 3, "div", 9);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](13, VerifyBusinessShellComponent_ng_container_0_business_company_form_13_Template, 1, 0, "business-company-form", 10);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](14, VerifyBusinessShellComponent_ng_container_0_business_documents_upload_14_Template, 1, 0, "business-documents-upload", 10);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](15, VerifyBusinessShellComponent_ng_container_0_business_representatives_15_Template, 1, 0, "business-representatives", 10);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](16, VerifyBusinessShellComponent_ng_container_0_business_review_submit_16_Template, 1, 0, "business-review-submit", 10);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](17, VerifyBusinessShellComponent_ng_container_0_business_review_submit_17_Template, 1, 0, "business-review-submit", 10);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]()()();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](18, VerifyBusinessShellComponent_ng_container_0_aside_18_Template, 2, 4, "aside", 11);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](19, VerifyBusinessShellComponent_ng_container_0_business_rep_kyc_modal_19_Template, 1, 0, "business-rep-kyc-modal", 12);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementEnd"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵelementContainerEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementContainerStart"](0);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](1, "div", 1)(2, "div", 2)(3, "div", 3)(4, "section", 4)(5, "div", 5);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtext"](6);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](7, VerifyBusinessShellComponent_ng_container_0_header_7_Template, 9, 8, "header", 6);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](8, VerifyBusinessShellComponent_ng_container_0_nav_8_Template, 5, 4, "nav", 7);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementStart"](9, "div", 8);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](10, VerifyBusinessShellComponent_ng_container_0_div_10_Template, 4, 1, "div", 9);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](11, VerifyBusinessShellComponent_ng_container_0_div_11_Template, 8, 2, "div", 9);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](12, VerifyBusinessShellComponent_ng_container_0_div_12_Template, 11, 3, "div", 9);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](13, VerifyBusinessShellComponent_ng_container_0_business_company_form_13_Template, 1, 0, "business-company-form", 10);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](14, VerifyBusinessShellComponent_ng_container_0_business_documents_upload_14_Template, 1, 0, "business-documents-upload", 10);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](15, VerifyBusinessShellComponent_ng_container_0_business_representatives_15_Template, 1, 0, "business-representatives", 10);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](16, VerifyBusinessShellComponent_ng_container_0_business_review_submit_16_Template, 1, 0, "business-review-submit", 10);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](17, VerifyBusinessShellComponent_ng_container_0_business_review_submit_17_Template, 1, 0, "business-review-submit", 10);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]()()();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](18, VerifyBusinessShellComponent_ng_container_0_aside_18_Template, 2, 4, "aside", 11);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](19, VerifyBusinessShellComponent_ng_container_0_business_rep_kyc_modal_19_Template, 1, 0, "business-rep-kyc-modal", 12);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementEnd"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵelementContainerEnd"]();
   }
   if (rf & 2) {
-    const ctx_r0 = _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵnextContext"]();
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵstyleProp"]("--style-cta", ctx_r0.customCtaColor)("--accent", ctx_r0.customCtaColor)("--style-cta-text", ctx_r0.customCtaTextColor)("--accent-text", ctx_r0.customCtaTextColor)("--title", ctx_r0.customTitleColor)("--style-ink", ctx_r0.customTitleColor)("--body", ctx_r0.customBodyColor)("--style-body", ctx_r0.customBodyColor)("--style-page", ctx_r0.customPageColor)("--style-page-mobile", ctx_r0.customPageColor)("--branding-image-bg", ctx_r0.bannerBgColor);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵclassProp"]("compact", ctx_r0.session.compact)("has-banner", ctx_r0.hasBanner);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngClass", "style-" + ctx_r0.styleId);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵattribute"]("data-style", ctx_r0.styleId);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](3);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵclassProp"]("dimmed", ctx_r0.session.kycModalOpen);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](2);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtextInterpolate"](ctx_r0.liveAnnouncement);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r0.session.showHeader);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r0.session.showHeader);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitch", ctx_r0.session.screen);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "loading");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "upgrade");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "error");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "company");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "documents");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "representatives");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "review");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngSwitchCase", "submitted");
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r0.hasBanner);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵadvance"](1);
-    _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵproperty"]("ngIf", ctx_r0.session.kycModalOpen);
+    const ctx_r0 = _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵnextContext"]();
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵstyleProp"]("--style-cta", ctx_r0.customCtaColor)("--accent", ctx_r0.customCtaColor)("--style-cta-text", ctx_r0.customCtaTextColor)("--accent-text", ctx_r0.customCtaTextColor)("--title", ctx_r0.customTitleColor)("--style-ink", ctx_r0.customTitleColor)("--body", ctx_r0.customBodyColor)("--style-body", ctx_r0.customBodyColor)("--style-page", ctx_r0.customPageColor)("--style-page-mobile", ctx_r0.customPageColor)("--branding-image-bg", ctx_r0.bannerBgColor);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵclassProp"]("compact", ctx_r0.session.compact)("has-banner", ctx_r0.hasBanner);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngClass", "style-" + ctx_r0.styleId);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵattribute"]("data-style", ctx_r0.styleId);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](3);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵclassProp"]("dimmed", ctx_r0.session.kycModalOpen);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](2);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtextInterpolate"](ctx_r0.liveAnnouncement);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r0.session.showHeader);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r0.session.showHeader);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitch", ctx_r0.session.screen);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "loading");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "upgrade");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "error");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "company");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "documents");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "representatives");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "review");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngSwitchCase", "submitted");
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r0.hasBanner);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵadvance"](1);
+    _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵproperty"]("ngIf", ctx_r0.session.kycModalOpen);
   }
 }
 const STEP_SCREEN_SET = new Set(["company", "documents", "representatives", "review"]);
@@ -6262,11 +6264,11 @@ class VerifyBusinessShellComponent {
     this._smartLink = _smartLink;
     this.styleId = "a";
     this.logoMetrics = {
-      ..._verify_verify_style__WEBPACK_IMPORTED_MODULE_7__.DEFAULT_VERIFY_LOGO_METRICS
+      ..._verify_verify_style__WEBPACK_IMPORTED_MODULE_8__.DEFAULT_VERIFY_LOGO_METRICS
     };
-    this.segments = _verify_business_flow__WEBPACK_IMPORTED_MODULE_6__.STEP_SEGMENTS;
+    this.segments = _verify_business_flow__WEBPACK_IMPORTED_MODULE_7__.STEP_SEGMENTS;
     this.liveAnnouncement = "";
-    this._destroy$ = new rxjs__WEBPACK_IMPORTED_MODULE_10__.Subject();
+    this._destroy$ = new rxjs__WEBPACK_IMPORTED_MODULE_11__.Subject();
     this._preview = null;
     this._lastScreen = null;
     this._onCompactChange = event => {
@@ -6279,7 +6281,7 @@ class VerifyBusinessShellComponent {
     this._compactMql = window.matchMedia("(max-width: 639px)");
     this.session.compact = this._compactMql.matches;
     this._compactMql.addEventListener?.("change", this._onCompactChange);
-    this.session.changed.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_11__.takeUntil)(this._destroy$)).subscribe(() => {
+    this.session.changed.pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_12__.takeUntil)(this._destroy$)).subscribe(() => {
       this._applyStyle();
       const currentScreen = this.session.screen;
       const screenChanged = this._lastScreen !== currentScreen;
@@ -6289,21 +6291,33 @@ class VerifyBusinessShellComponent {
         this._focusActiveStepHeading();
       }
     });
-    (0,rxjs__WEBPACK_IMPORTED_MODULE_12__.combineLatest)([this._route.paramMap, this._route.queryParamMap]).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_11__.takeUntil)(this._destroy$)).subscribe(([params, query]) => {
-      const projectId = params.get("projectId") || "";
-      const smartLinkCode = query.get("smartLink") || query.get("smartLinkSession");
-      const smartLinkToken = query.get("smartLinkToken") || (smartLinkCode ? query.get("t") : null);
+    (0,rxjs__WEBPACK_IMPORTED_MODULE_13__.combineLatest)([this._route.paramMap, this._route.queryParamMap]).pipe((0,rxjs__WEBPACK_IMPORTED_MODULE_12__.takeUntil)(this._destroy$)).subscribe(([params, query]) => {
+      const parsedEntry = (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseVerifyEntry)({
+        projectId: params.get("projectId") || "",
+        token: query.get("token"),
+        style: query.get("style"),
+        smartLink: query.get("smartLink"),
+        smartLinkSession: query.get("smartLinkSession"),
+        smartLinkToken: query.get("smartLinkToken"),
+        t: query.get("t")
+      });
+      if (!parsedEntry.success) {
+        return;
+      }
+      const projectId = parsedEntry.data.projectId;
+      const smartLinkCode = parsedEntry.data.smartLink;
+      const smartLinkToken = parsedEntry.data.smartLinkToken || null;
       if (smartLinkCode) {
         const slParams = new URLSearchParams();
         slParams.set("smartLink", smartLinkCode);
         if (smartLinkToken) slParams.set("smartLinkToken", smartLinkToken);
         this._smartLink?.captureFromUrl(`?${slParams.toString()}`);
       }
-      this._preview = query.get("style");
-      this.session.previewStyle = (0,_verify_verify_style__WEBPACK_IMPORTED_MODULE_7__.parseVerifyStyle)(this._preview);
+      this._preview = parsedEntry.data.style || null;
+      this.session.previewStyle = (0,_verify_verify_style__WEBPACK_IMPORTED_MODULE_8__.parseVerifyStyle)(this._preview);
       this._applyStyle();
       const redeemedToken = typeof history !== "undefined" ? history.state?.kybRedeemedToken : undefined;
-      const incomingToken = redeemedToken || query.get("token") || undefined;
+      const incomingToken = (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkTokenSchema, redeemedToken) || parsedEntry.data.token || undefined;
       this.session.open(projectId, incomingToken);
     });
   }
@@ -6313,7 +6327,7 @@ class VerifyBusinessShellComponent {
     this._destroy$.complete();
   }
   get progressAt() {
-    return (0,_verify_business_flow__WEBPACK_IMPORTED_MODULE_6__.stepIndex)(this.session.screen);
+    return (0,_verify_business_flow__WEBPACK_IMPORTED_MODULE_7__.stepIndex)(this.session.screen);
   }
   getSegmentLabel(seg, t) {
     if (seg.id === "representatives" && !this.session.flowPolicy.collectUboDeclaration) {
@@ -6357,7 +6371,7 @@ class VerifyBusinessShellComponent {
     if (!raw.backgroundColor || !String(raw.backgroundColor).trim()) return null;
     const val = typeof raw[field] === "string" ? raw[field].trim() : "";
     if (!val) return null;
-    const presetDefault = _verify_verify_style__WEBPACK_IMPORTED_MODULE_7__.VERIFY_STYLE_COLOR_DEFAULTS[this.styleId]?.[field];
+    const presetDefault = _verify_verify_style__WEBPACK_IMPORTED_MODULE_8__.VERIFY_STYLE_COLOR_DEFAULTS[this.styleId]?.[field];
     if (presetDefault && val.toLowerCase() === presetDefault.toLowerCase()) {
       return null;
     }
@@ -6385,12 +6399,12 @@ class VerifyBusinessShellComponent {
   onLogoLoad(event) {
     const img = event.target;
     if (!img) return;
-    this.logoMetrics = (0,_verify_verify_style__WEBPACK_IMPORTED_MODULE_7__.resolveLogoMetrics)(img.naturalWidth, img.naturalHeight);
+    this.logoMetrics = (0,_verify_verify_style__WEBPACK_IMPORTED_MODULE_8__.resolveLogoMetrics)(img.naturalWidth, img.naturalHeight);
     this._cdr.detectChanges();
   }
   _applyStyle() {
     const flow = this.session.projectFlow;
-    this.styleId = (0,_verify_verify_style__WEBPACK_IMPORTED_MODULE_7__.resolveVerifyStyle)(this._preview, flow?.verifyStyle, flow?.enrollmentClient || "v2");
+    this.styleId = (0,_verify_verify_style__WEBPACK_IMPORTED_MODULE_8__.resolveVerifyStyle)(this._preview, flow?.verifyStyle, flow?.enrollmentClient || "v2");
     this.session.styleId = this.styleId;
   }
   _loadStyleFonts() {
@@ -6407,26 +6421,26 @@ class VerifyBusinessShellComponent {
     const sheet = document.createElement("link");
     sheet.id = "verify-style-fonts";
     sheet.rel = "stylesheet";
-    sheet.href = _verify_verify_style__WEBPACK_IMPORTED_MODULE_7__.VERIFY_FONT_HREF;
+    sheet.href = _verify_verify_style__WEBPACK_IMPORTED_MODULE_8__.VERIFY_FONT_HREF;
     document.head.appendChild(sheet);
   }
   static #_ = this.ɵfac = function VerifyBusinessShellComponent_Factory(t) {
-    return new (t || VerifyBusinessShellComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_verify_business_session_service__WEBPACK_IMPORTED_MODULE_0__.VerifyBusinessSessionService), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_angular_core__WEBPACK_IMPORTED_MODULE_9__.ChangeDetectorRef), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_angular_core__WEBPACK_IMPORTED_MODULE_9__.ElementRef), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_angular_router__WEBPACK_IMPORTED_MODULE_13__.ActivatedRoute), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_angular_router__WEBPACK_IMPORTED_MODULE_13__.Router), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__.TranslocoService), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdirectiveInject"](_smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_8__.SmartLinkRuntimeService, 8));
+    return new (t || VerifyBusinessShellComponent)(_angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__.VerifyBusinessSessionService), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_angular_core__WEBPACK_IMPORTED_MODULE_10__.ChangeDetectorRef), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_angular_core__WEBPACK_IMPORTED_MODULE_10__.ElementRef), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_angular_router__WEBPACK_IMPORTED_MODULE_14__.ActivatedRoute), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_angular_router__WEBPACK_IMPORTED_MODULE_14__.Router), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__.TranslocoService), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdirectiveInject"](_smart_link_smart_link_runtime_service__WEBPACK_IMPORTED_MODULE_9__.SmartLinkRuntimeService, 8));
   };
-  static #_2 = this.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵdefineComponent"]({
+  static #_2 = this.ɵcmp = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵdefineComponent"]({
     type: VerifyBusinessShellComponent,
     selectors: [["verify-business-shell"]],
     standalone: true,
-    features: [_angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵProvidersFeature"]([_verify_business_session_service__WEBPACK_IMPORTED_MODULE_0__.VerifyBusinessSessionService]), _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵStandaloneFeature"]],
+    features: [_angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵProvidersFeature"]([_verify_business_session_service__WEBPACK_IMPORTED_MODULE_1__.VerifyBusinessSessionService]), _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵStandaloneFeature"]],
     decls: 1,
     vars: 0,
     consts: [[4, "transloco"], [1, "page", 3, "ngClass"], [1, "shell-layout"], [1, "shell-main"], [1, "card"], ["aria-live", "polite", "role", "status", 1, "visually-hidden"], ["class", "top", 4, "ngIf"], ["class", "progress-bar-wrap", 4, "ngIf"], [1, "body", 3, "ngSwitch"], ["class", "center-screen", 4, "ngSwitchCase"], [4, "ngSwitchCase"], ["class", "shell-banner", 3, "background-color", 4, "ngIf"], [4, "ngIf"], [1, "top"], ["type", "button", "class", "back", 3, "click", 4, "ngIf"], [1, "brand"], [3, "src", "alt", "ngClass", "load", 4, "ngIf"], [1, "brand-title"], [1, "header-tag"], ["type", "button", 1, "back", 3, "click"], ["viewBox", "0 0 24 24", "aria-hidden", "true"], ["d", "M15 5 8 12l7 7", "fill", "none", "stroke", "currentColor", "stroke-width", "2"], [3, "src", "alt", "ngClass", "load"], [1, "progress-bar-wrap"], [1, "progress-segments"], ["class", "progress-seg", 3, "filled", "current", 4, "ngFor", "ngForOf"], ["aria-hidden", "true", 1, "progress-track"], [1, "progress-track-fill"], [1, "progress-seg"], ["type", "button", 1, "seg-btn", 3, "click"], [1, "seg-number"], [1, "seg-title"], [1, "center-screen"], ["aria-hidden", "true", 1, "spinner"], [1, "loading-text"], ["aria-hidden", "true", 1, "warning-icon-wrap"], ["viewBox", "0 0 24 24", "fill", "none", "stroke", "currentColor", "stroke-width", "2"], ["d", "M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"], ["tabindex", "-1"], ["aria-hidden", "true", 1, "error-icon-wrap"], ["cx", "12", "cy", "12", "r", "10"], ["x1", "15", "y1", "9", "x2", "9", "y2", "15"], ["x1", "9", "y1", "9", "x2", "15", "y2", "15"], ["type", "button", "class", "primary-btn", 3, "click", 4, "ngIf"], ["type", "button", 1, "primary-btn", 3, "click"], [1, "shell-banner"], [1, "banner-media"]],
     template: function VerifyBusinessShellComponent_Template(rf, ctx) {
       if (rf & 1) {
-        _angular_core__WEBPACK_IMPORTED_MODULE_9__["ɵɵtemplate"](0, VerifyBusinessShellComponent_ng_container_0_Template, 20, 44, "ng-container", 0);
+        _angular_core__WEBPACK_IMPORTED_MODULE_10__["ɵɵtemplate"](0, VerifyBusinessShellComponent_ng_container_0_Template, 20, 44, "ng-container", 0);
       }
     },
-    dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_15__.CommonModule, _angular_common__WEBPACK_IMPORTED_MODULE_15__.NgClass, _angular_common__WEBPACK_IMPORTED_MODULE_15__.NgForOf, _angular_common__WEBPACK_IMPORTED_MODULE_15__.NgIf, _angular_common__WEBPACK_IMPORTED_MODULE_15__.NgSwitch, _angular_common__WEBPACK_IMPORTED_MODULE_15__.NgSwitchCase, _angular_forms__WEBPACK_IMPORTED_MODULE_16__.FormsModule, _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__.TranslocoModule, _ngneat_transloco__WEBPACK_IMPORTED_MODULE_14__.TranslocoDirective, _components_business_company_form_component__WEBPACK_IMPORTED_MODULE_1__.BusinessCompanyFormComponent, _components_business_documents_upload_component__WEBPACK_IMPORTED_MODULE_2__.BusinessDocumentsUploadComponent, _components_business_representatives_component__WEBPACK_IMPORTED_MODULE_3__.BusinessRepresentativesComponent, _components_business_rep_kyc_modal_component__WEBPACK_IMPORTED_MODULE_4__.BusinessRepKycModalComponent, _components_business_review_submit_component__WEBPACK_IMPORTED_MODULE_5__.BusinessReviewSubmitComponent],
+    dependencies: [_angular_common__WEBPACK_IMPORTED_MODULE_16__.CommonModule, _angular_common__WEBPACK_IMPORTED_MODULE_16__.NgClass, _angular_common__WEBPACK_IMPORTED_MODULE_16__.NgForOf, _angular_common__WEBPACK_IMPORTED_MODULE_16__.NgIf, _angular_common__WEBPACK_IMPORTED_MODULE_16__.NgSwitch, _angular_common__WEBPACK_IMPORTED_MODULE_16__.NgSwitchCase, _angular_forms__WEBPACK_IMPORTED_MODULE_17__.FormsModule, _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__.TranslocoModule, _ngneat_transloco__WEBPACK_IMPORTED_MODULE_15__.TranslocoDirective, _components_business_company_form_component__WEBPACK_IMPORTED_MODULE_2__.BusinessCompanyFormComponent, _components_business_documents_upload_component__WEBPACK_IMPORTED_MODULE_3__.BusinessDocumentsUploadComponent, _components_business_representatives_component__WEBPACK_IMPORTED_MODULE_4__.BusinessRepresentativesComponent, _components_business_rep_kyc_modal_component__WEBPACK_IMPORTED_MODULE_5__.BusinessRepKycModalComponent, _components_business_review_submit_component__WEBPACK_IMPORTED_MODULE_6__.BusinessReviewSubmitComponent],
     styles: ["[_nghost-%COMP%] {\n  display: block;\n  min-height: 100dvh;\n  color: var(--title, #0e0f0c);\n  font-family: var(--style-body-font, \"Inter\", sans-serif);\n}\n\n.page[_ngcontent-%COMP%] {\n  min-height: 100dvh;\n  background: var(--style-page, #e8ebe6);\n  color: var(--body, #454745);\n  font-family: var(--style-body-font, \"Inter\", sans-serif);\n  padding: var(--style-page-pad, 20px 16px);\n  box-sizing: border-box;\n  display: flex;\n  justify-content: center;\n  align-items: flex-start;\n}\n\n.shell-layout[_ngcontent-%COMP%] {\n  width: 100%;\n  display: flex;\n  justify-content: center;\n}\n\n.has-banner[_ngcontent-%COMP%]   .shell-layout[_ngcontent-%COMP%] {\n  max-width: 1280px;\n  margin: 0 auto;\n}\n\n.shell-main[_ngcontent-%COMP%] {\n  width: 100%;\n  max-width: 680px;\n  display: flex;\n  flex-direction: column;\n}\n\n.card[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  width: 100%;\n  min-height: 580px;\n  background: var(--style-card, #ffffff);\n  padding: 32px 36px 48px;\n  border: var(--style-card-border, 0);\n  border-radius: var(--style-radius-card, 28px);\n  box-shadow: var(--style-card-shadow, 0 8px 30px rgba(0, 0, 0, 0.05));\n  box-sizing: border-box;\n  transition: filter 0.2s ease;\n}\n\n.dimmed[_ngcontent-%COMP%] {\n  filter: brightness(0.55);\n  pointer-events: none;\n}\n\n.top[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  min-height: 44px;\n  margin-bottom: 20px;\n}\n\n.back[_ngcontent-%COMP%] {\n  background: none;\n  border: 0;\n  color: var(--title, #0e0f0c);\n  cursor: pointer;\n  padding: 0;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  width: 36px;\n  height: 36px;\n  border-radius: 10px;\n  flex-shrink: 0;\n  transition: background-color 0.15s ease;\n}\n\n.back[_ngcontent-%COMP%]:hover {\n  background: rgba(127, 127, 127, 0.1);\n}\n\n.back[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 22px;\n  height: 22px;\n}\n\n.brand[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  gap: 10px;\n  min-inline-size: 0;\n  flex: 1;\n  color: var(--style-ink, var(--title, #0e0f0c));\n  font-size: 16px;\n  font-weight: 700;\n  letter-spacing: -0.02em;\n}\n\n.brand-title[_ngcontent-%COMP%] {\n  min-inline-size: 0;\n  overflow: hidden;\n  text-overflow: ellipsis;\n  white-space: nowrap;\n}\n\n.brand[_ngcontent-%COMP%]   img[_ngcontent-%COMP%] {\n  display: block;\n  height: var(--logo-h, 36px);\n  max-height: var(--logo-h, 36px);\n  max-width: var(--logo-max-w, 120px);\n  width: auto;\n  object-fit: contain;\n  object-position: left center;\n  flex-shrink: 0;\n}\n\n.header-tag[_ngcontent-%COMP%] {\n  flex-shrink: 0;\n  white-space: nowrap;\n  font-size: 11px;\n  font-weight: 700;\n  text-transform: uppercase;\n  letter-spacing: 0.06em;\n  padding: 4px 10px;\n  border-radius: 9999px;\n  border: 1px solid var(--style-line, rgba(127, 127, 127, 0.3));\n  color: var(--style-body, #6a6c6a);\n}\n\n\n.progress-bar-wrap[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  gap: 8px;\n  margin-bottom: 28px;\n}\n\n.progress-segments[_ngcontent-%COMP%] {\n  list-style: none;\n  margin: 0;\n  padding: 0;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 4px;\n}\n\n.progress-seg[_ngcontent-%COMP%] {\n  display: flex;\n  align-items: center;\n  font-size: 12px;\n  color: var(--style-body, #a0a0a0);\n  opacity: 0.6;\n  transition: opacity 0.2s ease, color 0.2s ease;\n}\n\n.seg-btn[_ngcontent-%COMP%] {\n  background: none;\n  border: 0;\n  padding: 4px 2px;\n  font: inherit;\n  color: inherit;\n  display: inline-flex;\n  align-items: center;\n  gap: 6px;\n  cursor: pointer;\n  border-radius: 6px;\n}\n\n.seg-btn[_ngcontent-%COMP%]:focus-visible {\n  outline: 2px solid var(--style-cta, #1c6cff);\n  outline-offset: 2px;\n}\n\n.visually-hidden[_ngcontent-%COMP%]:where(:not(:focus-within, [_ngcontent-%COMP%]:active)) {\n  position: absolute !important;\n  clip-path: inset(50%) !important;\n  overflow: hidden !important;\n  width: 1px !important;\n  height: 1px !important;\n  margin: -1px !important;\n  padding: 0 !important;\n  border: 0 !important;\n  white-space: nowrap !important;\n}\n\n.progress-seg.filled[_ngcontent-%COMP%] {\n  opacity: 1;\n  color: var(--style-ink, var(--title));\n}\n\n.progress-seg.current[_ngcontent-%COMP%] {\n  font-weight: 700;\n  color: var(--style-cta, var(--style-ink));\n}\n\n.seg-number[_ngcontent-%COMP%] {\n  width: 18px;\n  height: 18px;\n  border-radius: 50%;\n  background: rgba(127, 127, 127, 0.15);\n  font-size: 10px;\n  font-weight: 700;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.progress-seg.filled[_ngcontent-%COMP%]   .seg-number[_ngcontent-%COMP%] {\n  background: var(--style-cta, #9fe870);\n  color: var(--style-cta-text, #163300);\n}\n\n.progress-track[_ngcontent-%COMP%] {\n  width: 100%;\n  height: 4px;\n  background: var(--style-line, rgba(127, 127, 127, 0.2));\n  border-radius: var(--style-radius-progress, 9999px);\n  overflow: hidden;\n}\n\n.progress-track-fill[_ngcontent-%COMP%] {\n  height: 100%;\n  background: var(--style-cta, #9fe870);\n  border-radius: var(--style-radius-progress, 9999px);\n  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);\n}\n\n.body[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  flex: 1;\n}\n\n.center-screen[_ngcontent-%COMP%] {\n  display: flex;\n  flex-direction: column;\n  align-items: center;\n  justify-content: center;\n  text-align: center;\n  padding: 48px 24px;\n  gap: 16px;\n  flex: 1;\n}\n\n.spinner[_ngcontent-%COMP%] {\n  width: 44px;\n  height: 44px;\n  border: 3px solid rgba(127, 127, 127, 0.2);\n  border-top-color: var(--style-cta, #1c6cff);\n  border-radius: 50%;\n  animation: _ngcontent-%COMP%_spin 0.8s linear infinite;\n}\n\n.loading-text[_ngcontent-%COMP%] {\n  font-size: 14.5px;\n  color: var(--style-body, #6a6c6a);\n  margin: 0;\n}\n\n.warning-icon-wrap[_ngcontent-%COMP%], .error-icon-wrap[_ngcontent-%COMP%] {\n  width: 60px;\n  height: 60px;\n  border-radius: 50%;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}\n\n.warning-icon-wrap[_ngcontent-%COMP%] {\n  background: rgba(245, 158, 11, 0.15);\n  color: #d97706;\n}\n\n.error-icon-wrap[_ngcontent-%COMP%] {\n  background: rgba(239, 68, 68, 0.15);\n  color: #dc2626;\n}\n\n.warning-icon-wrap[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%], .error-icon-wrap[_ngcontent-%COMP%]   svg[_ngcontent-%COMP%] {\n  width: 32px;\n  height: 32px;\n}\n\n.shell-banner[_ngcontent-%COMP%] {\n  display: none;\n}\n\n@media (min-width: 1100px) {\n  .has-banner[_ngcontent-%COMP%]   .shell-layout[_ngcontent-%COMP%] {\n    display: grid;\n    grid-template-columns: 680px 1fr;\n    gap: 32px;\n    align-items: stretch;\n  }\n  .has-banner[_ngcontent-%COMP%]   .shell-banner[_ngcontent-%COMP%] {\n    display: block;\n    border-radius: var(--style-radius-card, 28px);\n    overflow: hidden;\n    min-height: 580px;\n  }\n  .banner-media[_ngcontent-%COMP%] {\n    width: 100%;\n    height: 100%;\n    background-size: cover;\n    background-position: center;\n    background-repeat: no-repeat;\n  }\n}\n@media (max-width: 639px) {\n  .page[_ngcontent-%COMP%] {\n    padding: 0;\n  }\n  .card[_ngcontent-%COMP%] {\n    min-height: 100dvh;\n    border-radius: 0;\n    padding: 20px 16px 36px;\n  }\n  .progress-seg[_ngcontent-%COMP%]   .seg-title[_ngcontent-%COMP%] {\n    display: none;\n  }\n}\n@keyframes _ngcontent-%COMP%_spin {\n  to {\n    transform: rotate(360deg);\n  }\n}\n\n\n.page.style-a[_ngcontent-%COMP%] {\n  --style-page: #e8ebe6;\n  --style-page-mobile: #ffffff;\n  --style-card: #ffffff;\n  --style-card-border: 0;\n  --style-card-shadow: none;\n  --style-input-bg: #ffffff;\n  --style-focus: #163300;\n  --style-ink: #0e0f0c;\n  --style-body: #454745;\n  --style-label: #6a6c6a;\n  --style-line: #868685;\n  --style-cta: #9fe870;\n  --style-cta-text: #163300;\n  --style-cta-pad: 12px 28px;\n  --style-cta-weight: 600;\n  --style-cta-border: 0;\n  --style-display: \"Inter\", sans-serif;\n  --style-body-font: \"Inter\", sans-serif;\n  --style-label-font: \"Inter\", sans-serif;\n  --style-display-weight: 900;\n  --style-display-tracking: -0.04em;\n  --style-radius-card: 28px;\n  --style-radius-button: 9999px;\n  --style-radius-input: 10px;\n  --style-radius-progress: 9999px;\n  --title: #0e0f0c;\n  --body: #454745;\n}\n\n\n.page.style-b[_ngcontent-%COMP%] {\n  --style-page: #e5e5e5;\n  --style-page-mobile: #e5e5e5;\n  --style-card: #ffffff;\n  --style-card-border: 0;\n  --style-card-shadow: none;\n  --style-input-bg: #ffffff;\n  --style-ink: #000000;\n  --style-body: #444444;\n  --style-label: #000000;\n  --style-line: #c6c6c6;\n  --style-cta: #000000;\n  --style-cta-text: #ffffff;\n  --style-cta-pad: 14px 28px;\n  --style-cta-weight: 600;\n  --style-cta-border: 0;\n  --style-display: \"Barlow Condensed\", \"Arial Narrow\", sans-serif;\n  --style-body-font: \"Inter\", sans-serif;\n  --style-label-font: \"IBM Plex Mono\", ui-monospace, monospace;\n  --style-label-size: 12px;\n  --style-label-tracking: 0.04em;\n  --style-label-transform: uppercase;\n  --style-display-weight: 700;\n  --style-display-tracking: -0.03em;\n  --style-display-transform: uppercase;\n  --style-radius-card: 32px;\n  --style-radius-button: 8px;\n  --style-radius-input: 8px;\n  --style-radius-progress: 0px;\n  --style-secondary-border: 1.5px solid #444444;\n  --style-secondary-radius: 4px;\n  --title: #000000;\n  --body: #444444;\n}\n\n\n.page.style-c[_ngcontent-%COMP%] {\n  --style-page: #ffffff;\n  --style-page-mobile: #ffffff;\n  --style-card: #fafafa;\n  --style-card-border: 0;\n  --style-card-shadow: rgb(36, 38, 40) 0px 0px 0px 1px, rgba(27, 28, 29, 0.08) 0px 1px 2px 0px;\n  --style-input-bg: #ffffff;\n  --style-ink: #1e1e1e;\n  --style-body: #666666;\n  --style-label: #8d8d8d;\n  --style-line: #ccd1da;\n  --style-cta: #0d111b;\n  --style-cta-text: #ffffff;\n  --style-cta-pad: 12px 28px;\n  --style-cta-weight: 600;\n  --style-cta-border: 0;\n  --style-display: \"Outfit\", sans-serif;\n  --style-body-font: \"Outfit\", sans-serif;\n  --style-label-font: \"Outfit\", sans-serif;\n  --style-display-weight: 600;\n  --style-display-tracking: -0.03em;\n  --style-radius-card: 32px;\n  --style-radius-button: 100px;\n  --style-radius-input: 14px;\n  --style-radius-progress: 100px;\n  --title: #1e1e1e;\n  --body: #666666;\n}\n\n\n.page.style-d[_ngcontent-%COMP%] {\n  --style-page: #000814;\n  --style-page-mobile: #000814;\n  --style-card: #010d1e;\n  --style-card-border: 1px solid #11263b;\n  --style-card-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), inset 0 -10px 18px rgba(0, 0, 0, 0.45);\n  --style-input-bg: #001533;\n  --style-ink: #ffffff;\n  --style-body: #ccced0;\n  --style-label: #ccced0;\n  --style-line: #11263b;\n  --style-cta: #1c6cff;\n  --style-cta-text: #ffffff;\n  --style-cta-pad: 12px 24px;\n  --style-cta-weight: 600;\n  --style-cta-border: 0;\n  --style-display: \"Space Grotesk\", sans-serif;\n  --style-body-font: \"Inter\", sans-serif;\n  --style-label-font: \"Inter\", sans-serif;\n  --style-display-weight: 600;\n  --style-display-tracking: -0.02em;\n  --style-radius-card: 24px;\n  --style-radius-button: 16px;\n  --style-radius-input: 14px;\n  --style-radius-progress: 16px;\n  --style-secondary-border: 1px solid #11263b;\n  --style-secondary-radius: 16px;\n  --title: #ffffff;\n  --body: #ccced0;\n}\n\n\n.page.style-e[_ngcontent-%COMP%] {\n  --style-page: #f6f6fa;\n  --style-page-mobile: #f6f6fa;\n  --style-card: #ffffff;\n  --style-card-border: 0;\n  --style-card-shadow: rgba(36, 36, 41, 0.07) 0px 8px 34px, rgba(37, 36, 41, 0.09) 0px 1px 2px;\n  --style-input-bg: #ffffff;\n  --style-ink: #151581;\n  --style-body: #292824;\n  --style-label: #a1a1cd;\n  --style-line: #f6f5f4;\n  --style-cta: #ffffff;\n  --style-cta-text: #151581;\n  --style-cta-pad: 12px 28px;\n  --style-cta-weight: 600;\n  --style-cta-border: 1px solid #a1a1cd;\n  --style-display: \"Inter Tight\", \"Inter\", sans-serif;\n  --style-body-font: \"Inter\", sans-serif;\n  --style-label-font: \"Inter\", sans-serif;\n  --style-display-weight: 500;\n  --style-display-tracking: -0.03em;\n  --style-radius-card: 40px;\n  --style-radius-button: 48px;\n  --style-radius-input: 16px;\n  --style-radius-progress: 48px;\n  --style-secondary-border: 1px solid #a1a1cd;\n  --style-secondary-radius: 48px;\n  --title: #151581;\n  --body: #292824;\n}\n\n\n.page.style-f[_ngcontent-%COMP%] {\n  --style-page: #f2f2f2;\n  --style-page-mobile: #f2f2f2;\n  --style-card: #ffffff;\n  --style-card-border: 1px solid #000000;\n  --style-card-shadow: 8px 8px 0 0 #000100;\n  --style-input-bg: #ffffff;\n  --style-ink: #000000;\n  --style-body: #6e6e6e;\n  --style-label: #000000;\n  --style-line: #000000;\n  --style-cta: #adff02;\n  --style-cta-text: #000000;\n  --style-cta-pad: 12px 28px;\n  --style-cta-weight: 700;\n  --style-cta-border: 1px solid #000000;\n  --style-display: \"Roboto Condensed\", \"Arial Narrow\", sans-serif;\n  --style-body-font: \"Inter\", sans-serif;\n  --style-label-font: \"Inter\", sans-serif;\n  --style-label-size: 14px;\n  --style-display-weight: 900;\n  --style-display-tracking: -0.033em;\n  --style-radius-card: 16px;\n  --style-radius-button: 8px;\n  --style-radius-input: 6px;\n  --style-radius-progress: 0px;\n  --style-secondary-border: 1.5px solid #000000;\n  --style-secondary-radius: 6px;\n  --title: #000000;\n  --body: #6e6e6e;\n}"]
   });
 }
