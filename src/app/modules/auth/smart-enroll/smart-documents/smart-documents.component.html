@@ -201,10 +201,10 @@
 								</verifik-radio-group>
 							</div>
 
-							<!-- Step 4: Document Type - Show when Step 3 complete (v3 only) -->
+							<!-- Step 4: Document Type - Show when Step 3 complete -->
 							<div
 								@fadeIn
-								*ngIf="projectFlow?.version === 3 && methodSelectionForm.get('documentCategory')?.value"
+								*ngIf="methodSelectionForm.get('documentCategory')?.value"
 								class="flex flex-col gap-3"
 							>
 								<ng-container
