@@ -54,14 +54,15 @@ export class SmartLinkReceiptComponent implements OnInit, OnDestroy {
 		private _smartLink: SmartLinkRuntimeService,
 		private _transloco: TranslocoService
 	) {
-		this.languages = getAvailableSmartLinkLanguages(this._transloco);
 		this.activeLang = this._transloco.getActiveLang() || "en";
+		this.languages = getAvailableSmartLinkLanguages(this._transloco, this.activeLang);
 	}
 
 	ngOnInit(): void {
 		ensureSmartLinkFontsLoaded();
 		this._transloco.langChanges$.pipe(takeUntil(this._destroy$)).subscribe((lang) => {
 			this.activeLang = lang;
+			this.languages = getAvailableSmartLinkLanguages(this._transloco, lang);
 			this._cdr.markForCheck();
 		});
 		this._styleOverride = this._route.snapshot.queryParamMap.get("style");

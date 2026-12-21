@@ -407,6 +407,7 @@ select:focus {
 .modes,
 .choices {
 	background: var(--style-segment, #e8ebe6);
+	border: 1px solid var(--style-line, rgba(15, 23, 42, 0.16));
 	border-radius: var(--style-radius-button, 9999px);
 	padding: 4px;
 }
@@ -414,7 +415,12 @@ select:focus {
 .modes button,
 .choices button {
 	flex: 1;
-	border: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	border: 1px solid transparent;
 	border-radius: var(--style-radius-button, 9999px);
 	background: transparent;
 	color: var(--style-ink, var(--title));
@@ -425,18 +431,43 @@ select:focus {
 	font-weight: 500;
 	text-transform: none;
 	letter-spacing: 0;
+	opacity: 0.78;
 	cursor: pointer;
 	transition:
 		background-color 0.15s ease,
-		color 0.15s ease;
+		color 0.15s ease,
+		border-color 0.15s ease,
+		opacity 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.modes button:hover,
+.choices button:hover {
+	opacity: 1;
 }
 
 .modes button.on,
 .choices button.on {
 	background: var(--style-segment-on, #fff);
 	color: var(--style-segment-on-text, #163300);
+	border-color: var(--style-line, rgba(15, 23, 42, 0.18));
 	font-weight: 600;
-	box-shadow: none;
+	opacity: 1;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+}
+
+.choices .choice-icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.choices .choice-whatsapp.on .choice-icon {
+	color: #16a34a;
+}
+
+.choices .choice-sms.on .choice-icon {
+	color: var(--style-cta, #2563eb);
 }
 
 .otp input {
