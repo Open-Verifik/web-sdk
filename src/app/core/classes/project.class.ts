@@ -1,9 +1,20 @@
 import { ProjectFlow } from "./project-flow.class";
-import { LegacyProject, LegacyBranding } from "../models/legacy-project.model";
 import { Branding, DataProtection, Project as ProjectInterface, ProjectTarget, SmartEnrollProjectFlow } from "../models/smart-enroll-project.model";
 import { parseHexRgb, resolveAccessibleTextColor } from "app/modules/auth/verify/verify-style";
 
 const LEGACY_PALE_BUTTON_COLORS = new Set(["#b2bdd3"]);
+
+/** Older branding payloads still used by some V3 projects after migration. */
+interface LegacyBranding {
+    bgColor?: string;
+    buttonTxtColor?: string;
+    buttonColor?: string;
+    logo?: string;
+    rightImage?: string;
+    rightBackgroundColor?: string;
+    titleColor?: string;
+    txtColor?: string;
+}
 
 export class Project {
     _id?: string;
@@ -28,7 +39,7 @@ export class Project {
     termsAndConditionsUrl?: string;
     updatedAt?: string;
 
-    constructor(data: ProjectInterface | LegacyProject) {
+    constructor(data: ProjectInterface) {
         this._id = data._id;
         this.allowedCountries = data.allowedCountries;
         this.assignedCollection = data.assignedCollection;
@@ -83,10 +94,6 @@ export class Project {
 
     getProjectFlowByTarget(target: "personal" | "business"): ProjectFlow | undefined {
         return this.projectFlows?.find((flow) => flow.target === target);
-    }
-
-    isLegacyProject(): boolean {
-        return !("projectFlows" in this) || this.projectFlows === undefined;
     }
 
     toJSON(): ProjectInterface {

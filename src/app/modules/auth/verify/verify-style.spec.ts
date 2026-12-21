@@ -92,6 +92,7 @@ describe("verify-style", () => {
 			client: "test-client",
 			target: "personal",
 			type: "onboarding",
+			version: 3,
 			onboardingSettings: {
 				enrollmentClient: "v2",
 				verifyStyle: "c",
@@ -108,6 +109,7 @@ describe("verify-style", () => {
 			client: "test-client",
 			target: "personal",
 			type: "onboarding",
+			version: 3,
 			enrollmentClient: "v2",
 			verifyStyle: "e",
 		} as any);
@@ -121,6 +123,7 @@ describe("verify-style", () => {
 			client: "test-client",
 			target: "personal",
 			type: "onboarding",
+			version: 3,
 			onboardingSettings: {
 				enrollmentClient: "v2",
 			},
