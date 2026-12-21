@@ -17,6 +17,7 @@ import { VerifySelectComponent, VerifySelectOption } from "./verify-select.compo
 import { VerifySessionService } from "./verify-session.service";
 import { hasContactBlock, progressIndex, progressSegments } from "./verify-flow";
 import { flowOrderFromQuery } from "app/core/classes/project-flow.class";
+import { parseOptionalSdkField, parseVerifyEntry, sdkTokenSchema } from "app/core/validation";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import {
 	DEFAULT_VERIFY_LOGO_METRICS,
@@ -98,43 +99,60 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		combineLatest([this._route.paramMap, this._route.queryParamMap])
 			.pipe(takeUntil(this._destroy$))
 			.subscribe(([params, query]) => {
-				const projectId = params.get("projectId") || "";
-				this._preview = query.get("style");
+				const parsedEntry = parseVerifyEntry({
+					projectId: params.get("projectId") || "",
+					token: query.get("token"),
+					style: query.get("style"),
+					order: query.get("order"),
+					reverify: query.get("reverify"),
+					smartLink: query.get("smartLink"),
+					smartLinkSession: query.get("smartLinkSession"),
+					smartLinkToken: query.get("smartLinkToken"),
+					t: query.get("t"),
+					rep: query.get("rep"),
+					handoff: query.get("handoff"),
+					requireKyc: query.get("requireKyc"),
+					requireDocument: query.get("requireDocument"),
+					email: query.get("email"),
+					phone: query.get("phone"),
+					countryCode: query.get("countryCode"),
+					fullName: query.get("fullName"),
+					returnTo: query.get("returnTo"),
+				});
+				if (!parsedEntry.success) {
+					return;
+				}
+				const projectId = parsedEntry.data.projectId;
+				this._preview = parsedEntry.data.style || null;
 				this.session.previewStyle = parseVerifyStyle(this._preview);
-				this.session.orderOverride = flowOrderFromQuery(query.get("order")) || null;
+				this.session.orderOverride = flowOrderFromQuery(parsedEntry.data.order) || null;
 				const redeemedToken =
 					typeof history !== "undefined" ? (history.state?.kybRedeemedToken as string | undefined) : undefined;
-				const queryToken = query.get("token");
-				const rawToken = redeemedToken || queryToken || undefined;
-				const reverifyParam = query.get("reverify");
-				const reverifyMode = reverifyParam === "1" || reverifyParam === "true";
-				const smartLinkCode = query.get("smartLink") || query.get("smartLinkSession");
-				const smartLinkToken = query.get("smartLinkToken") || (smartLinkCode ? query.get("t") : null);
+				const queryToken = parsedEntry.data.token;
+				const rawToken = parseOptionalSdkField(sdkTokenSchema, redeemedToken) || queryToken || undefined;
+				const reverifyMode = parsedEntry.data.reverify;
+				const smartLinkCode = parsedEntry.data.smartLink;
+				const smartLinkToken = parsedEntry.data.smartLinkToken || null;
 				if (smartLinkCode) {
 					const slParams = new URLSearchParams();
 					slParams.set("smartLink", smartLinkCode);
 					if (smartLinkToken) slParams.set("smartLinkToken", smartLinkToken);
 					this._smartLink?.captureFromUrl(`?${slParams.toString()}`);
 				}
-				const repParam = query.get("rep");
-				const handoffParam = query.get("handoff");
-				const requireKycParam = query.get("requireKyc");
-				const requireKyc = requireKycParam === "1" || requireKycParam === "true";
-				const requireDocParam = query.get("requireDocument");
-				const requireDocument = requireDocParam === "1" || requireDocParam === "true";
-				const prefillEmail = (query.get("email") || "").trim();
-				const prefillPhone = (query.get("phone") || "").trim();
-				const prefillCountryCode = (query.get("countryCode") || "").trim();
-				const prefillFullName = (query.get("fullName") || "").trim();
+				const requireKyc = parsedEntry.data.requireKyc;
+				const requireDocument = parsedEntry.data.requireDocument;
+				const prefillEmail = parsedEntry.data.email;
+				const prefillPhone = parsedEntry.data.phone;
+				const prefillCountryCode = parsedEntry.data.countryCode;
+				const prefillFullName = parsedEntry.data.fullName;
 				const isRepToken = Boolean(rawToken && !isUsableAppRegistrationSessionToken(rawToken));
 				this.session.isRepresentativeKyc = Boolean(
-					isRepToken || repParam === "1" || repParam === "true" || this.session.projectFlow?.target === "business",
+					isRepToken || parsedEntry.data.rep || this.session.projectFlow?.target === "business",
 				);
-				if (handoffParam === "1" || handoffParam === "true") {
+				if (parsedEntry.data.handoff) {
 					this.session.markMobileHandoff(projectId);
 				}
-				const rawReturnTo = query.get("returnTo");
-				this.returnTo = this._sanitizeReturnTo(rawReturnTo);
+				this.returnTo = this._sanitizeReturnTo(parsedEntry.data.returnTo || null);
 				this.session.hasReturnTo = Boolean(this.returnTo);
 				this._applyStyle();
 				this.session.open(projectId, rawToken, {
