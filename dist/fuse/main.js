@@ -7988,8 +7988,10 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   VerifikEmbedBridgeService: () => (/* binding */ VerifikEmbedBridgeService)
 /* harmony export */ });
-/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! environments/environment */ 45312);
-/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @angular/core */ 17705);
+/* harmony import */ var app_core_validation__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! app/core/validation */ 61102);
+/* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
+/* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @angular/core */ 17705);
+
 
 
 const EMBED_STORAGE_KEY = "verifik_embed_ctx";
@@ -8015,13 +8017,15 @@ class VerifikEmbedBridgeService {
   }
   initFromWindowLocation(search) {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(search !== undefined ? search : window.location.search || "");
-    const rawEmbed = (params.get("embed") || params.get("mode") || "").trim().toLowerCase();
-    const sessionToken = params.get("sessionToken") || this._context.sessionToken || null;
-    const sessionId = params.get("sessionId") || this._context.sessionId || null;
-    const rawOrigin = params.get("parentOrigin") || this._context.parentOrigin || null;
-    const vendorData = params.get("vendorData") || this._context.vendorData || null;
-    const locale = params.get("locale") || this._context.locale || null;
+    const rawSearch = search !== undefined ? search : window.location.search || "";
+    const params = (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.readSearchParams)(rawSearch);
+    const query = (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sanitizeEmbedQuery)(params);
+    const rawEmbed = (query.embed || query.mode || "").trim().toLowerCase();
+    const sessionToken = params["sessionToken"] !== undefined ? query.sessionToken || null : (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkTokenSchema, this._context.sessionToken) || null;
+    const sessionId = params["sessionId"] !== undefined ? query.sessionId || null : (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkSessionIdSchema, this._context.sessionId) || null;
+    const parentOrigin = params["parentOrigin"] !== undefined ? query.parentOrigin : (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sanitizeParentOrigin)(this._context.parentOrigin);
+    const vendorData = params["vendorData"] !== undefined ? query.vendorData || null : (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkVendorDataSchema, this._context.vendorData) || null;
+    const locale = params["locale"] !== undefined ? query.locale || null : (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkLocaleSchema, this._context.locale) || null;
     const explicitEmbedded = rawEmbed === "1" || rawEmbed === "true" || rawEmbed === "modal" || rawEmbed === "inline" || rawEmbed === "webview";
     if (explicitEmbedded || this._hasNativeBridge() || this._isInIframe()) {
       const mode = rawEmbed === "inline" ? "inline" : rawEmbed === "webview" || this._hasNativeBridge() ? "webview" : "modal";
@@ -8030,7 +8034,7 @@ class VerifikEmbedBridgeService {
         mode,
         sessionToken,
         sessionId,
-        parentOrigin: this._sanitizeOrigin(rawOrigin),
+        parentOrigin,
         vendorData,
         locale
       });
@@ -8039,8 +8043,13 @@ class VerifikEmbedBridgeService {
   setContext(partial) {
     this._context = {
       ...this._context,
-      ...partial,
-      parentOrigin: partial.parentOrigin !== undefined ? this._sanitizeOrigin(partial.parentOrigin) : this._context.parentOrigin
+      embedded: partial.embedded !== undefined ? Boolean(partial.embedded) : this._context.embedded,
+      mode: this._sanitizeMode(partial.mode !== undefined ? partial.mode : this._context.mode),
+      sessionToken: partial.sessionToken !== undefined ? (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkTokenSchema, partial.sessionToken) || null : this._context.sessionToken,
+      sessionId: partial.sessionId !== undefined ? (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkSessionIdSchema, partial.sessionId) || null : this._context.sessionId,
+      parentOrigin: partial.parentOrigin !== undefined ? (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sanitizeParentOrigin)(partial.parentOrigin) : this._context.parentOrigin,
+      vendorData: partial.vendorData !== undefined ? (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkVendorDataSchema, partial.vendorData) || null : this._context.vendorData,
+      locale: partial.locale !== undefined ? (0,app_core_validation__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField)(app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkLocaleSchema, partial.locale) || null : this._context.locale
     };
     this._persistToStorage();
   }
@@ -8130,7 +8139,7 @@ class VerifikEmbedBridgeService {
     const mapped = eventMap[event];
     if (!mapped) return;
     try {
-      const apiBase = (environments_environment__WEBPACK_IMPORTED_MODULE_0__.environment.apiUrl || "").replace(/\/+$/, "");
+      const apiBase = (environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.apiUrl || "").replace(/\/+$/, "");
       const url = `${apiBase}/v3/sessions/public/${encodeURIComponent(token)}/events`;
       void fetch(url, {
         method: "POST",
@@ -8162,20 +8171,8 @@ class VerifikEmbedBridgeService {
       return true;
     }
   }
-  _sanitizeOrigin(origin) {
-    if (!origin || typeof origin !== "string") return null;
-    const trimmed = origin.trim();
-    if (!trimmed) return null;
-    try {
-      const parsed = new URL(trimmed);
-      const isLocal = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1" || parsed.hostname.endsWith(".localhost");
-      if (parsed.protocol === "https:" || parsed.protocol === "http:" && isLocal) {
-        return parsed.origin;
-      }
-    } catch (_) {
-      return null;
-    }
-    return null;
+  _sanitizeMode(mode) {
+    return mode === "inline" || mode === "webview" || mode === "redirect" || mode === "modal" ? mode : "modal";
   }
   _persistToStorage() {
     try {
@@ -8187,18 +8184,29 @@ class VerifikEmbedBridgeService {
       const raw = sessionStorage.getItem(EMBED_STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") {
+      const restored = app_core_validation__WEBPACK_IMPORTED_MODULE_0__.sdkEmbedConfigSchema.safeParse({
+        ...this._context,
+        ...(parsed && typeof parsed === "object" ? parsed : {})
+      });
+      if (restored.success) {
         this._context = {
-          ...this._context,
-          ...parsed
+          embedded: restored.data.embedded,
+          mode: restored.data.mode,
+          sessionToken: restored.data.sessionToken ?? null,
+          sessionId: restored.data.sessionId ?? null,
+          parentOrigin: restored.data.parentOrigin ?? null,
+          vendorData: restored.data.vendorData ?? null,
+          locale: restored.data.locale ?? null
         };
+      } else if (parsed && typeof parsed === "object") {
+        this.setContext(parsed);
       }
     } catch (_) {}
   }
   static #_ = this.ɵfac = function VerifikEmbedBridgeService_Factory(t) {
     return new (t || VerifikEmbedBridgeService)();
   };
-  static #_2 = this.ɵprov = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_1__["ɵɵdefineInjectable"]({
+  static #_2 = this.ɵprov = /*@__PURE__*/_angular_core__WEBPACK_IMPORTED_MODULE_2__["ɵɵdefineInjectable"]({
     token: VerifikEmbedBridgeService,
     factory: VerifikEmbedBridgeService.ɵfac,
     providedIn: "root"
@@ -8351,7 +8359,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   AntiBotChallengeService: () => (/* binding */ AntiBotChallengeService)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! rxjs */ 54843);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 /* harmony import */ var _angular_core__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/core */ 17705);
@@ -8423,7 +8431,7 @@ class AntiBotChallengeService {
    */
   getOrPrepareVerificationHeaders(projectId) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const stored = _this.consumeStoredHeaders(projectId);
       if (stored) {
         return stored;
@@ -8436,7 +8444,7 @@ class AntiBotChallengeService {
    */
   requestChallenge(projectId, clientSessionId) {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const url = `${environments_environment__WEBPACK_IMPORTED_MODULE_1__.environment.apiUrl}/v2/anti-bot/challenge`;
       const body = {
         projectId,
@@ -8452,7 +8460,7 @@ class AntiBotChallengeService {
    */
   solvePoW(nonce, difficulty = 4, maxIterations = 2000000) {
     var _this3 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       return new Promise((resolve, reject) => {
         const worker = _this3._getOrCreateWorker();
         const onMessage = event => {
@@ -8490,7 +8498,7 @@ class AntiBotChallengeService {
    */
   collectHardwareAttestation() {
     var _this4 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const [canvasHash, audioHash, webgl] = yield Promise.all([_this4._getCanvasFingerprint(), _this4._getAudioFingerprint(), _this4._getWebGLRendererInfo()]);
       return {
         canvasFingerprint: canvasHash,
@@ -8519,7 +8527,7 @@ class AntiBotChallengeService {
    */
   prepareVerificationHeaders(projectId) {
     var _this5 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const ticket = yield _this5.requestChallenge(projectId);
       const [proof, attestation] = yield Promise.all([_this5.solvePoW(ticket.nonce, ticket.difficulty), _this5.collectHardwareAttestation()]);
       return {
@@ -8555,7 +8563,7 @@ class AntiBotChallengeService {
    */
   handleTurnstileFallback(siteKey, targetContainer) {
     var _this6 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       yield _this6._loadTurnstileScript();
       return new Promise((resolve, reject) => {
         let container;
@@ -8857,7 +8865,7 @@ class AntiBotChallengeService {
   }
   _getCanvasFingerprint() {
     var _this7 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         canvas.width = 200;
@@ -8880,7 +8888,7 @@ class AntiBotChallengeService {
     })();
   }
   _getWebGLRendererInfo() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const canvas = document.createElement("canvas");
         const gl = canvas.getContext("webgl") || canvas.getContext("experimental-webgl");
@@ -8918,7 +8926,7 @@ class AntiBotChallengeService {
     })();
   }
   _getAudioFingerprint() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       try {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextClass) return "audio-unsupported";
@@ -8950,7 +8958,7 @@ class AntiBotChallengeService {
     })();
   }
   _loadTurnstileScript() {
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       if (window.turnstile) return;
       return new Promise((resolve, reject) => {
         const existing = document.querySelector('script[src*="turnstile/v0/api.js"]');
@@ -9189,6 +9197,295 @@ class UserService {
   });
 }
 
+
+/***/ }),
+
+/***/ 61102:
+/*!******************************************!*\
+  !*** ./src/app/core/validation/index.ts ***!
+  \******************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isTruthySdkFlag: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.isTruthySdkFlag),
+/* harmony export */   parseOptionalSdkField: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.parseOptionalSdkField),
+/* harmony export */   parseSdkInput: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.parseSdkInput),
+/* harmony export */   parseSessionEntry: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.parseSessionEntry),
+/* harmony export */   parseVerifyEntry: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.parseVerifyEntry),
+/* harmony export */   readSearchParams: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.readSearchParams),
+/* harmony export */   sanitizeEmbedQuery: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sanitizeEmbedQuery),
+/* harmony export */   sanitizeParentOrigin: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sanitizeParentOrigin),
+/* harmony export */   sdkCountryCodeSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkCountryCodeSchema),
+/* harmony export */   sdkEmailSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkEmailSchema),
+/* harmony export */   sdkEmbedConfigSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkEmbedConfigSchema),
+/* harmony export */   sdkEmbedFlagSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkEmbedFlagSchema),
+/* harmony export */   sdkEmbedModeSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkEmbedModeSchema),
+/* harmony export */   sdkEmbedQuerySchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkEmbedQuerySchema),
+/* harmony export */   sdkFlagSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkFlagSchema),
+/* harmony export */   sdkFullNameSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkFullNameSchema),
+/* harmony export */   sdkLocaleSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkLocaleSchema),
+/* harmony export */   sdkOrderSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkOrderSchema),
+/* harmony export */   sdkParentOriginSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkParentOriginSchema),
+/* harmony export */   sdkPhoneSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkPhoneSchema),
+/* harmony export */   sdkProjectIdSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkProjectIdSchema),
+/* harmony export */   sdkReturnToSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkReturnToSchema),
+/* harmony export */   sdkSessionEntrySchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkSessionEntrySchema),
+/* harmony export */   sdkSessionIdSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkSessionIdSchema),
+/* harmony export */   sdkShortCodeSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkShortCodeSchema),
+/* harmony export */   sdkSmartLinkCodeSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkSmartLinkCodeSchema),
+/* harmony export */   sdkStyleSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkStyleSchema),
+/* harmony export */   sdkTokenSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkTokenSchema),
+/* harmony export */   sdkVendorDataSchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkVendorDataSchema),
+/* harmony export */   sdkVerifyEntrySchema: () => (/* reexport safe */ _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__.sdkVerifyEntrySchema)
+/* harmony export */ });
+/* harmony import */ var _sdk_input_schemas__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./sdk-input.schemas */ 37189);
+
+
+/***/ }),
+
+/***/ 37189:
+/*!******************************************************!*\
+  !*** ./src/app/core/validation/sdk-input.schemas.ts ***!
+  \******************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   isTruthySdkFlag: () => (/* binding */ isTruthySdkFlag),
+/* harmony export */   parseOptionalSdkField: () => (/* binding */ parseOptionalSdkField),
+/* harmony export */   parseSdkInput: () => (/* binding */ parseSdkInput),
+/* harmony export */   parseSessionEntry: () => (/* binding */ parseSessionEntry),
+/* harmony export */   parseVerifyEntry: () => (/* binding */ parseVerifyEntry),
+/* harmony export */   readSearchParams: () => (/* binding */ readSearchParams),
+/* harmony export */   sanitizeEmbedQuery: () => (/* binding */ sanitizeEmbedQuery),
+/* harmony export */   sanitizeParentOrigin: () => (/* binding */ sanitizeParentOrigin),
+/* harmony export */   sdkCountryCodeSchema: () => (/* binding */ sdkCountryCodeSchema),
+/* harmony export */   sdkEmailSchema: () => (/* binding */ sdkEmailSchema),
+/* harmony export */   sdkEmbedConfigSchema: () => (/* binding */ sdkEmbedConfigSchema),
+/* harmony export */   sdkEmbedFlagSchema: () => (/* binding */ sdkEmbedFlagSchema),
+/* harmony export */   sdkEmbedModeSchema: () => (/* binding */ sdkEmbedModeSchema),
+/* harmony export */   sdkEmbedQuerySchema: () => (/* binding */ sdkEmbedQuerySchema),
+/* harmony export */   sdkFlagSchema: () => (/* binding */ sdkFlagSchema),
+/* harmony export */   sdkFullNameSchema: () => (/* binding */ sdkFullNameSchema),
+/* harmony export */   sdkLocaleSchema: () => (/* binding */ sdkLocaleSchema),
+/* harmony export */   sdkOrderSchema: () => (/* binding */ sdkOrderSchema),
+/* harmony export */   sdkParentOriginSchema: () => (/* binding */ sdkParentOriginSchema),
+/* harmony export */   sdkPhoneSchema: () => (/* binding */ sdkPhoneSchema),
+/* harmony export */   sdkProjectIdSchema: () => (/* binding */ sdkProjectIdSchema),
+/* harmony export */   sdkReturnToSchema: () => (/* binding */ sdkReturnToSchema),
+/* harmony export */   sdkSessionEntrySchema: () => (/* binding */ sdkSessionEntrySchema),
+/* harmony export */   sdkSessionIdSchema: () => (/* binding */ sdkSessionIdSchema),
+/* harmony export */   sdkShortCodeSchema: () => (/* binding */ sdkShortCodeSchema),
+/* harmony export */   sdkSmartLinkCodeSchema: () => (/* binding */ sdkSmartLinkCodeSchema),
+/* harmony export */   sdkStyleSchema: () => (/* binding */ sdkStyleSchema),
+/* harmony export */   sdkTokenSchema: () => (/* binding */ sdkTokenSchema),
+/* harmony export */   sdkVendorDataSchema: () => (/* binding */ sdkVendorDataSchema),
+/* harmony export */   sdkVerifyEntrySchema: () => (/* binding */ sdkVerifyEntrySchema)
+/* harmony export */ });
+/* harmony import */ var zod__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! zod */ 38799);
+/* harmony import */ var zod__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! zod */ 71161);
+
+const CONTROL_CHARS = /[\u0000-\u001F\u007F]/;
+const SAFE_TOKEN = /^[A-Za-z0-9._~+/=-]+$/;
+const SAFE_ID = /^[A-Za-z0-9._-]+$/;
+const noControlChars = value => !CONTROL_CHARS.test(value);
+const optionalTrimmed = zod__WEBPACK_IMPORTED_MODULE_0__.union([zod__WEBPACK_IMPORTED_MODULE_0__.string(), zod__WEBPACK_IMPORTED_MODULE_0__["null"](), zod__WEBPACK_IMPORTED_MODULE_0__.undefined()]).transform(value => {
+  if (value == null) return undefined;
+  const trimmed = value.trim();
+  return trimmed ? trimmed : undefined;
+});
+const sdkTokenSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1, "Token is required").max(8192, "Token is too long").regex(SAFE_TOKEN, "Token contains unsupported characters");
+const sdkProjectIdSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1, "Project id is required").max(128, "Project id is too long").regex(SAFE_ID, "Project id contains unsupported characters");
+const sdkSessionIdSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1, "Session id is required").max(256, "Session id is too long").regex(/^[^\s<>"'`]+$/, "Session id contains unsupported characters");
+const sdkSmartLinkCodeSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1, "Smart link code is required").max(128, "Smart link code is too long").regex(SAFE_ID, "Smart link code contains unsupported characters");
+const sdkShortCodeSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().regex(/^[0-9A-Za-z]{16}$/, "Short code must be 16 alphanumeric characters");
+const sdkLocaleSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().regex(/^[A-Za-z]{2}(?:-[A-Za-z]{2})?$/, "Locale must be a language or language-region code");
+const sdkVendorDataSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1).max(2048, "Vendor data is too long").refine(noControlChars, "Vendor data contains invalid characters");
+const sdkParentOriginSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1).superRefine((value, ctx) => {
+  try {
+    const parsed = new URL(value);
+    const isLocal = parsed.hostname === "localhost" || parsed.hostname === "127.0.0.1" || parsed.hostname.endsWith(".localhost");
+    if (parsed.protocol === "https:" || parsed.protocol === "http:" && isLocal) {
+      return;
+    }
+  } catch {
+    // Fall through to the invalid-origin issue below.
+  }
+  ctx.addIssue({
+    code: zod__WEBPACK_IMPORTED_MODULE_1__.ZodIssueCode.custom,
+    message: "Parent origin must be an https URL, or http on localhost"
+  });
+}).transform(value => new URL(value).origin);
+const sdkEmbedModeSchema = zod__WEBPACK_IMPORTED_MODULE_0__["enum"](["modal", "inline", "webview", "redirect"]);
+const sdkEmbedFlagSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().toLowerCase().pipe(zod__WEBPACK_IMPORTED_MODULE_0__["enum"](["1", "true", "modal", "inline", "webview", "0", "false", "redirect"]));
+const sdkStyleSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().toLowerCase().regex(/^[a-z]$/, "Style must be a single letter id");
+const sdkOrderSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().toLowerCase().pipe(zod__WEBPACK_IMPORTED_MODULE_0__["enum"](["a", "b", "contact_first", "consent_first"]));
+const sdkFlagSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().toLowerCase().pipe(zod__WEBPACK_IMPORTED_MODULE_0__["enum"](["1", "true", "0", "false"]));
+const sdkEmailSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().email("Email is invalid").max(320);
+const sdkPhoneSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().regex(/^[+0-9().\-\s]{3,32}$/, "Phone number is invalid");
+const sdkCountryCodeSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().regex(/^(\+?[0-9]{1,4}|[A-Za-z]{2})$/, "Country code is invalid");
+const sdkFullNameSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().min(1).max(200, "Full name is too long").refine(noControlChars, "Full name contains invalid characters");
+const sdkReturnToSchema = zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().regex(/^\/sign-in\/[a-zA-Z0-9_\-]+(\?[a-zA-Z0-9_=&%-]*)?$/, "Return path is invalid");
+const sdkEmbedQuerySchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  embed: optionalTrimmed,
+  mode: optionalTrimmed,
+  sessionToken: optionalTrimmed,
+  sessionId: optionalTrimmed,
+  parentOrigin: optionalTrimmed,
+  vendorData: optionalTrimmed,
+  locale: optionalTrimmed
+}).passthrough();
+const sdkEmbedConfigSchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  embedded: zod__WEBPACK_IMPORTED_MODULE_0__.boolean(),
+  mode: sdkEmbedModeSchema,
+  sessionToken: sdkTokenSchema.nullable().optional(),
+  sessionId: sdkSessionIdSchema.nullable().optional(),
+  parentOrigin: sdkParentOriginSchema.nullable().optional(),
+  vendorData: sdkVendorDataSchema.nullable().optional(),
+  locale: sdkLocaleSchema.nullable().optional()
+});
+const sdkSessionEntrySchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  sessionToken: sdkTokenSchema,
+  embed: optionalTrimmed,
+  mode: optionalTrimmed,
+  parentOrigin: optionalTrimmed,
+  locale: optionalTrimmed,
+  style: optionalTrimmed
+});
+const sdkVerifyEntrySchema = zod__WEBPACK_IMPORTED_MODULE_0__.object({
+  projectId: sdkProjectIdSchema,
+  token: optionalTrimmed,
+  style: optionalTrimmed,
+  order: optionalTrimmed,
+  reverify: optionalTrimmed,
+  smartLink: optionalTrimmed,
+  smartLinkSession: optionalTrimmed,
+  smartLinkToken: optionalTrimmed,
+  t: optionalTrimmed,
+  rep: optionalTrimmed,
+  handoff: optionalTrimmed,
+  requireKyc: optionalTrimmed,
+  requireDocument: optionalTrimmed,
+  email: optionalTrimmed,
+  phone: optionalTrimmed,
+  countryCode: optionalTrimmed,
+  fullName: optionalTrimmed,
+  returnTo: optionalTrimmed
+});
+const firstIssue = error => error.issues[0]?.message || "Invalid input";
+const parseSdkInput = (schema, value) => {
+  const result = schema.safeParse(value);
+  if (result.success) {
+    return {
+      success: true,
+      data: result.data
+    };
+  }
+  return {
+    success: false,
+    error: firstIssue(result.error)
+  };
+};
+const parseOptionalSdkField = (schema, value) => {
+  if (value == null) return undefined;
+  if (typeof value === "string" && !value.trim()) return undefined;
+  const result = schema.safeParse(value);
+  return result.success ? result.data : undefined;
+};
+const isTruthySdkFlag = value => {
+  const parsed = parseOptionalSdkField(sdkFlagSchema, value);
+  return parsed === "1" || parsed === "true";
+};
+const sanitizeParentOrigin = value => {
+  return parseOptionalSdkField(sdkParentOriginSchema, value) ?? null;
+};
+const readSearchParams = search => {
+  const params = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search);
+  const record = {};
+  params.forEach((value, key) => {
+    record[key] = value;
+  });
+  return record;
+};
+const sanitizeEmbedQuery = input => {
+  const raw = sdkEmbedQuerySchema.safeParse(input);
+  const query = raw.success ? raw.data : {};
+  return {
+    embed: parseOptionalSdkField(zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().max(32), query.embed),
+    mode: parseOptionalSdkField(zod__WEBPACK_IMPORTED_MODULE_0__.string().trim().max(32), query.mode),
+    sessionToken: parseOptionalSdkField(sdkTokenSchema, query.sessionToken),
+    sessionId: parseOptionalSdkField(sdkSessionIdSchema, query.sessionId),
+    parentOrigin: sanitizeParentOrigin(query.parentOrigin),
+    vendorData: parseOptionalSdkField(sdkVendorDataSchema, query.vendorData),
+    locale: parseOptionalSdkField(sdkLocaleSchema, query.locale)
+  };
+};
+const parseVerifyEntry = input => {
+  const parsed = sdkVerifyEntrySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: firstIssue(parsed.error)
+    };
+  }
+  const data = parsed.data;
+  if (!data.projectId) {
+    return {
+      success: false,
+      error: "Project id is required"
+    };
+  }
+  const smartLink = parseOptionalSdkField(sdkSmartLinkCodeSchema, data.smartLink || data.smartLinkSession);
+  const smartLinkToken = parseOptionalSdkField(sdkTokenSchema, data.smartLinkToken || (smartLink ? data.t : undefined));
+  return {
+    success: true,
+    data: {
+      projectId: data.projectId,
+      token: parseOptionalSdkField(sdkTokenSchema, data.token),
+      style: parseOptionalSdkField(sdkStyleSchema, data.style),
+      order: parseOptionalSdkField(sdkOrderSchema, data.order),
+      reverify: isTruthySdkFlag(data.reverify),
+      smartLink,
+      smartLinkToken,
+      rep: isTruthySdkFlag(data.rep),
+      handoff: isTruthySdkFlag(data.handoff),
+      requireKyc: isTruthySdkFlag(data.requireKyc),
+      requireDocument: isTruthySdkFlag(data.requireDocument),
+      email: parseOptionalSdkField(sdkEmailSchema, data.email) || "",
+      phone: parseOptionalSdkField(sdkPhoneSchema, data.phone) || "",
+      countryCode: parseOptionalSdkField(sdkCountryCodeSchema, data.countryCode) || "",
+      fullName: parseOptionalSdkField(sdkFullNameSchema, data.fullName) || "",
+      returnTo: parseOptionalSdkField(sdkReturnToSchema, data.returnTo)
+    }
+  };
+};
+const parseSessionEntry = input => {
+  const parsed = sdkSessionEntrySchema.safeParse(input);
+  if (!parsed.success) {
+    return {
+      success: false,
+      error: firstIssue(parsed.error)
+    };
+  }
+  if (!parsed.data.sessionToken) {
+    return {
+      success: false,
+      error: "Token is required"
+    };
+  }
+  return {
+    success: true,
+    data: {
+      sessionToken: parsed.data.sessionToken,
+      embed: parsed.data.embed,
+      mode: parsed.data.mode,
+      parentOrigin: sanitizeParentOrigin(parsed.data.parentOrigin),
+      locale: parseOptionalSdkField(sdkLocaleSchema, parsed.data.locale),
+      style: parseOptionalSdkField(sdkStyleSchema, parsed.data.style)
+    }
+  };
+};
 
 /***/ }),
 
@@ -36932,7 +37229,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   SmartLinkRuntimeService: () => (/* binding */ SmartLinkRuntimeService)
 /* harmony export */ });
-/* harmony import */ var _agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
+/* harmony import */ var _workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./node_modules/@babel/runtime/helpers/esm/asyncToGenerator.js */ 10467);
 /* harmony import */ var _angular_common_http__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @angular/common/http */ 21626);
 /* harmony import */ var environments_environment__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! environments/environment */ 45312);
 /* harmony import */ var rxjs__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! rxjs */ 96354);
@@ -37261,7 +37558,7 @@ class SmartLinkRuntimeService {
   }
   completeHandoffFromResult(shortCode, result, fallbackCompletionMode) {
     var _this = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const cleanShortCode = (shortCode || "").trim();
       if (!cleanShortCode) return false;
       const active = _this.getActiveSession();
@@ -37293,7 +37590,7 @@ class SmartLinkRuntimeService {
   }
   finalizeAndHandoff(payload) {
     var _this2 = this;
-    return (0,_agent_repos_web_sdk_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
+    return (0,_workspace_web_sdk_backport_155_node_modules_babel_runtime_helpers_esm_asyncToGenerator_js__WEBPACK_IMPORTED_MODULE_0__["default"])(function* () {
       const active = _this2.captureFromUrl() || _this2.getActiveSession();
       if (!active?.shortCode) return false;
       try {
