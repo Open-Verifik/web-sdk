@@ -1,0 +1,30 @@
+import "zone.js/testing";
+import { getTestBed } from "@angular/core/testing";
+import { BrowserDynamicTestingModule, platformBrowserDynamicTesting } from "@angular/platform-browser-dynamic/testing";
+
+import "./app/app.routes.spec";
+import "./app/core/auth/auth.interceptor.spec";
+import "./app/core/auth/auth.service.spec";
+import "./app/core/embed/verifik-embed-bridge.service.spec";
+import "./app/core/services/anti-bot-challenge.service.spec";
+import "./app/media-stream.service.spec";
+import "./app/modules/account/security/aaguid-registry.spec";
+import "./app/modules/account/security/security-portal.component.spec";
+import "./app/modules/auth/human-id-login/human-id-login.component.spec";
+import "./app/modules/auth/passwordless.service.spec";
+import "./app/modules/auth/project.spec";
+import "./app/modules/auth/sign-in/passwordless-login.resolver.spec";
+import "./app/modules/auth/sign-in/sign-in.component.spec";
+import "./app/modules/auth/sign-up/kyc-country-restriction.spec";
+import "./app/modules/auth/smart-enroll/smart-enroll.service.spec";
+import "./app/modules/auth/smart-link/smart-link-runtime.service.spec";
+import "./app/modules/auth/step-up/step-up-challenge.component.spec";
+import "./app/modules/auth/verify/verify-flow.spec";
+import "./app/modules/auth/verify/verify-otp.spec";
+import "./app/modules/auth/verify/verify-scan.spec";
+import "./app/modules/auth/verify/verify-style.spec";
+import "./app/modules/auth/verify-business/kyb-short-entry.spec";
+import "./app/modules/auth/verify-business/verify-business-flow.spec";
+import "./app/modules/auth/verify-business/verify-business-session.spec";
+
+getTestBed().initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting());
