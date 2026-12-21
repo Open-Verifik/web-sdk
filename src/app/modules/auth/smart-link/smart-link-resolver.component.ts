@@ -93,14 +93,15 @@ export class SmartLinkResolverComponent implements OnInit, OnDestroy {
 		this._sortedDialCodes = this.dialCodes
 			.map((d) => d.code)
 			.sort((a, b) => b.length - a.length);
-		this.languages = getAvailableSmartLinkLanguages(this._transloco);
 		this.activeLang = this._transloco.getActiveLang() || "en";
+		this.languages = getAvailableSmartLinkLanguages(this._transloco, this.activeLang);
 	}
 
 	ngOnInit(): void {
 		ensureSmartLinkFontsLoaded();
 		this._transloco.langChanges$.pipe(takeUntil(this._destroy$)).subscribe((lang) => {
 			this.activeLang = lang;
+			this.languages = getAvailableSmartLinkLanguages(this._transloco, lang);
 			this._cdr.markForCheck();
 		});
 		combineLatest([this._route.paramMap, this._route.queryParamMap])

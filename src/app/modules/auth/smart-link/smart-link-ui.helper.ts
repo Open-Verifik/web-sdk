@@ -112,14 +112,65 @@ export const resolveSmartLinkTheme = (
 	};
 };
 
-export const getAvailableSmartLinkLanguages = (transloco: TranslocoService): SmartLinkLanguageOption[] => {
+const VERIFIK_TO_BCP47_LANG: Record<string, string> = {
+	br: "pt",
+	kr: "ko",
+	cn: "zh",
+	in: "hi",
+	ph: "tl",
+};
+
+const toBcp47Language = (langId: string): string => {
+	const clean = String(langId || "")
+		.trim()
+		.toLowerCase();
+	if (!clean) return "en";
+	const base = clean.split(/[-_]/)[0];
+	return VERIFIK_TO_BCP47_LANG[clean] || VERIFIK_TO_BCP47_LANG[base] || clean;
+};
+
+const capitalizeLabel = (value: string, locale: string): string => {
+	if (!value) return value;
+	try {
+		return value.charAt(0).toLocaleUpperCase(locale) + value.slice(1);
+	} catch {
+		return value.charAt(0).toUpperCase() + value.slice(1);
+	}
+};
+
+export const getAvailableSmartLinkLanguages = (
+	transloco: TranslocoService,
+	activeLang?: string
+): SmartLinkLanguageOption[] => {
 	const raw = transloco.getAvailableLangs();
 	if (!Array.isArray(raw)) return [];
-	return raw.map((entry) =>
-		typeof entry === "string"
-			? { id: entry, label: entry.toUpperCase() }
-			: { id: entry.id, label: entry.label || entry.id }
+
+	const currentLocale = toBcp47Language(
+		activeLang || (typeof transloco.getActiveLang === "function" ? transloco.getActiveLang() : "en") || "en"
 	);
+	let displayNames: Intl.DisplayNames | null = null;
+	try {
+		if (typeof Intl !== "undefined" && typeof Intl.DisplayNames === "function") {
+			displayNames = new Intl.DisplayNames([currentLocale], { type: "language" });
+		}
+	} catch {
+		displayNames = null;
+	}
+
+	return raw.map((entry) => {
+		const id = typeof entry === "string" ? entry : entry.id;
+		const fallback = typeof entry === "string" ? entry.toUpperCase() : entry.label || entry.id;
+		if (!displayNames) return { id, label: fallback };
+		try {
+			const localized = displayNames.of(toBcp47Language(id));
+			return {
+				id,
+				label: localized ? capitalizeLabel(localized, currentLocale) : fallback,
+			};
+		} catch {
+			return { id, label: fallback };
+		}
+	});
 };
 
 export const normalizeSupportedSmartLinkLang = (
