@@ -1,0 +1,35 @@
+{
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "outputDirectory": "dist/fuse",
+    "skipMiddlewareRequestBody": true,
+    "routes": [
+        {
+            "src": "^/v2(?:/.*)?$",
+            "continue": true,
+            "transforms": [
+                {
+                    "type": "response.headers",
+                    "op": "delete",
+                    "target": { "key": "x-verifik-edge-secret" }
+                }
+            ]
+        },
+        {
+            "src": "^/v3(?:/.*)?$",
+            "continue": true,
+            "transforms": [
+                {
+                    "type": "response.headers",
+                    "op": "delete",
+                    "target": { "key": "x-verifik-edge-secret" }
+                }
+            ]
+        }
+    ],
+    "rewrites": [
+        {
+            "source": "/(.*)",
+            "destination": "/index.html"
+        }
+    ]
+}
