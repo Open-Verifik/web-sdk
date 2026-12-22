@@ -7,6 +7,7 @@ import { catchError, Observable, of, switchMap, throwError } from "rxjs";
 import { ProjectFlow } from "../classes/project-flow.class";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { SmartLinkRuntimeService } from "app/modules/auth/smart-link/smart-link-runtime.service";
+import { clearAllSignUpAppRegistrationTokens, clearSignUpFlowPersistedSession } from "app/core/services/app-registration-session.storage";
 
 @Injectable({ providedIn: "root" })
 export class AuthService {
@@ -44,15 +45,22 @@ export class AuthService {
 		projectId: string,
 		token: string,
 		type: "login" | "onboarding" = "login",
-		demoMode: boolean = false
+		demoMode: boolean = false,
+		options?: { clearPersistedSession?: boolean }
 	): void {
+		const shouldClear = type === "onboarding" && Boolean(options?.clearPersistedSession);
+
 		if (!demoMode && this._smartLinkRuntime?.hasActiveSession()) {
 			const isHumanAuthn =
 				(projectFlow as any)?.type === "humanAuthn" ||
 				(projectFlow as any)?.type === "humanId" ||
 				((projectFlow as any)?.type === "onboarding" && Boolean((projectFlow as any)?.humanAuthn?.enabled));
 			const outcomeType = type === "login" ? "access" : isHumanAuthn ? "human_id" : "kyc";
-			void this._smartLinkRuntime.finalizeAndHandoff({ outcomeType, token });
+			void this._smartLinkRuntime.finalizeAndHandoff({ outcomeType, token }).then((ok) => {
+				if (ok && shouldClear) {
+					clearSignUpFlowPersistedSession(projectId);
+				}
+			});
 			return;
 		}
 
@@ -65,6 +73,9 @@ export class AuthService {
 				token,
 				demoMode,
 			});
+			if (shouldClear) {
+				clearSignUpFlowPersistedSession(projectId);
+			}
 			return;
 		}
 
@@ -80,11 +91,29 @@ export class AuthService {
 		// Only redirect to smart-enroll-preview if demoMode is true AND it's not a main project
 		const isMainProject = projectId === verifikProject || projectId === environment.verifikProject || projectId === environment.sandboxProject;
 
+		const buildBridgeHref = (targetBridgeUrl: string): string => {
+			const base = `${targetBridgeUrl}?type=${type}&token=${token}`;
+			if (!shouldClear || !projectId) return base;
+			return `${base}&projectId=${encodeURIComponent(projectId)}&accessOrigin=${encodeURIComponent(window.location.origin)}`;
+		};
+
+		const redirectExternal = (targetUrl: string): boolean => {
+			try {
+				const parsed = new URL(targetUrl);
+				if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
+			} catch {
+				return false;
+			}
+			if (shouldClear) {
+				clearSignUpFlowPersistedSession(projectId);
+			}
+			window.location.href = `${targetUrl}?type=${type}&token=${token}`;
+			return true;
+		};
+
 		if (demoMode && !isMainProject) {
 			const redirectUrl = `${this.baseAppUrl}/smart-enroll-preview`;
-
-			window.location.href = `${redirectUrl}?type=${type}&token=${token}`;
-
+			redirectExternal(redirectUrl);
 			return;
 		}
 
@@ -93,12 +122,13 @@ export class AuthService {
 
 		if (projectId !== verifikProject) {
 			if (smartAgentBridge && this._shouldUseSmartAgentBridge(integrationsRedirect)) {
-				window.location.href = `${smartAgentBridge}?type=${type}&token=${token}`;
+				// Keep token until /bridge confirms project-login + session succeeded.
+				window.location.href = buildBridgeHref(smartAgentBridge);
 				return;
 			}
 
 			if (integrationsRedirect) {
-				window.location.href = `${integrationsRedirect}?type=${type}&token=${token}`;
+				redirectExternal(integrationsRedirect);
 				return;
 			}
 		}
@@ -109,12 +139,13 @@ export class AuthService {
 			allowBridgeUrl(`${this.baseAppUrl}/bridge`, environment.production);
 
 		if (bridgeUrl) {
-			window.location.href = `${bridgeUrl}?type=${type}&token=${token}`;
+			// Keep token until /bridge confirms project-login + session succeeded.
+			window.location.href = buildBridgeHref(bridgeUrl);
 			return;
 		}
 
 		if (integrationsRedirect) {
-			window.location.href = `${integrationsRedirect}?type=${type}&token=${token}`;
+			redirectExternal(integrationsRedirect);
 		}
 	}
 
@@ -166,6 +197,7 @@ export class AuthService {
 
 	signOut(): Observable<any> {
 		localStorage.removeItem("accessToken");
+		clearAllSignUpAppRegistrationTokens();
 
 		this._authenticated = false;
 
