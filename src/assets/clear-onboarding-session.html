@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Verifik Session Sync</title>
+</head>
+<body>
+<script>
+(function () {
+    var KEY_PREFIX = "verifik.signUpAppRegistrationToken.";
+    var APP_REG_TYPES = { app_registration_initiated: true, app_registration_created: true };
+    var PROJECT_ID_RE = /^[a-zA-Z0-9_-]{1,64}$/;
+    var TRUSTED_HOSTS = {
+        "app.verifik.co": true,
+        "sandbox.verifik.co": true,
+        "staging.verifik.co": true,
+        "testing.verifik.co": true,
+        "ai.verifik.co": true,
+        "verifik.app": true
+    };
+    var LOCAL_HOSTS = { localhost: true, "127.0.0.1": true };
+
+    function isAllowedOrigin(origin) {
+        try {
+            var parsed = new URL(origin);
+            var host = parsed.hostname.toLowerCase();
+            if (parsed.protocol === "https:" && TRUSTED_HOSTS[host]) return true;
+            var selfHost = window.location.hostname.toLowerCase();
+            if (LOCAL_HOSTS[selfHost] && (parsed.protocol === "http:" || parsed.protocol === "https:") && LOCAL_HOSTS[host]) {
+                return true;
+            }
+        } catch (e) {}
+        return false;
+    }
+
+    function isAppRegistrationJwt(token) {
+        if (!token || typeof token !== "string") return false;
+        var parts = token.trim().split(".");
+        if (parts.length !== 3) return false;
+        try {
+            var b64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+            var padded = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+            var payload = JSON.parse(atob(padded));
+            return Boolean(payload && typeof payload.accessType === "string" && APP_REG_TYPES[payload.accessType]);
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function clearPersisted(projectId) {
+        var cleared = false;
+        try {
+            if (PROJECT_ID_RE.test(projectId)) {
+                localStorage.removeItem(KEY_PREFIX + projectId);
+                cleared = true;
+            }
+            var accessToken = localStorage.getItem("accessToken");
+            if (isAppRegistrationJwt(accessToken)) {
+                localStorage.removeItem("accessToken");
+                cleared = true;
+            }
+        } catch (e) {}
+        return cleared;
+    }
+
+    window.addEventListener("message", function (event) {
+        if (!isAllowedOrigin(event.origin)) return;
+        var data = event.data;
+        if (!data || typeof data !== "object" || data.type !== "verifik:clear-onboarding-session") return;
+        var projectId = typeof data.projectId === "string" ? data.projectId.trim() : "";
+        if (!PROJECT_ID_RE.test(projectId)) return;
+        var cleared = clearPersisted(projectId);
+        if (event.source && typeof event.source.postMessage === "function") {
+            event.source.postMessage({ type: "verifik:clear-onboarding-done", cleared: cleared }, event.origin);
+        }
+    });
+
+    if (window.parent && window.parent !== window) {
+        var targetOrigin = "*";
+        try {
+            if (document.referrer) {
+                var refOrigin = new URL(document.referrer).origin;
+                if (isAllowedOrigin(refOrigin)) targetOrigin = refOrigin;
+            }
+        } catch (e) {}
+        window.parent.postMessage({ type: "verifik:clear-onboarding-ready" }, targetOrigin);
+    }
+})();
+</script>
+</body>
+</html>

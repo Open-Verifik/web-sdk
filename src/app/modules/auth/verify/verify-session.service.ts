@@ -14,7 +14,9 @@ import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
 import {
 	clearAccessTokenIfAppRegistrationSession,
+	canClearPersistedSignUpAfterRedirect,
 	clearSignUpAppRegistrationToken,
+	isFinalizedNoReturnStatus,
 	isUnfinishedAppRegistrationToken,
 	isUsableAppRegistrationSessionToken,
 	readSignUpAppRegistrationToken,
@@ -212,6 +214,7 @@ export class VerifySessionService implements OnDestroy {
 	private _token = "";
 	private _rawToken = "";
 	private _tokenLoadFailed = false;
+	private _resumedFromCachedStorage = false;
 	private _userSelectedLang = false;
 	private _onVisibilityChange = (): void => {
 		if (typeof document !== "undefined" && document.visibilityState === "visible" && this.screen === "handoff") {
@@ -653,6 +656,7 @@ export class VerifySessionService implements OnDestroy {
 		this._key = key;
 		this.projectId = projectId;
 		this._tokenLoadFailed = false;
+		this._resumedFromCachedStorage = Boolean(!this._rawToken && token);
 		this._setToken(token);
 
 		if (sameProject) {
@@ -1339,7 +1343,15 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
-		this._auth.handleRedirect(this.projectFlow, projectId, token, "onboarding", Boolean(this.project?.demoMode));
+		const clearPersistedSession = canClearPersistedSignUpAfterRedirect({
+			status: this.registration?.status,
+			isMobileHandoff: this.isMobileHandoff,
+			hasReturnTo: this.hasReturnTo,
+			isRepresentativeKyc: this.isRepresentativeKyc,
+		});
+		this._auth.handleRedirect(this.projectFlow, projectId, token, "onboarding", Boolean(this.project?.demoMode), {
+			clearPersistedSession,
+		});
 	}
 
 	leaveBlockedCountry(): void {
@@ -1708,7 +1720,9 @@ export class VerifySessionService implements OnDestroy {
 				this._finish("COMPLETED_WITHOUT_KYC", "skipKYC");
 				return;
 			}
-			this._showSubmitted(this.registration?.token || this._token);
+			const suppressAutoRedirect =
+				this._resumedFromCachedStorage && isFinalizedNoReturnStatus(this.registration?.status);
+			this._showSubmitted(this.registration?.token || this._token, { suppressAutoRedirect });
 			return;
 		}
 
@@ -1807,6 +1821,7 @@ export class VerifySessionService implements OnDestroy {
 					const token = response?.data?.token;
 
 					this._tokenLoadFailed = false;
+					this._resumedFromCachedStorage = false;
 					this.registration = response?.data?.appRegistration;
 					if (this.registration) this.registration.token = token;
 					this._kyc.appRegistration = this.registration;
@@ -2975,7 +2990,7 @@ export class VerifySessionService implements OnDestroy {
 		});
 	}
 
-	private _showSubmitted(token: string): void {
+	private _showSubmitted(token: string, options?: { suppressAutoRedirect?: boolean }): void {
 		this._stopHandoffPolling();
 		this.busy = false;
 		this.selfiePhase = "idle";
@@ -3024,7 +3039,7 @@ export class VerifySessionService implements OnDestroy {
 			}
 		}
 
-		if (this.isMobileHandoff || this.hasReturnTo) {
+		if (this.isMobileHandoff || this.hasReturnTo || options?.suppressAutoRedirect) {
 			this.redirectSeconds = 0;
 			this._touch();
 			return;
