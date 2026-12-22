@@ -1,75 +1,32 @@
 {
     "$schema": "https://openapi.vercel.sh/vercel.json",
     "outputDirectory": "dist/fuse",
+    "skipMiddlewareRequestBody": true,
+    "routes": [
+        {
+            "src": "^/v2(?:/.*)?$",
+            "continue": true,
+            "transforms": [
+                {
+                    "type": "response.headers",
+                    "op": "delete",
+                    "target": { "key": "x-verifik-edge-secret" }
+                }
+            ]
+        },
+        {
+            "src": "^/v3(?:/.*)?$",
+            "continue": true,
+            "transforms": [
+                {
+                    "type": "response.headers",
+                    "op": "delete",
+                    "target": { "key": "x-verifik-edge-secret" }
+                }
+            ]
+        }
+    ],
     "rewrites": [
-        {
-            "source": "/v2/:path*",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "staging-access.verifik.co"
-                }
-            ],
-            "destination": "https://staging-api.verifik.co/v2/:path*"
-        },
-        {
-            "source": "/v3/:path*",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "staging-access.verifik.co"
-                }
-            ],
-            "destination": "https://staging-api.verifik.co/v3/:path*"
-        },
-        {
-            "source": "/v2/:path*",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "sandbox-auth.verifik.co"
-                }
-            ],
-            "destination": "https://sandbox-api.verifik.co/v2/:path*"
-        },
-        {
-            "source": "/v3/:path*",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "sandbox-auth.verifik.co"
-                }
-            ],
-            "destination": "https://sandbox-api.verifik.co/v3/:path*"
-        },
-        {
-            "source": "/v2/:path*",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "sandbox-access.verifik.co"
-                }
-            ],
-            "destination": "https://sandbox-api.verifik.co/v2/:path*"
-        },
-        {
-            "source": "/v3/:path*",
-            "has": [
-                {
-                    "type": "host",
-                    "value": "sandbox-access.verifik.co"
-                }
-            ],
-            "destination": "https://sandbox-api.verifik.co/v3/:path*"
-        },
-        {
-            "source": "/v2/:path*",
-            "destination": "https://api.verifik.co/v2/:path*"
-        },
-        {
-            "source": "/v3/:path*",
-            "destination": "https://api.verifik.co/v3/:path*"
-        },
         {
             "source": "/(.*)",
             "destination": "/index.html"
