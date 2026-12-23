@@ -1603,6 +1603,17 @@
 
 						<div *ngSwitchCase="'selfie'" class="capture">
 							<h1>{{ t(session.settings?.humanAuthn ? "verify.humanIdSelfieTitle" : "verify.selfieTitle") }}</h1>
+							<verify-selfie-3d
+								*ngIf="session.selfieCapture === '3d'; else ovalSelfie"
+								[phase]="session.selfiePhase"
+								[isHumanAuthn]="!!session.settings?.humanAuthn"
+								[canSkip]="session.canSkipLivenessStep"
+								(captured)="session.onSelfie($event)"
+								(permissionDenied)="session.openSheet('camera')"
+								(skipped)="session.skipLiveness()"
+								(unavailable)="session.useRegularSelfie()"
+							></verify-selfie-3d>
+							<ng-template #ovalSelfie>
 							<verify-selfie
 								[phase]="session.selfiePhase"
 								[isHumanAuthn]="!!session.settings?.humanAuthn"
@@ -1611,6 +1622,7 @@
 								(permissionDenied)="session.openSheet('camera')"
 								(skipped)="session.skipLiveness()"
 							></verify-selfie>
+							</ng-template>
 						</div>
 
 						<div *ngSwitchCase="'retry'" class="center">
