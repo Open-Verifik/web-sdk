@@ -208,3 +208,25 @@ export const clearSignUpFlowPersistedSession = (projectId: string): void => {
 	clearSignUpAppRegistrationToken(projectId);
 	clearAccessTokenIfAppRegistrationSession();
 };
+
+const FINALIZED_NO_RETURN_STATUSES = new Set(["COMPLETED", "COMPLETED_WITHOUT_KYC"]);
+
+export const isFinalizedNoReturnStatus = (status: string | null | undefined): boolean =>
+	typeof status === "string" && FINALIZED_NO_RETURN_STATUSES.has(status);
+
+/**
+ * True only when the registration is finished and the user has no reason to return
+ * (never for STARTED/ONGOING, FAILED, NEEDS_MANUAL_VERIFICATION, mobile handoff, returnTo, or KYB rep KYC).
+ */
+export const canClearPersistedSignUpAfterRedirect = (params: {
+	status?: string | null;
+	isMobileHandoff?: boolean;
+	hasReturnTo?: boolean;
+	isRepresentativeKyc?: boolean;
+}): boolean => {
+	if (params.isMobileHandoff || params.hasReturnTo || params.isRepresentativeKyc) {
+		return false;
+	}
+
+	return isFinalizedNoReturnStatus(params.status);
+};

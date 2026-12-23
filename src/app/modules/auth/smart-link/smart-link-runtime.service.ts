@@ -22,6 +22,7 @@ import {
 	SmartLinkPublicConfig,
 	SmartLinkReceiptPayload,
 } from "./smart-link.types";
+import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
 const ACTIVE_SESSION_STORAGE_KEY = "verifik_active_smartlink_v1";
 const RECEIPT_STORAGE_PREFIX = "verifik_smartlink_receipt_";
@@ -429,8 +430,9 @@ export class SmartLinkRuntimeService {
 				shortCode: cleanShortCode,
 				externalRefId: result.externalRefId,
 			});
-			this._redirectExternal(destination);
-			return true;
+			if (this._redirectExternal(destination)) {
+				return true;
+			}
 		}
 
 		await this._router.navigate(["/l", cleanShortCode, "receipt"], { replaceUrl: true });
@@ -461,10 +463,12 @@ export class SmartLinkRuntimeService {
 		}
 	}
 
-	private _redirectExternal(url: string): void {
-		if (typeof window !== "undefined") {
-			window.location.href = url;
-		}
+	/** Leaves for the customer's address. False when it is not an address we may open, so the caller shows the receipt. */
+	private _redirectExternal(url: string): boolean {
+		if (typeof window === "undefined" || !isAllowedExternalRedirectUrl(url)) return false;
+
+		window.location.href = url;
+		return true;
 	}
 
 	private _getPostMessageTarget(): Window | null {

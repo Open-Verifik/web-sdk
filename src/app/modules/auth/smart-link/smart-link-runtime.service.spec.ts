@@ -230,7 +230,7 @@ describe("SmartLinkRuntimeService", () => {
 	});
 
 	it("redirects externally when completionMode is redirect", async () => {
-		const redirectSpy = spyOn(service as any, "_redirectExternal");
+		const redirectSpy = spyOn(service as any, "_redirectExternal").and.returnValue(true);
 
 		service.saveActiveSession({
 			shortCode: "Redir01",
@@ -264,6 +264,25 @@ describe("SmartLinkRuntimeService", () => {
 		expect(redirectSpy).toHaveBeenCalledWith(
 			"https://partner.example.com/done?sessionCode=slc_redir_1&shortCode=Redir01&externalRefId=kyb-44"
 		);
+		expect(routerSpy.navigate).not.toHaveBeenCalled();
+	});
+
+	it("shows the receipt when the redirect address is not one we may open", async () => {
+		const handled = await service.completeHandoffFromResult("Refuse01", {
+			state: "COMPLETED",
+			completionMode: "redirect",
+			redirectUrl: "javascript:alert(1)",
+			allowedPostMessageOrigins: [],
+			sessionCode: "slc_refuse_1",
+			receipt: {
+				shortCode: "Refuse01",
+				confirmationCode: "VFK-REFUSE",
+				outcomeType: "kyc",
+			},
+		} as SmartLinkCompleteResponse);
+
+		expect(handled).toBeTrue();
+		expect(routerSpy.navigate).toHaveBeenCalledOnceWith(["/l", "Refuse01", "receipt"], { replaceUrl: true });
 	});
 
 	it("submits inline face verification to POST /v3/smart-links/public/sessions/:shortCode/verify-face", async () => {
@@ -347,7 +366,8 @@ describe("SmartLinkRuntimeService", () => {
 		expect(service.getCachedReceipt("Inline01")?.verifiedName).toBe("Grace Hopper");
 		expect(routerSpy.navigate).toHaveBeenCalledWith(["/l", "Inline01", "receipt"], { replaceUrl: true });
 
-		const redirectSpy = spyOn(service as any, "_redirectExternal");
+		routerSpy.navigate.calls.reset();
+		const redirectSpy = spyOn(service as any, "_redirectExternal").and.returnValue(true);
 		const okRedirect = await service.completeHandoffFromResult("Inline02", {
 			...receiptResult,
 			completionMode: "redirect",
@@ -358,6 +378,7 @@ describe("SmartLinkRuntimeService", () => {
 		expect(redirectSpy).toHaveBeenCalledWith(
 			"https://partner.example.com/callback?sessionCode=slc_in_1&shortCode=Inline02&externalRefId=ext-9"
 		);
+		expect(routerSpy.navigate).not.toHaveBeenCalled();
 	});
 
 	it("caches and reads pre-completed receipts via cacheReceipt/getCachedReceipt", () => {

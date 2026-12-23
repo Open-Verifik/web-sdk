@@ -9,7 +9,7 @@ import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 import QRCode from "qrcode";
 
 import { AuthService } from "app/core/auth/auth.service";
-import { clearSignUpFlowPersistedSession } from "app/core/services/app-registration-session.storage";
+import { canClearPersistedSignUpAfterRedirect } from "app/core/services/app-registration-session.storage";
 import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { LanguagesComponent } from "app/layout/common/languages/languages.component";
@@ -269,13 +269,17 @@ export class SmartResultsComponent implements OnInit, AfterViewInit, OnDestroy {
 					return;
 				}
 
-				clearSignUpFlowPersistedSession(projectId);
 				this._authService.handleRedirect(
 					this.projectFlow,
 					projectId,
 					token,
 					"onboarding",
-					Boolean(this.project.demoMode)
+					Boolean(this.project.demoMode),
+					{
+						clearPersistedSession: canClearPersistedSignUpAfterRedirect({
+							status: this.appRegistration?.status,
+						}),
+					}
 				);
 				this.fetchingToken = false;
 			},
