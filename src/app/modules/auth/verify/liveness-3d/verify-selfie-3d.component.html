@@ -1,0 +1,67 @@
+<ng-container *transloco="let t">
+	<div class="l3d" [attr.data-view]="view">
+		<ng-container *ngIf="view === 'camera'">
+			<div class="l3d-heading" role="status" aria-live="polite">
+				<p class="l3d-instruction">{{ instruction }}</p>
+				<p class="l3d-hint">{{ hint }}</p>
+			</div>
+			<div class="l3d-scanner" [class.is-ready]="ready">
+				<canvas #ring class="l3d-ring" aria-hidden="true"></canvas>
+				<div class="l3d-lens">
+					<video #video class="l3d-video" autoplay muted playsinline></video>
+					<canvas #overlay class="l3d-overlay" aria-hidden="true"></canvas>
+				</div>
+				<div class="l3d-guide" [class.is-visible]="ready">
+					<canvas #guide aria-hidden="true"></canvas>
+				</div>
+			</div>
+			<ol class="l3d-steps">
+				<li
+					*ngFor="let step of steps"
+					[class.is-done]="step.done"
+					[class.is-active]="step.active"
+					[attr.aria-current]="step.active ? 'step' : null"
+				>
+					<span class="l3d-dot">
+						<svg *ngIf="step.done" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" /></svg>
+					</span>
+					{{ step.label }}
+				</li>
+			</ol>
+			<button type="button" class="skip-link" *ngIf="canSkip" (click)="skipped.emit()">{{ t("verify.skip") }}</button>
+		</ng-container>
+
+		<ng-container *ngIf="view === 'captured'">
+			<div class="l3d-photo">
+				<img [src]="capturedPreview" alt="" />
+				<span class="l3d-badge" aria-hidden="true">
+					<svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.5 4.5 8.5-10" /></svg>
+				</span>
+			</div>
+			<div class="verify-progress" role="status" aria-live="polite">
+				<div class="step" [class.active]="phase === 'liveness' || phase === 'idle'" [class.done]="phase === 'compare' || phase === 'finishing'">
+					<span class="step-icon" aria-hidden="true"></span>
+					<span>{{ t("verify.selfieStepLiveness") }}</span>
+				</div>
+				<div *ngIf="!isHumanAuthn" class="step" [class.active]="phase === 'compare'" [class.done]="phase === 'finishing'">
+					<span class="step-icon" aria-hidden="true"></span>
+					<span>{{ t("verify.selfieStepCompare") }}</span>
+				</div>
+				<div class="step" [class.active]="phase === 'finishing' || (isHumanAuthn && phase === 'compare')">
+					<span class="step-icon" aria-hidden="true"></span>
+					<span>{{ t(isHumanAuthn ? "verify.humanIdSelfieStepFinish" : "verify.selfieStepFinish") }}</span>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-container *ngIf="view === 'problem'">
+			<span class="l3d-problem" aria-hidden="true">
+				<svg viewBox="0 0 24 24"><path d="M12 7v6M12 16.6v.2" /></svg>
+			</span>
+			<p class="l3d-instruction" role="alert">{{ copy.failedTitle }}</p>
+			<p class="l3d-body">{{ problemBody }}</p>
+			<button type="button" class="l3d-button" (click)="start()">{{ copy.retry }}</button>
+			<button type="button" class="skip-link" (click)="useRegularSelfie()">{{ copy.useSimple }}</button>
+		</ng-container>
+	</div>
+</ng-container>
