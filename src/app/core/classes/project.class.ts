@@ -110,7 +110,7 @@ export class Project {
         };
     }
 
-    private _migrateBranding(branding: Branding | LegacyBranding): Branding {
+    private _migrateBranding(branding?: Branding | LegacyBranding | null): Branding {
         const defaultBranding: Branding = {
             backgroundColor: "#ffffff",
             buttonColor: "#3f3f46",
@@ -121,6 +121,11 @@ export class Project {
             textColor: "#3f3f46",
             titleColor: "#3f3f46",
         };
+
+        // A registration loaded without its project carries only the project's id, so there is no branding to read.
+        if (!branding || typeof branding !== "object") {
+            return defaultBranding;
+        }
 
         if ("backgroundColor" in branding) {
             return {
