@@ -129,6 +129,7 @@ export class VerifySessionService implements OnDestroy {
 	retryAttemptsRemaining: number | null = null;
 	docImageFailed = false;
 	selfieImageFailed = false;
+	private _regularSelfie = false;
 	frontDocumentFace: string | null = null;
 	frontDocumentImage: string | null = null;
 	handoffPhase: VerifyHandoffPhase = "qr";
@@ -1290,6 +1291,17 @@ export class VerifySessionService implements OnDestroy {
 
 	continueSelfie(): void {
 		this._push("selfie");
+	}
+
+	/** The guided head turn unless the project asks for the oval selfie or this device can't run it. */
+	get selfieCapture(): "3d" | "2d" {
+		return this._regularSelfie || this.settings?.selfieCapture === "2d" ? "2d" : "3d";
+	}
+
+	/** Falls back to the oval selfie for the rest of this session. */
+	useRegularSelfie(): void {
+		this._regularSelfie = true;
+		this._touch();
 	}
 
 	onSelfie(scan: ImageScan): void {
@@ -3532,6 +3544,7 @@ const settingsFromFlow = (flow: ProjectFlow): VerifySettings => {
 		liveness: (steps.liveness || "skip") as VerifySettings["liveness"],
 		livenessMaxAttempts: liveness.maxAttempts || 3,
 		livenessMinScore: liveness.livenessMinScore || 0.65,
+		selfieCapture: (liveness as { captureMode?: string }).captureMode === "2d" ? "2d" : "3d",
 		phone: Boolean(signUp.phone),
 		phoneGateway: signUp.phoneGateway || "none",
 		scanAllowed: document.scanDocumentAllowed !== false,
