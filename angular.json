@@ -36,6 +36,11 @@
 							"src/favicon.ico",
 							"src/assets",
 							{
+								"glob": "vision_wasm_*",
+								"input": "node_modules/@mediapipe/tasks-vision/wasm",
+								"output": "/assets/liveness-3d/wasm"
+							},
+							{
 								"glob": "zxing_reader.wasm",
 								"input": "node_modules/zxing-wasm/dist/reader",
 								"output": "/assets"
