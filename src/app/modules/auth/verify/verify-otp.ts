@@ -142,12 +142,35 @@ export const resolveOtpConfirmError = (error: unknown): OtpConfirmResolution => 
 	return RETRY;
 };
 
+const SEND_FAILURE_KEYS: Record<string, string> = {
+	invalid_phone: "verify.otpSendInvalidPhone",
+	sms_not_available: "verify.otpSendSmsUnavailable",
+	recipient_opted_out: "verify.otpSendOptedOut",
+};
+
+/** The API answers 200 with status "failed" when the provider refused the message. Returns null when the code went out. */
+export const resolveOtpSendResult = (response: unknown): OtpSendResolution | null => {
+	const data = (response as { data?: { status?: string; failureReason?: string } } | null)?.data;
+
+	if (data?.status !== "failed") return null;
+
+	return { messageKey: SEND_FAILURE_KEYS[data.failureReason || ""] || "verify.otpSendFailed", offerResend: true };
+};
+
 /** First send and resend failures. The resend control is enabled so the user is not stuck on a countdown. */
 export const resolveOtpSendError = (error: unknown): OtpSendResolution => {
 	const { status, token } = errorParts(error);
 
 	if (includesAny(token, ["otp_max_attempts", "too many requests", "rate_limit_exceeded"]) || (status === 429 && !token.includes("cooldown") && !token.includes("recently"))) {
 		return { messageKey: "verify.otpLocked", offerResend: true };
+	}
+
+	if (includesAny(token, ["invalid_phone_length", "not_a_valid_phone"])) {
+		return { messageKey: "verify.otpSendInvalidPhone", offerResend: true };
+	}
+
+	if (token.includes("error_sending_whatsapp_message")) {
+		return { messageKey: "verify.otpSendWhatsappFailed", offerResend: true };
 	}
 
 	if (token.includes("cooldown") || token.includes("recently_sent") || token.includes("otp_resend_cooldown")) {
