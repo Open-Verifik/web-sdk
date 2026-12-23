@@ -14,6 +14,7 @@ import { VerifyCameraComponent } from "./verify-camera.component";
 import { VerifyHumanIdComponent } from "./verify-human-id.component";
 import { VerifySelfieComponent } from "./verify-selfie.component";
 import { VerifySelectComponent, VerifySelectOption } from "./verify-select.component";
+import { PhoneLengthIssue } from "./verify-phone";
 import { VerifySessionService } from "./verify-session.service";
 import { hasContactBlock, progressIndex, progressSegments } from "./verify-flow";
 import { flowOrderFromQuery } from "app/core/classes/project-flow.class";
@@ -56,6 +57,8 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 	@ViewChild(VerifyCameraComponent) camera?: VerifyCameraComponent;
 
 	boxes = [0, 1, 2, 3, 4, 5];
+	phoneTouched = false;
+	editPhoneTouched = false;
 	isDraggingFile = false;
 	styleId: VerifyStyleId = "a";
 	logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
@@ -391,6 +394,21 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		}
 	}
 
+	/** Show the length message once the person leaves the field, or as soon as the number is too long. */
+	get signupPhoneError(): PhoneLengthIssue | null {
+		return this._visiblePhoneIssue(this.session.signupPhoneIssue, this.phoneTouched);
+	}
+
+	get editPhoneError(): PhoneLengthIssue | null {
+		return this._visiblePhoneIssue(this.session.editPhoneIssue, this.editPhoneTouched);
+	}
+
+	private _visiblePhoneIssue(issue: PhoneLengthIssue | null, touched: boolean): PhoneLengthIssue | null {
+		if (!issue || !issue.params.typed) return null;
+
+		return touched || issue.tooLong ? issue : null;
+	}
+
 	canContinue(): boolean {
 		const draft = this.session.draft;
 
@@ -403,7 +421,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 						? Boolean(draft.fullName.trim())
 						: true;
 			const emailOk = !settings?.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim());
-			const phoneOk = !settings?.phone || (draft.phone.replace(/\D/g, "").length >= 6 && Boolean(draft.phoneGateway));
+			const phoneOk = !settings?.phone || (!this.session.signupPhoneIssue && Boolean(draft.phoneGateway));
 			const agreed = !(settings?.showTerms || settings?.showPrivacy) || draft.agreements;
 			const genderOk = !this.hasAdditionalField("gender") || Boolean(draft.gender.trim());
 			const dobOk = !this.hasAdditionalField("dateOfBirth") || Boolean(draft.dateOfBirth.trim());
