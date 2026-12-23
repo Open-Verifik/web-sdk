@@ -98,12 +98,7 @@ export class AuthService {
 		};
 
 		const redirectExternal = (targetUrl: string): boolean => {
-			try {
-				const parsed = new URL(targetUrl);
-				if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return false;
-			} catch {
-				return false;
-			}
+			if (!isAllowedExternalRedirectUrl(targetUrl)) return false;
 			if (shouldClear) {
 				clearSignUpFlowPersistedSession(projectId);
 			}
@@ -345,6 +340,24 @@ export function isLocalhostHost(hostname: string): boolean {
 export function bridgeUrlUsesLocalDevAppHost(bridgeUrl: string): boolean {
 	try {
 		return isLocalDevAppHostname(new URL(bridgeUrl, "https://invalid.local").hostname);
+	} catch {
+		return false;
+	}
+}
+
+/** Schemes that run code or read local data in the Access origin instead of leaving it. */
+const BLOCKED_REDIRECT_PROTOCOLS = new Set(["javascript:", "data:", "vbscript:", "blob:", "file:", "about:"]);
+
+/**
+ * A project's redirect URL may be a web address or an app link (`myapp://done`).
+ * It must be absolute, and it must not use a scheme that would execute in this page.
+ */
+export function isAllowedExternalRedirectUrl(targetUrl: string | null | undefined): boolean {
+	const trimmed = typeof targetUrl === "string" ? targetUrl.trim() : "";
+	if (!trimmed) return false;
+
+	try {
+		return !BLOCKED_REDIRECT_PROTOCOLS.has(new URL(trimmed).protocol.toLowerCase());
 	} catch {
 		return false;
 	}
