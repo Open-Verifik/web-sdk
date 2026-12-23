@@ -187,8 +187,17 @@
 									<select [(ngModel)]="session.draft.countryCode" name="countryCode">
 										<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
 									</select>
-									<input [(ngModel)]="session.draft.phone" name="phone" inputmode="tel" autocomplete="tel" />
+									<input
+										[(ngModel)]="session.draft.phone"
+										name="phone"
+										inputmode="tel"
+										autocomplete="tel-national"
+										(blur)="phoneTouched = true"
+										[attr.aria-invalid]="signupPhoneError ? 'true' : null"
+										[attr.aria-describedby]="signupPhoneError ? 'verify-phone-error' : null"
+									/>
 								</div>
+								<p class="phone-error" id="verify-phone-error" role="alert" *ngIf="signupPhoneError as issue">{{ t(issue.messageKey, issue.params) }}</p>
 							</div>
 							<div class="choices" role="group" aria-label="SMS / WhatsApp" *ngIf="session.settings?.phoneGateway === 'both'">
 								<button
@@ -501,7 +510,7 @@
 						>
 							<ng-container *ngIf="!session.editingContact; else editPhoneTpl">
 								<h1>{{ t("verify.codeTitle") }}</h1>
-								<p>
+								<p *ngIf="!session.codeNotSent">
 									{{
 										t("verify.codePhone", {
 											phone: session.activePhoneTarget,
@@ -665,11 +674,15 @@
 										[(ngModel)]="session.editPhoneDraft"
 										name="editPhone"
 										(input)="session.clearOtpMessages()"
+										(blur)="editPhoneTouched = true"
 										inputmode="numeric"
 										autocomplete="tel-national"
 										required
+										[attr.aria-invalid]="editPhoneError ? 'true' : null"
+										[attr.aria-describedby]="editPhoneError ? 'verify-edit-phone-error' : null"
 									/>
 								</div>
+								<p class="phone-error" id="verify-edit-phone-error" role="alert" *ngIf="editPhoneError as issue">{{ t(issue.messageKey, issue.params) }}</p>
 
 								<div *ngIf="session.otpErrorKey" class="otp-feedback-banner is-error" role="alert" aria-live="assertive">
 									<svg viewBox="0 0 20 20" aria-hidden="true">

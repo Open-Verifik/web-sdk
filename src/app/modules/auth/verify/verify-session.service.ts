@@ -29,7 +29,8 @@ import { KYCService } from "app/modules/auth/kyc.service";
 import { PasswordlessService } from "app/modules/auth/passwordless.service";
 import { DemoService } from "app/modules/demo/demo.service";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
-import { OTP_CLIENT_TIMEOUT_MS, resolveOtpConfirmError, resolveOtpSendError } from "./verify-otp";
+import { OTP_CLIENT_TIMEOUT_MS, resolveOtpConfirmError, resolveOtpSendError, resolveOtpSendResult } from "./verify-otp";
+import { PhoneLengthIssue, phoneLengthIssue } from "./verify-phone";
 import {
 	attemptsRemaining,
 	calibrateArcFaceCompareThreshold,
@@ -816,6 +817,26 @@ export class VerifySessionService implements OnDestroy {
 		this._touch();
 	}
 
+	/** The provider or the API refused the last code, so the screen must not say it was sent. */
+	get codeNotSent(): boolean {
+		return this.otpErrorKey.startsWith("verify.otpSend");
+	}
+
+	get signupPhoneIssue(): PhoneLengthIssue | null {
+		return this._phoneIssue(this.draft.countryCode || DEFAULT_PHONE_COUNTRY_CODE, this.draft.phone);
+	}
+
+	get editPhoneIssue(): PhoneLengthIssue | null {
+		return this._phoneIssue(this.editCountryCodeDraft, this.editPhoneDraft);
+	}
+
+	private _phoneIssue(countryCode: string, phone: string): PhoneLengthIssue | null {
+		// Demo projects use a fixed code and made-up numbers.
+		if (this.project?.demoMode) return phoneLengthIssue(countryCode, phone, [6, 15]);
+
+		return phoneLengthIssue(countryCode, phone, this._countries.getPhoneLengthForCountryCode(countryCode));
+	}
+
 	canSaveEditedContact(): boolean {
 		if (this.busy || this.resendingCode) return false;
 		if (this.screen === "emailCode") {
@@ -823,8 +844,7 @@ export class VerifySessionService implements OnDestroy {
 			return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 		}
 		if (this.screen === "phoneCode") {
-			const digits = this.editPhoneDraft.replace(/\D/g, "");
-			return digits.length >= 6 && Boolean(this.editCountryCodeDraft);
+			return Boolean(this.editCountryCodeDraft) && !this.editPhoneIssue;
 		}
 		return false;
 	}
@@ -2112,10 +2132,10 @@ export class VerifySessionService implements OnDestroy {
 			shareReplay(1)
 		);
 
-		remembered.pipe(takeUntil(this._destroy$)).subscribe(() => {
+		remembered.pipe(takeUntil(this._destroy$)).subscribe((response) => {
 			this.resendingCode = false;
-			if (failed) {
-				const sendError = resolveOtpSendError(failure);
+			const sendError = failed ? resolveOtpSendError(failure) : resolveOtpSendResult(response);
+			if (sendError) {
 				this.otpErrorKey = sendError.messageKey;
 				if (sendError.offerResend) {
 					this.resendSecondsLeft = 0;
