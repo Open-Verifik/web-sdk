@@ -8,6 +8,9 @@ import { ProjectFlow } from "../classes/project-flow.class";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { SmartLinkRuntimeService } from "app/modules/auth/smart-link/smart-link-runtime.service";
 import { clearAllSignUpAppRegistrationTokens, clearSignUpFlowPersistedSession } from "app/core/services/app-registration-session.storage";
+import { isAllowedExternalRedirectUrl } from "./external-redirect.util";
+
+export { isAllowedExternalRedirectUrl };
 
 @Injectable({ providedIn: "root" })
 export class AuthService {
@@ -340,24 +343,6 @@ export function isLocalhostHost(hostname: string): boolean {
 export function bridgeUrlUsesLocalDevAppHost(bridgeUrl: string): boolean {
 	try {
 		return isLocalDevAppHostname(new URL(bridgeUrl, "https://invalid.local").hostname);
-	} catch {
-		return false;
-	}
-}
-
-/** Schemes that run code or read local data in the Access origin instead of leaving it. */
-const BLOCKED_REDIRECT_PROTOCOLS = new Set(["javascript:", "data:", "vbscript:", "blob:", "file:", "about:"]);
-
-/**
- * A project's redirect URL may be a web address or an app link (`myapp://done`).
- * It must be absolute, and it must not use a scheme that would execute in this page.
- */
-export function isAllowedExternalRedirectUrl(targetUrl: string | null | undefined): boolean {
-	const trimmed = typeof targetUrl === "string" ? targetUrl.trim() : "";
-	if (!trimmed) return false;
-
-	try {
-		return !BLOCKED_REDIRECT_PROTOCOLS.has(new URL(trimmed).protocol.toLowerCase());
 	} catch {
 		return false;
 	}

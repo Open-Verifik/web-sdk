@@ -56,6 +56,7 @@ import {
 	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
 import { VerifyStyleId } from "./verify-style";
+import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
 const FULL_REGISTRATION_POPULATES = [
 	"biometricValidation",
@@ -993,7 +994,7 @@ export class VerifySessionService implements OnDestroy {
 
 		const redirectUrl = this.projectFlow?.integrations?.redirectUrl;
 
-		if (redirectUrl) window.location.href = redirectUrl;
+		if (isAllowedExternalRedirectUrl(redirectUrl)) window.location.href = redirectUrl;
 	}
 
 	continueOnDevice(): void {
