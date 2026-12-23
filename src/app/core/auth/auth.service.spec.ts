@@ -1,6 +1,7 @@
 import {
 	allowBridgeUrl,
 	bridgeUrlUsesLocalDevAppHost,
+	isAllowedExternalRedirectUrl,
 	isExactAccessAppHost,
 	resolveEmptySmartAgentBridge,
 	selectsLocalDevSandboxProject,
@@ -77,6 +78,35 @@ describe("auth local-dev .app hosts", () => {
 			expect(allowBridgeUrl(LOCAL_BRIDGE, false)).toBe(LOCAL_BRIDGE);
 			expect(allowBridgeUrl("", true)).toBe("");
 			expect(allowBridgeUrl(undefined, true)).toBe("");
+		});
+	});
+
+	describe("isAllowedExternalRedirectUrl", () => {
+		it("allows web addresses and app links", () => {
+			expect(isAllowedExternalRedirectUrl("https://client.example.com/done")).toBeTrue();
+			expect(isAllowedExternalRedirectUrl("http://localhost:4200/callback")).toBeTrue();
+			expect(isAllowedExternalRedirectUrl("myapp://done")).toBeTrue();
+			expect(isAllowedExternalRedirectUrl("com.example.app:/oauth/callback")).toBeTrue();
+			expect(isAllowedExternalRedirectUrl("  myapp://done  ")).toBeTrue();
+		});
+
+		it("rejects schemes that would run in the Access page", () => {
+			expect(isAllowedExternalRedirectUrl("javascript:alert(1)")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("JavaScript:alert(1)")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("data:text/html,<script>alert(1)</script>")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("vbscript:msgbox(1)")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("blob:https://access.verifik.co/1")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("file:///etc/passwd")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("about:blank")).toBeFalse();
+		});
+
+		it("rejects empty and relative values", () => {
+			expect(isAllowedExternalRedirectUrl("")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("   ")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl(null)).toBeFalse();
+			expect(isAllowedExternalRedirectUrl(undefined)).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("/sign-in")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("done")).toBeFalse();
 		});
 	});
 });
