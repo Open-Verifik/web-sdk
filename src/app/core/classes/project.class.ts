@@ -16,6 +16,18 @@ interface LegacyBranding {
     txtColor?: string;
 }
 
+/** Flow statuses the API refuses to register people on. */
+const UNAVAILABLE_FLOW_STATUSES = new Set(["paused", "archived", "inactive", "deleted"]);
+
+/** Lower is better: published, then usable (draft or no status), then unavailable. */
+function onboardingFlowRank(flow: ProjectFlow): number {
+    const status = String(flow.status || "").toLowerCase();
+
+    if (status === "active") return 0;
+
+    return UNAVAILABLE_FLOW_STATUSES.has(status) ? 2 : 1;
+}
+
 export class Project {
     _id?: string;
     allowedCountries?: string[];
@@ -75,11 +87,20 @@ export class Project {
     getOnboardingProjectFlow(): ProjectFlow | undefined {
         if (!this.projectFlows || !this.projectFlows.length) return undefined;
 
-        const onboardingFlow = this.projectFlows.find((flow) => flow.type === "onboarding" || flow.type === "humanAuthn");
+        const onboardingFlows = this.projectFlows.filter((flow) => flow.type === "onboarding" || flow.type === "humanAuthn");
 
-        if (onboardingFlow) return onboardingFlow;
+        if (!onboardingFlows.length) return this.projectFlows[0];
 
-        return this.projectFlows[0];
+        // A project can hold more than one onboarding flow (an old one that was
+        // paused or left behind, next to the one the dashboard edits). Take the
+        // one that can register people; among equals, the first one wins.
+        let chosen = onboardingFlows[0];
+
+        for (const flow of onboardingFlows) {
+            if (onboardingFlowRank(flow) < onboardingFlowRank(chosen)) chosen = flow;
+        }
+
+        return chosen;
     }
 
     getLoginProjectFlow(): ProjectFlow | undefined {
