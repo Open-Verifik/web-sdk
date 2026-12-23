@@ -961,18 +961,18 @@ export class CountryService {
             "+504": [8, 8], // Honduras
             "+505": [8, 8], // Nicaragua
             "+506": [8, 8], // Costa Rica
-            "+507": [7, 8], // Panama
+            "+507": [8, 8], // Panama
 
             // South America
-            "+54": [10, 10], // Argentina
+            "+54": [10, 11], // Argentina (11 with the mobile 9)
             "+55": [10, 11], // Brazil
             "+56": [9, 9], // Chile
             "+57": [10, 10], // Colombia
-            "+593": [9, 9], // Ecuador
+            "+593": [9, 10], // Ecuador (10 with the leading 0)
             "+595": [9, 9], // Paraguay
-            "+51": [6, 9], // Peru
+            "+51": [9, 9], // Peru
             "+598": [8, 9], // Uruguay
-            "+58": [10, 10], // Venezuela
+            "+58": [10, 11], // Venezuela (11 with the leading 0)
             "+591": [8, 8], // Bolivia
             "+592": [7, 7], // Guyana
             "+597": [7, 7], // Suriname
@@ -1024,8 +1024,8 @@ export class CountryService {
             "+81": [10, 10], // Japan
             "+82": [9, 11], // South Korea
             "+91": [10, 10], // India
-            "+62": [7, 11], // Indonesia
-            "+60": [7, 9], // Malaysia
+            "+62": [7, 12], // Indonesia
+            "+60": [7, 10], // Malaysia
             "+66": [8, 9], // Thailand
             "+63": [7, 10], // Philippines
             "+92": [10, 10], // Pakistan
@@ -1059,8 +1059,8 @@ export class CountryService {
             "+995": [7, 9], // Georgia
             "+84": [9, 10], // Vietnam
             "+855": [7, 9], // Cambodia
-            "+856": [7, 9], // Laos
-            "+95": [7, 9], // Myanmar
+            "+856": [7, 10], // Laos
+            "+95": [7, 10], // Myanmar
             "+673": [7, 7], // Brunei
             "+670": [7, 9], // Timor-Leste
             "+886": [9, 9], // Taiwan
@@ -1081,32 +1081,32 @@ export class CountryService {
             "+218": [8, 9], // Libya
             "+249": [8, 9], // Sudan
             "+237": [8, 9], // Cameroon
-            "+225": [8, 9], // Ivory Coast
+            "+225": [8, 10], // Ivory Coast
             "+221": [8, 9], // Senegal
             "+223": [8, 9], // Mali
             "+226": [8, 9], // Burkina Faso
             "+227": [8, 9], // Niger
             "+228": [8, 9], // Togo
-            "+229": [8, 9], // Benin
+            "+229": [8, 10], // Benin
             "+220": [7, 7], // Gambia
-            "+245": [7, 7], // Guinea-Bissau
+            "+245": [7, 9], // Guinea-Bissau
             "+224": [8, 9], // Guinea
             "+238": [7, 7], // Cape Verde
             "+239": [7, 7], // Sao Tome and Principe
-            "+240": [7, 7], // Equatorial Guinea
-            "+241": [7, 7], // Gabon
-            "+242": [7, 7], // Congo
-            "+243": [7, 7], // Democratic Republic of the Congo
-            "+244": [7, 7], // Angola
-            "+235": [7, 7], // Chad
-            "+236": [7, 7], // Central African Republic
+            "+240": [7, 9], // Equatorial Guinea
+            "+241": [7, 8], // Gabon
+            "+242": [7, 9], // Congo
+            "+243": [7, 9], // Democratic Republic of the Congo
+            "+244": [7, 9], // Angola
+            "+235": [7, 8], // Chad
+            "+236": [7, 8], // Central African Republic
             "+250": [9, 9], // Rwanda
             "+257": [8, 8], // Burundi
             "+258": [8, 9], // Mozambique
             "+260": [9, 9], // Zambia
             "+265": [9, 9], // Malawi
             "+267": [7, 8], // Botswana
-            "+264": [7, 8], // Namibia
+            "+264": [7, 9], // Namibia
             "+268": [7, 8], // Eswatini
             "+266": [8, 8], // Lesotho
             "+261": [8, 9], // Madagascar
