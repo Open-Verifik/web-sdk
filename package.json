@@ -29,6 +29,7 @@
 		"@angular/platform-browser": "16.0.3",
 		"@angular/platform-browser-dynamic": "16.0.3",
 		"@angular/router": "16.0.3",
+		"@mediapipe/tasks-vision": "0.10.21",
 		"@ngneat/transloco": "4.2.7",
 		"@simplewebauthn/browser": "^14.0.0",
 		"@types/webgl2": "^0.0.9",
