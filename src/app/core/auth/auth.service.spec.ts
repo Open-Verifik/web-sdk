@@ -97,6 +97,8 @@ describe("auth local-dev .app hosts", () => {
 			expect(isAllowedExternalRedirectUrl("vbscript:msgbox(1)")).toBeFalse();
 			expect(isAllowedExternalRedirectUrl("blob:https://access.verifik.co/1")).toBeFalse();
 			expect(isAllowedExternalRedirectUrl("file:///etc/passwd")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("filesystem:https://access.verifik.co/temporary/x.html")).toBeFalse();
+			expect(isAllowedExternalRedirectUrl("view-source:https://access.verifik.co/")).toBeFalse();
 			expect(isAllowedExternalRedirectUrl("about:blank")).toBeFalse();
 		});
 
