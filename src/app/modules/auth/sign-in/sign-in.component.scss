@@ -597,6 +597,7 @@
 		height: 20px;
 		line-height: 20px;
 		margin: 0;
+		color: inherit;
 	}
 
 	&:hover:not(:disabled) {
@@ -1184,11 +1185,21 @@
 	}
 
 	.signin-biometric-button,
-	.signin-passkey-button,
 	.signin-magic-link-button {
 		border-radius: var(--style-secondary-radius, 0.75rem) !important;
 		border: var(--style-secondary-border, 1.5px solid var(--accent, var(--style-cta, #6366f1))) !important;
 		color: var(--accent, var(--style-cta, #6366f1)) !important;
+	}
+
+	// The passkey button keeps its solid fill and its own text colour, so it stays readable
+	// whatever accent the project picks. It only takes the style's corner radius.
+	.signin-passkey-button {
+		border-radius: var(--style-secondary-radius, 0.75rem) !important;
+	}
+
+	// Dark page: the button is white, and the card can be white too, so it needs an edge.
+	&.dark .signin-passkey-button {
+		border-color: #64748b;
 	}
 
 	.signin-card__trust {
@@ -1227,6 +1238,10 @@
 		background-color: rgba(59, 130, 246, 0.12);
 		border-color: #3b82f6 !important;
 		color: #93c5fd !important;
+	}
+
+	.signin-passkey-button:hover:not(:disabled) {
+		background-color: rgba(59, 130, 246, 0.2);
 	}
 
 	.signin-form__divider-line {
