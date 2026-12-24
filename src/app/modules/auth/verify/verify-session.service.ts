@@ -3571,7 +3571,7 @@ const settingsFromFlow = (flow: ProjectFlow): VerifySettings => {
 		liveness: (steps.liveness || "skip") as VerifySettings["liveness"],
 		livenessMaxAttempts: liveness.maxAttempts || 3,
 		livenessMinScore: liveness.livenessMinScore || 0.65,
-		selfieCapture: (liveness as { captureMode?: string }).captureMode === "2d" ? "2d" : "3d",
+		selfieCapture: (liveness as { captureMode?: string }).captureMode === "3d" ? "3d" : "2d",
 		phone: Boolean(signUp.phone),
 		phoneGateway: signUp.phoneGateway || "none",
 		scanAllowed: document.scanDocumentAllowed !== false,
