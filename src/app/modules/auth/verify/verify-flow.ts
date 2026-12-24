@@ -60,6 +60,8 @@ export interface VerifySettings {
 	showTerms: boolean;
 	document: StepFlag;
 	liveness: StepFlag;
+	/** How the selfie is taken: a guided head turn (3D, the default) or the oval selfie (2D). */
+	selfieCapture?: "3d" | "2d";
 	useGovernmentId: boolean;
 	useLicense: boolean;
 	usePassport: boolean;

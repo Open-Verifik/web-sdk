@@ -12,6 +12,7 @@ import { ImageScan } from "app/modules/auth/project";
 import { SmartLivenessComponent } from "app/modules/auth/smart-enroll/smart-liveness/smart-liveness.component";
 import { VerifyCameraComponent } from "./verify-camera.component";
 import { VerifyHumanIdComponent } from "./verify-human-id.component";
+import { VerifySelfie3dComponent } from "./liveness-3d/verify-selfie-3d.component";
 import { VerifySelfieComponent } from "./verify-selfie.component";
 import { VerifySelectComponent, VerifySelectOption } from "./verify-select.component";
 import { PhoneLengthIssue } from "./verify-phone";
@@ -42,6 +43,7 @@ import {
 		FormsModule,
 		TranslocoModule,
 		VerifyCameraComponent,
+		VerifySelfie3dComponent,
 		VerifySelfieComponent,
 		VerifyHumanIdComponent,
 		VerifySelectComponent,
