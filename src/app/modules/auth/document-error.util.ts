@@ -20,6 +20,7 @@ const NAMES_BY_CODE: Record<string, string> = {
 	document_number_is_not_extracted: "unreadable",
 	error_extracting_document_information: "unreadable",
 	existing_document_validation_with_document_number: "already_used",
+	face_not_found: "face_not_found",
 	failed_to_read: "unreadable",
 	failed_to_read_document: "unreadable",
 	reverify_document_mismatch: "different_document",

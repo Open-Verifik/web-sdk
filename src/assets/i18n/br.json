@@ -220,6 +220,10 @@
     "invalid_format_error": "Formato inválido para o campo"
   },
   "document_errors": {
+    "face_not_found": {
+      "title": "Rosto não encontrado",
+      "body": "Não encontramos a foto do seu rosto no documento. Tire uma nova foto que mostre toda a frente, sem reflexos."
+    },
     "screen_photo": {
       "title": "Isto parece uma foto de uma tela",
       "body": "Coloque seu documento físico sobre uma superfície plana e tire a foto diretamente dele."

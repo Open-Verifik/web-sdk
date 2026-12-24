@@ -219,6 +219,10 @@
     "invalid_format_error": "Hindi wasto ang format ng patlang"
   },
   "document_errors": {
+    "face_not_found": {
+      "title": "Walang nakitang mukha",
+      "body": "Hindi namin makita ang larawan ng iyong mukha sa dokumento. Kumuha ng bagong larawan na kita ang buong harap at walang silaw."
+    },
     "screen_photo": {
       "title": "Mukhang larawan ito ng isang screen",
       "body": "Ilagay ang iyong pisikal na dokumento sa patag na lugar at direktang kunan ito ng larawan."
