@@ -237,10 +237,16 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 			return;
 		}
 
-		const { bodyKey, titleKey, usesAttempt } = describeDocumentError(exception);
+		const { bodyKey, name, titleKey, usesAttempt } = describeDocumentError(exception);
 
 		if (usesAttempt) this._smartEnrollService.subtractAttempt("document");
 		else this._replaceDocument = true;
+
+		// Either side can be the wrong one, so the person starts again from the front.
+		if (name === "sides_mismatch") {
+			this.appRegistration.documentValidation = null;
+			if (this._KYCService.appRegistration) this._KYCService.appRegistration.documentValidation = null;
+		}
 
 		this.errorContent = { bodyKey, titleKey };
 		this.errorResult = true;

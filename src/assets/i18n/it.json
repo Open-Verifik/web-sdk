@@ -219,6 +219,11 @@
     "invalid_format_error": "Formato non valido per il campo"
   },
   "document_errors": {
+    "no_attempts_left": "Hai esaurito tutti i tentativi. Contatta l'azienda che ti ha chiesto di registrarti.",
+    "sides_mismatch": {
+      "title": "I due lati non corrispondono",
+      "body": "Il fronte e il retro appartengono a documenti diversi. Scatta di nuovo entrambe le foto usando lo stesso documento."
+    },
     "face_not_found": {
       "title": "Volto non trovato",
       "body": "Non abbiamo trovato la foto del tuo volto sul documento. Scatta una nuova foto che mostri tutto il fronte, senza riflessi."

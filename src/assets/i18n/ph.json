@@ -219,6 +219,11 @@
     "invalid_format_error": "Hindi wasto ang format ng patlang"
   },
   "document_errors": {
+    "no_attempts_left": "Naubos mo na ang lahat ng pagsubok. Makipag-ugnayan sa kumpanyang humiling na magparehistro ka.",
+    "sides_mismatch": {
+      "title": "Hindi magkatugma ang dalawang panig",
+      "body": "Magkaibang dokumento ang harap at likod. Kunan muli ang dalawang panig gamit ang iisang dokumento."
+    },
     "face_not_found": {
       "title": "Walang nakitang mukha",
       "body": "Hindi namin makita ang larawan ng iyong mukha sa dokumento. Kumuha ng bagong larawan na kita ang buong harap at walang silaw."
