@@ -250,7 +250,7 @@
                         </button>
 
                         <p *ngIf="side === 'back' && barcodeHint" class="text-center text-sm mb-3 px-4">
-                            {{ barcodeHint | transloco: barcodeHintParams }}
+                            {{ barcodeHint | transloco }}
                         </p>
 
                         <div class="smart-scanner__buttons flex flex-row justify-center gap-8" [class.mt-4]="devices.length > 1">

@@ -447,14 +447,23 @@ export class SmartScannerDemoComponent implements OnInit, AfterViewInit, OnDestr
 
         await new Promise((resolve) => setTimeout(resolve, 1000));
 
-        const canvas = this.compositeCanvas.nativeElement;
-        const base64Image = canvas.toDataURL("image/jpeg");
+        const preview = this.compositeCanvas.nativeElement.toDataURL("image/jpeg");
+        let documentImage: string;
+
+        try {
+            documentImage = await this._loadDocumentImage();
+        } catch (error) {
+            this.capturing = false;
+            this.failedToDetectDocument = true;
+
+            return;
+        }
 
         let face: string | null = null;
 
         try {
             const image = new Image();
-            image.src = base64Image;
+            image.src = documentImage;
 
             await new Promise<void>((resolve) => {
                 image.onload = async () => {
@@ -482,23 +491,43 @@ export class SmartScannerDemoComponent implements OnInit, AfterViewInit, OnDestr
             });
         } catch (error) {}
 
-        this._emitImageScan(base64Image, face);
+        this._emitImageScan(documentImage, preview, face);
     }
 
-    private _emitImageScan(base64Image: string, face: string | null): void {
+    /**
+     * The demo document exactly as we ship it. The server recognizes the file itself,
+     * which it could not do with a picture of the scanner canvas.
+     */
+    private async _loadDocumentImage(): Promise<string> {
+        const response = await fetch(this.DEMO_DOC_IMAGE);
+
+        if (!response.ok) throw new Error("demo_document_not_found");
+
+        const blob = await response.blob();
+
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+
+            reader.onload = () => resolve(String(reader.result));
+            reader.onerror = () => reject(reader.error);
+            reader.readAsDataURL(blob);
+        });
+    }
+
+    private _emitImageScan(documentImage: string, preview: string, face: string | null): void {
         const isFront = this.side === "front";
 
         this.onImageScan.emit({
-            base64Image: base64Image.replace(/^data:.*;base64,/, ""),
+            base64Image: documentImage.replace(/^data:.*;base64,/, ""),
             face,
             force: !isFront || !!this.appRegistration.documentValidation,
             front: isFront,
             inputMethod: "CAMERA",
-            rawImage: base64Image,
+            rawImage: documentImage,
             source: this.source,
         });
 
-        this.base64Image = base64Image;
+        this.base64Image = preview;
         this.uploading = true;
         this.capturing = false;
     }
