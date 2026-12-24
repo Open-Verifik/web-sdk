@@ -73,6 +73,7 @@ const FULL_REGISTRATION_POPULATES = [
 ];
 
 const HANDOFF_POLL_INTERVAL_MS = 2500;
+const HANDOFF_QUIET_AFTER_MINUTES = 3;
 
 export type VerifySheet = null | "acceptedIds" | "language" | "otherOptions" | "document" | "camera" | "trouble";
 
@@ -130,9 +131,12 @@ export class VerifySessionService implements OnDestroy {
 	retryAttemptsRemaining: number | null = null;
 	docImageFailed = false;
 	selfieImageFailed = false;
+	private _regularSelfie = false;
 	frontDocumentFace: string | null = null;
 	frontDocumentImage: string | null = null;
 	handoffPhase: VerifyHandoffPhase = "qr";
+	/** Whole minutes since the phone last reported a step. 0 while it is active. */
+	handoffQuietMinutes = 0;
 	hasReturnTo = false;
 	history: VerifyScreen[] = [];
 	isMobileHandoff = false;
@@ -1293,6 +1297,17 @@ export class VerifySessionService implements OnDestroy {
 		this._push("selfie");
 	}
 
+	/** The guided head turn unless the project asks for the oval selfie or this device can't run it. */
+	get selfieCapture(): "3d" | "2d" {
+		return this._regularSelfie || this.settings?.selfieCapture === "2d" ? "2d" : "3d";
+	}
+
+	/** Falls back to the oval selfie for the rest of this session. */
+	useRegularSelfie(): void {
+		this._regularSelfie = true;
+		this._touch();
+	}
+
 	onSelfie(scan: ImageScan): void {
 		this._submitSelfie(scan);
 	}
@@ -2212,6 +2227,7 @@ export class VerifySessionService implements OnDestroy {
 			status: this.registration?.status,
 		});
 		this.showQrOverride = false;
+		this.handoffQuietMinutes = 0;
 		if (this.screen === "loading" && !this.isRepresentativeKyc && this.settings) {
 			this.history = [
 				...(contactScreens(this.settings)[0] ? [contactScreens(this.settings)[0]] : []),
@@ -2289,6 +2305,8 @@ export class VerifySessionService implements OnDestroy {
 				const reg = response?.data;
 				if (!reg || this.screen !== "handoff") return;
 
+				this._trackHandoffActivity(reg.updatedAt);
+
 				const nextPhase = resolveHandoffPhase({
 					currentStep: reg.currentStep === "instructions" ? undefined : reg.currentStep,
 					hasBiometric: Boolean(reg.biometricValidation || (!this.reverifyMode && reg.zelfKey?.issued)),
@@ -2313,6 +2331,21 @@ export class VerifySessionService implements OnDestroy {
 					this._touch();
 				}
 			});
+	}
+
+	/**
+	 * The registration only changes when the phone reaches a new step, so a long gap means the
+	 * phone was closed or left behind. The screen then says so instead of showing it as connected.
+	 */
+	private _trackHandoffActivity(updatedAt?: string): void {
+		const last = updatedAt ? Date.parse(updatedAt) : NaN;
+		const minutes = Number.isFinite(last) ? Math.max(0, Math.floor((Date.now() - last) / 60000)) : 0;
+		const quiet = this.handoffPhase !== "qr" && minutes >= HANDOFF_QUIET_AFTER_MINUTES ? minutes : 0;
+
+		if (quiet === this.handoffQuietMinutes) return;
+
+		this.handoffQuietMinutes = quiet;
+		this._touch();
 	}
 
 	private _completeHandoffOnDesktop(lightReg: any): void {
@@ -3533,6 +3566,7 @@ const settingsFromFlow = (flow: ProjectFlow): VerifySettings => {
 		liveness: (steps.liveness || "skip") as VerifySettings["liveness"],
 		livenessMaxAttempts: liveness.maxAttempts || 3,
 		livenessMinScore: liveness.livenessMinScore || 0.65,
+		selfieCapture: (liveness as { captureMode?: string }).captureMode === "2d" ? "2d" : "3d",
 		phone: Boolean(signUp.phone),
 		phoneGateway: signUp.phoneGateway || "none",
 		scanAllowed: document.scanDocumentAllowed !== false,

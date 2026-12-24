@@ -943,7 +943,7 @@
 							</ng-container>
 
 							<ng-template #handoffConnectedTpl>
-								<div class="handoff-device-badge" aria-hidden="true">
+								<div class="handoff-device-badge" [class.is-quiet]="session.handoffQuietMinutes > 0" aria-hidden="true">
 									<svg viewBox="0 0 24 24" fill="none">
 										<rect x="7" y="2.5" width="10" height="19" rx="2.5" stroke="currentColor" stroke-width="1.8" />
 										<path d="M10.5 18.5h3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
@@ -951,29 +951,22 @@
 									<span class="handoff-device-pulse"></span>
 								</div>
 
-								<h1>{{ t("verify.handoffConnectedTitle") }}</h1>
-								<p>{{ t("verify.handoffConnectedBody") }}</p>
+								<h1>{{ t(session.handoffQuietMinutes > 0 ? "verify.handoffIdleTitle" : "verify.handoffConnectedTitle") }}</h1>
+								<p>
+									{{
+										session.handoffQuietMinutes > 0
+											? t("verify.handoffIdleBody", { minutes: session.handoffQuietMinutes })
+											: t("verify.handoffConnectedBody")
+									}}
+								</p>
 
-								<div class="handoff-steps-card" role="status" aria-live="polite">
-									<!-- Step 1: Phone connected -->
-									<div class="handoff-step-row is-done">
-										<span class="handoff-step-indicator" aria-hidden="true">
-											<svg viewBox="0 0 24 24">
-												<path
-													d="m5 13 4 4L19 7"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="2.6"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-												/>
-											</svg>
-										</span>
+								<ol class="handoff-steps-card" [class.is-quiet]="session.handoffQuietMinutes > 0" role="status" aria-live="polite">
+									<li class="handoff-step-row is-done">
+										<span class="handoff-step-indicator" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></span>
 										<span class="handoff-step-label">{{ t("verify.handoffStepConnected") }}</span>
-									</div>
+									</li>
 
-									<!-- Step 2: Identity document capture -->
-									<div
+									<li
 										*ngIf="session.settings?.document !== 'skip'"
 										class="handoff-step-row"
 										[class.is-active]="session.handoffPhase === 'document'"
@@ -981,23 +974,16 @@
 									>
 										<span class="handoff-step-indicator" aria-hidden="true">
 											<span *ngIf="session.handoffPhase === 'document'" class="handoff-step-spinner"></span>
-											<svg *ngIf="session.handoffPhase !== 'document'" viewBox="0 0 24 24">
-												<path
-													d="m5 13 4 4L19 7"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="2.6"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-												/>
-											</svg>
+											<ng-container *ngIf="session.handoffPhase !== 'document'"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></ng-container>
 										</span>
-										<span class="handoff-step-label">{{ t("verify.handoffStepDocument") }}</span>
-									</div>
+										<span class="handoff-step-label">
+											{{ t("verify.handoffStepDocument") }}
+											<small *ngIf="session.handoffPhase === 'document' && !session.handoffQuietMinutes">{{ t("verify.handoffStepActiveHint") }}</small>
+										</span>
+									</li>
 
-									<!-- Step 3: Selfie & liveness check -->
-									<div
-										*ngIf="session.needsLiveness"
+									<li
+										*ngIf="session.settings?.liveness !== 'skip'"
 										class="handoff-step-row"
 										[class.is-pending]="session.handoffPhase === 'document'"
 										[class.is-active]="session.handoffPhase === 'liveness'"
@@ -1006,20 +992,26 @@
 										<span class="handoff-step-indicator" aria-hidden="true">
 											<span *ngIf="session.handoffPhase === 'document'" class="handoff-step-dot"></span>
 											<span *ngIf="session.handoffPhase === 'liveness'" class="handoff-step-spinner"></span>
-											<svg *ngIf="session.handoffPhase === 'completed'" viewBox="0 0 24 24">
-												<path
-													d="m5 13 4 4L19 7"
-													fill="none"
-													stroke="currentColor"
-													stroke-width="2.6"
-													stroke-linecap="round"
-													stroke-linejoin="round"
-												/>
-											</svg>
+											<ng-container *ngIf="session.handoffPhase === 'completed'"><svg viewBox="0 0 24 24"><path d="m5 13 4 4L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" /></svg></ng-container>
 										</span>
-										<span class="handoff-step-label">{{ t("verify.handoffStepSelfie") }}</span>
-									</div>
-								</div>
+										<span class="handoff-step-label">
+											{{ t("verify.handoffStepSelfie") }}
+											<small *ngIf="session.handoffPhase === 'liveness' && !session.handoffQuietMinutes">{{ t("verify.handoffStepActiveHint") }}</small>
+										</span>
+									</li>
+
+									<li
+										class="handoff-step-row"
+										[class.is-pending]="session.handoffPhase !== 'completed'"
+										[class.is-active]="session.handoffPhase === 'completed'"
+									>
+										<span class="handoff-step-indicator" aria-hidden="true">
+											<span *ngIf="session.handoffPhase !== 'completed'" class="handoff-step-dot"></span>
+											<span *ngIf="session.handoffPhase === 'completed'" class="handoff-step-spinner"></span>
+										</span>
+										<span class="handoff-step-label">{{ t("verify.handoffStepResult") }}</span>
+									</li>
+								</ol>
 
 								<div class="handoff-actions">
 									<button type="button" class="link" (click)="session.toggleQrOverride(true)">
@@ -1603,6 +1595,17 @@
 
 						<div *ngSwitchCase="'selfie'" class="capture">
 							<h1>{{ t(session.settings?.humanAuthn ? "verify.humanIdSelfieTitle" : "verify.selfieTitle") }}</h1>
+							<verify-selfie-3d
+								*ngIf="session.selfieCapture === '3d'; else ovalSelfie"
+								[phase]="session.selfiePhase"
+								[isHumanAuthn]="!!session.settings?.humanAuthn"
+								[canSkip]="session.canSkipLivenessStep"
+								(captured)="session.onSelfie($event)"
+								(permissionDenied)="session.openSheet('camera')"
+								(skipped)="session.skipLiveness()"
+								(unavailable)="session.useRegularSelfie()"
+							></verify-selfie-3d>
+							<ng-template #ovalSelfie>
 							<verify-selfie
 								[phase]="session.selfiePhase"
 								[isHumanAuthn]="!!session.settings?.humanAuthn"
@@ -1611,6 +1614,7 @@
 								(permissionDenied)="session.openSheet('camera')"
 								(skipped)="session.skipLiveness()"
 							></verify-selfie>
+							</ng-template>
 						</div>
 
 						<div *ngSwitchCase="'retry'" class="center">
