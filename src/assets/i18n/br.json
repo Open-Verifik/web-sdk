@@ -651,7 +651,6 @@
     "barcode": {
       "hold_steady": "Mantenha o verso do documento parado para lermos o código de barras.",
       "readable": "Código lido. Você já pode capturar este lado.",
-      "retry": "Não conseguimos ler o código de barras. Tente de novo ({{attempt}} de 3).",
       "continue_without_validation": "Você pode continuar. Não conseguimos validar o verso do documento."
     },
     "successful_outcome": "Resultado bem-sucedido",

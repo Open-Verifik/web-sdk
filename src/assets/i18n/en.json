@@ -908,7 +908,6 @@
     "barcode": {
       "hold_steady": "Hold the back of the ID steady so we can read the barcode.",
       "readable": "Barcode read. You can capture this side.",
-      "retry": "We couldn't read the barcode. Try again ({{attempt}} of 3).",
       "continue_without_validation": "You can continue. We couldn't validate the back of the ID."
     },
     "successful_outcome": "Successful Outcome",
