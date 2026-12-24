@@ -58,7 +58,6 @@ export class SmartUploadComponent implements OnInit, OnDestroy {
 
     appRegistration: AppRegistration;
     barcodeHint: string | null = null;
-    barcodeHintParams: { attempt?: number } = {};
     base64Image: any;
     demoData: any;
     errorContent: any;
@@ -150,25 +149,14 @@ export class SmartUploadComponent implements OnInit, OnDestroy {
             }
 
             const isFront = this.side === "front";
-            let barcodeReadAttempts: number | undefined;
 
             if (!isFront && this._shouldCheckBarcode()) {
                 const decision = await this._barcodeReadiness.evaluateStill(`${this.base64Image}`);
 
                 this.barcodeHint = decision.hintKey;
-                this.barcodeHintParams = { attempt: decision.attempts };
-                barcodeReadAttempts = decision.attempts;
-
-                if (!decision.accept) {
-                    this.file = null;
-                    this.fileProgress = 0;
-                    this.isExtracting = false;
-
-                    return;
-                }
 
                 this.onImageUpload.next({
-                    barcodeReadAttempts,
+                    barcodeReadAttempts: decision.attempts,
                     base64Image: decision.image,
                     force: true,
                     front: false,

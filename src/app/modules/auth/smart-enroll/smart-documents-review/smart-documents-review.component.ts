@@ -17,6 +17,7 @@ import { environment } from "environments/environment";
 import { KYCService } from "../../kyc.service";
 import { PasswordlessService } from "../../passwordless.service";
 import { AppRegistration, DocumentValidation, FaceVerification, InformationValidation } from "../../project";
+import { readableOcrFields } from "./ocr-fields.util";
 import { DOCUMENT_RESCAN_REQUIRED_I18N_KEY, isBackSideMissing, isDocumentPurged, SmartEnrollService } from "../smart-enroll.service";
 
 type CombinedValidationResponse = {
@@ -88,7 +89,7 @@ export class SmartDocumentsReviewComponent implements OnDestroy {
 	project: Project;
 	projectFlow: ProjectFlow;
 	showErrors: boolean = false;
-	ocrKeys: Array<string> = [];
+	ocrRows: Array<{ label: string; value: string }> = [];
 
 	isBriefWaitingVisible: boolean = false;
 	private _waitingTimeout?: ReturnType<typeof setTimeout>;
@@ -160,7 +161,7 @@ export class SmartDocumentsReviewComponent implements OnDestroy {
 			this.loading.zkProofValidation = false;
 		}
 
-		this._cleanOCR(this.appRegistration.documentValidation.OCRExtraction);
+		this._setOcrRows();
 
 		this._setErrors();
 
@@ -228,35 +229,19 @@ export class SmartDocumentsReviewComponent implements OnDestroy {
 		return liveness?.kycType === "zero_knowledge";
 	}
 
-	private _cleanOCR(OCRExtraction: any) {
-		if (!OCRExtraction) return {};
+	/** What we read from the document, ready to show. Our own check results stay out of it. */
+	private _setOcrRows(): void {
+		const extraction = this.appRegistration.documentValidation?.OCRExtraction || {};
 
-		if (OCRExtraction["confidenceScore"]) delete OCRExtraction["confidenceScore"];
+		this.ocrRows = readableOcrFields(extraction)
+			.map(({ key, value }) => ({ label: this._ocrLabel(key), value }))
+			.sort((a, b) => (this.ORDER_OCR_BY[a.label.toLowerCase()] ?? Infinity) - (this.ORDER_OCR_BY[b.label.toLowerCase()] ?? Infinity));
+	}
 
-		Object.keys(OCRExtraction).forEach((key) => {
-			let fieldKey = "";
+	private _ocrLabel(key: string): string {
+		if (["documentType", "country", "documentNumber"].includes(key)) return this._translocoService.translate(`extracted_information.${key}`);
 
-			if (["documentType", "country", "documentNumber"].includes(key)) {
-				fieldKey = this._translocoService.translate(`extracted_information.${key}`);
-
-				if (key === "documentNumber") OCRExtraction[key] = OCRExtraction[key].split("|")[0];
-			} else {
-				fieldKey = key.replace(/([A-Z])/g, " $1").replace(/^./, (char) => char.toUpperCase());
-			}
-
-			if (OCRExtraction[key]) OCRExtraction[fieldKey] = OCRExtraction[key];
-
-			delete OCRExtraction[key];
-		});
-
-		this.ocrKeys = Object.keys(OCRExtraction).sort((a, b) => {
-			const lowerA = a.toLowerCase();
-			const lowerB = b.toLowerCase();
-			const orderA = this.ORDER_OCR_BY[lowerA] ?? Infinity;
-			const orderB = this.ORDER_OCR_BY[lowerB] ?? Infinity;
-
-			return orderA - orderB;
-		});
+		return key.replace(/([A-Z])/g, " $1").replace(/^./, (char) => char.toUpperCase());
 	}
 
 	private _executeValidationRequest(
@@ -499,7 +484,7 @@ export class SmartDocumentsReviewComponent implements OnDestroy {
 
 		if (results.nameValidation?.status === "fulfilled") {
 			this.appRegistration.documentValidation = results.nameValidation.data;
-			this._cleanOCR(this.appRegistration.documentValidation.OCRExtraction);
+			this._setOcrRows();
 
 			if (!environment.production) {
 				const dv = this.appRegistration.documentValidation;
@@ -671,7 +656,7 @@ export class SmartDocumentsReviewComponent implements OnDestroy {
 		}
 
 		if (this.appRegistration?.documentValidation?.OCRExtraction?.error) {
-			this.errors.extractionError = this.appRegistration?.documentValidation?.OCRExtraction?.error;
+			this.errors.extractionError = true;
 
 			return;
 		}
