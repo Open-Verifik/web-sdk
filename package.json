@@ -36,7 +36,7 @@
 		"highlight.js": "11.8.0",
 		"lodash-es": "4.17.21",
 		"luxon": "3.3.0",
-		"moment": "^2.29.4",
+		"moment": "^2.31.0",
 		"ngx-webcam": "^0.4.1",
 		"perfect-scrollbar": "1.5.5",
 		"qrcode": "^1.5.4",
