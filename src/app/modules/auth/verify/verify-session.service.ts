@@ -25,6 +25,7 @@ import {
 import { AppService } from "app/core/services/app.service";
 import { shouldBlockCountry } from "app/modules/auth/sign-up/kyc-country-restriction";
 import { ImageScan } from "app/modules/auth/project";
+import { describeDocumentError, DocumentError } from "app/modules/auth/document-error.util";
 import { KYCService } from "app/modules/auth/kyc.service";
 import { PasswordlessService } from "app/modules/auth/passwordless.service";
 import { DemoService } from "app/modules/demo/demo.service";
@@ -198,6 +199,10 @@ export class VerifySessionService implements OnDestroy {
 	private _device: any;
 	private _documentFailures = 0;
 	private _documentFaceRetakes = 0;
+	/** Why the last document attempt failed, for the final screen. */
+	finalDocumentError: DocumentError | null = null;
+	/** The last upload got no clear answer, so the server may already hold that document. */
+	private _replaceDocument = false;
 	private _feedbackTimer: ReturnType<typeof setTimeout> | null = null;
 	private _handoffPollInFlight = false;
 	private _handoffPollTimer: ReturnType<typeof setInterval> | null = null;
@@ -600,22 +605,6 @@ export class VerifySessionService implements OnDestroy {
 		};
 
 		return knownQuality[key] || (key && !key.includes("unknown") ? `liveness.${key}` : "verify.retryBody");
-	}
-
-	private _mapDocumentReason(reason: string): string {
-		const key = String(reason || "").trim();
-		const knownDoc: Record<string, string> = {
-			document_not_detected: "id_scanning.document_not_detected_description",
-			country_mismatch: "id_scanning.country_mismatch",
-			face_not_found: "id_scanning.face_not_found_details",
-			failed_to_read: "id_scanning.error_extracting_document_information",
-			error_extracting_document_information: "id_scanning.error_extracting_document_information",
-			driver_license_not_allowed: "id_scanning.driver_license_not_allowed",
-			passport_not_allowed: "id_scanning.passport_not_allowed",
-			document_liveness_failed: "verify.documentLivenessFailed",
-		};
-
-		return knownDoc[key] || "verify.retryBody";
 	}
 
 	open(projectId: string, rawToken?: string, options?: VerifyOpenOptions): void {
@@ -2526,7 +2515,7 @@ export class VerifySessionService implements OnDestroy {
 		const body: any = {
 			category,
 			country,
-			force: Boolean(this.registration?.documentValidation) || failures > 0 || this.reverifyMode,
+			force: Boolean(this.registration?.documentValidation) || failures > 0 || this._replaceDocument || this.reverifyMode,
 			inputMethod: this.pending.inputMethod || "FILE_UPLOAD",
 		};
 
@@ -2679,6 +2668,8 @@ export class VerifySessionService implements OnDestroy {
 			{ key: "MRZ", labelKey: "verify.ocrFieldMrz", fallbackLabel: "MRZ" },
 		];
 		const ignoredKeys = new Set([
+			"confidenceScore",
+			"error",
 			"documentClassification",
 			"barcodeValidation",
 			"raw",
@@ -2922,15 +2913,16 @@ export class VerifySessionService implements OnDestroy {
 		const settings = this.settings;
 
 		const parsed = parseApiError(error);
+		const documentError = kind === "document" ? describeDocumentError(error) : null;
 
 		if (parsed.reason === "human_id_already_issued") {
 			this._showSubmitted(this._token);
 			return;
 		}
 
-		// Retryable anti-spoofing / face-compare rejections should prompt recapture (up to attemptLimit)
+		// A photo that was not accepted or could not be read, or a check we could not run, asks for a new photo
 		const isRetryableVerificationFailure =
-			parsed.reason === "document_liveness_failed" || parsed.reason === "face_compare_failed";
+			RETRYABLE_REASONS.has(parsed.reason) || documentError?.usesAttempt === false;
 
 		// Unrecoverable identity conflicts or fatal account/billing errors
 		if (
@@ -2947,13 +2939,25 @@ export class VerifySessionService implements OnDestroy {
 			this._reportSmartLinkFailure(parsed.reason || "verification_error", kind);
 			this.errorTitleKey = parsed.kind === "conflict" ? "errors.conflict" : "verify.errorTitle";
 			this.errorKey = parsed.reason.includes(".") ? parsed.reason : `errors.${parsed.reason}`;
+
+			if (documentError && documentError.name !== "not_accepted") {
+				this.errorTitleKey = documentError.titleKey;
+				this.errorKey = documentError.bodyKey;
+			}
+
 			this.screen = "error";
 			this._touch();
 			return;
 		}
 
-		if (kind === "document") this._documentFailures += 1;
-		else this._livenessFailures += 1;
+		if (kind === "liveness") this._livenessFailures += 1;
+		else if (documentError.usesAttempt) this._documentFailures += 1;
+		else this._replaceDocument = true;
+
+		// The next front may be another document, so its portrait has to be read again.
+		if (documentError) this.frontDocumentFace = null;
+		// Either side can be the wrong one, so the person starts again from the front.
+		if (documentError?.name === "sides_mismatch" && this.registration) this.registration.documentValidation = null;
 
 		this._lastFailureReason = parsed.reason && parsed.reason !== "unknown" ? parsed.reason : `${kind}_failed`;
 		this._lastFailureStep = kind;
@@ -2964,6 +2968,7 @@ export class VerifySessionService implements OnDestroy {
 				: attemptsRemaining(settings?.livenessMaxAttempts || 3, this._livenessFailures);
 
 		if (remaining <= 0) {
+			this.finalDocumentError = documentError;
 			this._finish("FAILED", "end");
 			return;
 		}
@@ -2976,8 +2981,8 @@ export class VerifySessionService implements OnDestroy {
 			this.retryTitleKey = "verify.retryTitle";
 			this.retryBodyKey = this._mapBiometricReason(parsed.reason);
 		} else {
-			this.retryTitleKey = "verify.retryTitle";
-			this.retryBodyKey = this._mapDocumentReason(parsed.reason);
+			this.retryTitleKey = documentError.titleKey;
+			this.retryBodyKey = documentError.bodyKey;
 		}
 
 		this._push("retry");
@@ -3058,7 +3063,7 @@ export class VerifySessionService implements OnDestroy {
 		}
 
 		this.history.push(this.screen);
-		this.screen = finalScreen(this.settings);
+		this.screen = this.finalDocumentError ? "submitted" : finalScreen(this.settings);
 		if (this._redirectTimer) {
 			clearInterval(this._redirectTimer);
 			this._redirectTimer = null;
@@ -3672,6 +3677,9 @@ const loadHtmlImage = (src: string): Promise<HTMLImageElement> =>
 		img.onerror = reject;
 		img.src = src;
 	});
+
+/** Conflicts that a new photo can solve. */
+const RETRYABLE_REASONS = new Set(["document_liveness_failed", "document_sides_mismatch", "face_compare_failed", "failed_to_read", "failed_to_read_document"]);
 
 interface ParsedApiError {
 	reason: string;

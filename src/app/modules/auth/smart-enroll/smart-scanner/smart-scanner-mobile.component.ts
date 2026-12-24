@@ -64,7 +64,6 @@ export class SmartScannerMobileComponent implements OnInit, OnDestroy {
     appRegistration: any;
     aspectRatio: number = 0.75;
     barcodeHint: string | null = null;
-    barcodeHintParams: { attempt?: number } = {};
     calculating: boolean = false;
     camera: IOSCameraData;
     demoData: any;
@@ -666,7 +665,6 @@ export class SmartScannerMobileComponent implements OnInit, OnDestroy {
 
     private _syncBarcodeHint(): void {
         this.barcodeHint = this._barcodeReadiness.hintKey;
-        this.barcodeHintParams = this._barcodeReadiness.hintParams;
         this._changeDetectorRef.markForCheck();
     }
 
@@ -674,8 +672,6 @@ export class SmartScannerMobileComponent implements OnInit, OnDestroy {
         const decision = await this._barcodeReadiness.evaluateShutter(rawBase64Image);
 
         this._syncBarcodeHint();
-
-        if (!decision.accept) return;
 
         this.onImageScan.next({
             barcodeReadAttempts: decision.attempts,
