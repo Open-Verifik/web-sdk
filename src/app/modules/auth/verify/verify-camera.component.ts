@@ -361,7 +361,7 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 			const decision = await this._barcode.evaluateShutter(raw);
 
 			barcodeReadAttempts = decision.attempts;
-			if (decision.accept && decision.image) {
+			if (decision.image) {
 				base64 = decision.image;
 			}
 		}

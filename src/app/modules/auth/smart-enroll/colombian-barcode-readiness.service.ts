@@ -7,7 +7,6 @@ import { parseDataCode } from "./colombian-pdf417-parser";
 
 const PHYSICAL_CEDULA = new Set(["CC", "CO:1993_CC"]);
 const STABLE_READS = 3;
-const CONTINUE_ATTEMPT = 4;
 const READER_OPTIONS = {
 	formats: ["PDF417", "CompactPDF417"],
 	maxNumberOfSymbols: 1,
@@ -22,8 +21,8 @@ type BarcodeReader = {
 	) => Promise<Array<{ bytes?: Uint8Array; isValid?: boolean }>>;
 };
 
+/** The photo is always sent. The server records whether the barcode could be read. */
 export type BarcodeCaptureDecision = {
-	accept: boolean;
 	attempts: number;
 	hintKey: string | null;
 	image: string;
@@ -39,7 +38,6 @@ export type BarcodeCheckInput = {
 @Injectable({ providedIn: "root" })
 export class ColombianBarcodeReadinessService {
 	hintKey: string | null = null;
-	hintParams: { attempt?: number } = {};
 	ready = false;
 
 	private _attempts = 0;
@@ -56,7 +54,6 @@ export class ColombianBarcodeReadinessService {
 		this._lastGoodFrame = null;
 		this._streak = [];
 		this.hintKey = null;
-		this.hintParams = {};
 		this.ready = false;
 	}
 
@@ -100,43 +97,13 @@ export class ColombianBarcodeReadinessService {
 	async evaluateStill(image: string): Promise<BarcodeCaptureDecision> {
 		const documentNumber = await this._decodeBase64(image);
 
-		if (documentNumber) {
-			this._attempts += 1;
-			this.ready = true;
-			this.hintKey = "smart_enroll.barcode.readable";
-			this.hintParams = { attempt: this._attempts };
-
-			return { accept: true, attempts: this._attempts, hintKey: this.hintKey, image: stripDataUrl(image) };
-		}
-
-		return this._miss(image);
+		return this._decide(image, Boolean(documentNumber));
 	}
 
 	async evaluateShutter(image: string): Promise<BarcodeCaptureDecision> {
-		if (this.ready && this._lastGoodFrame) {
-			this._attempts += 1;
-			this.hintKey = "smart_enroll.barcode.readable";
-			this.hintParams = { attempt: this._attempts };
+		if (this.ready && this._lastGoodFrame) return this._decide(this._lastGoodFrame, true);
 
-			return { accept: true, attempts: this._attempts, hintKey: this.hintKey, image: this._lastGoodFrame };
-		}
-
-		const documentNumber = await this._decodeBase64(image);
-
-		this._rememberRead(documentNumber, documentNumber ? stripDataUrl(image) : null);
-
-		if (this.ready && this._lastGoodFrame) {
-			this._attempts += 1;
-			this.hintParams = { attempt: this._attempts };
-
-			return { accept: true, attempts: this._attempts, hintKey: this.hintKey, image: this._lastGoodFrame };
-		}
-
-		if (documentNumber) {
-			return { accept: false, attempts: this._attempts, hintKey: this.hintKey, image: stripDataUrl(image) };
-		}
-
-		return this._miss(image);
+		return this.evaluateStill(image);
 	}
 
 	private async _noteCanvas(canvas: HTMLCanvasElement, context: CanvasRenderingContext2D): Promise<void> {
@@ -164,19 +131,15 @@ export class ColombianBarcodeReadinessService {
 
 		this.ready = this._streak.length >= STABLE_READS;
 		this.hintKey = this.ready ? "smart_enroll.barcode.readable" : "smart_enroll.barcode.hold_steady";
-		this.hintParams = { attempt: this._attempts };
 	}
 
-	private _miss(image: string): BarcodeCaptureDecision {
+	private _decide(image: string, isReadable: boolean): BarcodeCaptureDecision {
 		this._attempts += 1;
-		this.ready = false;
 		this._streak = [];
-		const accept = this._attempts >= CONTINUE_ATTEMPT;
+		this.ready = isReadable;
+		this.hintKey = isReadable ? "smart_enroll.barcode.readable" : "smart_enroll.barcode.continue_without_validation";
 
-		this.hintKey = accept ? "smart_enroll.barcode.continue_without_validation" : "smart_enroll.barcode.retry";
-		this.hintParams = { attempt: this._attempts };
-
-		return { accept, attempts: this._attempts, hintKey: this.hintKey, image: stripDataUrl(image) };
+		return { attempts: this._attempts, hintKey: this.hintKey, image: stripDataUrl(image) };
 	}
 
 	private async _decodeBase64(image: string): Promise<string | null> {
