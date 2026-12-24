@@ -219,6 +219,11 @@
     "invalid_format_error": "Format invalide pour le champ"
   },
   "document_errors": {
+    "no_attempts_left": "Vous avez utilisé toutes vos tentatives. Contactez l'entreprise qui vous a demandé de vous inscrire.",
+    "sides_mismatch": {
+      "title": "Les deux côtés ne correspondent pas",
+      "body": "Le recto et le verso proviennent de documents différents. Reprenez les deux photos avec le même document."
+    },
     "face_not_found": {
       "title": "Visage non trouvé",
       "body": "Nous n'avons pas trouvé la photo de votre visage sur le document. Prenez une nouvelle photo montrant tout le recto, sans reflets."

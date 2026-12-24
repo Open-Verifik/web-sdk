@@ -482,6 +482,11 @@
     "invalid_format_error": "Invalid format for the field"
   },
   "document_errors": {
+    "no_attempts_left": "You have used all your attempts. Contact the company that asked you to register.",
+    "sides_mismatch": {
+      "title": "The two sides don't match",
+      "body": "The front and the back are from different documents. Take both photos again, using the same document."
+    },
     "face_not_found": {
       "title": "Face not found",
       "body": "We couldn't find the photo of your face on the document. Take a new photo that shows the whole front side, without glare."
