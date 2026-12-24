@@ -177,7 +177,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     get showMediaHighlight(): boolean {
-        return !this.isVerifikProject && Boolean(this.brandingBannerImage) && Boolean(this.projectFlow?.loginSettings?.faceLiveness);
+        return !this.isVerifikProject && Boolean(this.brandingBannerImage) && this.showBiometricButton;
     }
 
     get dialCodes(): Array<{ code: string; name: string }> {
@@ -1495,7 +1495,21 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         }
     }
 
+    /** True only when the owner switched HumanID sign-in on for this project. */
+    get humanIdSignInOn(): boolean {
+        return this.projectFlow?.loginSettings?.humanId === true;
+    }
+
+    /**
+     * HumanID sign-in switched on shows the button, switched off hides it (the API refuses it then).
+     * Projects that never set the switch keep following face liveness.
+     */
     get showBiometricButton(): boolean {
+        const humanId = this.projectFlow?.loginSettings?.humanId;
+
+        if (humanId === true) return true;
+        if (humanId === false) return false;
+
         return Boolean(this.projectFlow?.loginSettings?.faceLiveness);
     }
 
@@ -1511,16 +1525,33 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         );
     }
 
+    /**
+     * The linked project the HumanIDs come from: a HumanAuthn project, or, once HumanID sign-in is
+     * on, a SmartEnroll project that issues HumanIDs.
+     */
+    get humanIdSourceProject(): LinkedProjectMeta | undefined {
+        if (this.linkedHumanAuthnProject) return this.linkedHumanAuthnProject;
+        if (!this.humanIdSignInOn) return undefined;
+
+        return this.projectFlow?.linkedProjectsMeta?.find(
+            (p) => p.status === "active" && p.flowType === "onboarding" && p.humanAuthn?.enabled === true
+        );
+    }
+
+    get showsHumanIdButton(): boolean {
+        return this.humanIdSignInOn || Boolean(this.linkedHumanAuthnProject);
+    }
+
     get biometricButtonMode(): "humanAuthn" {
         return "humanAuthn";
     }
 
     get biometricButtonLabel(): string {
-        return this.linkedHumanAuthnProject ? "login.continue_with_human_id" : "login.continue_with_face";
+        return this.showsHumanIdButton ? "login.continue_with_human_id" : "login.continue_with_face";
     }
 
     get biometricButtonIcon(): string {
-        return this.linkedHumanAuthnProject ? "qr_code_scanner" : "face";
+        return this.showsHumanIdButton ? "qr_code_scanner" : "face";
     }
 
     private async _prepareAntiBotChallenge(): Promise<Record<string, string> | null> {
@@ -1540,7 +1571,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     onBiometricActionClick(): void {
         void this._prepareAntiBotChallenge();
 
-        const storage = this.linkedHumanAuthnProject?.humanAuthn?.storageProvider || "ipfs";
+        const storage = this.humanIdSourceProject?.humanAuthn?.storageProvider || "ipfs";
         if (storage === "none") {
             this._router.navigate(["/sign-in", this.project._id, "human-id"]);
             return;
