@@ -92,6 +92,8 @@ export interface DatApiSettings {
 }
 
 export interface LinkedProjectMetaHumanAuthn {
+	/** Set on a linked SmartEnroll project that issues HumanIDs. */
+	enabled?: boolean;
 	mode?: "standard" | "active_user";
 	outputFormat?: "string" | "qrCode";
 	storageProvider?: "ipfs" | "cloud" | "none";
@@ -122,6 +124,8 @@ export interface LoginSettings {
 	email?: boolean;
 	emailGateway?: "mailgun" | "none";
 	faceLiveness?: boolean;
+	/** HumanID sign-in switch: true is on, false is off, unset means the project never chose. */
+	humanId?: boolean;
 	requireBiometricStepUp?: boolean;
 	allowDirectHumanIdInput?: boolean;
 	livenessMinScore?: number;
