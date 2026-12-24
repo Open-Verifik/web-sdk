@@ -219,6 +219,10 @@
     "invalid_format_error": "Format invalide pour le champ"
   },
   "document_errors": {
+    "face_not_found": {
+      "title": "Visage non trouvé",
+      "body": "Nous n'avons pas trouvé la photo de votre visage sur le document. Prenez une nouvelle photo montrant tout le recto, sans reflets."
+    },
     "screen_photo": {
       "title": "Cela ressemble à une photo d'écran",
       "body": "Posez votre document physique sur une surface plane et photographiez-le directement."

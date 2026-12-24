@@ -220,6 +220,10 @@
     "invalid_format_error": "字段格式无效"
   },
   "document_errors": {
+    "face_not_found": {
+      "title": "未找到面部",
+      "body": "我们在证件上找不到您的面部照片。请重新拍摄完整的证件正面，避免反光。"
+    },
     "screen_photo": {
       "title": "这看起来是翻拍屏幕的照片",
       "body": "请将实体证件平放，直接对着证件拍照。"
