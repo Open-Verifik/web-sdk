@@ -465,6 +465,11 @@
     "invalid_format_error": "Invalid format for the field"
   },
   "document_errors": {
+    "no_attempts_left": "You have used all your attempts. Contact the company that asked you to register.",
+    "sides_mismatch": {
+      "title": "The two sides don't match",
+      "body": "The front and the back are from different documents. Take both photos again, using the same document."
+    },
     "screen_photo": {
       "title": "This looks like a photo of a screen",
       "body": "Place your physical document on a flat surface and take the photo of it directly."

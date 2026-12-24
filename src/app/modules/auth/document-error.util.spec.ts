@@ -18,6 +18,7 @@ const CASES: Array<[string, any, string, boolean]> = [
 	["a code with its status in front", { status: 409, error: { message: "409:failed_to_read" } }, "unreadable", true],
 	["a document from another registration", { status: 409, error: { message: "existing_document_validation_with_document_number" } }, "already_used", true],
 	["another document in a new check", { status: 409, error: { message: "reverify_document_mismatch" } }, "different_document", true],
+	["a front and back from two documents", { status: 409, error: { message: "document_sides_mismatch" } }, "sides_mismatch", true],
 	["a check that is down", { status: 503, error: { message: "document_check_unavailable" } }, "unavailable", false],
 	["a server failure", { status: 500, error: { message: "x is not a function" } }, "unavailable", false],
 	["a proxy that gave up", { status: 524, error: "<html></html>" }, "unavailable", false],

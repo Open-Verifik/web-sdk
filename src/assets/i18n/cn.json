@@ -220,6 +220,11 @@
     "invalid_format_error": "字段格式无效"
   },
   "document_errors": {
+    "no_attempts_left": "您已用完所有尝试次数。请联系要求您注册的公司。",
+    "sides_mismatch": {
+      "title": "正反两面不匹配",
+      "body": "正面和反面来自不同的证件。请使用同一证件重新拍摄两面。"
+    },
     "screen_photo": {
       "title": "这看起来是翻拍屏幕的照片",
       "body": "请将实体证件平放，直接对着证件拍照。"

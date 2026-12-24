@@ -244,7 +244,15 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		return Boolean(this.session.completedWithoutKyc && !this.session.isContactOnly);
 	}
 
+	get submittedTitleKey(): string {
+		if (this.session.finalDocumentError) return this.session.finalDocumentError.titleKey;
+		if (this.session.completedWithoutKyc || this.session.isContactOnly) return "verify.submittedSkippedTitle";
+
+		return "verify.submittedTitle";
+	}
+
 	get submittedSubtitleKey(): string {
+		if (this.session.finalDocumentError) return "document_errors.no_attempts_left";
 		if (this.session.isContactOnly) {
 			return "verify.return_to_signin_hint";
 		}
