@@ -50,7 +50,9 @@ import {
 	VerifyHandoffPhase,
 	VerifyScreen,
 	VerifySettings,
+	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
+import { isPortraitTooBig } from "./verify-scan";
 import { VerifyStyleId } from "./verify-style";
 
 const FULL_REGISTRATION_POPULATES = [
@@ -190,6 +192,7 @@ export class VerifySessionService implements OnDestroy {
 	private _destroy$ = new Subject<void>();
 	private _device: any;
 	private _documentFailures = 0;
+	private _documentFaceRetakes = 0;
 	/** Why the last document attempt failed, for the final screen. */
 	finalDocumentError: DocumentError | null = null;
 	/** The last upload got no clear answer, so the server may already hold that document. */
@@ -1033,6 +1036,8 @@ export class VerifySessionService implements OnDestroy {
 
 	retake(): void {
 		this.pending = null;
+		// A new photo of the front needs its own portrait, never the one cut from the photo being replaced.
+		if (this.captureSide === "front") this.frontDocumentFace = null;
 		this._startDocumentCapture(this.captureSide);
 	}
 
@@ -1045,10 +1050,11 @@ export class VerifySessionService implements OnDestroy {
 
 		if (this.captureSide === "front" && pendingScan.rawImage && !pendingScan.face) {
 			void this._extractFaceFromRaw(pendingScan.rawImage)
-				.then((face) => {
-					if (face) {
-						pendingScan.face = face;
-						this.frontDocumentFace = face;
+				.then((extracted) => {
+					if (extracted) {
+						pendingScan.face = extracted.face;
+						pendingScan.faceTooBig = extracted.faceTooBig;
+						this.frontDocumentFace = extracted.face;
 						this._touch();
 					}
 				})
@@ -2211,14 +2217,32 @@ export class VerifySessionService implements OnDestroy {
 
 		if (!back && !this.pending.face && !this.frontDocumentFace && this.pending.rawImage) {
 			try {
-				const extractedFace = await this._extractFaceFromRaw(this.pending.rawImage);
-				if (extractedFace) {
-					this.pending.face = extractedFace;
-					this.frontDocumentFace = extractedFace;
+				const extracted = await this._extractFaceFromRaw(this.pending.rawImage);
+				if (extracted) {
+					this.pending.face = extracted.face;
+					this.pending.faceTooBig = extracted.faceTooBig;
+					this.frontDocumentFace = extracted.face;
 				}
 			} catch (e) {
 				console.warn("Document face extraction skipped:", e);
 			}
+		}
+
+		// The compare step needs the portrait cropped from the front of the ID. If the crop could not be made, ask for a
+		// retake first (same UX as the "no face found in the ID document" error) instead of sending a scan that can only
+		// end in manual review or a 404 from /face-recognition/compare/app-registration.
+		if (
+			shouldRetakeForMissingDocumentFace({
+				side: back ? "back" : "front",
+				hasFace: Boolean(this.pending.face || this.frontDocumentFace),
+				faceTooBig: this.pending.faceTooBig,
+				retakesUsed: this._documentFaceRetakes,
+				attemptsLeft: attemptsRemaining(settings?.documentMaxAttempts || 3, failures),
+			})
+		) {
+			this._documentFaceRetakes += 1;
+			this._failAttempt("document", { message: "face_not_found" });
+			return;
 		}
 
 		const base64Image = this.pending.base64Image || this.pending.rawImage?.replace(/^data:.*;base64,/, "");
@@ -2463,7 +2487,7 @@ export class VerifySessionService implements OnDestroy {
 		);
 	}
 
-	private async _extractFaceFromRaw(rawImage: string): Promise<string | undefined> {
+	private async _extractFaceFromRaw(rawImage: string): Promise<{ face: string; faceTooBig: boolean } | undefined> {
 		try {
 			if (!this._isFaceModelLoaded()) {
 				await this._demo.loadModels().catch(() => {});
@@ -2484,7 +2508,9 @@ export class VerifySessionService implements OnDestroy {
 
 			const canvas = document.createElement("canvas");
 			const cropped = this._demo.cutFaceIdCard(img, box, canvas);
-			return String(cropped || "").replace(/^data:.*;base64,/, "") || undefined;
+			const face = String(cropped || "").replace(/^data:.*;base64,/, "");
+
+			return face ? { face, faceTooBig: isPortraitTooBig(box, { x: 0, y: 0, width: img.naturalWidth, height: img.naturalHeight }) } : undefined;
 		} catch (err) {
 			console.warn("Could not extract face from document:", err);
 			return undefined;
