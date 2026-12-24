@@ -71,4 +71,79 @@ describe("AuthSignInComponent - Biometric Sign-In AntiBot Wiring", () => {
             { queryParams: { identifier: "user@example.com", direct: "selfie" } }
         );
     });
+
+    describe("HumanID sign-in switch", () => {
+        const smartEnrollSource = (storageProvider: string) => ({
+            _id: "enroll_1",
+            name: "Enroll",
+            status: "active",
+            flowType: "onboarding",
+            target: "personal",
+            humanAuthn: { enabled: true, storageProvider },
+        });
+
+        it("shows the HumanID button when HumanID sign-in is on and face liveness is off", () => {
+            component.projectFlow = { loginSettings: { humanId: true, faceLiveness: false }, linkedProjectsMeta: [] } as any;
+
+            expect(component.showBiometricButton).toBeTrue();
+            expect(component.biometricButtonLabel).toBe("login.continue_with_human_id");
+            expect(component.biometricButtonIcon).toBe("qr_code_scanner");
+        });
+
+        it("hides the button when HumanID sign-in is switched off, even with face liveness on", () => {
+            component.projectFlow = { loginSettings: { humanId: false, faceLiveness: true }, linkedProjectsMeta: [] } as any;
+
+            expect(component.showBiometricButton).toBeFalse();
+        });
+
+        it("follows face liveness when the switch was never set", () => {
+            component.projectFlow = { loginSettings: { faceLiveness: true }, linkedProjectsMeta: [] } as any;
+            expect(component.showBiometricButton).toBeTrue();
+            expect(component.biometricButtonLabel).toBe("login.continue_with_face");
+            expect(component.biometricButtonIcon).toBe("face");
+
+            component.projectFlow = { loginSettings: { faceLiveness: false }, linkedProjectsMeta: [] } as any;
+            expect(component.showBiometricButton).toBeFalse();
+
+            component.projectFlow = { linkedProjectsMeta: [] } as any;
+            expect(component.showBiometricButton).toBeFalse();
+        });
+
+        it("keeps the HumanID label for a linked HumanAuthn project when the switch was never set", () => {
+            component.projectFlow = {
+                loginSettings: { faceLiveness: true },
+                linkedProjectsMeta: [{ _id: "ha_1", status: "active", flowType: "humanAuthn", humanAuthn: { storageProvider: "ipfs" } }],
+            } as any;
+
+            expect(component.biometricButtonLabel).toBe("login.continue_with_human_id");
+            expect(component.humanIdSourceProject?._id).toBe("ha_1");
+        });
+
+        it("reads the storage of a linked SmartEnroll source when HumanID sign-in is on", () => {
+            component.projectFlow = {
+                loginSettings: { humanId: true },
+                linkedProjectsMeta: [smartEnrollSource("none")],
+            } as any;
+
+            component.onBiometricActionClick();
+
+            expect(component.humanIdSourceProject?._id).toBe("enroll_1");
+            expect(mockRouter.navigate).toHaveBeenCalledOnceWith(["/sign-in", "proj_test_123", "human-id"]);
+        });
+
+        it("does not treat a linked SmartEnroll project as the source while the switch is unset", () => {
+            component.projectFlow = {
+                loginSettings: { faceLiveness: true },
+                linkedProjectsMeta: [smartEnrollSource("none")],
+            } as any;
+
+            component.onBiometricActionClick();
+
+            expect(component.humanIdSourceProject).toBeUndefined();
+            expect(mockRouter.navigate).toHaveBeenCalledOnceWith(
+                ["/sign-in", "proj_test_123", "human-id"],
+                { queryParams: { identifier: "user@example.com", direct: "selfie" } }
+            );
+        });
+    });
 });
