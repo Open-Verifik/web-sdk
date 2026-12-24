@@ -1,7 +1,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable, Optional } from "@angular/core";
 import { TranslocoService } from "@ngneat/transloco";
-import { BehaviorSubject, catchError, map, Observable, of, switchMap, tap } from "rxjs";
+import { BehaviorSubject, catchError, map, Observable, of, switchMap, tap, timeout } from "rxjs";
 
 const OTP_CLIENT_TIMEOUT_MS = 30_000;
 
@@ -9,6 +9,7 @@ import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { environment } from "environments/environment";
 import { HttpWrapperService } from "../demo/http-wrapper.service";
+import { DOCUMENT_CHECK_TIMEOUT_MS } from "./document-error.util";
 import { SmartEnrollService } from "./smart-enroll/smart-enroll.service";
 
 export interface BackgroundCheckProgress {
@@ -235,7 +236,9 @@ export class KYCService {
 	}
 
 	createDocumentValidation(data: any): Observable<any> {
-		return this._httpWrapper.sendRequest("post", `${this.baseUrl}/v2/document-validations/app-registration`, data);
+		return this._httpWrapper
+			.sendRequest("post", `${this.baseUrl}/v2/document-validations/app-registration`, data)
+			.pipe(timeout(DOCUMENT_CHECK_TIMEOUT_MS));
 	}
 
 	updateDocumentValidation(id: string, data: any): Observable<any> {

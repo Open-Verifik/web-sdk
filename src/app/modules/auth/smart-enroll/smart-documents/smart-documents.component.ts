@@ -25,16 +25,24 @@ import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
 import { DemoService } from "app/modules/demo/demo.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
+import { describeDocumentError } from "../../document-error.util";
 import { KYCService } from "../../kyc.service";
 import { PasswordlessService } from "../../passwordless.service";
 import { AppRegistration, DocumentValidation, ImageScan } from "../../project";
 import { DocumentCategory, EnrollDocumentMethod, EnrollSettings, SmartEnrollService } from "../smart-enroll.service";
-import { SmartErrorDisplayComponent } from "../smart-error-display/smart-error-display.component";
+import { SmartErrorContent, SmartErrorDisplayComponent } from "../smart-error-display/smart-error-display.component";
 import { SmartScannerDemoComponent } from "../smart-scanner/smart-scanner-demo.component";
 import { SmartScannerMobileComponent } from "../smart-scanner/smart-scanner-mobile.component";
 import { SmartScannerComponent } from "../smart-scanner/smart-scanner.component";
 import { SmartUploadComponent } from "../smart-upload/smart-upload.component";
-import { ApiErrorService } from "app/core/services/api-error.service";
+
+const GENERIC_TEMPLATE_PREFIX = "fallback_";
+
+const GENERIC_TEMPLATE_NAMES: Record<string, string> = {
+	government_id: "smart_enroll.documents.id_card",
+	license: "smart_enroll.documents.driver_license",
+	passport: "smart_enroll.documents.passport",
+};
 
 @Component({
 	animations: fuseAnimations,
@@ -73,14 +81,17 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 	@ViewChild("faceCardCanvas", { static: true }) faceCardCanvas: ElementRef<HTMLCanvasElement>;
 	@ViewChild("qrCodeCanvas", { static: false }) public qrCodeCanvas: ElementRef<HTMLCanvasElement>;
 
+	private _genericTemplates = new Map<string, PromptTemplate>();
 	private _unsubscriber$ = new Subject<void>();
+	/** The last upload got no clear answer, so the server may already hold that document. */
+	private _replaceDocument = false;
 
 	appRegistration: AppRegistration;
 	countries: CountryOption[];
 	demoData: any;
 	demoModeChoice: "own" | "demo" | "" = "";
 	enrollSettings: EnrollSettings;
-	errorContent: { message: string };
+	errorContent: SmartErrorContent;
 	errorResult: boolean;
 	faceIdCard: string;
 	formSubmitted: boolean = false;
@@ -106,7 +117,6 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 	};
 
 	constructor(
-		private _apiErrorService: ApiErrorService,
 		private _changeDetectorRef: ChangeDetectorRef,
 		private _countryService: CountryService,
 		private _demoService: DemoService,
@@ -192,6 +202,8 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 
 		this._KYCService.createDocumentValidation(body).subscribe({
 			next: (response) => {
+				this._replaceDocument = false;
+
 				if (this._KYCService.appRegistration) {
 					this._KYCService.appRegistration.documentValidation = response.data.documentValidation;
 					this._KYCService.appRegistration.informationValidation =
@@ -225,12 +237,13 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 			return;
 		}
 
-		this._smartEnrollService.subtractAttempt("document");
+		const { bodyKey, titleKey, usesAttempt } = describeDocumentError(exception);
 
+		if (usesAttempt) this._smartEnrollService.subtractAttempt("document");
+		else this._replaceDocument = true;
+
+		this.errorContent = { bodyKey, titleKey };
 		this.errorResult = true;
-
-		const normalizedError = this._apiErrorService.normalize(exception);
-		this.errorContent = this._translocoService.translate(normalizedError.userMessageKey);
 	}
 
 	private _initForm() {
@@ -507,6 +520,28 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 		return item?.country || index;
 	}
 
+	/**
+	 * A flow can allow a category without listing a template for it. The server then picks one by
+	 * country and category, so offer a single generic choice instead of an empty list.
+	 * Kept between calls because the view asks again on every change detection.
+	 */
+	private _genericTemplate(country: string, documentCategory: string): PromptTemplate {
+		const _id = `${GENERIC_TEMPLATE_PREFIX}${documentCategory}_${country.toLowerCase().replace(/\s+/g, "_")}`;
+
+		if (!this._genericTemplates.has(_id)) {
+			this._genericTemplates.set(_id, {
+				_id,
+				active: true,
+				country,
+				documentCategory,
+				requiresBackSide: documentCategory === "government_id",
+				system: true,
+			} as PromptTemplate);
+		}
+
+		return this._genericTemplates.get(_id);
+	}
+
 	getPromptTemplates(country: string, documentCategory: string): PromptTemplate[] {
 		if (!this.projectFlow || !country || !documentCategory) {
 			return [];
@@ -514,7 +549,9 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 
 		try {
 			const templates = this.projectFlow.promptTemplates(country, documentCategory);
-			return templates ? templates.filter((template) => template != null) : [];
+			const available = templates ? templates.filter((template) => template != null) : [];
+
+			return available.length ? available : [this._genericTemplate(country, documentCategory)];
 		} catch (error) {
 			console.warn("Error getting prompt templates:", error);
 			return [];
@@ -556,7 +593,7 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 			category: this.enrollSettings.documentCategory,
 			country: this.enrollSettings.country,
 			documentFace: undefined,
-			force: imageScan.force,
+			force: imageScan.force || this._replaceDocument,
 			image: undefined,
 			inputMethod: imageScan.inputMethod,
 			promptTemplate: this.enrollSettings.promptTemplate,
@@ -645,6 +682,10 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 
 	getDocumentDisplayName(template: PromptTemplate): string {
 		if (!template) return "";
+
+		if (template._id?.startsWith(GENERIC_TEMPLATE_PREFIX)) {
+			return this._translocoService.translate(GENERIC_TEMPLATE_NAMES[template.documentCategory] || "smart_enroll.documents.document_type");
+		}
 
 		if (typeof template.documentType === "object" && template.documentType !== null) {
 			const docType = template.documentType as any;

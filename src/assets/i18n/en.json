@@ -270,7 +270,6 @@
     "humanIdUpgradeBody": "This project does not have an active HumanAuthn plan or available credits.",
     "continue_to_sign_in": "Continue to Sign In",
     "return_to_signin_hint": "Your enrollment is complete. Continue to sign in to your account.",
-    "documentLivenessFailed": "We could not verify this as an original physical document. Capture the real ID directly — avoid photos of screens, photocopies, or edited images.",
     "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "previous": "Previous",
@@ -389,6 +388,7 @@
     "type": "Type"
   },
   "id_scanning": {
+    "file_too_big": "The file must be no larger than 10MB",
     "already_exists": "Your document has already been uploaded",
     "camera_not_found_description": "Please make sure that the device on which you are performing the demonstration has a camera and that you have permissions to access it.",
     "camera_not_found": "A camera has not been found on the device or is momentarily disabled.",
@@ -480,6 +480,56 @@
     "phone": "Phone",
     "company_required_error": "Company name is required",
     "invalid_format_error": "Invalid format for the field"
+  },
+  "document_errors": {
+    "screen_photo": {
+      "title": "This looks like a photo of a screen",
+      "body": "Place your physical document on a flat surface and take the photo of it directly."
+    },
+    "printed_copy": {
+      "title": "This looks like a printed copy",
+      "body": "Photocopies and printouts are not accepted. Use your original document."
+    },
+    "portrait_altered": {
+      "title": "We couldn't confirm the photo on your document",
+      "body": "Use your original document with nothing covering the portrait, in good light and without glare."
+    },
+    "image_edited": {
+      "title": "This image looks edited",
+      "body": "Take a new photo of your original document and send it as it is, without cropping, filters or edits."
+    },
+    "not_original": {
+      "title": "We couldn't confirm that this is your original document",
+      "body": "Take a new photo of the physical document, in good light and without glare. Photos of screens, copies and edited images are not accepted."
+    },
+    "unreadable": {
+      "title": "We couldn't read your document",
+      "body": "Take a sharp photo with the whole document in the frame, in good light and without glare."
+    },
+    "already_used": {
+      "title": "This document is already registered",
+      "body": "It was used in another registration. Use your own document, or contact the company that asked you to register."
+    },
+    "different_document": {
+      "title": "This is not the document we have on file",
+      "body": "The document number does not match. Use the same document you registered with."
+    },
+    "file_too_big": {
+      "title": "This image is too large",
+      "body": "Choose a smaller image, or take a new photo of the document."
+    },
+    "not_accepted": {
+      "title": "We couldn't process this image",
+      "body": "Take a new photo of the document and try again."
+    },
+    "unavailable": {
+      "title": "We couldn't check your document right now",
+      "body": "The problem is on our side and did not use up an attempt. Please try again in a moment."
+    },
+    "no_connection": {
+      "title": "We couldn't reach our server",
+      "body": "Check your internet connection and try again. This did not use up an attempt."
+    }
   },
   "errors": {
     "project_attention_title": "This project requires attention",

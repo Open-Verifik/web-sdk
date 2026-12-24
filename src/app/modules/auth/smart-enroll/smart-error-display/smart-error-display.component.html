@@ -29,21 +29,26 @@
 			<!-- Title: when no attempts left, show specific error first if we have one -->
 			<h1 class="text-2xl font-bold text-gray-900 text-center mb-2 leading-tight tracking-tight">
 				<ng-container *ngIf="!attemptsRemaining">
-					<span *ngIf="errorContent?.message">{{ t(translationKey) }}</span>
-					<span *ngIf="!errorContent?.message">{{ t("no_more_attempts_title") }}</span>
+					<span *ngIf="hasSpecificError">{{ t(translationKey) }}</span>
+					<span *ngIf="!hasSpecificError">{{ t("no_more_attempts_title") }}</span>
 				</ng-container>
-				<span *ngIf="attemptsRemaining && errorContent?.message && t(translationKey) !== translationKey">
+				<span *ngIf="attemptsRemaining && hasSpecificError && t(translationKey) !== translationKey">
 					{{ t(translationKey) }}
 				</span>
-				<span *ngIf="attemptsRemaining && (!errorContent?.message || t(translationKey) === translationKey)">
+				<span *ngIf="attemptsRemaining && (!hasSpecificError || t(translationKey) === translationKey)">
 					{{ t("errors.something_went_wrong") }}
 				</span>
 			</h1>
 
+			<!-- What to do next -->
+			<p class="text-[15px] text-gray-500 text-center leading-relaxed max-w-sm" *ngIf="attemptsRemaining && errorContent?.bodyKey">
+				{{ t(errorContent.bodyKey) }}
+			</p>
+
 			<!-- No attempts: show "No more attempts" line after the specific error -->
 			<p
 				class="text-lg font-semibold text-gray-800 text-center mb-2"
-				*ngIf="!attemptsRemaining && errorContent?.message"
+				*ngIf="!attemptsRemaining && hasSpecificError"
 			>
 				{{ t("no_more_attempts_title") }}
 			</p>

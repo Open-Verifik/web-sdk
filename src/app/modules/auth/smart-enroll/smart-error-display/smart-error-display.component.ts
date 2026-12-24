@@ -13,6 +13,17 @@ import { PasswordlessService } from "../../passwordless.service";
 import { AppRegistration } from "../../project";
 import { EnrollSettings, EnrollStep, SmartEnrollService } from "../smart-enroll.service";
 
+export interface SmartErrorContent {
+    message?: string;
+    /** Full translation key of a specific error. Takes the place of `message`. */
+    titleKey?: string;
+    /** Full translation key of what to do next. */
+    bodyKey?: string;
+    title?: string;
+    livenessScore?: number;
+    livenessMinScore?: number;
+}
+
 @Component({
     animations: fuseAnimations,
     encapsulation: ViewEncapsulation.None,
@@ -23,12 +34,7 @@ import { EnrollSettings, EnrollStep, SmartEnrollService } from "../smart-enroll.
     templateUrl: "./smart-error-display.component.html",
 })
 export class SmartErrorDisplayComponent implements OnDestroy {
-    @Input("errorContent") errorContent: {
-        message?: string;
-        title?: string;
-        livenessScore?: number;
-        livenessMinScore?: number;
-    };
+    @Input("errorContent") errorContent: SmartErrorContent;
     @Input("source") source: "face" | "document";
     @Input("cameraQualityHint") cameraQualityHint: boolean = false;
 
@@ -70,7 +76,12 @@ export class SmartErrorDisplayComponent implements OnDestroy {
         this.smartEnrollSettings$.unsubscribe();
     }
 
+    get hasSpecificError(): boolean {
+        return Boolean(this.errorContent?.titleKey || this.errorContent?.message);
+    }
+
     get translationKey(): string {
+        if (this.errorContent?.titleKey) return this.errorContent.titleKey;
         if (!this.errorContent?.message) return "errors.something_went_wrong";
         if (this.source === "document") return "id_scanning." + this.errorContent.message;
         if (this.source === "face") return "liveness." + this.errorContent.message;
