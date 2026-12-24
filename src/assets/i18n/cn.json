@@ -126,6 +126,7 @@
     "type": "类型"
   },
   "id_scanning": {
+    "file_too_big": "文件大小不得超过 10MB",
     "camera_not_found_description": "请确保您使用的设备具有摄像头并且您有权限访问。",
     "camera_not_found": "设备上未找到摄像头或暂时禁用。",
     "continue": "继续",
@@ -217,6 +218,56 @@
     "phone": "电话",
     "company_required_error": "需要公司名称",
     "invalid_format_error": "字段格式无效"
+  },
+  "document_errors": {
+    "screen_photo": {
+      "title": "这看起来是翻拍屏幕的照片",
+      "body": "请将实体证件平放，直接对着证件拍照。"
+    },
+    "printed_copy": {
+      "title": "这看起来是打印件或复印件",
+      "body": "我们不接受复印件和打印件，请使用证件原件。"
+    },
+    "portrait_altered": {
+      "title": "我们无法确认证件上的照片",
+      "body": "请使用证件原件，不要遮挡头像，并在光线充足、无反光的环境下拍摄。"
+    },
+    "image_edited": {
+      "title": "这张图片似乎经过编辑",
+      "body": "请重新拍摄证件原件并直接提交，不要裁剪、加滤镜或修改。"
+    },
+    "not_original": {
+      "title": "我们无法确认这是证件原件",
+      "body": "请在光线充足、无反光的环境下重新拍摄实体证件。我们不接受翻拍屏幕的照片、复印件或编辑过的图片。"
+    },
+    "unreadable": {
+      "title": "我们无法读取您的证件",
+      "body": "请拍摄清晰的照片，确保整个证件都在画面内，光线充足且无反光。"
+    },
+    "already_used": {
+      "title": "此证件已被登记",
+      "body": "该证件已用于其他注册。请使用您本人的证件，或联系要求您注册的公司。"
+    },
+    "different_document": {
+      "title": "这不是我们登记的证件",
+      "body": "证件号码不一致。请使用您注册时所用的同一证件。"
+    },
+    "file_too_big": {
+      "title": "图片太大",
+      "body": "请选择较小的图片，或重新拍摄证件。"
+    },
+    "not_accepted": {
+      "title": "我们无法处理这张图片",
+      "body": "请重新拍摄证件，然后再试一次。"
+    },
+    "unavailable": {
+      "title": "我们目前无法检查您的证件",
+      "body": "这是我们的问题，没有消耗您的尝试次数。请稍后再试。"
+    },
+    "no_connection": {
+      "title": "无法连接到我们的服务器",
+      "body": "请检查网络连接后重试。这没有消耗您的尝试次数。"
+    }
   },
   "errors": {
     "project_attention_title": "此项目需要注意",

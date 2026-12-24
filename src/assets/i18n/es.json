@@ -126,6 +126,7 @@
     "type": "Tipo"
   },
   "id_scanning": {
+    "file_too_big": "El archivo no debe superar los 10 MB",
     "camera_not_found_description": "Asegúrate de que el dispositivo en el que estás realizando la demostración tenga una cámara y que tengas permisos para acceder a ella.",
     "camera_not_found": "No se ha encontrado una cámara en el dispositivo o está momentáneamente desactivada.",
     "continue": "Continuar",
@@ -217,6 +218,56 @@
     "phone": "Teléfono",
     "company_required_error": "El nombre de la empresa es obligatorio",
     "invalid_format_error": "Formato inválido para el campo"
+  },
+  "document_errors": {
+    "screen_photo": {
+      "title": "Esto parece una foto de una pantalla",
+      "body": "Pon tu documento físico sobre una superficie plana y tómale la foto directamente."
+    },
+    "printed_copy": {
+      "title": "Esto parece una copia impresa",
+      "body": "No se aceptan fotocopias ni impresiones. Usa tu documento original."
+    },
+    "portrait_altered": {
+      "title": "No pudimos confirmar la foto de tu documento",
+      "body": "Usa tu documento original, sin nada que tape el retrato, con buena luz y sin reflejos."
+    },
+    "image_edited": {
+      "title": "Esta imagen parece editada",
+      "body": "Toma una foto nueva de tu documento original y envíala tal cual, sin recortes, filtros ni ediciones."
+    },
+    "not_original": {
+      "title": "No pudimos confirmar que este sea tu documento original",
+      "body": "Toma una foto nueva del documento físico, con buena luz y sin reflejos. No se aceptan fotos de pantallas, copias ni imágenes editadas."
+    },
+    "unreadable": {
+      "title": "No pudimos leer tu documento",
+      "body": "Toma una foto nítida con todo el documento en el encuadre, con buena luz y sin reflejos."
+    },
+    "already_used": {
+      "title": "Este documento ya está registrado",
+      "body": "Se usó en otro registro. Usa tu propio documento o contacta a la empresa que te pidió registrarte."
+    },
+    "different_document": {
+      "title": "Este no es el documento que tenemos registrado",
+      "body": "El número de documento no coincide. Usa el mismo documento con el que te registraste."
+    },
+    "file_too_big": {
+      "title": "Esta imagen es demasiado grande",
+      "body": "Elige una imagen más pequeña o toma una foto nueva del documento."
+    },
+    "not_accepted": {
+      "title": "No pudimos procesar esta imagen",
+      "body": "Toma una foto nueva del documento e inténtalo de nuevo."
+    },
+    "unavailable": {
+      "title": "No pudimos revisar tu documento en este momento",
+      "body": "El problema es nuestro y no gastó ningún intento. Inténtalo de nuevo en un momento."
+    },
+    "no_connection": {
+      "title": "No pudimos conectar con nuestro servidor",
+      "body": "Revisa tu conexión a internet e inténtalo de nuevo. Esto no gastó ningún intento."
+    }
   },
   "errors": {
     "project_attention_title": "Este proyecto requiere atención",

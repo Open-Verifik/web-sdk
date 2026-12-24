@@ -125,6 +125,7 @@
     "type": "Uri"
   },
   "id_scanning": {
+    "file_too_big": "Ang file ay dapat hindi hihigit sa 10MB",
     "camera_not_found_description": "Pakitiyak na ang device na iyong ginagamit sa pag-demo ay may camera at mayroon kang mga pahintulot na ma-access ito.",
     "camera_not_found": "Walang nakitang camera sa device o pansamantalang hindi gumagana.",
     "continue": "Magpatuloy",
@@ -216,6 +217,56 @@
     "phone": "Telepono",
     "company_required_error": "Kinakailangan ang pangalan ng kumpanya",
     "invalid_format_error": "Hindi wasto ang format ng patlang"
+  },
+  "document_errors": {
+    "screen_photo": {
+      "title": "Mukhang larawan ito ng isang screen",
+      "body": "Ilagay ang iyong pisikal na dokumento sa patag na lugar at direktang kunan ito ng larawan."
+    },
+    "printed_copy": {
+      "title": "Mukhang naka-print na kopya ito",
+      "body": "Hindi tinatanggap ang mga photocopy at printout. Gamitin ang orihinal mong dokumento."
+    },
+    "portrait_altered": {
+      "title": "Hindi namin makumpirma ang larawan sa iyong dokumento",
+      "body": "Gamitin ang orihinal mong dokumento nang walang nakatakip sa larawan ng mukha, sa maliwanag na lugar at walang silaw."
+    },
+    "image_edited": {
+      "title": "Mukhang na-edit ang larawang ito",
+      "body": "Kumuha ng bagong larawan ng orihinal mong dokumento at ipadala ito nang walang crop, filter o pagbabago."
+    },
+    "not_original": {
+      "title": "Hindi namin makumpirma na ito ang orihinal mong dokumento",
+      "body": "Kumuha ng bagong larawan ng pisikal na dokumento sa maliwanag na lugar at walang silaw. Hindi tinatanggap ang mga larawan ng screen, kopya at na-edit na larawan."
+    },
+    "unreadable": {
+      "title": "Hindi namin mabasa ang iyong dokumento",
+      "body": "Kumuha ng malinaw na larawan na kita ang buong dokumento, sa maliwanag na lugar at walang silaw."
+    },
+    "already_used": {
+      "title": "Nakarehistro na ang dokumentong ito",
+      "body": "Nagamit na ito sa ibang rehistrasyon. Gamitin ang sarili mong dokumento o makipag-ugnayan sa kumpanyang nagpa-rehistro sa iyo."
+    },
+    "different_document": {
+      "title": "Hindi ito ang dokumentong nasa aming tala",
+      "body": "Hindi tugma ang numero ng dokumento. Gamitin ang parehong dokumentong ginamit mo sa pagrehistro."
+    },
+    "file_too_big": {
+      "title": "Masyadong malaki ang larawang ito",
+      "body": "Pumili ng mas maliit na larawan o kumuha ng bagong larawan ng dokumento."
+    },
+    "not_accepted": {
+      "title": "Hindi namin maproseso ang larawang ito",
+      "body": "Kumuha ng bagong larawan ng dokumento at subukang muli."
+    },
+    "unavailable": {
+      "title": "Hindi namin masuri ang iyong dokumento ngayon",
+      "body": "Nasa amin ang problema at hindi ito nakabawas sa iyong mga pagsubok. Pakisubukang muli mamaya."
+    },
+    "no_connection": {
+      "title": "Hindi namin maabot ang aming server",
+      "body": "Suriin ang iyong koneksyon sa internet at subukang muli. Hindi ito nakabawas sa iyong mga pagsubok."
+    }
   },
   "errors": {
     "project_attention_title": "Kailangan ng pansin ng proyektong ito",
