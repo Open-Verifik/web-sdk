@@ -1191,6 +1191,18 @@
 		color: var(--accent, var(--style-cta, #6366f1)) !important;
 	}
 
+	// On styled pages the passkey button is an outline button like the other two. Its default
+	// dark fill (white in dark mode) would sit under the accent-coloured text.
+	.signin-passkey-button {
+		background-color: transparent;
+		box-shadow: none;
+
+		&:hover:not(:disabled) {
+			background-color: color-mix(in srgb, currentColor 8%, transparent);
+			box-shadow: none;
+		}
+	}
+
 	.signin-card__trust {
 		color: var(--style-label, #8d8d8d) !important;
 		margin-top: 24px !important;
@@ -1227,6 +1239,10 @@
 		background-color: rgba(59, 130, 246, 0.12);
 		border-color: #3b82f6 !important;
 		color: #93c5fd !important;
+	}
+
+	.signin-passkey-button:hover:not(:disabled) {
+		background-color: rgba(59, 130, 246, 0.2);
 	}
 
 	.signin-form__divider-line {
