@@ -88,15 +88,43 @@
 	<!-- Biometric Capture Components (shown after instructions confirmed) -->
 	<ng-container *ngIf="confirmedInstructions && !errorResult">
 		<ng-container *ngIf="!project.demoMode || !useDemoData">
-			<smart-liveness
+			<!-- Same guided capture as the newer enrollment screens: 3D first, the oval selfie as fallback. -->
+			<div
 				*ngIf="!allowDevFaceFileUpload || devBiometricInputMode === 'camera'"
-				(onImageScan)="onImageScan($event)"
-				(skipStep)="skipStep()"
-				(onCameraQualityLow)="onCameraQualityLow()"
-				[hostPaddingTopPx]="allowDevFaceFileUpload ? devBiometricsHostPaddingTopPx : 0"
-				[retry]="retrySubject.asObservable()"
-				[successfulUpload]="successfulUploadSubject.asObservable()"
-			></smart-liveness>
+				class="selfie-host"
+				[style.padding-top.px]="allowDevFaceFileUpload ? devBiometricsHostPaddingTopPx : 0"
+			>
+				<div class="selfie-card">
+					<ng-container *ngIf="!cameraBlocked; else cameraBlockedTpl">
+						<h1 class="selfie-title">{{ t("verify.selfieTitle") }}</h1>
+						<verify-selfie-3d
+							*ngIf="selfieCapture === '3d'; else ovalSelfie"
+							[phase]="selfiePhase"
+							[canSkip]="canSkipLiveness"
+							(captured)="onSelfieCaptured($event)"
+							(permissionDenied)="cameraBlocked = true"
+							(skipped)="skipStep()"
+							(unavailable)="selfieCapture = '2d'"
+						></verify-selfie-3d>
+						<ng-template #ovalSelfie>
+							<verify-selfie
+								[phase]="selfiePhase"
+								[canSkip]="canSkipLiveness"
+								(captured)="onSelfieCaptured($event)"
+								(permissionDenied)="cameraBlocked = true"
+								(skipped)="skipStep()"
+							></verify-selfie>
+						</ng-template>
+					</ng-container>
+					<ng-template #cameraBlockedTpl>
+						<h1 class="selfie-title">{{ t("verify.cameraTitle") }}</h1>
+						<p class="selfie-text">{{ t("smartLink.error.cameraPermissionDenied") }}</p>
+						<button type="button" class="selfie-retry bg-brand-primary" (click)="cameraBlocked = false">
+							{{ t("verify.tryAgain") }}
+						</button>
+					</ng-template>
+				</div>
+			</div>
 
 			<div
 				*ngIf="allowDevFaceFileUpload && devBiometricInputMode === 'upload'"
