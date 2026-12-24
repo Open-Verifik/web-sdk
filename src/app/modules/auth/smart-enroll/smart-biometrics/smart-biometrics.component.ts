@@ -16,7 +16,8 @@ import { PasswordlessService } from "../../passwordless.service";
 import { AppRegistration, BiometricValidation, ImageScan } from "../../project";
 import { EnrollSettings, SmartEnrollService } from "../smart-enroll.service";
 import { SmartErrorDisplayComponent } from "../smart-error-display/smart-error-display.component";
-import { SmartLivenessComponent } from "../smart-liveness/smart-liveness.component";
+import { VerifySelfieComponent } from "app/modules/auth/verify/verify-selfie.component";
+import { VerifySelfie3dComponent } from "app/modules/auth/verify/liveness-3d/verify-selfie-3d.component";
 import { SmartLivenessDemoComponent } from "../smart-liveness/smart-liveness-demo.component";
 import { ApiErrorService } from "app/core/services/api-error.service";
 import { environment } from "environments/environment";
@@ -45,7 +46,8 @@ const DEV_BIOMETRICS_COPY = {
 		MatButtonModule,
 		MatIconModule,
 		MatProgressSpinnerModule,
-		SmartLivenessComponent,
+		VerifySelfieComponent,
+		VerifySelfie3dComponent,
 		SmartLivenessDemoComponent,
 		SmartErrorDisplayComponent,
 		TranslocoModule,
@@ -53,7 +55,7 @@ const DEV_BIOMETRICS_COPY = {
 	],
 	selector: "smart-biometrics",
 	standalone: true,
-	styleUrls: ["../smart-enroll.component.scss"],
+	styleUrls: ["../smart-enroll.component.scss", "./smart-biometrics-selfie.scss"],
 	templateUrl: "./smart-biometrics.component.html",
 })
 export class SmartBiometricsComponent implements OnDestroy {
@@ -80,6 +82,11 @@ export class SmartBiometricsComponent implements OnDestroy {
 	showMobileQRModal: boolean = false;
 	successfulUploadSubject: Subject<void> = new Subject<void>();
 	useDemoData: boolean = false;
+	/** The camera was refused: explain it instead of leaving an empty capture. */
+	cameraBlocked = false;
+	/** 3D by default. Falls back to the oval selfie when 3D cannot run or the project asks for 2D. */
+	selfieCapture: "3d" | "2d" = "3d";
+	selfiePhase: "idle" | "liveness" | "compare" | "finishing" = "idle";
 	/** Dev-only input mode when `allowDevFaceFileUpload` is true. */
 	devBiometricInputMode: "camera" | "upload" = "camera";
 
@@ -103,6 +110,7 @@ export class SmartBiometricsComponent implements OnDestroy {
 
 		this.errorResult = this._smartEnrollService.store.biometric.remaining === 0;
 		this.errorContent = { message: "" };
+		this.selfieCapture = (this.projectFlow?.onboardingSettings?.liveness as { captureMode?: string })?.captureMode === "2d" ? "2d" : "3d";
 
 		this.demoModeChoice = this._demoService.demoModeChoice;
 		this.useDemoData = this.demoModeChoice === "demo";
@@ -126,6 +134,7 @@ export class SmartBiometricsComponent implements OnDestroy {
 				this._smartEnrollService.setLivenessScore(response.data.biometricValidation.livenessScore);
 
 				if (this.appRegistration.documentValidation && this.appRegistration.biometricValidation) {
+					this.selfiePhase = "compare";
 					this._KYCService.compareFaces().subscribe({
 						next: (response) => {
 							this.appRegistration.compareFaceVerification = response.data.compareFaceVerification;
@@ -247,6 +256,15 @@ export class SmartBiometricsComponent implements OnDestroy {
 		});
 	}
 
+	get canSkipLiveness(): boolean {
+		return this.projectFlow?.onboardingSettings?.steps?.liveness === "optional";
+	}
+
+	onSelfieCaptured(imageScan: ImageScan): void {
+		this.selfiePhase = "liveness";
+		this.onImageScan(imageScan);
+	}
+
 	onImageScan(imageScan: ImageScan) {
 		const body: any = {
 			image: imageScan.face,
@@ -304,6 +322,8 @@ export class SmartBiometricsComponent implements OnDestroy {
 	}
 
 	retry() {
+		this.selfiePhase = "idle";
+		this.cameraBlocked = false;
 		this.errorResult = false;
 		this.errorContent = { message: "" };
 
