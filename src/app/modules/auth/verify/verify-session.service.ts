@@ -24,7 +24,7 @@ import {
 import { AppService } from "app/core/services/app.service";
 import { shouldBlockCountry } from "app/modules/auth/sign-up/kyc-country-restriction";
 import { ImageScan } from "app/modules/auth/project";
-import { describeDocumentError } from "app/modules/auth/document-error.util";
+import { describeDocumentError, DocumentError } from "app/modules/auth/document-error.util";
 import { KYCService } from "app/modules/auth/kyc.service";
 import { PasswordlessService } from "app/modules/auth/passwordless.service";
 import { DemoService } from "app/modules/demo/demo.service";
@@ -190,6 +190,8 @@ export class VerifySessionService implements OnDestroy {
 	private _destroy$ = new Subject<void>();
 	private _device: any;
 	private _documentFailures = 0;
+	/** Why the last document attempt failed, for the final screen. */
+	finalDocumentError: DocumentError | null = null;
 	/** The last upload got no clear answer, so the server may already hold that document. */
 	private _replaceDocument = false;
 	private _feedbackTimer: ReturnType<typeof setTimeout> | null = null;
@@ -2377,6 +2379,8 @@ export class VerifySessionService implements OnDestroy {
 			{ key: "MRZ", labelKey: "verify.ocrFieldMrz", fallbackLabel: "MRZ" },
 		];
 		const ignoredKeys = new Set([
+			"confidenceScore",
+			"error",
 			"documentClassification",
 			"barcodeValidation",
 			"raw",
@@ -2661,6 +2665,11 @@ export class VerifySessionService implements OnDestroy {
 		else if (documentError.usesAttempt) this._documentFailures += 1;
 		else this._replaceDocument = true;
 
+		// The next front may be another document, so its portrait has to be read again.
+		if (documentError) this.frontDocumentFace = null;
+		// Either side can be the wrong one, so the person starts again from the front.
+		if (documentError?.name === "sides_mismatch" && this.registration) this.registration.documentValidation = null;
+
 		this._lastFailureReason = parsed.reason && parsed.reason !== "unknown" ? parsed.reason : `${kind}_failed`;
 		this._lastFailureStep = kind;
 
@@ -2670,6 +2679,7 @@ export class VerifySessionService implements OnDestroy {
 				: attemptsRemaining(settings?.livenessMaxAttempts || 3, this._livenessFailures);
 
 		if (remaining <= 0) {
+			this.finalDocumentError = documentError;
 			this._finish("FAILED", "end");
 			return;
 		}
@@ -2757,7 +2767,7 @@ export class VerifySessionService implements OnDestroy {
 		this.selfieDone$.next();
 		this._setToken(token);
 		this.history.push(this.screen);
-		this.screen = finalScreen(this.settings);
+		this.screen = this.finalDocumentError ? "submitted" : finalScreen(this.settings);
 		if (this._redirectTimer) {
 			clearInterval(this._redirectTimer);
 			this._redirectTimer = null;
@@ -3275,7 +3285,7 @@ const loadHtmlImage = (src: string): Promise<HTMLImageElement> =>
 	});
 
 /** Conflicts that a new photo can solve. */
-const RETRYABLE_REASONS = new Set(["document_liveness_failed", "face_compare_failed", "failed_to_read", "failed_to_read_document"]);
+const RETRYABLE_REASONS = new Set(["document_liveness_failed", "document_sides_mismatch", "face_compare_failed", "failed_to_read", "failed_to_read_document"]);
 
 interface ParsedApiError {
 	reason: string;

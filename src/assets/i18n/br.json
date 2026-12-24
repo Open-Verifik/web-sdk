@@ -220,6 +220,11 @@
     "invalid_format_error": "Formato inválido para o campo"
   },
   "document_errors": {
+    "no_attempts_left": "Você usou todas as tentativas. Entre em contato com a empresa que pediu seu cadastro.",
+    "sides_mismatch": {
+      "title": "Os dois lados não correspondem",
+      "body": "A frente e o verso são de documentos diferentes. Tire as duas fotos novamente usando o mesmo documento."
+    },
     "screen_photo": {
       "title": "Isto parece uma foto de uma tela",
       "body": "Coloque seu documento físico sobre uma superfície plana e tire a foto diretamente dele."

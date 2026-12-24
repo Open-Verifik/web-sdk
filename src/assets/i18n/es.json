@@ -220,6 +220,11 @@
     "invalid_format_error": "Formato inválido para el campo"
   },
   "document_errors": {
+    "no_attempts_left": "Ya usaste todos tus intentos. Comunícate con la empresa que te pidió registrarte.",
+    "sides_mismatch": {
+      "title": "Los dos lados no coinciden",
+      "body": "El frente y el reverso son de documentos distintos. Toma las dos fotos de nuevo con el mismo documento."
+    },
     "screen_photo": {
       "title": "Esto parece una foto de una pantalla",
       "body": "Pon tu documento físico sobre una superficie plana y tómale la foto directamente."

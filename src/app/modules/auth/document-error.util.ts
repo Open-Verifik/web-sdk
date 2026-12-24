@@ -18,6 +18,7 @@ const NAMES_BY_CODE: Record<string, string> = {
 	document_check_unavailable: "unavailable",
 	document_liveness_failed: "not_original",
 	document_number_is_not_extracted: "unreadable",
+	document_sides_mismatch: "sides_mismatch",
 	error_extracting_document_information: "unreadable",
 	existing_document_validation_with_document_number: "already_used",
 	failed_to_read: "unreadable",

@@ -219,6 +219,11 @@
     "invalid_format_error": "Hindi wasto ang format ng patlang"
   },
   "document_errors": {
+    "no_attempts_left": "Naubos mo na ang lahat ng pagsubok. Makipag-ugnayan sa kumpanyang humiling na magparehistro ka.",
+    "sides_mismatch": {
+      "title": "Hindi magkatugma ang dalawang panig",
+      "body": "Magkaibang dokumento ang harap at likod. Kunan muli ang dalawang panig gamit ang iisang dokumento."
+    },
     "screen_photo": {
       "title": "Mukhang larawan ito ng isang screen",
       "body": "Ilagay ang iyong pisikal na dokumento sa patag na lugar at direktang kunan ito ng larawan."
