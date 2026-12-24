@@ -14,13 +14,17 @@ import {
 	ScanVerdict,
 	ShapeResult,
 	aspectFor,
+	centerOf,
+	contains,
 	findDocumentEdges,
 	guideRect,
+	isPortraitTooBig,
 	judgeBack,
 	judgeFront,
 	judgeShape,
 	laplacianVariance,
 	luminanceVariance,
+	portraitCrop,
 	visibleRect,
 } from "./verify-scan";
 
@@ -352,10 +356,10 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 		const cardCanvas = this._cropDocument(canvas);
 		const raw = cardCanvas.toDataURL("image/jpeg", 0.92);
 		let base64 = raw.replace(/^data:.*;base64,/, "");
-		let face: string | undefined;
+		let portrait: { face?: string; faceTooBig?: boolean } = {};
 		let barcodeReadAttempts: number | undefined;
 
-		if (this.side === "front") face = await this._cropFace(raw, canvas);
+		if (this.side === "front") portrait = await this._cropFace(raw, canvas);
 
 		if (this.side === "back" && this.checkBarcode && this._barcode.shouldCheck({ enabled: this.checkBarcode, promptTemplate: this.promptTemplate, side: "back" })) {
 			const decision = await this._barcode.evaluateShutter(raw);
@@ -369,7 +373,8 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 		this.captured.emit({
 			barcodeReadAttempts,
 			base64Image: base64,
-			face,
+			face: portrait.face,
+			faceTooBig: portrait.faceTooBig,
 			front: this.side === "front",
 			inputMethod,
 			rawImage: raw,
@@ -377,8 +382,8 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 		});
 	}
 
-	/** Crops the video frame to the detected card rectangle (or the guide frame) plus a 6% border margin. */
-	private _cropDocument(canvas: HTMLCanvasElement): HTMLCanvasElement {
+	/** The detected card rectangle (or the guide frame) plus a 6% border margin, in video pixels. */
+	private _documentRect(canvas: HTMLCanvasElement): Rect {
 		const target = this._cardRect || guideRect(canvas.width, canvas.height, this.aspect);
 		const padX = target.width * 0.06;
 		const padY = target.height * 0.06;
@@ -386,6 +391,13 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 		const y = Math.max(0, Math.round(target.y - padY));
 		const width = Math.min(canvas.width - x, Math.max(1, Math.round(target.width + padX * 2)));
 		const height = Math.min(canvas.height - y, Math.max(1, Math.round(target.height + padY * 2)));
+
+		return { x, y, width, height };
+	}
+
+	/** Crops the video frame to the detected card rectangle (or the guide frame) plus a 6% border margin. */
+	private _cropDocument(canvas: HTMLCanvasElement): HTMLCanvasElement {
+		const { x, y, width, height } = this._documentRect(canvas);
 		const out = document.createElement("canvas");
 
 		out.width = width;
@@ -395,7 +407,7 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 		return out;
 	}
 
-	private async _cropFace(raw: string, fullCanvas?: HTMLCanvasElement): Promise<string | undefined> {
+	private async _cropFace(raw: string, fullCanvas?: HTMLCanvasElement): Promise<{ face?: string; faceTooBig?: boolean }> {
 		const image = new Image();
 
 		image.src = raw;
@@ -421,31 +433,28 @@ export class VerifyCameraComponent implements OnInit, OnDestroy {
 			if (box) {
 				const cropped = this._demo.cutFaceIdCard(image, box, cutCanvas);
 				const clean = String(cropped || "").replace(/^data:.*;base64,/, "");
-				if (clean) return clean;
+				if (clean) return { face: clean, faceTooBig: isPortraitTooBig(box, { x: 0, y: 0, width: image.naturalWidth, height: image.naturalHeight }) };
 			}
 		} catch {
 			// Fall back to the last face rect detected during live framing
 		}
 
-		if (this._lastFaces?.length && fullCanvas) {
-			const best = this._lastFaces.reduce((acc, r) => (r.width * r.height > acc.width * acc.height ? r : acc), this._lastFaces[0]);
-			const ctx = cutCanvas.getContext("2d");
-			if (ctx) {
-				const width = Math.min(fullCanvas.width, Math.max(1, Math.ceil(best.width * 2)));
-				const height = Math.min(fullCanvas.height, Math.max(1, Math.ceil(best.height * 2)));
-				const sx = Math.max(0, Math.min(fullCanvas.width - width, Math.floor(best.x - best.width / 2)));
-				const sy = Math.max(0, Math.min(fullCanvas.height - height, Math.floor(best.y - best.height / 2)));
+		// Only a face that sits on the card and has the size of an ID photo: this list comes from the live
+		// camera picture, so it can also hold a person in front of the camera.
+		const card = fullCanvas ? this._documentRect(fullCanvas) : null;
+		const onCard = card ? (this._lastFaces || []).filter((face) => contains(card, centerOf(face)) && !isPortraitTooBig(face, card)) : [];
+		const context = cutCanvas.getContext("2d");
 
-				cutCanvas.width = width;
-				cutCanvas.height = height;
-				ctx.drawImage(fullCanvas, sx, sy, width, height, 0, 0, width, height);
+		if (!card || !onCard.length || !context) return {};
 
-				const cropped = cutCanvas.toDataURL("image/jpeg", 0.9);
-				return String(cropped || "").replace(/^data:.*;base64,/, "") || undefined;
-			}
-		}
+		const best = onCard.reduce((acc, face) => (face.width * face.height > acc.width * acc.height ? face : acc));
+		const crop = portraitCrop(best, card);
 
-		return undefined;
+		cutCanvas.width = crop.width;
+		cutCanvas.height = crop.height;
+		context.drawImage(fullCanvas, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
+
+		return { face: cutCanvas.toDataURL("image/jpeg", 0.9).replace(/^data:.*;base64,/, "") || undefined };
 	}
 
 	private _drawStill(): HTMLCanvasElement | null {
