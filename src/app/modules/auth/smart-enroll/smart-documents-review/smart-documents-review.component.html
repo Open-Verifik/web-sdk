@@ -105,11 +105,11 @@
 					<p class="text-sm" *ngIf="errors.requiresBack">{{ t("errors.document.requires_back") }}</p>
 					<p class="text-sm" *ngIf="errors.rescanRequired">{{ t(rescanRequiredKey) }}</p>
 					<p class="text-sm" *ngIf="errors.namesDoNotMatch">{{ t("errors.document.names_do_not_match") }}</p>
-					<p class="text-sm" *ngIf="errors.extractionError">{{ errors.extractionError }}</p>
+					<p class="text-sm" *ngIf="errors.extractionError">{{ t("document_errors.unreadable.body") }}</p>
 				</div>
 
 				<!-- OCR Extracted Information -->
-				<ng-container *ngIf="appRegistration?.documentValidation?.OCRExtraction">
+				<ng-container *ngIf="ocrRows.length">
 					<div class="w-full">
 						<h4
 							class="font-semibold text-sm mb-2"
@@ -118,19 +118,19 @@
 							{{ t("smart_enroll.documents.upload.extracted_information") }}
 						</h4>
 
-						<div class="ocr__line ocr__line--border gap-3 w-full flex flex-row items-center py-1.5" *ngFor="let key of ocrKeys">
+						<div class="ocr__line ocr__line--border gap-3 w-full flex flex-row items-center py-1.5" *ngFor="let row of ocrRows">
 							<p
 								class="ocr__label flex-1 min-w-0 whitespace-nowrap text-xs"
 								[style.color]="project.branding.textColor || '#6b7280'"
 							>
-								{{ key }}
+								{{ row.label }}
 							</p>
 
 							<p
 								class="ocr__value text-right flex-1 min-w-0 break-words text-xs font-medium"
 								[style.color]="project.branding.titleColor || '#111827'"
 							>
-								{{ appRegistration.documentValidation.OCRExtraction[key] }}
+								{{ row.value }}
 							</p>
 						</div>
 					</div>

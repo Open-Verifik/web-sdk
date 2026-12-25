@@ -1665,6 +1665,8 @@
 						</div>
 
 						<div *ngSwitchCase="'submitted'" class="submitted-screen center">
+							<div class="icon" *ngIf="session.finalDocumentError; else submittedMedia">!</div>
+							<ng-template #submittedMedia>
 							<div class="submitted-media has-face" *ngIf="session.submittedSelfie as selfie; else submittedDocOrIcon">
 								<img class="submitted-face" [src]="selfie" (error)="session.onSubmittedSelfieError()" alt="Selfie" />
 
@@ -1734,9 +1736,11 @@
 								</div>
 							</ng-template>
 
+							</ng-template>
+
 							<div class="submitted-headings" role="status">
 								<h1 class="submitted-title">
-									{{ session.completedWithoutKyc || session.isContactOnly ? t("verify.submittedSkippedTitle") : t("verify.submittedTitle") }}
+									{{ t(submittedTitleKey) }}
 								</h1>
 								<p class="submitted-subtitle">
 									{{ t(submittedSubtitleKey) }}
@@ -1746,7 +1750,7 @@
 							</div>
 
 							<!-- Trust and verification summary card filling the middle void -->
-							<ul class="submitted-card" role="list">
+							<ul class="submitted-card" role="list" *ngIf="!session.finalDocumentError">
 								<li class="submitted-row" *ngIf="showSubmittedEmailRow">
 									<div class="submitted-row-left">
 										<span class="submitted-row-icon" aria-hidden="true">
