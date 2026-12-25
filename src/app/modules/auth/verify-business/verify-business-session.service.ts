@@ -4,6 +4,7 @@ import { Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
 import { Observable, Subject, catchError, map, of, takeUntil, timeout } from "rxjs";
 
+import { redirectForCurrentHost } from "app/core/auth/panel-url";
 import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { PasswordlessService } from "app/modules/auth/passwordless.service";
@@ -883,7 +884,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			}
 			return;
 		}
-		const redirectUrl = this.projectFlow?.integrations?.redirectUrl;
+		const redirectUrl = redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || "");
 		if (isAllowedExternalRedirectUrl(redirectUrl)) {
 			window.location.href = redirectUrl;
 		}
@@ -915,6 +916,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 		this._redirectTimer = setInterval(() => {
 			this.redirectCountdown--;
 			if (this.redirectCountdown <= 0) {
+				this._stopRedirectTimer();
 				this.redirectNow();
 			}
 			this.changed.next();

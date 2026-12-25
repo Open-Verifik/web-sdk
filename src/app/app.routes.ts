@@ -8,7 +8,9 @@ export function resolveDefaultPath(hostname: string, sandboxProject: string, ver
     const useSandbox =
         hostname.includes("localhost") ||
         hostname.includes("staging-access.verifik.co") ||
-        hostname.includes("testing-access.verifik.co");
+        hostname.includes("testing-access.verifik.co") ||
+        hostname.includes("sandbox-auth.verifik.co") ||
+        hostname.includes("sandbox-access.verifik.co");
     return useSandbox ? `/sign-in/${sandboxProject}` : `/sign-in/${verifikProject}`;
 }
 
