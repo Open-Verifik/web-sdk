@@ -325,6 +325,8 @@ export type ImageScan = {
 	barcodeReadAttempts?: number;
 	base64Image: string;
 	face?: string;
+	/** The face found on the document is too big to be its printed photo. */
+	faceTooBig?: boolean;
 	force?: boolean;
 	front?: boolean;
 	rawImage?: string;

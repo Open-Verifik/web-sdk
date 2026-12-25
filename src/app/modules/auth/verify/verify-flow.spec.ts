@@ -715,6 +715,11 @@ describe("verify-flow", () => {
 			expect(shouldRetakeForMissingDocumentFace({ side: "back", hasFace: false, retakesUsed: 0, attemptsLeft: 3 })).toBeFalse();
 		});
 
+		it("asks for one retake when the face is too big to be the printed photo", () => {
+			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: true, faceTooBig: true, retakesUsed: 0, attemptsLeft: 3 })).toBeTrue();
+			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: true, faceTooBig: true, retakesUsed: 1, attemptsLeft: 3 })).toBeFalse();
+		});
+
 		it("does not spend the last allowed attempt on a missing crop", () => {
 			expect(shouldRetakeForMissingDocumentFace({ side: "front", hasFace: false, retakesUsed: 0, attemptsLeft: 1 })).toBeFalse();
 		});

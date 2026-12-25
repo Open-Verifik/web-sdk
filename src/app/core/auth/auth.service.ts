@@ -5,6 +5,7 @@ import { UserService } from "app/core/user/user.service";
 import { environment } from "environments/environment";
 import { catchError, Observable, of, switchMap, throwError } from "rxjs";
 import { ProjectFlow } from "../classes/project-flow.class";
+import { redirectForCurrentHost } from "./panel-url";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { SmartLinkRuntimeService } from "app/modules/auth/smart-link/smart-link-runtime.service";
 import { clearAllSignUpAppRegistrationTokens, clearSignUpFlowPersistedSession } from "app/core/services/app-registration-session.storage";
@@ -36,7 +37,7 @@ export class AuthService {
 
 		if (origin.includes("staging-access.verifik.co")) {
 			return `${environment.stagingUrl}`;
-		} else if (origin.includes("testing-access.verifik.co")) {
+		} else if (origin.includes("sandbox-auth.verifik.co") || origin.includes("sandbox-access.verifik.co")) {
 			return `${environment.sandboxUrl}`;
 		} else {
 			return `${environment.appUrl}`;
@@ -87,7 +88,9 @@ export class AuthService {
 		// access.app.evil.com must not select the sandbox project in any build.
 		const verifikProject =
 			selectsLocalDevSandboxProject(hostname, environment.production) ||
-			hostname.includes("staging-access.verifik.co")
+			hostname.includes("staging-access.verifik.co") ||
+			hostname.includes("sandbox-auth.verifik.co") ||
+			hostname.includes("sandbox-access.verifik.co")
 				? environment.sandboxProject
 				: environment.verifikProject;
 
@@ -115,7 +118,7 @@ export class AuthService {
 			return;
 		}
 
-		const integrationsRedirect = (projectFlow.integrations?.redirectUrl ?? "").trim();
+		const integrationsRedirect = redirectForCurrentHost((projectFlow.integrations?.redirectUrl ?? "").trim());
 		const smartAgentBridge = this._resolveSmartAgentBridgeUrl();
 
 		if (projectId !== verifikProject) {
@@ -289,7 +292,11 @@ export class AuthService {
 	private _resolveSmartAgentBridgeUrl(): string {
 		const hostname = window.location.hostname.toLowerCase();
 
-		if (hostname.includes("staging-access.verifik.co") || hostname.includes("testing-access.verifik.co")) {
+		if (hostname.includes("sandbox-auth.verifik.co") || hostname.includes("sandbox-access.verifik.co")) {
+			return "https://sandbox.verifik.co/bridge";
+		}
+
+		if (hostname.includes("staging-access.verifik.co")) {
 			return "https://staging.verifik.co/bridge";
 		}
 
@@ -307,7 +314,7 @@ export class AuthService {
 		try {
 			const url = new URL(integrationsRedirect);
 			const path = url.pathname.replace(/\/+$/, "") || "/";
-			const isVerifikPanelHost = /^(staging\.verifik\.co|testing\.verifik\.co|app\.verifik\.co)$/i.test(url.hostname);
+			const isVerifikPanelHost = /^(staging\.verifik\.co|testing\.verifik\.co|app\.verifik\.co|sandbox\.verifik\.co)$/i.test(url.hostname);
 
 			return isVerifikPanelHost && path === "/sign-in";
 		} catch {
