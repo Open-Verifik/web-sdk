@@ -15,14 +15,17 @@ import { VerifyHumanIdComponent } from "./verify-human-id.component";
 import { VerifySelfie3dComponent } from "./liveness-3d/verify-selfie-3d.component";
 import { VerifySelfieComponent } from "./verify-selfie.component";
 import { VerifySelectComponent, VerifySelectOption } from "./verify-select.component";
+import { PhoneLengthIssue } from "./verify-phone";
 import { VerifySessionService } from "./verify-session.service";
 import { hasContactBlock, progressIndex, progressSegments } from "./verify-flow";
 import { flowOrderFromQuery } from "app/core/classes/project-flow.class";
+import { parseOptionalSdkField, parseVerifyEntry, sdkTokenSchema } from "app/core/validation";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import {
 	DEFAULT_VERIFY_LOGO_METRICS,
 	parseVerifyStyle,
 	resolveBrandAccent,
+	resolveBrandCta,
 	resolveBrandCtaShadow,
 	resolveLogoMetrics,
 	resolveSegmentOnText,
@@ -56,6 +59,8 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 	@ViewChild(VerifyCameraComponent) camera?: VerifyCameraComponent;
 
 	boxes = [0, 1, 2, 3, 4, 5];
+	phoneTouched = false;
+	editPhoneTouched = false;
 	isDraggingFile = false;
 	styleId: VerifyStyleId = "a";
 	logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
@@ -99,43 +104,60 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		combineLatest([this._route.paramMap, this._route.queryParamMap])
 			.pipe(takeUntil(this._destroy$))
 			.subscribe(([params, query]) => {
-				const projectId = params.get("projectId") || "";
-				this._preview = query.get("style");
+				const parsedEntry = parseVerifyEntry({
+					projectId: params.get("projectId") || "",
+					token: query.get("token"),
+					style: query.get("style"),
+					order: query.get("order"),
+					reverify: query.get("reverify"),
+					smartLink: query.get("smartLink"),
+					smartLinkSession: query.get("smartLinkSession"),
+					smartLinkToken: query.get("smartLinkToken"),
+					t: query.get("t"),
+					rep: query.get("rep"),
+					handoff: query.get("handoff"),
+					requireKyc: query.get("requireKyc"),
+					requireDocument: query.get("requireDocument"),
+					email: query.get("email"),
+					phone: query.get("phone"),
+					countryCode: query.get("countryCode"),
+					fullName: query.get("fullName"),
+					returnTo: query.get("returnTo"),
+				});
+				if (!parsedEntry.success) {
+					return;
+				}
+				const projectId = parsedEntry.data.projectId;
+				this._preview = parsedEntry.data.style || null;
 				this.session.previewStyle = parseVerifyStyle(this._preview);
-				this.session.orderOverride = flowOrderFromQuery(query.get("order")) || null;
+				this.session.orderOverride = flowOrderFromQuery(parsedEntry.data.order) || null;
 				const redeemedToken =
 					typeof history !== "undefined" ? (history.state?.kybRedeemedToken as string | undefined) : undefined;
-				const queryToken = query.get("token");
-				const rawToken = redeemedToken || queryToken || undefined;
-				const reverifyParam = query.get("reverify");
-				const reverifyMode = reverifyParam === "1" || reverifyParam === "true";
-				const smartLinkCode = query.get("smartLink") || query.get("smartLinkSession");
-				const smartLinkToken = query.get("smartLinkToken") || (smartLinkCode ? query.get("t") : null);
+				const queryToken = parsedEntry.data.token;
+				const rawToken = parseOptionalSdkField(sdkTokenSchema, redeemedToken) || queryToken || undefined;
+				const reverifyMode = parsedEntry.data.reverify;
+				const smartLinkCode = parsedEntry.data.smartLink;
+				const smartLinkToken = parsedEntry.data.smartLinkToken || null;
 				if (smartLinkCode) {
 					const slParams = new URLSearchParams();
 					slParams.set("smartLink", smartLinkCode);
 					if (smartLinkToken) slParams.set("smartLinkToken", smartLinkToken);
 					this._smartLink?.captureFromUrl(`?${slParams.toString()}`);
 				}
-				const repParam = query.get("rep");
-				const handoffParam = query.get("handoff");
-				const requireKycParam = query.get("requireKyc");
-				const requireKyc = requireKycParam === "1" || requireKycParam === "true";
-				const requireDocParam = query.get("requireDocument");
-				const requireDocument = requireDocParam === "1" || requireDocParam === "true";
-				const prefillEmail = (query.get("email") || "").trim();
-				const prefillPhone = (query.get("phone") || "").trim();
-				const prefillCountryCode = (query.get("countryCode") || "").trim();
-				const prefillFullName = (query.get("fullName") || "").trim();
+				const requireKyc = parsedEntry.data.requireKyc;
+				const requireDocument = parsedEntry.data.requireDocument;
+				const prefillEmail = parsedEntry.data.email;
+				const prefillPhone = parsedEntry.data.phone;
+				const prefillCountryCode = parsedEntry.data.countryCode;
+				const prefillFullName = parsedEntry.data.fullName;
 				const isRepToken = Boolean(rawToken && !isUsableAppRegistrationSessionToken(rawToken));
 				this.session.isRepresentativeKyc = Boolean(
-					isRepToken || repParam === "1" || repParam === "true" || this.session.projectFlow?.target === "business",
+					isRepToken || parsedEntry.data.rep || this.session.projectFlow?.target === "business",
 				);
-				if (handoffParam === "1" || handoffParam === "true") {
+				if (parsedEntry.data.handoff) {
 					this.session.markMobileHandoff(projectId);
 				}
-				const rawReturnTo = query.get("returnTo");
-				this.returnTo = this._sanitizeReturnTo(rawReturnTo);
+				this.returnTo = this._sanitizeReturnTo(parsedEntry.data.returnTo || null);
 				this.session.hasReturnTo = Boolean(this.returnTo);
 				this._applyStyle();
 				this.session.open(projectId, rawToken, {
@@ -228,16 +250,32 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		return this.logoMetrics.shape !== "wide" && this.logoMetrics.shape !== "ultrawide";
 	}
 
+	get brandCtaColor(): string | null {
+		return resolveBrandCta(
+			this.styleId,
+			this.session.project?.branding?.buttonColor,
+			this.session.project?.branding?.buttonTextColor,
+		).background;
+	}
+
+	get brandCtaTextColor(): string | null {
+		return resolveBrandCta(
+			this.styleId,
+			this.session.project?.branding?.buttonColor,
+			this.session.project?.branding?.buttonTextColor,
+		).text;
+	}
+
 	get brandAccentColor(): string | null {
-		return resolveBrandAccent(this.styleId, this.session.project?.branding?.buttonColor);
+		return resolveBrandAccent(this.styleId, this.brandCtaColor);
 	}
 
 	get brandSegmentOnText(): string | null {
-		return resolveSegmentOnText(this.styleId, this.session.project?.branding?.buttonColor);
+		return resolveSegmentOnText(this.styleId, this.brandCtaColor);
 	}
 
 	get brandCtaShadow(): string | null {
-		return resolveBrandCtaShadow(this.styleId, this.session.project?.branding?.buttonColor);
+		return resolveBrandCtaShadow(this.styleId, this.brandCtaColor);
 	}
 
 	get showDeferredKycRow(): boolean {
@@ -366,6 +404,21 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		}
 	}
 
+	/** Show the length message once the person leaves the field, or as soon as the number is too long. */
+	get signupPhoneError(): PhoneLengthIssue | null {
+		return this._visiblePhoneIssue(this.session.signupPhoneIssue, this.phoneTouched);
+	}
+
+	get editPhoneError(): PhoneLengthIssue | null {
+		return this._visiblePhoneIssue(this.session.editPhoneIssue, this.editPhoneTouched);
+	}
+
+	private _visiblePhoneIssue(issue: PhoneLengthIssue | null, touched: boolean): PhoneLengthIssue | null {
+		if (!issue || !issue.params.typed) return null;
+
+		return touched || issue.tooLong ? issue : null;
+	}
+
 	canContinue(): boolean {
 		const draft = this.session.draft;
 
@@ -378,7 +431,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 						? Boolean(draft.fullName.trim())
 						: true;
 			const emailOk = !settings?.email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(draft.email.trim());
-			const phoneOk = !settings?.phone || (draft.phone.replace(/\D/g, "").length >= 6 && Boolean(draft.phoneGateway));
+			const phoneOk = !settings?.phone || (!this.session.signupPhoneIssue && Boolean(draft.phoneGateway));
 			const agreed = !(settings?.showTerms || settings?.showPrivacy) || draft.agreements;
 			const genderOk = !this.hasAdditionalField("gender") || Boolean(draft.gender.trim());
 			const dobOk = !this.hasAdditionalField("dateOfBirth") || Boolean(draft.dateOfBirth.trim());

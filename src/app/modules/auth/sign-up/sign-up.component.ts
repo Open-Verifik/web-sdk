@@ -34,6 +34,7 @@ import { SmartEnrollService } from "../smart-enroll/smart-enroll.service";
 import { SignUpCreateFormComponent } from "./sign-up-create-form/sign-up-create-form.component";
 import { SignUpVerificationComponent } from "./sign-up-verification/sign-up-verification.component";
 import { VerifikMediaDisplayComponent } from "../../../shared/components/verifik-media-display";
+import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
 @Component({
 	animations: fuseAnimations,
@@ -516,7 +517,7 @@ export class AuthSignUpComponent implements OnInit, OnDestroy {
 	countryNotAllowedAccept(): void {
 		const redirectUrl = redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || "");
 
-		if (redirectUrl) {
+		if (isAllowedExternalRedirectUrl(redirectUrl)) {
 			window.location.href = redirectUrl;
 		} else {
 			window.history.back();

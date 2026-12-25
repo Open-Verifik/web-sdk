@@ -5,15 +5,15 @@
 		[class.has-banner]="hasBanner"
 		[ngClass]="'style-' + styleId"
 		[attr.data-style]="styleId"
-		[style.--style-cta]="session.project?.branding?.buttonColor || null"
+		[style.--style-cta]="brandCtaColor"
 		[style.--style-cta-shadow]="brandCtaShadow"
 		[style.--accent]="brandAccentColor"
 		[style.--style-mark]="brandAccentColor"
 		[style.--style-progress-fill]="brandAccentColor"
 		[style.--style-focus]="brandAccentColor"
 		[style.--style-segment-on-text]="brandSegmentOnText"
-		[style.--style-cta-text]="session.project?.branding?.buttonTextColor || null"
-		[style.--accent-text]="session.project?.branding?.buttonTextColor || null"
+		[style.--style-cta-text]="brandCtaTextColor"
+		[style.--accent-text]="brandCtaTextColor"
 		[style.--title]="session.project?.branding?.titleColor || null"
 		[style.--style-ink]="session.project?.branding?.titleColor || null"
 		[style.--body]="session.project?.branding?.textColor || null"
@@ -27,7 +27,8 @@
 			class="lang-top"
 			*ngIf="session.screen !== 'loading' && session.languages.length > 1"
 			(click)="session.openSheet('language')"
-			[attr.aria-label]="t('verify.languageTitle')"
+			[attr.aria-label]="t('verify.languageTitle') + ': ' + languageLabel"
+			[attr.title]="languageLabel"
 		>
 			<svg viewBox="0 0 24 24" aria-hidden="true">
 				<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6" />
@@ -186,15 +187,42 @@
 									<select [(ngModel)]="session.draft.countryCode" name="countryCode">
 										<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
 									</select>
-									<input [(ngModel)]="session.draft.phone" name="phone" inputmode="tel" autocomplete="tel" />
+									<input
+										[(ngModel)]="session.draft.phone"
+										name="phone"
+										inputmode="tel"
+										autocomplete="tel-national"
+										(blur)="phoneTouched = true"
+										[attr.aria-invalid]="signupPhoneError ? 'true' : null"
+										[attr.aria-describedby]="signupPhoneError ? 'verify-phone-error' : null"
+									/>
 								</div>
+								<p class="phone-error" id="verify-phone-error" role="alert" *ngIf="signupPhoneError as issue">{{ t(issue.messageKey, issue.params) }}</p>
 							</div>
-							<div class="choices" *ngIf="session.settings?.phoneGateway === 'both'">
-								<button type="button" [class.on]="session.draft.phoneGateway === 'sms'" (click)="session.setGateway('sms')">
-									{{ t("verify.sms") }}
+							<div class="choices" role="group" aria-label="SMS / WhatsApp" *ngIf="session.settings?.phoneGateway === 'both'">
+								<button
+									type="button"
+									class="choice-sms"
+									[class.on]="session.draft.phoneGateway === 'sms'"
+									[attr.aria-pressed]="session.draft.phoneGateway === 'sms'"
+									(click)="session.setGateway('sms')"
+								>
+									<svg class="choice-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+										<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+									</svg>
+									<span>{{ t("verify.sms") }}</span>
 								</button>
-								<button type="button" [class.on]="session.draft.phoneGateway === 'whatsapp'" (click)="session.setGateway('whatsapp')">
-									{{ t("verify.whatsapp") }}
+								<button
+									type="button"
+									class="choice-whatsapp"
+									[class.on]="session.draft.phoneGateway === 'whatsapp'"
+									[attr.aria-pressed]="session.draft.phoneGateway === 'whatsapp'"
+									(click)="session.setGateway('whatsapp')"
+								>
+									<svg class="choice-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+										<path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.34.14 11.91c0 2.1.55 4.15 1.6 5.96L0 24l6.31-1.65a11.87 11.87 0 0 0 5.75 1.46h.01c6.57 0 11.92-5.34 11.92-11.91 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.84 9.84 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 6.99c0 5.45-4.44 9.89-9.9 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"></path>
+									</svg>
+									<span>{{ t("verify.whatsapp") }}</span>
 								</button>
 							</div>
 							<label *ngIf="hasAdditionalField('gender')">
@@ -423,7 +451,7 @@
 									[class.loading]="session.busy"
 									[attr.aria-busy]="session.busy"
 								>
-									{{ t("verify.continue") }}
+									{{ session.otpErrorKey === "verify.otpRetry" ? t("verify.tryAgain") : t("verify.continue") }}
 								</button>
 							</ng-container>
 
@@ -482,13 +510,32 @@
 						>
 							<ng-container *ngIf="!session.editingContact; else editPhoneTpl">
 								<h1>{{ t("verify.codeTitle") }}</h1>
-								<p>
+								<p *ngIf="!session.codeNotSent">
 									{{
 										t("verify.codePhone", {
 											phone: session.activePhoneTarget,
 										})
 									}}
 								</p>
+								<div
+									*ngIf="session.verifiedNoticeKey === 'verify.emailVerified'"
+									class="otp-feedback-banner is-success"
+									role="status"
+									aria-live="polite"
+								>
+									<svg viewBox="0 0 20 20" aria-hidden="true">
+										<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+										<path
+											d="m6.5 10.2 2.3 2.3 4.8-4.8"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="1.8"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+										/>
+									</svg>
+									<span>{{ t(session.verifiedNoticeKey) }}</span>
+								</div>
 
 								<div class="otp-contact-card">
 									<div class="otp-contact-info">
@@ -611,7 +658,7 @@
 									[class.loading]="session.busy"
 									[attr.aria-busy]="session.busy"
 								>
-									{{ t("verify.continue") }}
+									{{ session.otpErrorKey === "verify.otpRetry" ? t("verify.tryAgain") : t("verify.continue") }}
 								</button>
 							</ng-container>
 
@@ -627,11 +674,15 @@
 										[(ngModel)]="session.editPhoneDraft"
 										name="editPhone"
 										(input)="session.clearOtpMessages()"
+										(blur)="editPhoneTouched = true"
 										inputmode="numeric"
 										autocomplete="tel-national"
 										required
+										[attr.aria-invalid]="editPhoneError ? 'true' : null"
+										[attr.aria-describedby]="editPhoneError ? 'verify-edit-phone-error' : null"
 									/>
 								</div>
+								<p class="phone-error" id="verify-edit-phone-error" role="alert" *ngIf="editPhoneError as issue">{{ t(issue.messageKey, issue.params) }}</p>
 
 								<div *ngIf="session.otpErrorKey" class="otp-feedback-banner is-error" role="alert" aria-live="assertive">
 									<svg viewBox="0 0 20 20" aria-hidden="true">
@@ -662,6 +713,20 @@
 						</form>
 
 						<div *ngSwitchCase="'kycPrompt'" class="center kyc-prompt-view">
+							<div *ngIf="session.verifiedNoticeKey" class="otp-feedback-banner is-success" role="status" aria-live="polite">
+								<svg viewBox="0 0 20 20" aria-hidden="true">
+									<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+									<path
+										d="m6.5 10.2 2.3 2.3 4.8-4.8"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+								<span>{{ t(session.verifiedNoticeKey) }}</span>
+							</div>
 							<span class="kyc-optional-pill">{{ t("verify.optionalBadge") }}</span>
 							<h1>{{ t("verify.kycPromptTitle") }}</h1>
 							<p class="kyc-prompt-desc">
@@ -747,6 +812,20 @@
 						</div>
 
 						<div *ngSwitchCase="'consent'" class="center">
+							<div *ngIf="session.verifiedNoticeKey" class="otp-feedback-banner is-success" role="status" aria-live="polite">
+								<svg viewBox="0 0 20 20" aria-hidden="true">
+									<circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.8" />
+									<path
+										d="m6.5 10.2 2.3 2.3 4.8-4.8"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+									/>
+								</svg>
+								<span>{{ t(session.verifiedNoticeKey) }}</span>
+							</div>
 							<h1>{{ t(session.settings?.humanAuthn ? "verify.humanIdConsentTitle" : "verify.consentTitle") }}</h1>
 							<ul class="rows consent-rows" role="list">
 								<li *ngIf="session.settings?.document !== 'skip' || session.settings?.humanAuthn">
@@ -1666,6 +1745,8 @@
 								<p class="submitted-subtitle">
 									{{ t(submittedSubtitleKey) }}
 								</p>
+								<p class="submitted-subtitle" *ngIf="session.verifiedNoticeKey">{{ t(session.verifiedNoticeKey) }}</p>
+								<p class="submitted-subtitle" *ngIf="session.showAccountCreated">{{ t("verify.accountCreated") }}</p>
 							</div>
 
 							<!-- Trust and verification summary card filling the middle void -->
@@ -1933,21 +2014,6 @@
 						<span>{{ t("login.secured_by") }}</span>
 					</div>
 				</section>
-
-				<footer class="lang-foot" *ngIf="session.screen !== 'loading' && session.languages.length > 1">
-					<button type="button" class="lang-btn" (click)="session.openSheet('language')" [attr.aria-label]="t('verify.languageTitle')">
-						<svg viewBox="0 0 24 24" aria-hidden="true">
-							<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5" />
-							<path
-								d="M3.5 12h17M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5S9.6 5.9 12 3.5Z"
-								fill="none"
-								stroke="currentColor"
-								stroke-width="1.5"
-							/>
-						</svg>
-						<span>{{ languageLabel }}</span>
-					</button>
-				</footer>
 			</div>
 
 			<!-- Right Panel: Decorative Banner Background -->

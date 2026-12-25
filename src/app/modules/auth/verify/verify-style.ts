@@ -426,6 +426,106 @@ export const contrastRatio = (fg: string | null | undefined, bg: string | null |
 	return (lighter + 0.05) / (darker + 0.05);
 };
 
+export const WCAG_AA_MIN_CONTRAST = 4.5;
+
+export interface ResolvedCtaColors {
+	background: string | null;
+	text: string | null;
+}
+
+const LEGACY_PALE_CTA_HEX = new Set(["#b2bdd3"]);
+
+const colorChroma = (color: string | null | undefined): number | null => {
+	const rgb = parseHexRgb(color);
+	if (!rgb) return null;
+	const max = Math.max(rgb[0], rgb[1], rgb[2]) / 255;
+	const min = Math.min(rgb[0], rgb[1], rgb[2]) / 255;
+	return max - min;
+};
+
+/**
+ * Detects pale, desaturated button fills (such as the legacy `#B2BDD3` default or light greys on white cards)
+ * that make active primary CTAs look visually disabled.
+ */
+export const isPaleMutedCta = (styleId: VerifyStyleId, color: string | null | undefined): boolean => {
+	const trimmed = String(color ?? "").trim().toLowerCase();
+	if (!trimmed || !parseHexRgb(trimmed)) return false;
+	if (LEGACY_PALE_CTA_HEX.has(trimmed)) return true;
+	if (styleId === "e") return false;
+
+	const cardBg = VERIFY_STYLES[styleId]?.variables?.["--style-card"];
+	const cardLum = relativeLuminance(cardBg);
+	const bgLum = relativeLuminance(trimmed);
+	const chroma = colorChroma(trimmed);
+	const cardContrast = contrastRatio(trimmed, cardBg);
+
+	if (cardLum === null || bgLum === null || chroma === null || cardContrast === null) return false;
+	return cardLum > 0.5 && bgLum > 0.45 && chroma < 0.22 && cardContrast < 2.2;
+};
+
+/**
+ * Guarantees a WCAG AA (>= 4.5:1) readable text color for a given hex background.
+ * Uses `preferred` when compliant, then `fallback`, then `#0f172a`/`#ffffff`,
+ * falling back to `#000000`/`#ffffff` (mathematically >= 4.58:1 for all RGB colors).
+ */
+export const resolveAccessibleTextColor = (
+	background: string,
+	preferred?: string | null,
+	fallback?: string | null,
+): string => {
+	const pref = String(preferred ?? "").trim();
+	if (pref && parseHexRgb(pref)) {
+		const ratio = contrastRatio(pref, background);
+		if (ratio !== null && ratio >= WCAG_AA_MIN_CONTRAST) return pref;
+	}
+
+	const fb = String(fallback ?? "").trim();
+	if (fb && parseHexRgb(fb)) {
+		const ratio = contrastRatio(fb, background);
+		if (ratio !== null && ratio >= WCAG_AA_MIN_CONTRAST) return fb;
+	}
+
+	const slate = "#0f172a";
+	const white = "#ffffff";
+	const slateRatio = contrastRatio(slate, background) ?? 0;
+	const whiteRatio = contrastRatio(white, background) ?? 0;
+	if (Math.max(slateRatio, whiteRatio) >= WCAG_AA_MIN_CONTRAST) {
+		return slateRatio >= whiteRatio ? slate : white;
+	}
+
+	const black = "#000000";
+	const blackRatio = contrastRatio(black, background) ?? 0;
+	return blackRatio >= whiteRatio ? black : white;
+};
+
+/**
+ * Resolves `--style-cta` and `--style-cta-text` for `/verify` so active primary buttons
+ * always meet WCAG AA (>= 4.5:1) and never degrade into pale disabled-looking pills.
+ * Returns `{ background: null, text: null }` to inherit the style's curated high-contrast CTA.
+ */
+export const resolveBrandCta = (
+	styleId: VerifyStyleId,
+	buttonColor?: string | null,
+	buttonTextColor?: string | null,
+): ResolvedCtaColors => {
+	const trimmedBg = String(buttonColor ?? "").trim();
+	if (!trimmedBg || !parseHexRgb(trimmedBg)) {
+		return { background: null, text: null };
+	}
+
+	if (isPaleMutedCta(styleId, trimmedBg)) {
+		return { background: null, text: null };
+	}
+
+	const styleDefaultText = VERIFY_STYLES[styleId]?.variables?.["--style-cta-text"];
+	const resolvedText = resolveAccessibleTextColor(trimmedBg, buttonTextColor, styleDefaultText);
+
+	return {
+		background: trimmedBg,
+		text: resolvedText,
+	};
+};
+
 /**
  * Returns a brand CTA color safe to reuse as `--accent` / `--style-mark` on the card surface.
  * Light/neon button colors (e.g. Style A #9fe870, Style F #adff02, Style E #ffffff) return null

@@ -1,7 +1,5 @@
 import { PromptTemplate } from "./prompt-template.model";
 
-export { LegacyProject, LegacyProjectFlow } from "./legacy-project.model";
-
 export const isProject = (project: any): project is Project => {
 	return project && "_id" in project;
 };
@@ -94,6 +92,8 @@ export interface DatApiSettings {
 }
 
 export interface LinkedProjectMetaHumanAuthn {
+	/** Set on a linked SmartEnroll project that issues HumanIDs. */
+	enabled?: boolean;
 	mode?: "standard" | "active_user";
 	outputFormat?: "string" | "qrCode";
 	storageProvider?: "ipfs" | "cloud" | "none";
@@ -124,6 +124,8 @@ export interface LoginSettings {
 	email?: boolean;
 	emailGateway?: "mailgun" | "none";
 	faceLiveness?: boolean;
+	/** HumanID sign-in switch: true is on, false is off, unset means the project never chose. */
+	humanId?: boolean;
 	requireBiometricStepUp?: boolean;
 	allowDirectHumanIdInput?: boolean;
 	livenessMinScore?: number;
@@ -134,6 +136,11 @@ export interface LoginSettings {
 	showFaceLivenessRecommendation?: boolean;
 	steps: any[];
 	allowPasskeys?: boolean;
+	magicLink?: boolean;
+	magicLinkTtlSeconds?: number;
+	magicLinkSameBrowser?: boolean;
+	mfaPolicy?: "off" | "optional" | "required";
+	mfaIssuer?: string;
 }
 
 export interface LinkSettings {
@@ -190,6 +197,7 @@ export interface DocumentSettings {
 	colombianBarcodeValidation?: boolean;
 	compareMinScore?: number;
 	criminalEndpoints?: string[];
+	documentLiveness?: boolean;
 	fallbackValidationMethod?: "SCAN_ZERO" | "SCAN_PROMPT" | "SCAN_STUDIO";
 	maxAttempts?: number;
 	scanDocumentAllowed?: boolean;
@@ -245,6 +253,7 @@ export interface PersonalDocuments {
 	attemptLimit: number;
 	colombianBarcodeValidation?: boolean;
 	criminalHistoryVerification: boolean;
+	documentLiveness?: boolean;
 	documentTypes: PersonalDocumentType[];
 	informationVerification: boolean;
 	screening: boolean;

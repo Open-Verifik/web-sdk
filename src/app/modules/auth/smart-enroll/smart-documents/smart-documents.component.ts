@@ -23,7 +23,6 @@ import { VerifikRadioGroupComponent } from "app/core/components/verifik-radio-gr
 import { VerifikRadioItemComponent } from "app/core/components/verifik-radio-item/verifik-radio-item.component";
 import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
-import { CoreValidators } from "app/core/validators/validators";
 import { DemoService } from "app/modules/demo/demo.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
 import { describeDocumentError } from "../../document-error.util";
@@ -258,7 +257,7 @@ export class SmartDocumentsComponent implements AfterViewInit, OnDestroy, OnInit
 			country: [{ value: "", disabled: false }, [Validators.required]],
 			documentCategory: [{ value: "", disabled: true }, [Validators.required]],
 			documentMethod: ["", [Validators.required]],
-			promptTemplate: [{ value: null, disabled: true }, [CoreValidators.requiredIfVersion3(this.projectFlow.version)]],
+			promptTemplate: [{ value: null, disabled: true }, [Validators.required]],
 		});
 
 		this._initializeFormValues();

@@ -9,7 +9,6 @@ import {
 	BusinessSignUpForm,
 	BusinessSteps,
 	LinkedProjectMeta,
-	LivenessSettings,
 	LoginProjectFlow,
 	LoginSettings,
 	OnboardingSettings,
@@ -20,20 +19,19 @@ import {
 	PersonalProjectFlow,
 	PersonalSignUpForm,
 	PersonalSteps,
-	ProjectDocumentTemplate,
-	SignUpFormSettings,
 	SmartAccessProjectFlow,
 	SmartAccessSecurity,
 	SmartEnrollProjectFlow,
 } from "../models/smart-enroll-project.model";
-import { LegacyProjectFlow } from "../models/legacy-project.model";
 import { PromptTemplate } from "../models/prompt-template.model";
 import { calibrateArcFaceCompareThreshold, DEFAULT_ARCFACE_COMPARE_MIN_SCORE } from "../../modules/auth/verify/verify-flow";
 
 export type HumanAuthnPublicDataKey = "fullName" | "email" | "phone" | "documentNumber";
 
 export interface HumanAuthnSettings {
+	enabled?: boolean;
 	compareMinScore?: number;
+	livenessAtCreation?: boolean;
 	mode?: "standard" | "active_user";
 	outputFormat?: "string" | "qrCode";
 	publicDataKeys?: HumanAuthnPublicDataKey[];
@@ -69,7 +67,7 @@ export class ProjectFlow {
 	updatedAt?: string;
 	version: number;
 
-	constructor(data: SmartEnrollProjectFlow | LegacyProjectFlow) {
+	constructor(data: SmartEnrollProjectFlow | SmartAccessProjectFlow) {
 		this._id = data._id;
 		this.client = data.client;
 		this.createdAt = data.createdAt;
@@ -78,16 +76,12 @@ export class ProjectFlow {
 		this.target = this._determineTarget(data);
 		this.type = data.type;
 		this.updatedAt = data.updatedAt;
-		this.version = data.version || 2; // Default to V2 - V3 will have the version set
+		this.version = data.version || 3;
 		this.enrollmentClient = enrollmentClientFrom(data);
 		this.verifyStyle = verifyStyleFrom(data);
 		this.flowOrder = flowOrderFrom(data);
 
-		if (!this.version || this.version < 3) {
-			this._migrateFromV2(data as LegacyProjectFlow);
-		} else {
-			this._migrateFromV3(data as SmartEnrollProjectFlow);
-		}
+		this._migrateFromV3(data as SmartEnrollProjectFlow);
 	}
 
 	get documentScanAllowed(): boolean {
@@ -139,6 +133,7 @@ export class ProjectFlow {
 				document: {
 					colombianBarcodeValidation: false,
 					compareMinScore,
+					documentLiveness: false,
 					maxAttempts: this.representatives?.documents?.attemptLimit || documents?.attemptLimit || 3,
 					scanDocumentAllowed: true,
 					uploadDocumentAllowed: true,
@@ -191,6 +186,7 @@ export class ProjectFlow {
 			},
 			document: {
 				colombianBarcodeValidation: documents?.colombianBarcodeValidation || false,
+				documentLiveness: Boolean(documents?.documentLiveness),
 				// Mirror backend resolveCompareMinScoreFromProjectFlow:
 				// v3 reads liveness.compareMinScore first, then onboardingSettings.document.compareMinScore,
 				// calibrating legacy OpenCV thresholds (>0.75..0.95) to native ArcFace (0.65..0.75, default 0.70).
@@ -243,7 +239,7 @@ export class ProjectFlow {
 		};
 	}
 
-	private _determineTarget(data: SmartEnrollProjectFlow | LegacyProjectFlow): "personal" | "business" {
+	private _determineTarget(data: SmartEnrollProjectFlow | SmartAccessProjectFlow): "personal" | "business" {
 		if ("target" in data && data.target) return data.target as "personal" | "business";
 
 		return "personal";
@@ -253,8 +249,6 @@ export class ProjectFlow {
 		const documents = this.documents as PersonalDocuments;
 
 		return documents.documentTypes.reduce((acc, docType) => {
-			if (this.version !== 3 && country) return acc;
-
 			if (country && docType.country !== country) return acc;
 
 			return acc.concat(
@@ -268,20 +262,6 @@ export class ProjectFlow {
 		}, [] as PromptTemplate[]);
 	}
 
-	private _getVerificationMethods(v2Document: any): string[] {
-		const methods: string[] = [];
-
-		if (v2Document.scanDocumentAllowed !== false && (v2Document.scanDocumentAllowed || v2Document.uploadDocumentAllowed === undefined)) {
-			methods.push("scan");
-		}
-
-		if (v2Document.uploadDocumentAllowed !== false && (v2Document.uploadDocumentAllowed || v2Document.scanDocumentAllowed === undefined)) {
-			methods.push("upload");
-		}
-
-		return methods.length > 0 ? methods : ["scan", "upload"];
-	}
-
 	private _hasDocumentType(category: string, country: string = ""): boolean {
 		const documents = this.documents as PersonalDocuments;
 
@@ -289,7 +269,7 @@ export class ProjectFlow {
 
 		return documents.documentTypes.some(
 			(docType) =>
-				(this.version === 3 && country ? docType.country === country : true) &&
+				(!country || docType.country === country) &&
 				docType.configurations.some((config) => config.documentCategory === category && config.active),
 		);
 	}
@@ -301,17 +281,6 @@ export class ProjectFlow {
 		if (!methods?.length) return true;
 
 		return methods.includes(method);
-	}
-
-	private _migrateFromV2(data: LegacyProjectFlow): void {
-		const onboardingSettings = data.onboardingSettings || ({} as OnboardingSettings);
-
-		this.signUpForm = this._migrateSignUpForm(onboardingSettings.signUpForm || ({} as SignUpFormSettings));
-		this.liveness = this._migrateLivenessSettings(onboardingSettings.liveness || ({} as LivenessSettings));
-		this.integrations = this._migrateIntegrations(data);
-		this.documents = this._migrateDocuments(onboardingSettings.document || {});
-		this.steps = this._migrateSteps(onboardingSettings.steps || {});
-		this.loginSettings = this._migrateLoginSettings(data.loginSettings || {});
 	}
 
 	private _migrateFromV3(data: SmartEnrollProjectFlow | SmartAccessProjectFlow): void {
@@ -328,163 +297,53 @@ export class ProjectFlow {
 		this.linkedProjectsMeta = (data as LoginProjectFlow).linkedProjectsMeta || [];
 		this.security = (data as LoginProjectFlow).security;
 
-		if (data.type === ("humanAuthn" as typeof data.type)) this._applyHumanAuthn(data as any);
+		const isLegacyHumanAuthn = data.type === ("humanAuthn" as typeof data.type);
+		const isUnifiedHumanAuthn = data.type === "onboarding" && Boolean((data as any).humanAuthn?.enabled);
+		if (isLegacyHumanAuthn || isUnifiedHumanAuthn) {
+			this._applyHumanAuthn(data as any, isLegacyHumanAuthn);
+		}
 	}
 
 	/**
-	 * HumanAuthn flows have no liveness block: the selfie is always required and is checked while the
-	 * HumanID is created, so liveness is mandatory and scored with sensible defaults.
+	 * Applies HumanID settings for both legacy `type: "humanAuthn"` and unified SmartEnroll
+	 * `type: "onboarding"` flows with `humanAuthn.enabled = true`. Legacy flows keep fixed
+	 * mandatory liveness defaults; unified flows preserve their configured liveness thresholds.
 	 */
-	private _applyHumanAuthn(data: { humanAuthn?: HumanAuthnSettings; storage?: { provider?: "ipfs" | "cloud" | "none" } }): void {
+	private _applyHumanAuthn(
+		data: { humanAuthn?: HumanAuthnSettings; storage?: { provider?: "ipfs" | "cloud" | "none" } },
+		isLegacy = true,
+	): void {
 		const humanAuthn = data.humanAuthn || {};
+		const defaultPublicKeys: HumanAuthnPublicDataKey[] = ["fullName", "email", "phone", "documentNumber"];
 
 		this.humanAuthn = {
+			enabled: true,
 			compareMinScore:
 				humanAuthn.compareMinScore != null
 					? calibrateArcFaceCompareThreshold(humanAuthn.compareMinScore, DEFAULT_ARCFACE_COMPARE_MIN_SCORE)
 					: DEFAULT_ARCFACE_COMPARE_MIN_SCORE,
+			livenessAtCreation: humanAuthn.livenessAtCreation !== false,
 			mode: humanAuthn.mode === "active_user" ? "active_user" : "standard",
 			outputFormat: humanAuthn.outputFormat === "qrCode" ? "qrCode" : "string",
-			publicDataKeys: Array.isArray(humanAuthn.publicDataKeys) ? humanAuthn.publicDataKeys : ["fullName"],
+			publicDataKeys: Array.isArray(humanAuthn.publicDataKeys) ? humanAuthn.publicDataKeys : defaultPublicKeys,
 			tolerance: humanAuthn.tolerance,
 		};
 		this.storage = { provider: data.storage?.provider || "ipfs" };
-		this.steps = { ...(this.steps as PersonalSteps), liveness: "mandatory" } as PersonalSteps;
-		this.liveness = { ...(this.liveness || {}), attemptLimit: 3, minScore: 0.65 } as PersonalLiveness;
-	}
-
-	private _migrateIntegrations(data: LegacyProjectFlow): PersonalIntegrations | BusinessIntegrations {
-		const security = data.security || {};
-
-		return {
-			apiTestType: security.apiTestType || "email",
-			apiTestValue: security.apiTestValue || "",
-			apiUrl: security.apiUrl || "",
-			redirectUrl: data.redirectUrl || "",
-			source: security.source || "NONE",
-			strategy: security.strategy === "whitelist" ? "blacklist" : security.strategy || "none",
-			webhook: data.webhookUrl || undefined,
-		};
-	}
-
-	private _migrateSignUpForm(v2SignUpForm: any): PersonalSignUpForm | BusinessSignUpForm {
-		return {
-			additionalFields: v2SignUpForm.extraFields || [],
-			allowAdditionalFields: false,
-			countryCode: undefined,
-			email: v2SignUpForm.email || false,
-			emailGateway: v2SignUpForm.emailGateway || "none",
-			fullName: v2SignUpForm.fullName || false,
-			fullNameStyle: v2SignUpForm.firstName && v2SignUpForm.lastName ? "separate" : "together",
-			phone: v2SignUpForm.phone || false,
-			phoneGateway: v2SignUpForm.phoneGateway || "sms",
-			showPrivacyNotice: v2SignUpForm.showPrivacyNotice || false,
-			showTermsAndConditions: v2SignUpForm.showTermsAndConditions || false,
-		};
-	}
-
-	private _migrateLivenessSettings(v2Liveness: any): PersonalLiveness | BusinessLiveness {
-		return {
-			attemptLimit: v2Liveness.maxAttempts || 3,
-			compareMinScore:
-				v2Liveness.compareMinScore != null
-					? calibrateArcFaceCompareThreshold(v2Liveness.compareMinScore, DEFAULT_ARCFACE_COMPARE_MIN_SCORE)
-					: v2Liveness.compareMinScore,
-			minScore: v2Liveness.livenessMinScore || 0.65,
-			searchMinScore: v2Liveness.searchMinScore || 0.8,
-			searchMode: v2Liveness.searchMode || "FAST",
-		};
-	}
-
-	private _migrateLoginSettings(v2Login: any): LoginSettings {
-		return {
-			email: v2Login.email || false,
-			emailGateway: v2Login.emailGateway || "none",
-			faceLiveness: v2Login.faceLiveness || false,
-			livenessMinScore: v2Login.livenessMinScore || 0.65,
-			phone: v2Login.phone || false,
-			phoneGateway: v2Login.phoneGateway || "sms",
-			searchMinScore: v2Login.searchMinScore || 0.8,
-			searchMode: v2Login.searchMode || "FAST",
-			showFaceLivenessRecommendation: v2Login.showFaceLivenessRecommendation || false,
-			steps: v2Login.steps || [],
-			allowPasskeys: v2Login.allowPasskeys || false,
-		};
-	}
-
-	private _migrateDocuments(v2Document: any): PersonalDocuments | BusinessDocuments {
-		return {
-			attemptLimit: v2Document.maxAttempts || 3,
-			compareMinScore:
-				v2Document.compareMinScore != null
-					? calibrateArcFaceCompareThreshold(v2Document.compareMinScore, DEFAULT_ARCFACE_COMPARE_MIN_SCORE)
-					: v2Document.compareMinScore,
-			criminalHistoryVerification: v2Document.verifyCriminalHistory || false,
-			documentTypes: this._migrateDocumentTypes(v2Document),
-			informationVerification: v2Document.verifyNames || false,
-			screening: false,
-			verificationMethods: this._getVerificationMethods(v2Document),
-		} as PersonalDocuments | BusinessDocuments;
-	}
-
-	private _migrateDocumentTypes(v2Document: any): PersonalDocumentType[] | BusinessDocumentType[] {
-		const documentTypes: PersonalDocumentType[] = [];
-
-		if (v2Document.usePassport) {
-			documentTypes.push({
-				configurations: [
-					{
-						active: true,
-						documentCategory: "passport",
-						documentTemplates: [{ promptTemplate: "" } as ProjectDocumentTemplate],
-					},
-				],
-				country: "",
-			});
+		if (isLegacy) {
+			this.steps = { ...(this.steps as PersonalSteps), liveness: "mandatory" } as PersonalSteps;
+			this.liveness = { ...(this.liveness || {}), attemptLimit: 3, minScore: 0.65 } as PersonalLiveness;
+		} else {
+			const currentSteps = (this.steps as PersonalSteps) || ({} as PersonalSteps);
+			this.steps = {
+				...currentSteps,
+				liveness: currentSteps.liveness && currentSteps.liveness !== "skip" ? currentSteps.liveness : "mandatory",
+			} as PersonalSteps;
+			this.liveness = {
+				attemptLimit: 3,
+				minScore: 0.65,
+				...(this.liveness || {}),
+			} as PersonalLiveness;
 		}
-
-		if (v2Document.useLicense) {
-			documentTypes.push({
-				configurations: [
-					{
-						active: true,
-						documentCategory: "license",
-						documentTemplates: [{ promptTemplate: "" } as ProjectDocumentTemplate],
-					},
-				],
-				country: "",
-			});
-		}
-
-		if (v2Document.useGovernmentID) {
-			documentTypes.push({
-				configurations: [
-					{
-						active: true,
-						documentCategory: "government_id",
-						documentTemplates: [{ promptTemplate: "" } as ProjectDocumentTemplate],
-					},
-				],
-				country: "",
-			});
-		}
-
-		return documentTypes;
-	}
-
-	private _migrateSteps(v2Steps: any): PersonalSteps | BusinessSteps {
-		if (this.target === "business") {
-			return {
-				businessVerification: false,
-				legalRepresentative: "skip",
-				liveness: v2Steps.liveness || "skip",
-			};
-		}
-
-		return {
-			document: v2Steps.document || "skip",
-			liveness: v2Steps.liveness || "skip",
-		};
 	}
 
 	allowedCountries(): string[] {

@@ -6,6 +6,7 @@
 }
 
 .page {
+	position: relative;
 	min-height: 100dvh;
 	background: var(--style-page-mobile, #ffffff);
 	color: var(--body, #454745);
@@ -246,6 +247,32 @@ select {
 	background: var(--style-input-bg, var(--style-card, #fff));
 }
 
+select {
+	-webkit-appearance: none !important;
+	-moz-appearance: none !important;
+	appearance: none !important;
+	cursor: pointer;
+	padding-right: 36px;
+	padding-inline-end: 36px;
+	background-color: var(--style-input-bg, var(--style-card, #fff));
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+	background-position: right 12px center;
+	background-repeat: no-repeat;
+	background-size: 15px 15px;
+
+	&::picker-icon {
+		display: none !important;
+	}
+
+	&::-ms-expand {
+		display: none;
+	}
+}
+
+.style-d select {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+}
+
 input:focus,
 select:focus {
 	outline: none;
@@ -270,10 +297,24 @@ select:focus {
 	color: var(--style-cta-text, #163300);
 	padding: var(--style-cta-pad, 11px 24px);
 	box-shadow: var(--style-cta-shadow, none);
+	transition:
+		filter 0.15s ease,
+		opacity 0.15s ease,
+		transform 0.1s ease;
+}
+
+.primary:hover:not(:disabled) {
+	filter: brightness(0.94);
+}
+
+.primary:focus-visible {
+	outline: 2px solid var(--style-focus, var(--style-ink, #0f172a));
+	outline-offset: 2px;
 }
 
 .primary:disabled {
-	opacity: 0.5;
+	opacity: 0.42;
+	filter: saturate(0.4);
 	cursor: not-allowed;
 }
 
@@ -281,6 +322,7 @@ select:focus {
 .primary.loading,
 .primary.loading:disabled {
 	opacity: 1;
+	filter: none;
 	cursor: progress;
 }
 
@@ -344,8 +386,18 @@ select:focus {
 	gap: 8px;
 }
 
+.phone-error {
+	margin: 6px 0 0;
+	color: #b91c1c;
+	font-size: 14px;
+	line-height: 1.4;
+}
+
 .phone-row select {
-	max-width: 110px;
+	max-width: 112px;
+	padding-right: 32px;
+	padding-inline-end: 32px;
+	background-position: right 10px center;
 }
 
 .sheet-rows button {
@@ -362,6 +414,7 @@ select:focus {
 .modes,
 .choices {
 	background: var(--style-segment, #e8ebe6);
+	border: 1px solid var(--style-line, rgba(15, 23, 42, 0.16));
 	border-radius: var(--style-radius-button, 9999px);
 	padding: 4px;
 }
@@ -369,7 +422,12 @@ select:focus {
 .modes button,
 .choices button {
 	flex: 1;
-	border: 0;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 40px;
+	border: 1px solid transparent;
 	border-radius: var(--style-radius-button, 9999px);
 	background: transparent;
 	color: var(--style-ink, var(--title));
@@ -380,18 +438,43 @@ select:focus {
 	font-weight: 500;
 	text-transform: none;
 	letter-spacing: 0;
+	opacity: 0.78;
 	cursor: pointer;
 	transition:
 		background-color 0.15s ease,
-		color 0.15s ease;
+		color 0.15s ease,
+		border-color 0.15s ease,
+		opacity 0.15s ease,
+		box-shadow 0.15s ease;
+}
+
+.modes button:hover,
+.choices button:hover {
+	opacity: 1;
 }
 
 .modes button.on,
 .choices button.on {
 	background: var(--style-segment-on, #fff);
 	color: var(--style-segment-on-text, #163300);
+	border-color: var(--style-line, rgba(15, 23, 42, 0.18));
 	font-weight: 600;
-	box-shadow: none;
+	opacity: 1;
+	box-shadow: 0 1px 4px rgba(15, 23, 42, 0.14);
+}
+
+.choices .choice-icon {
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+}
+
+.choices .choice-whatsapp.on .choice-icon {
+	color: #16a34a;
+}
+
+.choices .choice-sms.on .choice-icon {
+	color: var(--style-cta, #2563eb);
 }
 
 .otp input {
@@ -1482,7 +1565,7 @@ select:focus {
 	--style-cta: #1c6cff;
 	--style-cta-text: #ffffff;
 	--style-cta-pad: 12px 20px;
-	--style-cta-weight: 100;
+	--style-cta-weight: 600;
 	--style-cta-border: 0;
 	--style-cta-shadow: none;
 	--style-mark: #ffffff;
@@ -1791,25 +1874,17 @@ a,
 			margin: auto 0;
 		}
 
-		.lang-foot {
-			display: none;
-		}
-
 		.sheet {
 			left: 25%;
 		}
 	}
-
-	.lang-top {
-		display: inline-flex;
-	}
-
-	.lang-foot {
-		display: none;
-	}
 }
 
 @media (max-width: 639px) {
+	.top {
+		padding-right: 84px;
+	}
+
 	.page .card,
 	.page.style-d .card,
 	.page.style-e .card,
@@ -1872,48 +1947,6 @@ a,
 
 .meta a:hover {
 	text-decoration-thickness: 2px;
-}
-
-/* The language picker sits outside the card: it is not part of the verification flow */
-.lang-foot {
-	display: flex;
-	justify-content: center;
-	padding: 14px 0 6px;
-}
-
-.lang-btn {
-	display: inline-flex;
-	align-items: center;
-	gap: 8px;
-	min-height: 40px;
-	padding: 8px 14px;
-	border: 0;
-	border-radius: 9999px;
-	background: transparent;
-	color: var(--style-ink, var(--title));
-	font: inherit;
-	font-size: 14px;
-	cursor: pointer;
-	opacity: 0.8;
-	transition:
-		opacity 0.15s ease,
-		background-color 0.15s ease;
-}
-
-.lang-btn:hover {
-	opacity: 1;
-	background: rgba(127, 127, 127, 0.14);
-}
-
-.lang-btn:focus-visible {
-	opacity: 1;
-	outline: 2px solid currentColor;
-	outline-offset: 2px;
-}
-
-.lang-btn svg {
-	width: 18px;
-	height: 18px;
 }
 
 /* Sheet rows: one divider per row (on the <li>), and the whole row is the tap target */
@@ -2777,17 +2810,18 @@ a,
 	}
 }
 
+/* Single accessible high-contrast language selector across mobile, tablet, desktop, and all styles (a-f) */
 .lang-top {
-	display: none;
+	display: inline-flex;
 	align-items: center;
 	gap: 6px;
-	position: fixed;
-	top: 48px;
-	right: 48px;
+	position: absolute;
+	top: calc(var(--style-page-pad, 0px) + 26px);
+	right: calc(var(--style-page-pad, 0px) + 18px);
 	z-index: 20;
-	height: 40px;
-	padding: 0 14px;
-	border: 1px solid rgba(15, 23, 42, 0.1);
+	height: 36px;
+	padding: 0 12px;
+	border: 1px solid rgba(15, 23, 42, 0.18);
 	border-radius: 9999px;
 	background: rgba(255, 255, 255, 0.96);
 	color: #0f172a;
@@ -2806,6 +2840,11 @@ a,
 		box-shadow: 0 6px 18px rgba(15, 23, 42, 0.18);
 	}
 
+	&:focus-visible {
+		outline: 2px solid var(--style-focus, #1d4ed8);
+		outline-offset: 2px;
+	}
+
 	svg {
 		width: 16px;
 		height: 16px;
@@ -2815,13 +2854,31 @@ a,
 	.lang-top-caret {
 		width: 14px;
 		height: 14px;
-		opacity: 0.7;
+		opacity: 0.8;
+	}
+}
+
+.page.style-f .lang-top {
+	border: 1.5px solid #000000;
+	background: #ffffff;
+	color: #000000;
+	box-shadow: 2px 2px 0 0 #000000;
+}
+
+@media (min-width: 640px) {
+	.lang-top {
+		position: fixed;
+		top: 20px;
+		right: 20px;
+		height: 40px;
+		padding: 0 14px;
 	}
 }
 
 @media (min-width: 1024px) {
 	.lang-top {
-		display: inline-flex;
+		top: 32px;
+		right: 32px;
 	}
 }
 
