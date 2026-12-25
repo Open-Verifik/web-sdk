@@ -1,13 +1,20 @@
 import {
+	contrastRatio,
+	isPaleMutedCta,
 	parseVerifyStyle,
+	resolveAccessibleTextColor,
 	resolveBrandAccent,
+	resolveBrandCta,
 	resolveBrandCtaShadow,
 	resolveSegmentOnText,
 	resolveVerifyStyle,
 	VERIFY_STYLE_COLOR_DEFAULTS,
 	VERIFY_STYLES,
+	VerifyStyleId,
+	WCAG_AA_MIN_CONTRAST,
 } from "./verify-style";
 import { ProjectFlow, verifyStyleFrom, VERIFY_STYLE_IDS } from "../../../core/classes/project-flow.class";
+import { Project } from "../../../core/classes/project.class";
 
 describe("verify-style", () => {
 	it("parses only a through f", () => {
@@ -85,6 +92,7 @@ describe("verify-style", () => {
 			client: "test-client",
 			target: "personal",
 			type: "onboarding",
+			version: 3,
 			onboardingSettings: {
 				enrollmentClient: "v2",
 				verifyStyle: "c",
@@ -101,6 +109,7 @@ describe("verify-style", () => {
 			client: "test-client",
 			target: "personal",
 			type: "onboarding",
+			version: 3,
 			enrollmentClient: "v2",
 			verifyStyle: "e",
 		} as any);
@@ -114,6 +123,7 @@ describe("verify-style", () => {
 			client: "test-client",
 			target: "personal",
 			type: "onboarding",
+			version: 3,
 			onboardingSettings: {
 				enrollmentClient: "v2",
 			},
@@ -165,6 +175,106 @@ describe("verify-style", () => {
 		expect(resolveBrandCtaShadow("b", "#000000")).toBeNull();
 		expect(resolveBrandCtaShadow("d", "#1c6cff")).toBeNull();
 		expect(resolveBrandCtaShadow("f", "#000000")).toBeNull();
+	});
+
+	it("ensures every style default CTA meets WCAG AA contrast (>= 4.5:1)", () => {
+		const styleIds: VerifyStyleId[] = ["a", "b", "c", "d", "e", "f"];
+		for (const id of styleIds) {
+			const vars = VERIFY_STYLES[id].variables;
+			const ratio = contrastRatio(vars["--style-cta-text"], vars["--style-cta"]);
+			expect(ratio).not.toBeNull();
+			expect(ratio!).toBeGreaterThanOrEqual(WCAG_AA_MIN_CONTRAST);
+		}
+	});
+
+	it("rejects legacy pale #B2BDD3 and washed-out grey CTAs so active buttons never look disabled", () => {
+		expect(isPaleMutedCta("a", "#B2BDD3")).toBeTrue();
+		expect(isPaleMutedCta("d", "#b2bdd3")).toBeTrue();
+		expect(isPaleMutedCta("a", "#cbd5e1")).toBeTrue();
+		expect(isPaleMutedCta("a", "#e5e7eb")).toBeTrue();
+		expect(isPaleMutedCta("a", "#ffffff")).toBeTrue();
+
+		// Vibrant saturated fills and Style E bordered white CTA are preserved
+		expect(isPaleMutedCta("a", "#9fe870")).toBeFalse();
+		expect(isPaleMutedCta("f", "#adff02")).toBeFalse();
+		expect(isPaleMutedCta("e", "#ffffff")).toBeFalse();
+		expect(isPaleMutedCta("a", "#3f3f46")).toBeFalse();
+
+		// Pale CTAs fall back to style defaults (null) rather than rendering low-contrast pale pills
+		expect(resolveBrandCta("a", "#B2BDD3", "#FFFFFF")).toEqual({ background: null, text: null });
+		expect(resolveBrandCta("a", "#cbd5e1", "#ffffff")).toEqual({ background: null, text: null });
+		expect(resolveBrandCta("a", undefined, undefined)).toEqual({ background: null, text: null });
+	});
+
+	it("always resolves a WCAG AA (>= 4.5:1) CTA text color for any custom button background", () => {
+		const cases: Array<[VerifyStyleId, string, string | undefined]> = [
+			["a", "#9fe870", "#ffffff"], // white on lime fails -> picks readable dark text
+			["a", "#facc15", "#ffffff"], // white on yellow fails -> picks dark text
+			["a", "#38bdf8", "#ffffff"], // white on sky blue fails -> picks dark text
+			["c", "#ff0055", "#ffffff"], // white on magenta fails -> picks dark text
+			["a", "#808080", "#ffffff"], // mid-grey boundary -> picks black/white >= 4.5:1
+			["b", "#111111", "#222222"], // dark on dark fails -> picks white
+			["d", "#1c6cff", "#ffffff"], // valid blue + white preserved
+			["e", "#ffffff", "#151581"], // Style E bordered white + indigo preserved
+			["a", "#3f3f46", "#ffffff"], // dark zinc + white preserved
+		];
+
+		for (const [styleId, bg, fg] of cases) {
+			const resolved = resolveBrandCta(styleId, bg, fg);
+			expect(resolved.background).toBe(bg);
+			expect(resolved.text).not.toBeNull();
+			const ratio = contrastRatio(resolved.text, resolved.background);
+			expect(ratio).not.toBeNull();
+			expect(ratio!).toBeGreaterThanOrEqual(WCAG_AA_MIN_CONTRAST);
+		}
+
+		// Accessible text resolver guarantees >= 4.5:1 for mid-luminance colors too
+		const midColor = "#767676";
+		const midText = resolveAccessibleTextColor(midColor, "#888888");
+		expect(contrastRatio(midText, midColor)!).toBeGreaterThanOrEqual(WCAG_AA_MIN_CONTRAST);
+	});
+
+	it("sanitizes legacy pale #B2BDD3 and low-contrast buttonTextColor in Project branding migration", () => {
+		const legacyPale = new Project({
+			_id: "proj-1",
+			name: "Legacy",
+			client: "c1",
+			currentStep: 1,
+			lastStep: 3,
+			status: "active",
+			target: "personal",
+			branding: {
+				backgroundColor: "#01236D",
+				buttonColor: "#B2BDD3",
+				buttonTextColor: "#FFFFFF",
+			},
+			dataProtection: {},
+		} as any);
+
+		expect(legacyPale.branding.buttonColor?.toLowerCase()).not.toBe("#b2bdd3");
+		expect(contrastRatio(legacyPale.branding.buttonTextColor, legacyPale.branding.buttonColor)!).toBeGreaterThanOrEqual(
+			WCAG_AA_MIN_CONTRAST
+		);
+
+		const lightBtnNoText = new Project({
+			_id: "proj-2",
+			name: "LightBtn",
+			client: "c1",
+			currentStep: 1,
+			lastStep: 3,
+			status: "active",
+			target: "personal",
+			branding: {
+				backgroundColor: "#ffffff",
+				buttonColor: "#9fe870",
+			},
+			dataProtection: {},
+		} as any);
+
+		expect(lightBtnNoText.branding.buttonColor).toBe("#9fe870");
+		expect(contrastRatio(lightBtnNoText.branding.buttonTextColor, lightBtnNoText.branding.buttonColor)!).toBeGreaterThanOrEqual(
+			WCAG_AA_MIN_CONTRAST
+		);
 	});
 });
 

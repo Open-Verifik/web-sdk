@@ -11,24 +11,6 @@ export class CoreValidators {
     }
 
     /**
-     * Required if project flow version is 3 validator
-     *
-     * @param projectFlowVersion The version number of the project flow
-     */
-    static requiredIfVersion3(projectFlowVersion: number): ValidatorFn {
-        return (control: AbstractControl): ValidationErrors | null => {
-            // If project flow version is 3, the field is required
-            if (projectFlowVersion === 3) {
-                if (this.isEmptyInputValue(control.value)) {
-                    return { requiredIfVersion3: true };
-                }
-            }
-
-            return null;
-        };
-    }
-
-    /**
      * Required if condition is true validator
      *
      * @param condition The condition that determines if the field is required

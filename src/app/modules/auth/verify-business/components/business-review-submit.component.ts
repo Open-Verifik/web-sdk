@@ -7,6 +7,7 @@ import { redirectForCurrentHost } from "app/core/auth/panel-url";
 import { VerifyBusinessSessionService } from "../verify-business-session.service";
 import { CorporateDocument, CorporateDocumentCategory } from "../verify-business.types";
 import { countVerifiedRepresentatives } from "../verify-business-flow";
+import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
 @Component({
 	selector: "business-review-submit",
@@ -127,7 +128,7 @@ export class BusinessReviewSubmitComponent {
 	}
 
 	redirectNow(): void {
-		if (this.redirectUrl) {
+		if (isAllowedExternalRedirectUrl(this.redirectUrl)) {
 			window.location.href = this.redirectUrl;
 		}
 	}

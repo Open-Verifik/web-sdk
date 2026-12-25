@@ -432,17 +432,8 @@ export class SmartResultsComponent implements OnInit, AfterViewInit, OnDestroy {
 			return false;
 		}
 
-		// For v3, check the liveness property directly
-		if (this.projectFlow.version >= 3) {
-			const liveness = this.projectFlow.liveness as any;
-			const isEnabled = liveness?.kycType === "zero_knowledge";
-			return isEnabled;
-		}
-
-		// For v2, check onboardingSettings
-		const onboardingSettings = this.projectFlow.onboardingSettings as any;
-		const isEnabled = onboardingSettings?.livenessSettings?.kycType === "zero_knowledge";
-		return isEnabled;
+		const liveness = this.projectFlow.liveness as { kycType?: string } | undefined;
+		return liveness?.kycType === "zero_knowledge";
 	}
 
 	get documentNotDone(): boolean {

@@ -1,6 +1,32 @@
 import { ProjectFlow } from "./project-flow.class";
-import { LegacyProject, LegacyBranding } from "../models/legacy-project.model";
 import { Branding, DataProtection, Project as ProjectInterface, ProjectTarget, SmartEnrollProjectFlow } from "../models/smart-enroll-project.model";
+import { parseHexRgb, resolveAccessibleTextColor } from "app/modules/auth/verify/verify-style";
+
+const LEGACY_PALE_BUTTON_COLORS = new Set(["#b2bdd3"]);
+
+/** Older branding payloads still used by some V3 projects after migration. */
+interface LegacyBranding {
+    bgColor?: string;
+    buttonTxtColor?: string;
+    buttonColor?: string;
+    logo?: string;
+    rightImage?: string;
+    rightBackgroundColor?: string;
+    titleColor?: string;
+    txtColor?: string;
+}
+
+/** Flow statuses the API refuses to register people on. */
+const UNAVAILABLE_FLOW_STATUSES = new Set(["paused", "archived", "inactive", "deleted"]);
+
+/** Lower is better: published, then usable (draft or no status), then unavailable. */
+function onboardingFlowRank(flow: ProjectFlow): number {
+    const status = String(flow.status || "").toLowerCase();
+
+    if (status === "active") return 0;
+
+    return UNAVAILABLE_FLOW_STATUSES.has(status) ? 2 : 1;
+}
 
 export class Project {
     _id?: string;
@@ -25,7 +51,7 @@ export class Project {
     termsAndConditionsUrl?: string;
     updatedAt?: string;
 
-    constructor(data: ProjectInterface | LegacyProject) {
+    constructor(data: ProjectInterface) {
         this._id = data._id;
         this.allowedCountries = data.allowedCountries;
         this.assignedCollection = data.assignedCollection;
@@ -47,9 +73,11 @@ export class Project {
         this.termsAndConditionsUrl = data.termsAndConditionsUrl;
         this.updatedAt = data.updatedAt;
 
-        if ("projectFlows" in data && data.projectFlows) {
-            this.projectFlows = data.projectFlows.map((flow: SmartEnrollProjectFlow) => new ProjectFlow(flow));
-        } else if ("projectFlow" in data && data.projectFlow) {
+        if ("projectFlows" in data && Array.isArray(data.projectFlows)) {
+            this.projectFlows = (data.projectFlows as unknown[])
+                .filter((flow): flow is SmartEnrollProjectFlow => Boolean(flow) && typeof flow === "object")
+                .map((flow) => new ProjectFlow(flow));
+        } else if ("projectFlow" in data && data.projectFlow && typeof data.projectFlow === "object") {
             this.projectFlows = [new ProjectFlow(data.projectFlow as SmartEnrollProjectFlow)];
         } else {
             this.projectFlows = [];
@@ -59,11 +87,20 @@ export class Project {
     getOnboardingProjectFlow(): ProjectFlow | undefined {
         if (!this.projectFlows || !this.projectFlows.length) return undefined;
 
-        const onboardingFlow = this.projectFlows.find((flow) => flow.type === "onboarding" || flow.type === "humanAuthn");
+        const onboardingFlows = this.projectFlows.filter((flow) => flow.type === "onboarding" || flow.type === "humanAuthn");
 
-        if (onboardingFlow) return onboardingFlow;
+        if (!onboardingFlows.length) return this.projectFlows[0];
 
-        return this.projectFlows[0];
+        // A project can hold more than one onboarding flow (an old one that was
+        // paused or left behind, next to the one the dashboard edits). Take the
+        // one that can register people; among equals, the first one wins.
+        let chosen = onboardingFlows[0];
+
+        for (const flow of onboardingFlows) {
+            if (onboardingFlowRank(flow) < onboardingFlowRank(chosen)) chosen = flow;
+        }
+
+        return chosen;
     }
 
     getLoginProjectFlow(): ProjectFlow | undefined {
@@ -78,10 +115,6 @@ export class Project {
 
     getProjectFlowByTarget(target: "personal" | "business"): ProjectFlow | undefined {
         return this.projectFlows?.find((flow) => flow.target === target);
-    }
-
-    isLegacyProject(): boolean {
-        return !("projectFlows" in this) || this.projectFlows === undefined;
     }
 
     toJSON(): ProjectInterface {
@@ -122,16 +155,18 @@ export class Project {
             titleColor: "#3f3f46",
         };
 
-        // A registration loaded without its project carries only the project's id, so there is no branding to read.
         if (!branding || typeof branding !== "object") {
             return defaultBranding;
         }
 
         if ("backgroundColor" in branding) {
+            const buttonColor = this._sanitizeButtonColor(branding.buttonColor, defaultBranding.buttonColor!);
+            const buttonTextColor = this._sanitizeButtonTextColor(buttonColor, branding.buttonTextColor, defaultBranding.buttonTextColor!);
+
             return {
                 backgroundColor: branding.backgroundColor || defaultBranding.backgroundColor,
-                buttonColor: branding.buttonColor || defaultBranding.buttonColor,
-                buttonTextColor: branding.buttonTextColor || defaultBranding.buttonTextColor,
+                buttonColor,
+                buttonTextColor,
                 image: branding.image || defaultBranding.image,
                 imageBackgroundColor: branding.imageBackgroundColor || defaultBranding.imageBackgroundColor,
                 logo: branding.logo || defaultBranding.logo,
@@ -141,16 +176,34 @@ export class Project {
         }
 
         const legacyBranding = branding as LegacyBranding;
+        const buttonColor = this._sanitizeButtonColor(legacyBranding.buttonColor, defaultBranding.buttonColor!);
+        const buttonTextColor = this._sanitizeButtonTextColor(buttonColor, legacyBranding.buttonTxtColor, defaultBranding.buttonTextColor!);
 
         return {
             backgroundColor: legacyBranding.bgColor || defaultBranding.backgroundColor,
-            buttonColor: legacyBranding.buttonColor || defaultBranding.buttonColor,
-            buttonTextColor: legacyBranding.buttonTxtColor || defaultBranding.buttonTextColor,
+            buttonColor,
+            buttonTextColor,
             image: legacyBranding.rightImage || defaultBranding.image,
             imageBackgroundColor: legacyBranding.rightBackgroundColor || defaultBranding.imageBackgroundColor,
             logo: legacyBranding.logo || defaultBranding.logo,
             textColor: legacyBranding.txtColor || defaultBranding.textColor,
             titleColor: legacyBranding.titleColor || defaultBranding.titleColor,
         };
+    }
+
+    private _sanitizeButtonColor(rawColor: string | undefined, fallback: string): string {
+        const trimmed = String(rawColor ?? "").trim();
+        if (!trimmed || LEGACY_PALE_BUTTON_COLORS.has(trimmed.toLowerCase())) {
+            return fallback;
+        }
+        return trimmed;
+    }
+
+    private _sanitizeButtonTextColor(buttonColor: string, rawTextColor: string | undefined, fallback: string): string {
+        const trimmed = String(rawTextColor ?? "").trim();
+        if (!parseHexRgb(buttonColor)) {
+            return trimmed || fallback;
+        }
+        return resolveAccessibleTextColor(buttonColor, trimmed || null, fallback);
     }
 }

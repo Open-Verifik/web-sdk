@@ -16,6 +16,7 @@ const CASES: Array<[string, any, string, boolean]> = [
 	["a rejection with a reason we do not know", rejected("other"), "not_original", true],
 	["an unreadable document", { status: 409, error: { message: "failed_to_read" } }, "unreadable", true],
 	["a code with its status in front", { status: 409, error: { message: "409:failed_to_read" } }, "unreadable", true],
+	["a document without a face photo", { message: "face_not_found" }, "face_not_found", true],
 	["a document from another registration", { status: 409, error: { message: "existing_document_validation_with_document_number" } }, "already_used", true],
 	["another document in a new check", { status: 409, error: { message: "reverify_document_mismatch" } }, "different_document", true],
 	["a front and back from two documents", { status: 409, error: { message: "document_sides_mismatch" } }, "sides_mismatch", true],

@@ -224,6 +224,22 @@
     "sendingCode": "Sending new code…",
     "codeSentBanner": "New verification code sent to {{target}}",
     "resendError": "Could not send a new code. Please try again.",
+    "otpWrong": "That code is incorrect. Try again.",
+    "otpExpired": "This code has expired. Request a new one.",
+    "otpMissing": "There's no active code. Request a new one.",
+    "otpLocked": "Too many attempts. Please wait and try again later.",
+    "otpRetry": "We couldn't verify the code. Check your connection and try again.",
+    "otpSendFailed": "We couldn't send the code. You can request a new one.",
+    "phoneLength": "Numbers with {{code}} need {{count}} digits. You entered {{typed}}. Check the country code and leave it out of the number.",
+    "phoneLengthRange": "Numbers with {{code}} need {{count}} to {{max}} digits. You entered {{typed}}. Check the country code and leave it out of the number.",
+    "otpSendInvalidPhone": "We didn't send the code because this phone number isn't valid. Check the country code and the number, then try again.",
+    "otpSendSmsUnavailable": "We can't send an SMS to this number. Go back and choose WhatsApp, or use another number.",
+    "otpSendOptedOut": "We couldn't send the code because this number has blocked our SMS messages. Go back and choose WhatsApp, or use another number.",
+    "otpSendWhatsappFailed": "We couldn't send the code by WhatsApp. Check that the number has WhatsApp, or go back and choose SMS.",
+    "otpUnavailable": "We couldn't complete this verification. Please try again later.",
+    "emailVerified": "Your email is verified.",
+    "phoneVerified": "Your phone number is verified.",
+    "accountCreated": "Your account has been created.",
     "humanIdTitle": "Your HumanID is ready",
     "humanIdSubtitle": "It is your key to come back. Verifik does not keep your face.",
     "humanIdKeyLabel": "Your HumanID",
@@ -253,7 +269,8 @@
     "humanIdSelfieStepFinish": "Encrypting your HumanID…",
     "humanIdUpgradeBody": "This project does not have an active HumanAuthn plan or available credits.",
     "continue_to_sign_in": "Continue to Sign In",
-    "return_to_signin_hint": "Your enrollment is complete. Continue to sign in to your account."
+    "return_to_signin_hint": "Your enrollment is complete. Continue to sign in to your account.",
+    "faceCompareFailed": "Your selfie did not match the photo on your document. Try again in even lighting looking straight at the camera."
   },
   "previous": "Previous",
   "restart": "Restart",
@@ -470,6 +487,10 @@
       "title": "The two sides don't match",
       "body": "The front and the back are from different documents. Take both photos again, using the same document."
     },
+    "face_not_found": {
+      "title": "Face not found",
+      "body": "We couldn't find the photo of your face on the document. Take a new photo that shows the whole front side, without glare."
+    },
     "screen_photo": {
       "title": "This looks like a photo of a screen",
       "body": "Place your physical document on a flat surface and take the photo of it directly."
@@ -685,7 +706,57 @@
     "email_validation_expired": "Verification code has expired. Please request a new one.",
     "phone_validation_expired": "Verification code has expired. Please request a new one.",
     "insufficient_credits": "Service temporarily unavailable. Please contact the project administrator.",
-    "unexpected_error": "Something went wrong. Please try again."
+    "unexpected_error": "Something went wrong. Please try again.",
+    "send_magic_link": "Send magic link",
+    "magic_link_sending": "Sending link...",
+    "magic_link_sent_title": "Check your inbox",
+    "magic_link_sent_subtitle": "We sent a one-click sign-in link to {{target}}. Click it to sign in — no code required.",
+    "magic_link_resend": "Resend magic link",
+    "magic_link_resend_in": "Resend link in {{seconds}}s",
+    "magic_link_use_code_or_change": "Use verification code or change email",
+    "magic_link_checking": "Verifying your sign-in link...",
+    "magic_link_signing_in": "Signing you in...",
+    "magic_link_please_wait": "This will only take a moment.",
+    "magic_link_confirm_title": "Confirm sign-in to {{project}}",
+    "magic_link_confirm_subtitle": "You opened this link from a different browser or device. Click below to finish signing in.",
+    "magic_link_confirm_cta": "Confirm & Sign In",
+    "magic_link_back_to_sign_in": "Back to Sign In",
+    "magic_link_success_title": "You are signed in",
+    "magic_link_redirecting": "Redirecting you now...",
+    "magic_link_error_title": "Sign-in link unavailable",
+    "magic_link_invalid": "This sign-in link is invalid. Please request a new one.",
+    "magic_link_expired": "This sign-in link has expired. Please request a new one.",
+    "magic_link_already_used": "This sign-in link has already been used. Please request a new one.",
+    "magic_link_revoked": "This sign-in link was replaced by a newer request.",
+    "magic_link_disabled": "Magic link sign-in is not enabled for this project.",
+    "magic_link_cooldown": "Please wait a moment before requesting another magic link.",
+    "auth_user_blocked": "Your account has been suspended. Contact support for help.",
+    "mfa_preparing": "Setting up authenticator...",
+    "mfa_enroll_title": "Set up Authenticator App",
+    "mfa_enroll_subtitle": "Scan this QR code with Google Authenticator, Authy, 1Password, or any TOTP app, then enter the 6-digit code.",
+    "mfa_manual_key": "Or enter this setup key manually",
+    "mfa_copy": "Copy",
+    "mfa_copied": "Copied",
+    "mfa_code_label": "6-digit authenticator code",
+    "mfa_enroll_confirm": "Verify & Enable MFA",
+    "mfa_skip_optional": "Skip for now",
+    "mfa_recovery_title": "Save your recovery codes",
+    "mfa_recovery_subtitle": "Store these 10 single-use codes in a safe place. You will not be able to see them again.",
+    "mfa_copy_all": "Copy all",
+    "mfa_download_codes": "Download .txt",
+    "mfa_recovery_continue": "I saved my codes — Continue",
+    "mfa_challenge_title": "Two-factor verification",
+    "mfa_challenge_subtitle": "Enter the 6-digit code from your authenticator app.",
+    "mfa_recovery_challenge_subtitle": "Enter one of your unused 8-character recovery codes.",
+    "mfa_recovery_code_label": "Recovery code",
+    "mfa_verify_cta": "Verify & Continue",
+    "mfa_use_recovery_code": "Use a recovery code instead",
+    "mfa_use_authenticator": "Use authenticator app code instead",
+    "invalid_totp_code": "Invalid verification code. Please check your authenticator app and try again.",
+    "totp_code_replayed": "This code was already used. Wait for the next 30-second code.",
+    "invalid_recovery_code": "Invalid or already used recovery code.",
+    "mfa_locked_out": "Too many failed attempts. Please wait 5 minutes and try again.",
+    "mfa_disabled": "Authenticator MFA is not enabled for this project."
   },
   "add_biometrics": {
     "button": "Start verification",
@@ -770,7 +841,7 @@
     "update_phone_button": "Update phone",
     "update_phone_description": "Enter a new phone number to receive your verification code.",
     "verify_email_title": "Verify your email",
-    "verify_phone_description": "Enter the 6-digit email verification code that was sent to the following phone number:",
+    "verify_phone_description": "Enter the 6-digit verification code that was sent to the following phone number:",
     "verify_phone_title": "Verify your phone",
     "invalid_otp": "The code provided is incorrect, try again.",
     "roles": {
@@ -786,7 +857,7 @@
     },
     "kyc_start_popup": {
       "content_end": "We have validated your data to ensure the security of your identity, now you can start using our services.",
-      "end": "Finish registation",
+      "end": "Finish registration",
       "project_title": "Validate your identity with",
       "title": "KYC Verification",
       "content": "To ensure the security and compliance of our services, we need to verify your identity. This quick and easy process ensures your safety and compliance with regulatory standards. Let's get started!"
@@ -811,7 +882,7 @@
       "place_your_document_properly": "Put the full document centered and make sure it's fully visible"
     },
     "end_step": {
-      "title": "Sucessful registration",
+      "title": "Successful registration",
       "complete_button": "Complete verification"
     },
     "basic_information": {
@@ -822,7 +893,7 @@
     "pick_phone_gateway_title": "Select which method you wish to receive the 6-Digit verification code",
     "resend_code_part_one": "Resend the",
     "resend_code_part_two": "verification code",
-    "remaining_time": "Resend the verifcation code in: "
+    "remaining_time": "Resend the verification code in: "
   },
   "smart_enroll": {
     "instructions": {

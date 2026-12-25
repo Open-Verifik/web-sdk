@@ -25,6 +25,14 @@ describe("VerifikEmbedBridgeService", () => {
 		expect(service.context.parentOrigin).toBeNull();
 	});
 
+	it("drops malformed session tokens from public embed query parameters", () => {
+		service.initFromWindowLocation("?embed=modal&sessionToken=bad%20token&parentOrigin=https%3A%2F%2Fapp.customer.com");
+
+		expect(service.isEmbedded).toBeTrue();
+		expect(service.context.sessionToken).toBeNull();
+		expect(service.context.parentOrigin).toBe("https://app.customer.com");
+	});
+
 	it("emits typed verifik-sdk envelope via postMessage without throwing", () => {
 		service.setContext({
 			embedded: true,

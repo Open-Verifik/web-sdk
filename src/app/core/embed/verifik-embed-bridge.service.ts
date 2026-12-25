@@ -1,4 +1,15 @@
 import { Injectable } from "@angular/core";
+import {
+	parseOptionalSdkField,
+	readSearchParams,
+	sanitizeEmbedQuery,
+	sanitizeParentOrigin,
+	sdkEmbedConfigSchema,
+	sdkLocaleSchema,
+	sdkSessionIdSchema,
+	sdkTokenSchema,
+	sdkVendorDataSchema,
+} from "app/core/validation";
 import { environment } from "environments/environment";
 
 export type VerifikEmbedMode = "modal" | "inline" | "webview" | "redirect";
@@ -61,13 +72,30 @@ export class VerifikEmbedBridgeService {
 
 	initFromWindowLocation(search?: string): void {
 		if (typeof window === "undefined") return;
-		const params = new URLSearchParams(search !== undefined ? search : window.location.search || "");
-		const rawEmbed = (params.get("embed") || params.get("mode") || "").trim().toLowerCase();
-		const sessionToken = params.get("sessionToken") || this._context.sessionToken || null;
-		const sessionId = params.get("sessionId") || this._context.sessionId || null;
-		const rawOrigin = params.get("parentOrigin") || this._context.parentOrigin || null;
-		const vendorData = params.get("vendorData") || this._context.vendorData || null;
-		const locale = params.get("locale") || this._context.locale || null;
+		const rawSearch = search !== undefined ? search : window.location.search || "";
+		const params = readSearchParams(rawSearch);
+		const query = sanitizeEmbedQuery(params);
+		const rawEmbed = (query.embed || query.mode || "").trim().toLowerCase();
+		const sessionToken =
+			params["sessionToken"] !== undefined
+				? query.sessionToken || null
+				: parseOptionalSdkField(sdkTokenSchema, this._context.sessionToken) || null;
+		const sessionId =
+			params["sessionId"] !== undefined
+				? query.sessionId || null
+				: parseOptionalSdkField(sdkSessionIdSchema, this._context.sessionId) || null;
+		const parentOrigin =
+			params["parentOrigin"] !== undefined
+				? query.parentOrigin
+				: sanitizeParentOrigin(this._context.parentOrigin);
+		const vendorData =
+			params["vendorData"] !== undefined
+				? query.vendorData || null
+				: parseOptionalSdkField(sdkVendorDataSchema, this._context.vendorData) || null;
+		const locale =
+			params["locale"] !== undefined
+				? query.locale || null
+				: parseOptionalSdkField(sdkLocaleSchema, this._context.locale) || null;
 
 		const explicitEmbedded =
 			rawEmbed === "1" ||
@@ -88,7 +116,7 @@ export class VerifikEmbedBridgeService {
 				mode,
 				sessionToken,
 				sessionId,
-				parentOrigin: this._sanitizeOrigin(rawOrigin),
+				parentOrigin,
 				vendorData,
 				locale,
 			});
@@ -98,11 +126,28 @@ export class VerifikEmbedBridgeService {
 	setContext(partial: Partial<VerifikEmbedContext>): void {
 		this._context = {
 			...this._context,
-			...partial,
+			embedded: partial.embedded !== undefined ? Boolean(partial.embedded) : this._context.embedded,
+			mode: this._sanitizeMode(partial.mode !== undefined ? partial.mode : this._context.mode),
+			sessionToken:
+				partial.sessionToken !== undefined
+					? parseOptionalSdkField(sdkTokenSchema, partial.sessionToken) || null
+					: this._context.sessionToken,
+			sessionId:
+				partial.sessionId !== undefined
+					? parseOptionalSdkField(sdkSessionIdSchema, partial.sessionId) || null
+					: this._context.sessionId,
 			parentOrigin:
 				partial.parentOrigin !== undefined
-					? this._sanitizeOrigin(partial.parentOrigin)
+					? sanitizeParentOrigin(partial.parentOrigin)
 					: this._context.parentOrigin,
+			vendorData:
+				partial.vendorData !== undefined
+					? parseOptionalSdkField(sdkVendorDataSchema, partial.vendorData) || null
+					: this._context.vendorData,
+			locale:
+				partial.locale !== undefined
+					? parseOptionalSdkField(sdkLocaleSchema, partial.locale) || null
+					: this._context.locale,
 		};
 		this._persistToStorage();
 	}
@@ -240,23 +285,8 @@ export class VerifikEmbedBridgeService {
 		}
 	}
 
-	private _sanitizeOrigin(origin: string | null | undefined): string | null {
-		if (!origin || typeof origin !== "string") return null;
-		const trimmed = origin.trim();
-		if (!trimmed) return null;
-		try {
-			const parsed = new URL(trimmed);
-			const isLocal =
-				parsed.hostname === "localhost" ||
-				parsed.hostname === "127.0.0.1" ||
-				parsed.hostname.endsWith(".localhost");
-			if (parsed.protocol === "https:" || (parsed.protocol === "http:" && isLocal)) {
-				return parsed.origin;
-			}
-		} catch (_) {
-			return null;
-		}
-		return null;
+	private _sanitizeMode(mode: unknown): VerifikEmbedMode {
+		return mode === "inline" || mode === "webview" || mode === "redirect" || mode === "modal" ? mode : "modal";
 	}
 
 	private _persistToStorage(): void {
@@ -270,8 +300,22 @@ export class VerifikEmbedBridgeService {
 			const raw = sessionStorage.getItem(EMBED_STORAGE_KEY);
 			if (!raw) return;
 			const parsed = JSON.parse(raw);
-			if (parsed && typeof parsed === "object") {
-				this._context = { ...this._context, ...parsed };
+			const restored = sdkEmbedConfigSchema.safeParse({
+				...this._context,
+				...(parsed && typeof parsed === "object" ? parsed : {}),
+			});
+			if (restored.success) {
+				this._context = {
+					embedded: restored.data.embedded,
+					mode: restored.data.mode,
+					sessionToken: restored.data.sessionToken ?? null,
+					sessionId: restored.data.sessionId ?? null,
+					parentOrigin: restored.data.parentOrigin ?? null,
+					vendorData: restored.data.vendorData ?? null,
+					locale: restored.data.locale ?? null,
+				};
+			} else if (parsed && typeof parsed === "object") {
+				this.setContext(parsed);
 			}
 		} catch (_) {}
 	}

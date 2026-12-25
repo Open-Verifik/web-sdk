@@ -32,6 +32,7 @@ import {
 import { VerifyStyleId } from "../verify/verify-style";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
+import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
 export const DEFAULT_BUSINESS_FLOW_POLICY: BusinessFlowPolicy = {
 	collectOwnershipPercentage: true,
@@ -883,9 +884,9 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			}
 			return;
 		}
-		const redirectUrl = this.projectFlow?.integrations?.redirectUrl;
-		if (redirectUrl) {
-			window.location.href = redirectForCurrentHost(redirectUrl);
+		const redirectUrl = redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || "");
+		if (isAllowedExternalRedirectUrl(redirectUrl)) {
+			window.location.href = redirectUrl;
 		}
 	}
 
