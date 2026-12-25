@@ -10,6 +10,7 @@ import { FlowOrder, ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { DEFAULT_PHONE_COUNTRY_CODE } from "app/core/constants/phone-defaults";
 import { AuthService } from "app/core/auth/auth.service";
+import { redirectForCurrentHost } from "app/core/auth/panel-url";
 import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
 import {
@@ -56,6 +57,7 @@ import {
 	VerifySettings,
 	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
+import { isPortraitTooBig } from "./verify-scan";
 import { VerifyStyleId } from "./verify-style";
 import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
@@ -985,7 +987,7 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
-		const redirectUrl = this.projectFlow?.integrations?.redirectUrl;
+		const redirectUrl = redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || "");
 
 		if (isAllowedExternalRedirectUrl(redirectUrl)) window.location.href = redirectUrl;
 	}
@@ -1103,6 +1105,8 @@ export class VerifySessionService implements OnDestroy {
 
 	retake(): void {
 		this.pending = null;
+		// A new photo of the front needs its own portrait, never the one cut from the photo being replaced.
+		if (this.captureSide === "front") this.frontDocumentFace = null;
 		this._startDocumentCapture(this.captureSide);
 	}
 
@@ -1115,10 +1119,11 @@ export class VerifySessionService implements OnDestroy {
 
 		if (this.captureSide === "front" && pendingScan.rawImage && !pendingScan.face) {
 			void this._extractFaceFromRaw(pendingScan.rawImage)
-				.then((face) => {
-					if (face) {
-						pendingScan.face = face;
-						this.frontDocumentFace = face;
+				.then((extracted) => {
+					if (extracted) {
+						pendingScan.face = extracted.face;
+						pendingScan.faceTooBig = extracted.faceTooBig;
+						this.frontDocumentFace = extracted.face;
 						this._touch();
 					}
 				})
@@ -2484,10 +2489,11 @@ export class VerifySessionService implements OnDestroy {
 
 		if (!back && !this.pending.face && !this.frontDocumentFace && this.pending.rawImage) {
 			try {
-				const extractedFace = await this._extractFaceFromRaw(this.pending.rawImage);
-				if (extractedFace) {
-					this.pending.face = extractedFace;
-					this.frontDocumentFace = extractedFace;
+				const extracted = await this._extractFaceFromRaw(this.pending.rawImage);
+				if (extracted) {
+					this.pending.face = extracted.face;
+					this.pending.faceTooBig = extracted.faceTooBig;
+					this.frontDocumentFace = extracted.face;
 				}
 			} catch (e) {
 				console.warn("Document face extraction skipped:", e);
@@ -2501,6 +2507,7 @@ export class VerifySessionService implements OnDestroy {
 			shouldRetakeForMissingDocumentFace({
 				side: back ? "back" : "front",
 				hasFace: Boolean(this.pending.face || this.frontDocumentFace),
+				faceTooBig: this.pending.faceTooBig,
 				retakesUsed: this._documentFaceRetakes,
 				attemptsLeft: attemptsRemaining(settings?.documentMaxAttempts || 3, failures),
 			})
@@ -2752,7 +2759,7 @@ export class VerifySessionService implements OnDestroy {
 		);
 	}
 
-	private async _extractFaceFromRaw(rawImage: string): Promise<string | undefined> {
+	private async _extractFaceFromRaw(rawImage: string): Promise<{ face: string; faceTooBig: boolean } | undefined> {
 		try {
 			if (!this._isFaceModelLoaded()) {
 				await this._demo.loadModels().catch(() => {});
@@ -2773,7 +2780,9 @@ export class VerifySessionService implements OnDestroy {
 
 			const canvas = document.createElement("canvas");
 			const cropped = this._demo.cutFaceIdCard(img, box, canvas);
-			return String(cropped || "").replace(/^data:.*;base64,/, "") || undefined;
+			const face = String(cropped || "").replace(/^data:.*;base64,/, "");
+
+			return face ? { face, faceTooBig: isPortraitTooBig(box, { x: 0, y: 0, width: img.naturalWidth, height: img.naturalHeight }) } : undefined;
 		} catch (err) {
 			console.warn("Could not extract face from document:", err);
 			return undefined;

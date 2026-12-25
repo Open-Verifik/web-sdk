@@ -3,6 +3,7 @@ import { Component, ElementRef, ViewChild } from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
+import { redirectForCurrentHost } from "app/core/auth/panel-url";
 import { VerifyBusinessSessionService } from "../verify-business-session.service";
 import { CorporateDocument, CorporateDocumentCategory } from "../verify-business.types";
 import { countVerifiedRepresentatives } from "../verify-business-flow";
@@ -121,7 +122,9 @@ export class BusinessReviewSubmitComponent {
 	}
 
 	get redirectUrl(): string | undefined {
-		return this.session.projectFlow?.integrations?.redirectUrl;
+		const url = this.session.projectFlow?.integrations?.redirectUrl;
+
+		return url ? redirectForCurrentHost(url) : url;
 	}
 
 	redirectNow(): void {
