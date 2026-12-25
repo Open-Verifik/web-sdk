@@ -37,10 +37,6 @@ const STEP_ORDER: readonly LivenessPose[] = ["left", "center", "right"];
 const RING_TICKS = 90;
 const FACE_POINTS = 468;
 /** Lets the last pose finish its animation before the photo is handed over. */
-/** Side of the photo sent for the check, in pixels. The oval selfie sends the same size. */
-const PHOTO_MAX_SIDE_PX = 720;
-/** The square is this many times the face, so the whole head fits with room around it. */
-const PHOTO_FACE_ROOM = 2.2;
 const FINISH_MS = 900;
 const DONE: Rgb = [34, 197, 94];
 
@@ -409,27 +405,26 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	}
 
 	/**
-	 * The photo the API receives: a square of the camera frame around the face, with the head,
-	 * hair and neck in it, as the oval selfie sends. A cut close to the face compares worse
-	 * with the portrait on a document. The preview is the same cut, mirrored like the camera view.
+	 * The photo the API receives: the camera frame as it is, cut around the face with half a
+	 * face of room on every side, so a face a little off centre still arrives centred.
+	 * The preview is the same cut, mirrored like the camera view.
 	 */
 	private _capturePhoto(video: HTMLVideoElement, box: FaceBox): { dataUrl: string; preview: string } {
 		const crop = faceCenteredCrop(box, video.videoWidth, video.videoHeight);
-		const side = Math.min(PHOTO_MAX_SIDE_PX, crop.width);
 		const canvas = document.createElement("canvas");
 
-		canvas.width = side;
-		canvas.height = side;
-		canvas.getContext("2d")?.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, side, side);
+		canvas.width = crop.width;
+		canvas.height = crop.height;
+		canvas.getContext("2d")?.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
 
 		const mirror = document.createElement("canvas");
 		const mirrorCtx = mirror.getContext("2d");
 
-		mirror.width = side;
-		mirror.height = side;
+		mirror.width = crop.width;
+		mirror.height = crop.height;
 
 		if (mirrorCtx) {
-			mirrorCtx.translate(side, 0);
+			mirrorCtx.translate(crop.width, 0);
 			mirrorCtx.scale(-1, 1);
 			mirrorCtx.drawImage(canvas, 0, 0);
 		}
@@ -598,15 +593,17 @@ function faceBox(landmarks: TrackedFace["landmarks"], width: number, height: num
 	return { x: minX * width, y: minY * height, width: (maxX - minX) * width, height: (maxY - minY) * height };
 }
 
-/** A square around the face, a little over twice its size, kept inside the frame. */
+/** A cut centred on the face with up to half a face of room on every side, kept inside the frame. */
 export function faceCenteredCrop(face: FaceBox, imageWidth: number, imageHeight: number): FaceBox {
-	const frameSide = Math.min(imageWidth, imageHeight);
-	const side = Math.round(Math.max(1, Math.min(frameSide, Math.max(face.width, face.height) * PHOTO_FACE_ROOM)));
 	const centerX = face.x + face.width / 2;
 	const centerY = face.y + face.height / 2;
-	// Slide the square back inside the frame instead of shrinking it, so the room around the face stays.
-	const x = Math.round(Math.max(0, Math.min(imageWidth - side, centerX - side / 2)));
-	const y = Math.round(Math.max(0, Math.min(imageHeight - side, centerY - side / 2)));
+	const halfWidth = Math.max(1, Math.min(face.width, centerX, imageWidth - centerX));
+	const halfHeight = Math.max(1, Math.min(face.height, centerY, imageHeight - centerY));
 
-	return { x, y, width: side, height: side };
+	return {
+		x: Math.round(centerX - halfWidth),
+		y: Math.round(centerY - halfHeight),
+		width: Math.round(halfWidth * 2),
+		height: Math.round(halfHeight * 2),
+	};
 }
