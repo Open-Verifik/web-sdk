@@ -57,8 +57,7 @@ export const LIVENESS_RULES = {
     centerMaxYaw: 9,
     centerMaxPitch: 22,
     minFaceHeight: 0.36,
-    /** Closer than this the lens distorts the face, and the photo compares worse with a document portrait. */
-    maxFaceHeight: 0.66,
+    maxFaceHeight: 0.86,
     centerTolerance: 0.16,
     turnTolerance: 0.28,
     minBrightness: 38,
