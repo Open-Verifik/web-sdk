@@ -301,6 +301,16 @@ $wide: 960px;
 	font-size: 0.9375rem;
 }
 
+.opening {
+	display: grid;
+	flex: 1;
+	place-content: center;
+	place-items: center;
+	gap: 16px;
+	min-height: 240px;
+	font-weight: 600;
+}
+
 .box {
 	display: grid;
 	flex: none;

@@ -2072,7 +2072,8 @@
       "ownersSub": "Su correo o su teléfono",
       "you": "Tu identificación y tu cara",
       "youSub": "Una foto y una mirada breve a la cámara",
-      "go": "Empezar"
+      "go": "Empezar",
+      "numberHandSub": "También su nombre y dirección"
     },
     "where": {
       "title": "¿Dónde está registrada tu empresa?",
@@ -2128,14 +2129,18 @@
     "byHand": {
       "title": "Cuéntanos de la empresa",
       "sub": "Escríbelo como aparece en sus documentos.",
-      "founded": "Fecha de constitución"
+      "founded": "Fecha de constitución",
+      "type": "Tipo de empresa",
+      "choose": "Elige uno",
+      "city": "Ciudad"
     },
     "contact": {
       "title": "¿Cómo contactamos a la empresa?",
       "sub": "Escribiremos aquí cuando haya novedades.",
       "email": "Correo",
       "phone": "Teléfono",
-      "website": "Sitio web, si tiene"
+      "website": "Sitio web, si tiene",
+      "saving": "Guardando…"
     },
     "error": {
       "taxNumber": "Escribe el número fiscal, con al menos 4 caracteres.",
@@ -2144,7 +2149,9 @@
       "address": "Escribe la dirección de la empresa.",
       "representative": "Escribe el nombre de su representante legal.",
       "email": "Escribe un correo completo, como nombre@empresa.com.",
-      "phone": "Escribe el teléfono con código de país y de área."
+      "phone": "Escribe el teléfono con código de país y de área.",
+      "entityType": "Elige el tipo de empresa.",
+      "city": "Escribe la ciudad."
     },
     "languages": {
       "en": "English",
@@ -2157,6 +2164,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "No pudimos abrir tu expediente",
+      "sub": "Revisa tu conexión e inténtalo de nuevo. No se pierde nada de lo que guardaste."
+    },
+    "linkOver": {
+      "title": "Este enlace ya no funciona",
+      "sub": "Pide uno nuevo a {{project}}."
+    },
+    "unavailable": {
+      "title": "{{project}} no puede recibir solicitudes ahora",
+      "sub": "No tiene que ver con tu empresa. Inténtalo más tarde o escríbeles."
     }
   }
 }

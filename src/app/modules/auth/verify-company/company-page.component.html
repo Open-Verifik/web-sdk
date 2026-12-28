@@ -28,18 +28,18 @@
 		</div>
 		<div class="side__words">
 			<p class="side__title">{{ t("company.aside." + aside) }}</p>
-			<p>{{ t("company.aside." + aside + "Sub") }}</p>
+			<p>{{ t("company.aside." + asideSub) }}</p>
 		</div>
 	</aside>
 
 	<main class="main">
 		<header class="bar">
-			<button *ngIf="screen !== 'start'; else noBack" type="button" class="square" [attr.aria-label]="t('company.back')" (click)="acted.emit('back')">
+			<button *ngIf="isInStep; else noBack" type="button" class="square" [attr.aria-label]="t('company.back')" (click)="acted.emit('back')">
 				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.back }"></ng-container>
 			</button>
 			<ng-template #noBack><span></span></ng-template>
 			<p>
-				<ng-container *ngIf="screen !== 'start'">{{ t("company.step", { step: 1, total: 4 }) }}</ng-container>
+				<ng-container *ngIf="isInStep">{{ t("company.step", { step: 1, total: 4 }) }}</ng-container>
 			</p>
 			<label class="square lang">
 				<span aria-hidden="true">{{ language }}</span>
@@ -60,7 +60,7 @@
 						<span class="box"><ng-container *ngTemplateOutlet="icon; context: { $implicit: row.icon }"></ng-container></span>
 						<div>
 							<strong>{{ t("company.start." + row.key) }}</strong>
-							<span>{{ t("company.start." + row.key + "Sub") }}</span>
+							<span>{{ t("company.start." + row.key + (row.key === "number" && !canLookUp ? "HandSub" : "Sub")) }}</span>
 						</div>
 					</li>
 				</ul>
@@ -79,15 +79,15 @@
 						<span>{{ nameOf(code) }}</span>
 					</button>
 				</div>
-				<div class="acts">
+				<div class="acts" *ngIf="otherCountries.length || acceptsAnyCountry">
 					<button *ngIf="!isListOpen; else list" type="button" class="plain-button" (click)="isListOpen = true">{{ t("company.where.other") }}</button>
 					<ng-template #list>
 						<div class="field">
 							<label for="company-country">{{ t("company.where.other") }}</label>
-							<select id="company-country" name="country" [ngModel]="otherCountries.includes(draft.country) || draft.country === anyCountry ? draft.country : ''" (ngModelChange)="pick($event)">
+							<select id="company-country" name="country" [ngModel]="mainCountries.includes(draft.country) ? '' : draft.country" (ngModelChange)="pick($event)">
 								<option value="" disabled>{{ t("company.where.choose") }}</option>
 								<option *ngFor="let code of otherCountries" [value]="code">{{ nameOf(code) }}</option>
-								<option [value]="anyCountry">{{ t("company.where.any") }}</option>
+								<option *ngIf="acceptsAnyCountry" [value]="anyCountry">{{ t("company.where.any") }}</option>
 							</select>
 						</div>
 					</ng-template>
@@ -102,7 +102,7 @@
 				<div class="field field--big">
 					<label for="company-taxNumber">{{ taxNumberName || t("company.taxNumber") }}</label>
 					<input id="company-taxNumber" name="taxNumber" autocomplete="off" autocapitalize="characters" spellcheck="false" [(ngModel)]="draft.taxNumber" [attr.aria-invalid]="errors.includes('taxNumber')" aria-describedby="company-taxNumber-error" />
-					<ng-container *ngTemplateOutlet="error; context: { $implicit: 'taxNumber' }"></ng-container>
+					<ng-container *ngTemplateOutlet="problem; context: { $implicit: 'taxNumber' }"></ng-container>
 				</div>
 				<div class="example">
 					<svg viewBox="0 0 224 170" aria-hidden="true">
@@ -120,7 +120,7 @@
 					</div>
 				</div>
 				<div class="acts">
-					<button type="submit" class="main-button">{{ t("company.number.go") }}</button>
+					<button type="submit" class="main-button">{{ t(canLookUp ? "company.number.go" : "company.continue") }}</button>
 				</div>
 			</ng-container>
 
@@ -162,7 +162,7 @@
 					</div>
 					<div *ngIf="draft.address">
 						<dt>{{ t("company.address") }}</dt>
-						<dd>{{ draft.address }}</dd>
+						<dd>{{ draft.address }}<ng-container *ngIf="draft.city">, {{ draft.city }}</ng-container></dd>
 					</div>
 					<div *ngIf="draft.representative">
 						<dt>{{ t("company.representedBy") }}</dt>
@@ -241,8 +241,17 @@
 					<p>{{ t("company.byHand.sub") }}</p>
 				</div>
 				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'name', label: 'company.name', auto: 'organization' }"></ng-container>
+				<div class="field">
+					<label for="company-entityType">{{ t("company.byHand.type") }}</label>
+					<select id="company-entityType" name="entityType" [(ngModel)]="draft.entityType" [attr.aria-invalid]="errors.includes('entityType')" aria-describedby="company-entityType-error">
+						<option value="" disabled>{{ t("company.byHand.choose") }}</option>
+						<option *ngFor="let type of entityTypes" [value]="type.value">{{ type.label }}</option>
+					</select>
+					<ng-container *ngTemplateOutlet="problem; context: { $implicit: 'entityType' }"></ng-container>
+				</div>
 				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'foundedOn', label: 'company.byHand.founded', type: 'date', auto: 'off' }"></ng-container>
 				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'address', label: 'company.address', auto: 'street-address' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'city', label: 'company.byHand.city', auto: 'address-level2' }"></ng-container>
 				<div class="acts">
 					<button type="submit" class="main-button">{{ t("company.continue") }}</button>
 				</div>
@@ -257,9 +266,35 @@
 				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'phone', label: 'company.contact.phone', type: 'tel', auto: 'tel' }"></ng-container>
 				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'website', label: 'company.contact.website', auto: 'url' }"></ng-container>
 				<div class="acts">
-					<button type="submit" class="main-button">{{ t("company.continue") }}</button>
+					<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+					<button type="submit" class="main-button" [attr.aria-disabled]="busy">{{ t(busy ? "company.contact.saving" : "company.continue") }}</button>
 				</div>
 			</ng-container>
+
+			<div *ngSwitchCase="'opening'" class="opening" role="status">
+				<span class="spinner"></span>
+				<p>{{ t("company.lookup.opening") }}</p>
+			</div>
+
+			<ng-container *ngSwitchCase="'cannotOpen'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.cannotOpen.title") }}</h1>
+					<p>{{ t("company.cannotOpen.sub") }}</p>
+				</div>
+				<div class="acts">
+					<button type="button" class="main-button" (click)="acted.emit('retry')">{{ t("company.noAnswer.retry") }}</button>
+				</div>
+			</ng-container>
+
+			<div *ngSwitchCase="'linkOver'" class="head">
+				<h1 tabindex="-1">{{ t("company.linkOver.title") }}</h1>
+				<p>{{ t("company.linkOver.sub", { project: project }) }}</p>
+			</div>
+
+			<div *ngSwitchCase="'unavailable'" class="head">
+				<h1 tabindex="-1">{{ t("company.unavailable.title", { project: project }) }}</h1>
+				<p>{{ t("company.unavailable.sub") }}</p>
+			</div>
 		</form>
 
 		<footer class="foot">
@@ -291,11 +326,11 @@
 				[attr.aria-invalid]="errors.includes(key)"
 				[attr.aria-describedby]="'company-' + key + '-error'"
 			/>
-			<ng-container *ngTemplateOutlet="error; context: { $implicit: key }"></ng-container>
+			<ng-container *ngTemplateOutlet="problem; context: { $implicit: key }"></ng-container>
 		</div>
 	</ng-template>
 
-	<ng-template #error let-key>
+	<ng-template #problem let-key>
 		<p class="error" [id]="'company-' + key + '-error'" *ngIf="errors.includes(key)">{{ t("company.error." + key) }}</p>
 	</ng-template>
 </div>

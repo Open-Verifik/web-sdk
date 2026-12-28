@@ -8,7 +8,11 @@ export type CompanyScreen =
 	| "notFound"
 	| "noAnswer"
 	| "byHand"
-	| "contact";
+	| "contact"
+	| "opening"
+	| "cannotOpen"
+	| "linkOver"
+	| "unavailable";
 
 export type CompanyAction = "back" | "byHand" | "fix" | "next" | "notMine" | "retry";
 
@@ -21,8 +25,11 @@ export type RegistryAnswer = "found" | "notFound" | "noAnswer" | null;
 
 export interface CompanyDraft {
 	address: string;
+	city: string;
 	country: string;
 	email: string;
+	/** The engine's code for the kind of company, such as `SAS`. */
+	entityType: string;
 	/** `yyyy-mm-dd` */
 	foundedOn: string;
 	name: string;
@@ -34,8 +41,10 @@ export interface CompanyDraft {
 
 export const emptyCompany = (): CompanyDraft => ({
 	address: "",
+	city: "",
 	country: "",
 	email: "",
+	entityType: "",
 	foundedOn: "",
 	name: "",
 	phone: "",
@@ -71,6 +80,7 @@ export const nextCompanyScreen = (
 	screen: CompanyScreen,
 	action: CompanyAction,
 	registry: RegistryAnswer = null,
+	canLookUp = true,
 ): CompanyScreen => {
 	if (action === "byHand") return "byHand";
 	if (action === "fix") return "fix";
@@ -89,7 +99,7 @@ export const nextCompanyScreen = (
 			case "fix":
 				return "found";
 			case "byHand":
-				return registry === "noAnswer" ? "noAnswer" : "notFound";
+				return registry === "noAnswer" || registry === "notFound" ? registry : "taxNumber";
 			case "contact":
 				return registry === "found" ? "found" : "byHand";
 			default:
@@ -103,7 +113,7 @@ export const nextCompanyScreen = (
 		case "country":
 			return "taxNumber";
 		case "taxNumber":
-			return "lookup";
+			return canLookUp ? "lookup" : "byHand";
 		case "lookup":
 			return registry || "noAnswer";
 		default:
@@ -139,7 +149,7 @@ export const nameLines = (name: string, size = 17): string[] => {
 export type CompanyField = keyof CompanyDraft;
 
 const NEEDED: Partial<Record<CompanyScreen, CompanyField[]>> = {
-	byHand: ["name", "foundedOn", "address"],
+	byHand: ["name", "entityType", "foundedOn", "address", "city"],
 	contact: ["email", "phone"],
 	fix: ["name", "address", "representative"],
 	taxNumber: ["taxNumber"],
@@ -153,6 +163,9 @@ export const missingFields = (screen: CompanyScreen, draft: CompanyDraft): Compa
 		if (field === "email") return !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
 		if (field === "phone") return value.replace(/\D/g, "").length < 7;
 		if (field === "taxNumber") return value.length < 4;
+
+		if (field === "foundedOn") return !/^\d{4}-\d{2}-\d{2}$/.test(value) || value > new Date().toISOString().slice(0, 10);
+		if (field === "entityType") return !value;
 
 		return value.length < 2;
 	});

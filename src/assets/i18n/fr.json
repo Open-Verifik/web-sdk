@@ -2072,7 +2072,8 @@
       "ownersSub": "Leur e-mail ou leur téléphone",
       "you": "Votre pièce d'identité et votre visage",
       "youSub": "Une photo et un court regard vers la caméra",
-      "go": "Commencer"
+      "go": "Commencer",
+      "numberHandSub": "Ainsi que son nom et son adresse"
     },
     "where": {
       "title": "Où votre entreprise est-elle immatriculée ?",
@@ -2128,14 +2129,18 @@
     "byHand": {
       "title": "Parlez-nous de l'entreprise",
       "sub": "Écrivez-le comme sur ses documents.",
-      "founded": "Date de création"
+      "founded": "Date de création",
+      "type": "Type d'entreprise",
+      "choose": "Choisissez",
+      "city": "Ville"
     },
     "contact": {
       "title": "Comment joindre l'entreprise ?",
       "sub": "Nous écrirons ici dès qu'il y aura du nouveau.",
       "email": "E-mail",
       "phone": "Téléphone",
-      "website": "Site web, s'il existe"
+      "website": "Site web, s'il existe",
+      "saving": "Enregistrement…"
     },
     "error": {
       "taxNumber": "Écrivez le numéro fiscal, avec au moins 4 caractères.",
@@ -2144,7 +2149,9 @@
       "address": "Écrivez l'adresse de l'entreprise.",
       "representative": "Écrivez le nom de son représentant légal.",
       "email": "Écrivez un e-mail complet, comme nom@entreprise.com.",
-      "phone": "Écrivez le téléphone avec l'indicatif du pays."
+      "phone": "Écrivez le téléphone avec l'indicatif du pays.",
+      "entityType": "Choisissez le type d'entreprise.",
+      "city": "Écrivez la ville."
     },
     "languages": {
       "en": "English",
@@ -2157,6 +2164,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "Nous n'avons pas pu ouvrir votre dossier",
+      "sub": "Vérifiez votre connexion et réessayez. Rien de ce que vous avez enregistré n'est perdu."
+    },
+    "linkOver": {
+      "title": "Ce lien ne fonctionne plus",
+      "sub": "Demandez-en un nouveau à {{project}}."
+    },
+    "unavailable": {
+      "title": "{{project}} ne peut pas recevoir de demandes pour le moment",
+      "sub": "Cela ne concerne pas votre entreprise. Réessayez plus tard ou écrivez-leur."
     }
   }
 }

@@ -2072,7 +2072,8 @@
       "ownersSub": "O e-mail ou o telefone deles",
       "you": "Seu documento e seu rosto",
       "youSub": "Uma foto e um olhar rápido para a câmera",
-      "go": "Começar"
+      "go": "Começar",
+      "numberHandSub": "O nome e o endereço também"
     },
     "where": {
       "title": "Onde sua empresa está registrada?",
@@ -2128,14 +2129,18 @@
     "byHand": {
       "title": "Conte sobre a empresa",
       "sub": "Escreva como aparece nos documentos.",
-      "founded": "Data de fundação"
+      "founded": "Data de fundação",
+      "type": "Tipo de empresa",
+      "choose": "Escolha um",
+      "city": "Cidade"
     },
     "contact": {
       "title": "Como falamos com a empresa?",
       "sub": "Vamos escrever aqui quando houver novidades.",
       "email": "E-mail",
       "phone": "Telefone",
-      "website": "Site, se tiver"
+      "website": "Site, se tiver",
+      "saving": "Salvando…"
     },
     "error": {
       "taxNumber": "Escreva o número fiscal, com pelo menos 4 caracteres.",
@@ -2144,7 +2149,9 @@
       "address": "Escreva o endereço da empresa.",
       "representative": "Escreva o nome do representante legal.",
       "email": "Escreva um e-mail completo, como nome@empresa.com.",
-      "phone": "Escreva o telefone com código do país e DDD."
+      "phone": "Escreva o telefone com código do país e DDD.",
+      "entityType": "Escolha o tipo de empresa.",
+      "city": "Escreva a cidade."
     },
     "languages": {
       "en": "English",
@@ -2157,6 +2164,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "Não conseguimos abrir sua pasta",
+      "sub": "Verifique sua conexão e tente de novo. Nada do que você salvou se perde."
+    },
+    "linkOver": {
+      "title": "Este link não funciona mais",
+      "sub": "Peça um novo a {{project}}."
+    },
+    "unavailable": {
+      "title": "{{project}} não pode receber solicitações agora",
+      "sub": "Não tem a ver com sua empresa. Tente mais tarde ou escreva para eles."
     }
   }
 }

@@ -2072,7 +2072,8 @@
       "ownersSub": "La loro email o il loro telefono",
       "you": "Il tuo documento e il tuo volto",
       "youSub": "Una foto e un breve sguardo alla fotocamera",
-      "go": "Inizia"
+      "go": "Inizia",
+      "numberHandSub": "Anche il nome e l'indirizzo"
     },
     "where": {
       "title": "Dov'è registrata la tua azienda?",
@@ -2128,14 +2129,18 @@
     "byHand": {
       "title": "Parlaci dell'azienda",
       "sub": "Scrivi i dati come appaiono nei documenti.",
-      "founded": "Data di costituzione"
+      "founded": "Data di costituzione",
+      "type": "Tipo di azienda",
+      "choose": "Scegline uno",
+      "city": "Città"
     },
     "contact": {
       "title": "Come contattiamo l'azienda?",
       "sub": "Scriveremo qui quando ci saranno novità.",
       "email": "Email",
       "phone": "Telefono",
-      "website": "Sito web, se c'è"
+      "website": "Sito web, se c'è",
+      "saving": "Salvataggio…"
     },
     "error": {
       "taxNumber": "Scrivi il codice fiscale, con almeno 4 caratteri.",
@@ -2144,7 +2149,9 @@
       "address": "Scrivi l'indirizzo dell'azienda.",
       "representative": "Scrivi il nome del rappresentante legale.",
       "email": "Scrivi un'email completa, come nome@azienda.com.",
-      "phone": "Scrivi il telefono con il prefisso internazionale."
+      "phone": "Scrivi il telefono con il prefisso internazionale.",
+      "entityType": "Scegli il tipo di azienda.",
+      "city": "Scrivi la città."
     },
     "languages": {
       "en": "English",
@@ -2157,6 +2164,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "Non siamo riusciti ad aprire il fascicolo",
+      "sub": "Controlla la connessione e riprova. Ciò che hai salvato non va perso."
+    },
+    "linkOver": {
+      "title": "Questo link non funziona più",
+      "sub": "Chiedine uno nuovo a {{project}}."
+    },
+    "unavailable": {
+      "title": "{{project}} non può ricevere richieste in questo momento",
+      "sub": "Non dipende dalla tua azienda. Riprova più tardi o scrivi a loro."
     }
   }
 }
