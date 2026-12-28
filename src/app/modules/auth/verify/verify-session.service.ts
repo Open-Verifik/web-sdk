@@ -191,6 +191,8 @@ export class VerifySessionService implements OnDestroy {
 	requireKyc = false;
 	requireDocument = false;
 	reverifyMode = false;
+	/** The page that shows this session, so the phone opens the same one as the computer. */
+	entryPath: "verify" | "v4" = "verify";
 	template: PromptTemplate | null = null;
 	readonly changed = new Subject<void>();
 	readonly selfieDone$ = new Subject<void>();
@@ -324,7 +326,7 @@ export class VerifySessionService implements OnDestroy {
 
 		const query = params.toString();
 
-		return `${window.location.origin}/verify/${this.projectId}${query ? `?${query}` : ""}`;
+		return `${window.location.origin}/${this.entryPath}/${this.projectId}${query ? `?${query}` : ""}`;
 	}
 
 	get languages(): Array<{ id: string; label: string }> {
@@ -1397,7 +1399,11 @@ export class VerifySessionService implements OnDestroy {
 			this.isRepresentativeKyc = true;
 		}
 
-		if (enrollmentClientFrom(this.projectFlow?.enrollmentClient) !== "v2" && !this.projectFlow?.verifyStyle) {
+		if (
+			this.entryPath === "verify" &&
+			enrollmentClientFrom(this.projectFlow?.enrollmentClient) !== "v2" &&
+			!this.projectFlow?.verifyStyle
+		) {
 			this._router.navigate(["/sign-up", this.projectId], {
 				queryParams: this._token ? { token: this._token } : {},
 				replaceUrl: true,
@@ -1858,7 +1864,7 @@ export class VerifySessionService implements OnDestroy {
 					this._setToken(token);
 					if (token) saveSignUpAppRegistrationToken(this.projectId, token);
 
-					this._router.navigate(["/verify", this.projectId], {
+					this._router.navigate([`/${this.entryPath}`, this.projectId], {
 						queryParams: { token },
 						queryParamsHandling: "merge",
 						replaceUrl: true,
@@ -3382,7 +3388,7 @@ export class VerifySessionService implements OnDestroy {
 
 		if (this.projectId && this._router?.navigate) {
 			try {
-				void this._router.navigate(["/verify", this.projectId], {
+				void this._router.navigate([`/${this.entryPath}`, this.projectId], {
 					queryParams: { token: null },
 					queryParamsHandling: "merge",
 					replaceUrl: true,
