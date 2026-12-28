@@ -1812,5 +1812,140 @@
       "recoveryCta": "Re-verify with your ID document",
       "noAnchorBody": "Your profile was protected under zero-knowledge mode without storing your ID document or photo. Present your original HumanID QR or code to continue, or ask the sender for a new verification link."
     }
+  },
+  "company": {
+    "step": "Step {{step}} of {{total}}",
+    "back": "Back",
+    "language": "Language",
+    "secured": "Secured by Verifik",
+    "continue": "Continue",
+    "name": "Legal name",
+    "address": "Address",
+    "country": "Country",
+    "taxNumber": "Tax number",
+    "registered": "Registered",
+    "representedBy": "Represented by",
+    "file": {
+      "label": "The company's file. {{count}} of 4 seals in place.",
+      "for": "For {{project}}",
+      "record": "Registry record",
+      "papers": "Papers",
+      "owners": "Owners"
+    },
+    "seal": {
+      "company": "Company",
+      "papers": "Papers",
+      "owners": "Owners",
+      "you": "You"
+    },
+    "aside": {
+      "start": "Open your company's file",
+      "startSub": "It fills in as each check passes.",
+      "which": "Tell us which company it is",
+      "whichSub": "The registry fills in the rest.",
+      "open": "Your file is open",
+      "openSub": "Every check adds a seal.",
+      "wait": "This seal will have to wait",
+      "waitSub": "You can go on with the rest.",
+      "missing": "We'll do it another way",
+      "missingSub": "Your papers will back it up."
+    },
+    "start": {
+      "title": "Let's verify your company",
+      "sub": "{{project}} asks for this before it opens your account.",
+      "number": "Its tax number",
+      "numberSub": "The registry fills in the rest",
+      "papers": "Its papers",
+      "papersSub": "A PDF or a photo of each one",
+      "owners": "Its owners",
+      "ownersSub": "Their email or phone number",
+      "you": "Your ID and your face",
+      "youSub": "A photo and a short look at the camera",
+      "go": "Start"
+    },
+    "where": {
+      "title": "Where is your company registered?",
+      "other": "Another country",
+      "choose": "Choose a country",
+      "any": "It isn't on this list"
+    },
+    "number": {
+      "title": "What's its tax number?",
+      "sub": "In {{country}} it's called {{name}}.",
+      "where": "Where to find it",
+      "whereSub": "It's on your company's tax certificate.",
+      "go": "Find my company"
+    },
+    "lookup": {
+      "title": "Looking for your company",
+      "sub": "This takes a few seconds.",
+      "asking": "Asking the official registry",
+      "askingSub": "Name, address and legal representative",
+      "opening": "Opening your company's file"
+    },
+    "found": {
+      "title": "Is this your company?",
+      "sub": "This is what the official registry says.",
+      "yes": "Yes, that's it",
+      "wrong": "Something's wrong",
+      "notMine": "Not my company"
+    },
+    "fix": {
+      "title": "What needs to change?",
+      "sub": "The reviewer sees your change next to what the registry says.",
+      "go": "Save and continue"
+    },
+    "notFound": {
+      "title": "The registry has no company with that number",
+      "sub": "It answered, but it doesn't know this one.",
+      "wrote": "You wrote",
+      "note": "If the company is new, it may not be there yet. Fill it in by hand and your papers will back it up.",
+      "correct": "Correct the number",
+      "byHand": "Fill it in by hand"
+    },
+    "noAnswer": {
+      "title": "The registry isn't answering",
+      "sub": "It's their system, not your company.",
+      "check": "Company check",
+      "checkSub": "No answer yet",
+      "rest": "Papers, owners and you",
+      "restSub": "You can do these now",
+      "note": "If it still doesn't answer, {{project}} will see that this check is pending. It doesn't count against you.",
+      "go": "Fill it in by hand",
+      "retry": "Try again now"
+    },
+    "byHand": {
+      "title": "Tell us about the company",
+      "sub": "Write it as it appears on its papers.",
+      "founded": "Date it was founded"
+    },
+    "contact": {
+      "title": "How do we reach the company?",
+      "sub": "We'll write here when there's news.",
+      "email": "Email",
+      "phone": "Phone",
+      "website": "Website, if it has one"
+    },
+    "error": {
+      "taxNumber": "Write the tax number, with at least 4 characters.",
+      "name": "Write the company's legal name.",
+      "foundedOn": "Choose the date it was founded.",
+      "address": "Write the company's address.",
+      "representative": "Write the name of its legal representative.",
+      "email": "Write a full email, like name@company.com.",
+      "phone": "Write the phone with its country and area code."
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    }
   }
 }
