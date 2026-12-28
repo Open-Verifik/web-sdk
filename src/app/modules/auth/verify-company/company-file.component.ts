@@ -22,7 +22,7 @@ const SHEETS = [
 		<svg *transloco="let t" class="file" viewBox="0 0 440 574" role="img" [attr.aria-label]="t('company.file.label', { count: doneCount })">
 			<path d="M14 86a14 14 0 0 1 14-14H440V560a14 14 0 0 1-14 14H28a14 14 0 0 1-14-14Z" opacity=".18" />
 			<path fill="#d3d9ea" d="M0 60a14 14 0 0 1 14-14H176a14 14 0 0 1 11 5.3L202 70H406a14 14 0 0 1 14 14V300H0Z" />
-			<text x="18" y="78" class="file__tab">{{ t("company.file.for", { project: shortProject }) }}</text>
+			<text *ngIf="project" x="18" y="78" class="file__tab">{{ t("company.file.for", { project: shortProject }) }}</text>
 
 			<g *ngFor="let sheet of shownSheets; trackBy: trackSheet" class="file__sheet">
 				<rect [attr.x]="sheet.x" [attr.y]="sheet.y" width="168" height="200" rx="5" fill="#fff" stroke="#aeb7cf" stroke-width="1.2" />

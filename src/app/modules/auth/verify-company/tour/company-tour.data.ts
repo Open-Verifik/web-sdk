@@ -2,9 +2,11 @@ import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../co
 
 /** An invented company, so every page can be shown without a real one. */
 const TOUR_COMPANY: CompanyDraft = {
-	address: "Av. Roble 120, Ciudad de México",
+	address: "Av. Roble 120",
+	city: "Ciudad de México",
 	country: "MX",
 	email: "hola@lunaclara.example",
+	entityType: "SA_DE_CV",
 	foundedOn: "2019-03-14",
 	name: "Tostadora Luna Clara",
 	phone: "+52 55 5010 2030",
@@ -31,7 +33,7 @@ export interface CompanyTourStep {
 }
 
 const ASKED: (keyof CompanyDraft)[] = ["country", "taxNumber"];
-const KNOWN: (keyof CompanyDraft)[] = [...ASKED, "name", "foundedOn", "address", "representative"];
+const KNOWN: (keyof CompanyDraft)[] = [...ASKED, "name", "foundedOn", "address", "city", "representative"];
 
 export const TOUR_STEPS: CompanyTourStep[] = [
 	{ has: [], name: "Start", registry: null, screen: "start" },
@@ -43,7 +45,7 @@ export const TOUR_STEPS: CompanyTourStep[] = [
 	{ has: Object.keys(TOUR_COMPANY) as (keyof CompanyDraft)[], name: "How to reach it", registry: "found", screen: "contact" },
 	{ has: ASKED, name: "Company not found", registry: "notFound", screen: "notFound" },
 	{ has: ASKED, name: "The registry doesn't answer", registry: "noAnswer", screen: "noAnswer" },
-	{ has: ["name", "foundedOn", "address", ...ASKED], name: "Fill it in by hand", registry: "noAnswer", screen: "byHand" },
+	{ has: ["name", "entityType", "foundedOn", "address", "city", ...ASKED], name: "Fill it in by hand", registry: "noAnswer", screen: "byHand" },
 ];
 
 export const tourDraft = (at: number): CompanyDraft => {

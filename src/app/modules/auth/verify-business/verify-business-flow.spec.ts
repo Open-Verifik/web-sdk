@@ -272,6 +272,8 @@ describe("verify-business-flow", () => {
 		it("resolves resume step based on backend currentStep", () => {
 			expect(resolveResumeStep("company")).toBe("company");
 			expect(resolveResumeStep("documents")).toBe("documents");
+			expect(resolveResumeStep("company_info")).toBe("company");
+			expect(resolveResumeStep("company_documents")).toBe("documents");
 			expect(resolveResumeStep("corporate_documents")).toBe("documents");
 			expect(resolveResumeStep("representatives")).toBe("representatives");
 			expect(resolveResumeStep("review")).toBe("review");

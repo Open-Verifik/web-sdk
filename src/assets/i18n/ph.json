@@ -1861,7 +1861,8 @@
       "ownersSub": "Ang kanilang email o telepono",
       "you": "Ang iyong ID at mukha",
       "youSub": "Isang litrato at sandaling pagtingin sa camera",
-      "go": "Magsimula"
+      "go": "Magsimula",
+      "numberHandSub": "Pati ang pangalan at address nito"
     },
     "where": {
       "title": "Saan nakarehistro ang iyong kompanya?",
@@ -1917,14 +1918,18 @@
     "byHand": {
       "title": "Sabihin sa amin ang tungkol sa kompanya",
       "sub": "Isulat ito ayon sa nasa mga dokumento.",
-      "founded": "Petsa ng pagkakatatag"
+      "founded": "Petsa ng pagkakatatag",
+      "type": "Uri ng kompanya",
+      "choose": "Pumili ng isa",
+      "city": "Lungsod"
     },
     "contact": {
       "title": "Paano namin makokontak ang kompanya?",
       "sub": "Dito kami susulat kapag may balita.",
       "email": "Email",
       "phone": "Telepono",
-      "website": "Website, kung mayroon"
+      "website": "Website, kung mayroon",
+      "saving": "Sine-save…"
     },
     "error": {
       "taxNumber": "Isulat ang numero sa buwis, hindi bababa sa 4 na karakter.",
@@ -1933,7 +1938,9 @@
       "address": "Isulat ang address ng kompanya.",
       "representative": "Isulat ang pangalan ng legal na kinatawan.",
       "email": "Isulat ang buong email, gaya ng name@company.com.",
-      "phone": "Isulat ang telepono kasama ang code ng bansa at lugar."
+      "phone": "Isulat ang telepono kasama ang code ng bansa at lugar.",
+      "entityType": "Piliin ang uri ng kompanya.",
+      "city": "Isulat ang lungsod."
     },
     "languages": {
       "en": "English",
@@ -1946,6 +1953,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "Hindi namin mabuksan ang iyong file",
+      "sub": "Tingnan ang iyong koneksyon at subukan ulit. Walang nawala sa mga na-save mo."
+    },
+    "linkOver": {
+      "title": "Hindi na gumagana ang link na ito",
+      "sub": "Humingi ng bago sa {{project}}."
+    },
+    "unavailable": {
+      "title": "Hindi makatanggap ng aplikasyon ang {{project}} ngayon",
+      "sub": "Walang kinalaman dito ang iyong kompanya. Subukan ulit mamaya o sumulat sa kanila."
     }
   }
 }

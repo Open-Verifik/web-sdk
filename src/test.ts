@@ -28,5 +28,6 @@ import "./app/modules/auth/verify-business/verify-business-flow.spec";
 import "./app/modules/auth/verify-business/verify-business-session.spec";
 import "./app/modules/auth/verify-company/company-flow.spec";
 import "./app/modules/auth/verify-company/company-palette.spec";
+import "./app/modules/auth/verify-company/company-profile.spec";
 
 getTestBed().initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting());

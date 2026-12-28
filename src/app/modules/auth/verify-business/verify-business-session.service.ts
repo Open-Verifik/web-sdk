@@ -401,6 +401,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 				intendedUseCase: info.intendedUseCase || "",
 				expectedMonthlyVolume: info.expectedMonthlyVolume || "",
 				privacyPolicyUrl: info.privacyPolicyUrl || "",
+				incorporationDate: String(info.incorporationDate || "").slice(0, 10),
 				address: {
 					...DEFAULT_COMPANY_PROFILE.address,
 					street: addrObj?.street || info.addressLine1 || (typeof info.address === "string" ? info.address : "") || "",
@@ -496,6 +497,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			intendedUseCase: this.company.intendedUseCase || "",
 			expectedMonthlyVolume: this.company.expectedMonthlyVolume || "",
 			privacyPolicyUrl: this.company.privacyPolicyUrl || "",
+			...(this.company.incorporationDate ? { incorporationDate: this.company.incorporationDate } : {}),
 		};
 
 		return this._http

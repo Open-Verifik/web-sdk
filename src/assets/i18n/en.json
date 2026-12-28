@@ -1861,7 +1861,8 @@
       "ownersSub": "Their email or phone number",
       "you": "Your ID and your face",
       "youSub": "A photo and a short look at the camera",
-      "go": "Start"
+      "go": "Start",
+      "numberHandSub": "Its name and address too"
     },
     "where": {
       "title": "Where is your company registered?",
@@ -1917,14 +1918,18 @@
     "byHand": {
       "title": "Tell us about the company",
       "sub": "Write it as it appears on its papers.",
-      "founded": "Date it was founded"
+      "founded": "Date it was founded",
+      "type": "Type of company",
+      "choose": "Choose one",
+      "city": "City"
     },
     "contact": {
       "title": "How do we reach the company?",
       "sub": "We'll write here when there's news.",
       "email": "Email",
       "phone": "Phone",
-      "website": "Website, if it has one"
+      "website": "Website, if it has one",
+      "saving": "Saving…"
     },
     "error": {
       "taxNumber": "Write the tax number, with at least 4 characters.",
@@ -1933,7 +1938,9 @@
       "address": "Write the company's address.",
       "representative": "Write the name of its legal representative.",
       "email": "Write a full email, like name@company.com.",
-      "phone": "Write the phone with its country and area code."
+      "phone": "Write the phone with its country and area code.",
+      "entityType": "Choose the type of company.",
+      "city": "Write the city."
     },
     "languages": {
       "en": "English",
@@ -1946,6 +1953,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "We couldn't open your file",
+      "sub": "Check your connection and try again. Nothing you saved is lost."
+    },
+    "linkOver": {
+      "title": "This link doesn't work any more",
+      "sub": "Ask {{project}} for a new one."
+    },
+    "unavailable": {
+      "title": "{{project}} can't take applications right now",
+      "sub": "It's not about your company. Try again later or write to them."
     }
   }
 }
