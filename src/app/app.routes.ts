@@ -64,6 +64,10 @@ export function buildAppRoutes(isProduction: boolean, defaultPath: string, devTe
                     loadChildren: () => import("app/modules/auth/verify/verify.routes"),
                 },
                 {
+                    path: "v4",
+                    loadChildren: () => import("app/modules/auth/verify-v4/verify-v4.routes"),
+                },
+                {
                     path: "verify-business",
                     loadChildren: () => import("app/modules/auth/verify-business/verify-business.routes"),
                 },

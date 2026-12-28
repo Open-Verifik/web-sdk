@@ -50,3 +50,23 @@ describe("Project.getOnboardingProjectFlow", () => {
         expect(projectWith([flow("login", "login", "active")]).getOnboardingProjectFlow()?._id).toBe("login");
     });
 });
+
+describe("A project that chose the v4 pages", () => {
+    const v4Project = (branding: Record<string, unknown>): Project =>
+        new Project({
+            _id: "p1",
+            name: "Demo",
+            status: "active",
+            branding: { backgroundColor: "#ffffff", logo: "light.png", ...branding },
+            projectFlows: [{ ...flow("f1", "onboarding", "active"), onboardingSettings: { enrollmentClient: "v4", verifyStyle: "c" } }],
+        } as never);
+
+    it("stays v4 although it still has a /verify style", () => {
+        expect(v4Project({}).getOnboardingProjectFlow()?.enrollmentClient).toBe("v4");
+    });
+
+    it("keeps its second logo", () => {
+        expect(v4Project({ logoOnWhite: "dark.png" }).branding.logoOnWhite).toBe("dark.png");
+        expect(v4Project({}).branding.logoOnWhite).toBeNull();
+    });
+});

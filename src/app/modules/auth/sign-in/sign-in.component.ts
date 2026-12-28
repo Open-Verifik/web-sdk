@@ -1607,7 +1607,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         if (eligible.length === 0 && this.kycProjectFlow) {
             const isV2Onboarding =
-                this.kycProjectFlow.enrollmentClient === "v2" || Boolean(this.kycProjectFlow.verifyStyle);
+                ["v2", "v4"].includes(this.kycProjectFlow.enrollmentClient || "") || Boolean(this.kycProjectFlow.verifyStyle);
             if (isV2Onboarding) {
                 const basePath = this.kycProjectFlow.target === "business" ? "/verify-business" : "/verify";
                 const returnTo = encodeURIComponent(`/sign-in/${this.project._id}`);
