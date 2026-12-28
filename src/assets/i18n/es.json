@@ -1623,7 +1623,21 @@
     "statusInOfficialVerification": "En Verificación Oficial",
     "securitySealText": "Verificado y protegido por Verifik KYB SmartEngine",
     "redirectingCountdown": "Redirigiendo automáticamente en {{seconds}} segundos...",
-    "redirectNow": "Continuar ahora"
+    "redirectNow": "Continuar ahora",
+    "retry": "Intentar de nuevo",
+    "errStartFailed": "No pudimos abrir su solicitud. Revise su conexión e intente de nuevo.",
+    "errNotSaved": "No pudimos guardar los datos. Revise su conexión e intente de nuevo.",
+    "errSubmitFailed": "No pudimos enviar su solicitud, así que no se envió nada. Intente de nuevo.",
+    "errAlreadyReviewed": "Esta solicitud ya fue revisada y no se puede enviar otra vez. Contacte a la empresa que se la pidió.",
+    "inviteFailed": "No pudimos enviar el enlace. Intente de nuevo en un momento.",
+    "repLinkUnavailable": "El enlace aún no está listo. Envíelo por correo o SMS.",
+    "submittedReviewDesc": "Recibimos la información de su empresa. Un revisor la comprobará antes de tomar una decisión.",
+    "submittedPendingRepsDesc": "Recibimos la información de su empresa. Uno o más representantes aún deben verificar su identidad.",
+    "submittedApprovedDesc": "La revisión terminó y su empresa fue aprobada.",
+    "submittedRejectedDesc": "La revisión terminó y su empresa no fue aprobada. Contacte a la empresa que le pidió esta verificación.",
+    "statusInReview": "En revisión",
+    "statusApproved": "Aprobada",
+    "statusRejected": "No aprobada"
   },
   "human_id_login": {
     "title": "Verificación HumanID",

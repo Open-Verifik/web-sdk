@@ -337,6 +337,10 @@
 	flex-shrink: 0;
 }
 
+.status-pill {
+	background: rgba(127, 127, 127, 0.15);
+}
+
 .status-pill.ok,
 .kyc-pill.ok {
 	background: rgba(34, 197, 94, 0.15);

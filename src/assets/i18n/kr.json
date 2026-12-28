@@ -1623,7 +1623,21 @@
     "errRepresentativeKycRequired": "제출 전에 최소 한 명의 법정 대리인이 신원 인증(KYC)을 완료해야 합니다.",
     "errAttestationRequired": "제출 전에 서약 선언에 동의해 주세요.",
     "submittedPartialTitle": "부분 등록 제출 완료 (1단계)",
-    "submittedPartialDesc": "1단계 검토를 위한 초기 기업 서류와 보류 서류 메모가 접수되었습니다. 준비되는 대로 나머지 서류를 업로드할 수 있습니다."
+    "submittedPartialDesc": "1단계 검토를 위한 초기 기업 서류와 보류 서류 메모가 접수되었습니다. 준비되는 대로 나머지 서류를 업로드할 수 있습니다.",
+    "retry": "다시 시도",
+    "errStartFailed": "신청서를 열 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    "errNotSaved": "저장할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
+    "errSubmitFailed": "신청서를 제출하지 못해 아무것도 전송되지 않았습니다. 다시 시도하세요.",
+    "errAlreadyReviewed": "이미 심사가 끝난 신청서라 다시 제출할 수 없습니다. 신청을 요청한 회사에 문의하세요.",
+    "inviteFailed": "링크를 보내지 못했습니다. 잠시 후 다시 시도하세요.",
+    "repLinkUnavailable": "링크가 아직 준비되지 않았습니다. 이메일이나 SMS로 보내세요.",
+    "submittedReviewDesc": "회사 정보를 받았습니다. 심사자가 확인한 후 결정합니다.",
+    "submittedPendingRepsDesc": "회사 정보를 받았습니다. 아직 신원을 확인해야 하는 대표자가 있습니다.",
+    "submittedApprovedDesc": "심사가 끝났으며 회사가 승인되었습니다.",
+    "submittedRejectedDesc": "심사가 끝났으며 회사가 승인되지 않았습니다. 이 인증을 요청한 회사에 문의하세요.",
+    "statusInReview": "심사 중",
+    "statusApproved": "승인됨",
+    "statusRejected": "승인되지 않음"
   },
   "human_id_login": {
     "title": "HumanID 인증",

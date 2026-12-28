@@ -29,6 +29,7 @@ export class BusinessRepKycModalComponent implements OnInit, AfterViewInit, Afte
 	activeTab: "inline" | "qr" | "sms" = "qr";
 	linkCopied = false;
 	inviteSent = false;
+	inviteFailed = false;
 	sendingChannel: "email" | "sms" | null = null;
 	lastSentChannel: "email" | "sms" | null = null;
 	private _renderedQrUrl = "";
@@ -56,7 +57,7 @@ export class BusinessRepKycModalComponent implements OnInit, AfterViewInit, Afte
 		const canvasEl = this.qrCanvas?.nativeElement;
 		if (this.activeTab === "qr" && canvasEl) {
 			const url = this.repKycUrl;
-			if (this._renderedQrUrl !== url || this._renderedQrCanvas !== canvasEl) {
+			if (url && (this._renderedQrUrl !== url || this._renderedQrCanvas !== canvasEl)) {
 				this._renderedQrUrl = url;
 				this._renderedQrCanvas = canvasEl;
 				void QRCode.toCanvas(canvasEl, url, {
@@ -83,13 +84,14 @@ export class BusinessRepKycModalComponent implements OnInit, AfterViewInit, Afte
 		return this.session.activeRepForKyc;
 	}
 
-	get repKycUrl(): string {
-		const repToken =
-			this.rep?.kycToken || this.rep?.kycAppRegistration || this.rep?._id || this.session.token || "";
+	get repKycUrl(): string | null {
+		const repToken = this.rep?.kycToken;
+		if (!repToken) return null;
 		return `${window.location.origin}/verify/${this.session.projectId}?token=${encodeURIComponent(repToken)}&rep=1&handoff=1`;
 	}
 
 	copyLink(): void {
+		if (!this.repKycUrl) return;
 		navigator.clipboard.writeText(this.repKycUrl).then(() => {
 			this.linkCopied = true;
 			this._cdr.detectChanges();
@@ -104,6 +106,7 @@ export class BusinessRepKycModalComponent implements OnInit, AfterViewInit, Afte
 		if (!this.rep || this.sendingChannel) return;
 		this.sendingChannel = channel;
 		this.inviteSent = false;
+		this.inviteFailed = false;
 		this._cdr.detectChanges();
 
 		this.session.dispatchRepInvite(this.rep, channel).subscribe({
@@ -118,17 +121,20 @@ export class BusinessRepKycModalComponent implements OnInit, AfterViewInit, Afte
 						this._cdr.detectChanges();
 					}, 5000);
 				} else {
+					this.inviteFailed = true;
 					this._cdr.detectChanges();
 				}
 			},
 			error: () => {
 				this.sendingChannel = null;
+				this.inviteFailed = true;
 				this._cdr.detectChanges();
 			},
 		});
 	}
 
 	openInlineWindow(): void {
+		if (!this.repKycUrl) return;
 		window.open(this.repKycUrl, "_blank", "width=480,height=720");
 	}
 

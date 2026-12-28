@@ -1623,7 +1623,21 @@
     "errRepresentativeKycRequired": "Pelo menos um representante legal deve concluir a verificação de identidade (KYC) antes de enviar.",
     "errAttestationRequired": "Aceite a declaração de veracidade antes de enviar.",
     "submittedPartialTitle": "Cadastro Parcial Enviado (Nível 1)",
-    "submittedPartialDesc": "Seu dossiê empresarial inicial e as notas de documentos pendentes foram recebidos para revisão Nível 1. Você pode enviar os documentos restantes quando estiver pronto."
+    "submittedPartialDesc": "Seu dossiê empresarial inicial e as notas de documentos pendentes foram recebidos para revisão Nível 1. Você pode enviar os documentos restantes quando estiver pronto.",
+    "retry": "Tentar novamente",
+    "errStartFailed": "Não foi possível abrir sua solicitação. Verifique sua conexão e tente novamente.",
+    "errNotSaved": "Não foi possível salvar os dados. Verifique sua conexão e tente novamente.",
+    "errSubmitFailed": "Não foi possível enviar sua solicitação, então nada foi enviado. Tente novamente.",
+    "errAlreadyReviewed": "Esta solicitação já foi analisada e não pode ser enviada outra vez. Fale com a empresa que a pediu.",
+    "inviteFailed": "Não foi possível enviar o link. Tente novamente em instantes.",
+    "repLinkUnavailable": "O link ainda não está pronto. Envie-o por e-mail ou SMS.",
+    "submittedReviewDesc": "Recebemos as informações da sua empresa. Um revisor vai verificá-las antes de tomar uma decisão.",
+    "submittedPendingRepsDesc": "Recebemos as informações da sua empresa. Um ou mais representantes ainda precisam verificar a identidade.",
+    "submittedApprovedDesc": "A análise terminou e sua empresa foi aprovada.",
+    "submittedRejectedDesc": "A análise terminou e sua empresa não foi aprovada. Fale com a empresa que pediu esta verificação.",
+    "statusInReview": "Em análise",
+    "statusApproved": "Aprovada",
+    "statusRejected": "Não aprovada"
   },
   "human_id_login": {
     "title": "Verificação HumanID",

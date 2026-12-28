@@ -1623,7 +1623,21 @@
     "errRepresentativeKycRequired": "提交前至少需要一名法定代表人完成身份验证（KYC）。",
     "errAttestationRequired": "提交前请接受宣誓声明。",
     "submittedPartialTitle": "已提交部分注册（第 1 级）",
-    "submittedPartialDesc": "我们已收到您的初始企业资料及待补文件备注，用于第 1 级审核。准备好后可随时上传剩余文件。"
+    "submittedPartialDesc": "我们已收到您的初始企业资料及待补文件备注，用于第 1 级审核。准备好后可随时上传剩余文件。",
+    "retry": "重试",
+    "errStartFailed": "无法打开您的申请。请检查网络连接后重试。",
+    "errNotSaved": "无法保存。请检查网络连接后重试。",
+    "errSubmitFailed": "无法提交您的申请，尚未发送任何内容。请重试。",
+    "errAlreadyReviewed": "此申请已完成审核，无法再次提交。请联系要求您提交申请的公司。",
+    "inviteFailed": "无法发送链接。请稍后重试。",
+    "repLinkUnavailable": "链接尚未准备好。请改用电子邮件或短信发送。",
+    "submittedReviewDesc": "我们已收到贵公司的信息。审核人员将在核查后作出决定。",
+    "submittedPendingRepsDesc": "我们已收到贵公司的信息。仍有一位或多位代表需要验证身份。",
+    "submittedApprovedDesc": "审核已完成，贵公司已获批准。",
+    "submittedRejectedDesc": "审核已完成，贵公司未获批准。请联系要求进行此验证的公司。",
+    "statusInReview": "审核中",
+    "statusApproved": "已批准",
+    "statusRejected": "未获批准"
   },
   "human_id_login": {
     "title": "HumanID验证",

@@ -252,6 +252,16 @@ dialog.kyc-dialog::backdrop {
 	cursor: pointer;
 }
 
+.invite-failed-alert {
+	margin: 0;
+	padding: 10px 14px;
+	border-radius: 8px;
+	background: rgba(220, 38, 38, 0.1);
+	color: #b91c1c;
+	font-size: 13px;
+	font-weight: 600;
+}
+
 .invite-sent-alert {
 	padding: 10px 14px;
 	border-radius: 8px;

@@ -28,6 +28,7 @@ describe("VerifyBusinessSessionService", () => {
 			getActiveLang: () => "es",
 			getAvailableLangs: () => ["es", "en"],
 			setActiveLang: () => {},
+			translate: (key: string) => key,
 		};
 
 		service = new VerifyBusinessSessionService(
@@ -208,12 +209,87 @@ describe("VerifyBusinessSessionService", () => {
 	});
 
 	describe("6. Submission Flow", () => {
-		it("transitions screen to submitted on submitRegistration", () => {
-			service.submitRegistration().subscribe((ok) => {
-				expect(ok).toBe(true);
-				expect(service.screen).toBe("submitted");
-				expect(service.submissionResult).toBeDefined();
-			});
+		const submit = (response: any): boolean | undefined => {
+			let result: boolean | undefined;
+			service.screen = "review";
+			mockHttp.post = () => response;
+			service.submitRegistration().subscribe((ok) => (result = ok));
+			return result;
+		};
+
+		it("shows the status the server returns after submitting", () => {
+			service.registrationId = "reg-1";
+			expect(submit(of({ success: true, data: { _id: "reg-1", status: "NEEDS_MANUAL_VERIFICATION" } }))).toBe(true);
+			expect(service.screen).toBe("submitted");
+			expect(service.submissionResult.status).toBe("NEEDS_MANUAL_VERIFICATION");
+		});
+
+		it("never shows submitted when there is no session or the answer is empty", () => {
+			expect(submit(of({ success: true, data: { status: "COMPLETED" } }))).toBe(false);
+			expect(service.screen).toBe("review");
+
+			service.registrationId = "reg-1";
+			expect(submit(of(null))).toBe(false);
+			expect(service.screen).toBe("review");
+			expect(service.error).toBe("verifyBusiness.errSubmitFailed");
+		});
+
+		it("explains a failed submission without showing a code", () => {
+			service.registrationId = "reg-1";
+			expect(submit(throwError(() => ({ status: 409, error: { message: "registration_already_reviewed" } })))).toBe(false);
+			expect(service.error).toBe("verifyBusiness.errAlreadyReviewed");
+			expect(submit(throwError(() => ({ status: 0 })))).toBe(false);
+			expect(service.error).toBe("verifyBusiness.errSubmitFailed");
+			expect(service.busy).toBe(false);
+		});
+
+		it("does not pretend to save anything without a session", () => {
+			const results: any[] = [];
+			const rep = { firstName: "Ana", lastName: "Ruiz", documentNumber: "1" } as CompanyRepresentative;
+			service.saveCompany(service.company).subscribe((ok) => results.push(ok));
+			service.saveDocumentNotes([], "").subscribe((ok) => results.push(ok));
+			service.uploadDocument("tax_document", new File(["a"], "a.pdf"), "YQ==").subscribe((doc) => results.push(doc));
+			service.saveRepresentative(rep).subscribe((ok) => results.push(ok));
+			service.dispatchRepInvite(rep).subscribe((ok) => results.push(ok));
+
+			expect(results).toEqual([false, false, null, false, false]);
+			expect(service.documents.length + service.representatives.length).toBe(0);
+			expect(rep.inviteSentAt).toBeUndefined();
+		});
+
+		it("offers a retry, and keeps the saved session, when the server does not answer", () => {
+			localStorage.setItem("verifik_business_token_p1", "saved");
+			mockHttp.get = () => throwError(() => ({ status: 0 }));
+			service.open("p1");
+			expect(service.screen).toBe("error");
+			expect(service.canRetry).toBe(true);
+			expect(localStorage.getItem("verifik_business_token_p1")).toBe("saved");
+
+			localStorage.clear();
+			mockHttp.post = () => throwError(() => ({ status: 503 }));
+			service.retry();
+			expect(service.screen).toBe("error");
+
+			mockHttp.post = () => of({ success: true, data: { _id: "reg-2", token: "t2", currentStep: "company" } });
+			service.retry();
+			expect(service.screen).toBe("company");
+			expect(service.canRetry).toBe(false);
+		});
+
+		it("finds the first step that still misses something required", () => {
+			expect(service.firstIncompleteStep()).toBe("company");
+			service.company = {
+				...service.company,
+				legalName: "Nova SAS",
+				taxId: "901000001",
+				email: "a@nova.test",
+				phone: "3001234567",
+				address: { ...service.company.address, street: "Calle 1", city: "Cali" },
+			};
+			service.apiDocumentSlots = [{ category: "tax_document", documentType: "RUT_CO", required: true }];
+			expect(service.firstIncompleteStep()).toBe("documents");
+			service.documents = [{ category: "tax_document", documentType: "RUT_CO", filename: "a.pdf", mimeType: "application/pdf" }];
+			expect(service.firstIncompleteStep()).toBe("representatives");
 		});
 	});
 
@@ -469,7 +545,7 @@ describe("VerifyBusinessSessionService", () => {
 
 			service.submitRegistration().subscribe((ok) => {
 				expect(ok).toBe(false);
-				expect(service.error).toContain("KYC");
+				expect(service.error).toBe("verifyBusiness.errRepresentativeKycRequired");
 			});
 		});
 	});

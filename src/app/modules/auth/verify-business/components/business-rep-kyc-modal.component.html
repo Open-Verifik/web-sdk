@@ -86,11 +86,13 @@
 					{{ t("verifyBusiness.qrInstructions") || "Escanee el código QR con la cámara de su teléfono inteligente para capturar su documento y realizar la prueba de vida facial." }}
 				</p>
 
-				<div class="qr-canvas-box">
+				<p *ngIf="!repKycUrl" class="instruction-text" role="status">{{ t("verifyBusiness.repLinkUnavailable") }}</p>
+
+				<div class="qr-canvas-box" *ngIf="repKycUrl">
 					<canvas #qrCanvas class="qr-canvas"></canvas>
 				</div>
 
-				<div class="link-copy-box">
+				<div class="link-copy-box" *ngIf="repKycUrl">
 					<input type="text" readonly [value]="repKycUrl" class="link-input" [attr.aria-label]="t('verifyBusiness.repKycTitle') || 'Verification link'" />
 					<button type="button" class="copy-btn" (click)="copyLink()">
 						{{ linkCopied ? (t("verifyBusiness.copied") || "Copiado!") : (t("verifyBusiness.copy") || "Copiar") }}
@@ -104,7 +106,9 @@
 					{{ t("verifyBusiness.inlineInstructions") || "Abra el flujo biométrico en una ventana dedicada para escanear su documento de identidad y selfie con la cámara de este equipo." }}
 				</p>
 
-				<div class="inline-cta-box">
+				<p *ngIf="!repKycUrl" class="instruction-text" role="status">{{ t("verifyBusiness.repLinkUnavailable") }}</p>
+
+				<div class="inline-cta-box" *ngIf="repKycUrl">
 					<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="inline-icon" aria-hidden="true">
 						<rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
 						<line x1="8" y1="21" x2="16" y2="21" />
@@ -165,6 +169,8 @@
 						</button>
 					</div>
 				</div>
+
+				<p *ngIf="inviteFailed" class="invite-failed-alert" role="alert">{{ t("verifyBusiness.inviteFailed") }}</p>
 
 				<div *ngIf="inviteSent" class="invite-sent-alert" role="status">
 					<span>&#10003; {{ t("verifyBusiness.inviteDispatchedSuccess") || "¡Enlace de verificación enviado satisfactoriamente!" }}</span>
