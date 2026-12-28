@@ -2023,5 +2023,140 @@
     "mfa_save_sub": "Kung mawala ang telepono mo, isa sa mga ito ang magpapapasok sa iyo. Ngayon lang namin ito ipapakita.",
     "mfa_download": "I-download",
     "mfa_saved": "Naitabi ko na"
+  },
+  "company": {
+    "step": "Hakbang {{step}} ng {{total}}",
+    "back": "Bumalik",
+    "language": "Wika",
+    "secured": "Protektado ng Verifik",
+    "continue": "Magpatuloy",
+    "name": "Legal na pangalan",
+    "address": "Address",
+    "country": "Bansa",
+    "taxNumber": "Numero sa buwis",
+    "registered": "Narehistro noong",
+    "representedBy": "Kinakatawan ni",
+    "file": {
+      "label": "Ang file ng kompanya. {{count}} sa 4 na selyo ang nakalagay.",
+      "for": "Para sa {{project}}",
+      "record": "Tala ng rehistro",
+      "papers": "Mga dokumento",
+      "owners": "Mga may-ari"
+    },
+    "seal": {
+      "company": "Kompanya",
+      "papers": "Papeles",
+      "owners": "May-ari",
+      "you": "Ikaw"
+    },
+    "aside": {
+      "start": "Buksan ang file ng iyong kompanya",
+      "startSub": "Napupuno ito sa bawat beripikasyon.",
+      "which": "Sabihin kung aling kompanya ito",
+      "whichSub": "Ang rehistro ang pupuno sa iba pa.",
+      "open": "Bukas na ang iyong file",
+      "openSub": "May dagdag na selyo sa bawat beripikasyon.",
+      "wait": "Kailangang maghintay ang selyong ito",
+      "waitSub": "Puwede mong ituloy ang iba pa.",
+      "missing": "Gagawin natin sa ibang paraan",
+      "missingSub": "Patutunayan ito ng iyong mga dokumento."
+    },
+    "start": {
+      "title": "I-verify natin ang iyong kompanya",
+      "sub": "Hinihingi ito ng {{project}} bago buksan ang iyong account.",
+      "number": "Ang numero nito sa buwis",
+      "numberSub": "Ang rehistro ang pupuno sa iba pa",
+      "papers": "Ang mga dokumento nito",
+      "papersSub": "PDF o litrato ng bawat isa",
+      "owners": "Ang mga may-ari nito",
+      "ownersSub": "Ang kanilang email o telepono",
+      "you": "Ang iyong ID at mukha",
+      "youSub": "Isang litrato at sandaling pagtingin sa camera",
+      "go": "Magsimula"
+    },
+    "where": {
+      "title": "Saan nakarehistro ang iyong kompanya?",
+      "other": "Ibang bansa",
+      "choose": "Pumili ng bansa",
+      "any": "Wala sa listahang ito"
+    },
+    "number": {
+      "title": "Ano ang numero nito sa buwis?",
+      "sub": "Sa {{country}}, {{name}} ang tawag dito.",
+      "where": "Saan ito makikita",
+      "whereSub": "Nasa sertipiko sa buwis ng iyong kompanya.",
+      "go": "Hanapin ang kompanya ko"
+    },
+    "lookup": {
+      "title": "Hinahanap ang iyong kompanya",
+      "sub": "Ilang segundo lang ito.",
+      "asking": "Nagtatanong sa opisyal na rehistro",
+      "askingSub": "Pangalan, address at legal na kinatawan",
+      "opening": "Binubuksan ang file ng iyong kompanya"
+    },
+    "found": {
+      "title": "Ito ba ang iyong kompanya?",
+      "sub": "Ito ang nakasaad sa opisyal na rehistro.",
+      "yes": "Oo, ito nga",
+      "wrong": "May mali",
+      "notMine": "Hindi ko ito kompanya"
+    },
+    "fix": {
+      "title": "Ano ang kailangang baguhin?",
+      "sub": "Makikita ng tagasuri ang pagbabago mo katabi ng nasa rehistro.",
+      "go": "I-save at magpatuloy"
+    },
+    "notFound": {
+      "title": "Walang kompanyang may ganyang numero sa rehistro",
+      "sub": "Sumagot ito, pero hindi nito kilala ang numerong ito.",
+      "wrote": "Isinulat mo",
+      "note": "Kung bago ang kompanya, baka wala pa ito roon. Ilagay mo mismo ang mga detalye at patutunayan ito ng iyong mga dokumento.",
+      "correct": "Itama ang numero",
+      "byHand": "Ako ang maglalagay"
+    },
+    "noAnswer": {
+      "title": "Hindi sumasagot ang rehistro",
+      "sub": "Sistema nila ang problema, hindi ang iyong kompanya.",
+      "check": "Beripikasyon ng kompanya",
+      "checkSub": "Wala pang sagot",
+      "rest": "Mga dokumento, may-ari at ikaw",
+      "restSub": "Magagawa mo na ang mga ito ngayon",
+      "note": "Kung hindi pa rin ito sumagot, makikita ng {{project}} na nakabinbin ang beripikasyong ito. Hindi ito laban sa iyo.",
+      "go": "Ako ang maglalagay",
+      "retry": "Subukan ulit"
+    },
+    "byHand": {
+      "title": "Sabihin sa amin ang tungkol sa kompanya",
+      "sub": "Isulat ito ayon sa nasa mga dokumento.",
+      "founded": "Petsa ng pagkakatatag"
+    },
+    "contact": {
+      "title": "Paano namin makokontak ang kompanya?",
+      "sub": "Dito kami susulat kapag may balita.",
+      "email": "Email",
+      "phone": "Telepono",
+      "website": "Website, kung mayroon"
+    },
+    "error": {
+      "taxNumber": "Isulat ang numero sa buwis, hindi bababa sa 4 na karakter.",
+      "name": "Isulat ang legal na pangalan ng kompanya.",
+      "foundedOn": "Piliin ang petsa ng pagkakatatag.",
+      "address": "Isulat ang address ng kompanya.",
+      "representative": "Isulat ang pangalan ng legal na kinatawan.",
+      "email": "Isulat ang buong email, gaya ng name@company.com.",
+      "phone": "Isulat ang telepono kasama ang code ng bansa at lugar."
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    }
   }
 }

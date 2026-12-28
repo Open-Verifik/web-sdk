@@ -2023,5 +2023,140 @@
     "mfa_save_sub": "Si pierdes tu teléfono, uno de ellos te deja entrar. Solo los mostramos ahora.",
     "mfa_download": "Descargarlos",
     "mfa_saved": "Ya los guardé"
+  },
+  "company": {
+    "step": "Paso {{step}} de {{total}}",
+    "back": "Atrás",
+    "language": "Idioma",
+    "secured": "Protegido por Verifik",
+    "continue": "Continuar",
+    "name": "Razón social",
+    "address": "Dirección",
+    "country": "País",
+    "taxNumber": "Número fiscal",
+    "registered": "Registrada",
+    "representedBy": "Representada por",
+    "file": {
+      "label": "El expediente de la empresa. {{count}} de 4 sellos puestos.",
+      "for": "Para {{project}}",
+      "record": "Datos del registro",
+      "papers": "Documentos",
+      "owners": "Dueños"
+    },
+    "seal": {
+      "company": "Empresa",
+      "papers": "Papeles",
+      "owners": "Dueños",
+      "you": "Tú"
+    },
+    "aside": {
+      "start": "Abre el expediente de tu empresa",
+      "startSub": "Se completa con cada verificación.",
+      "which": "Dinos qué empresa es",
+      "whichSub": "El registro completa lo demás.",
+      "open": "Tu expediente está abierto",
+      "openSub": "Cada verificación suma un sello.",
+      "wait": "Este sello tendrá que esperar",
+      "waitSub": "Puedes seguir con lo demás.",
+      "missing": "Lo haremos de otra forma",
+      "missingSub": "Tus documentos lo respaldarán."
+    },
+    "start": {
+      "title": "Verifiquemos tu empresa",
+      "sub": "{{project}} lo pide antes de abrir tu cuenta.",
+      "number": "Su número fiscal",
+      "numberSub": "El registro completa lo demás",
+      "papers": "Sus documentos",
+      "papersSub": "Un PDF o una foto de cada uno",
+      "owners": "Sus dueños",
+      "ownersSub": "Su correo o su teléfono",
+      "you": "Tu identificación y tu cara",
+      "youSub": "Una foto y una mirada breve a la cámara",
+      "go": "Empezar"
+    },
+    "where": {
+      "title": "¿Dónde está registrada tu empresa?",
+      "other": "Otro país",
+      "choose": "Elige un país",
+      "any": "No está en esta lista"
+    },
+    "number": {
+      "title": "¿Cuál es su número fiscal?",
+      "sub": "En {{country}} se llama {{name}}.",
+      "where": "Dónde encontrarlo",
+      "whereSub": "Está en el certificado fiscal de tu empresa.",
+      "go": "Buscar mi empresa"
+    },
+    "lookup": {
+      "title": "Buscamos tu empresa",
+      "sub": "Tarda unos segundos.",
+      "asking": "Consultamos el registro oficial",
+      "askingSub": "Nombre, dirección y representante legal",
+      "opening": "Abrimos el expediente de tu empresa"
+    },
+    "found": {
+      "title": "¿Es esta tu empresa?",
+      "sub": "Esto es lo que dice el registro oficial.",
+      "yes": "Sí, es esta",
+      "wrong": "Hay algo mal",
+      "notMine": "No es mi empresa"
+    },
+    "fix": {
+      "title": "¿Qué hay que cambiar?",
+      "sub": "Quien revisa verá tu cambio junto a lo que dice el registro.",
+      "go": "Guardar y continuar"
+    },
+    "notFound": {
+      "title": "El registro no tiene una empresa con ese número",
+      "sub": "Respondió, pero no conoce este número.",
+      "wrote": "Escribiste",
+      "note": "Si la empresa es nueva, quizá todavía no aparezca. Llena los datos a mano y tus documentos los respaldarán.",
+      "correct": "Corregir el número",
+      "byHand": "Llenar los datos a mano"
+    },
+    "noAnswer": {
+      "title": "El registro no responde",
+      "sub": "Es su sistema, no tu empresa.",
+      "check": "Verificación de la empresa",
+      "checkSub": "Todavía sin respuesta",
+      "rest": "Documentos, dueños y tú",
+      "restSub": "Puedes hacerlos ahora",
+      "note": "Si sigue sin responder, {{project}} verá que esta verificación está pendiente. No cuenta en tu contra.",
+      "go": "Llenar los datos a mano",
+      "retry": "Intentar de nuevo"
+    },
+    "byHand": {
+      "title": "Cuéntanos de la empresa",
+      "sub": "Escríbelo como aparece en sus documentos.",
+      "founded": "Fecha de constitución"
+    },
+    "contact": {
+      "title": "¿Cómo contactamos a la empresa?",
+      "sub": "Escribiremos aquí cuando haya novedades.",
+      "email": "Correo",
+      "phone": "Teléfono",
+      "website": "Sitio web, si tiene"
+    },
+    "error": {
+      "taxNumber": "Escribe el número fiscal, con al menos 4 caracteres.",
+      "name": "Escribe la razón social de la empresa.",
+      "foundedOn": "Elige la fecha de constitución.",
+      "address": "Escribe la dirección de la empresa.",
+      "representative": "Escribe el nombre de su representante legal.",
+      "email": "Escribe un correo completo, como nombre@empresa.com.",
+      "phone": "Escribe el teléfono con código de país y de área."
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    }
   }
 }
