@@ -376,6 +376,7 @@ export function resolveResumeStep(currentStep?: string, status?: string): Busine
 	if (isTerminalBusinessStatus(status)) return "submitted";
 	switch (currentStep) {
 		case "documents":
+		case "company_documents":
 		case "corporate_documents":
 			return "documents";
 		case "representatives":

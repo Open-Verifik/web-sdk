@@ -31,6 +31,19 @@ describe("company step", () => {
 		expect(nextCompanyScreen("byHand", "next", "noAnswer")).toBe("contact");
 	});
 
+	it("goes straight to the form while there is no registry to ask", () => {
+		expect(nextCompanyScreen("taxNumber", "next", null, false)).toBe("byHand");
+		expect(nextCompanyScreen("byHand", "back", null)).toBe("taxNumber");
+		expect(nextCompanyScreen("contact", "back", null)).toBe("byHand");
+	});
+
+	it("doesn't accept a founding date in the future", () => {
+		const draft = { ...emptyCompany(), address: "Calle 1", city: "Cali", entityType: "SAS", name: "Luna", foundedOn: "2019-03-14" };
+
+		expect(missingFields("byHand", draft)).toEqual([]);
+		expect(missingFields("byHand", { ...draft, foundedOn: "2999-01-01" })).toEqual(["foundedOn"]);
+	});
+
 	it("names the fields that are missing or wrong", () => {
 		const draft = { ...emptyCompany(), email: "hola@", phone: "12" };
 

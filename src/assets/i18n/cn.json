@@ -1861,7 +1861,8 @@
       "ownersSub": "他们的邮箱或电话",
       "you": "您的证件和面部",
       "youSub": "拍一张照片，再看一下镜头",
-      "go": "开始"
+      "go": "开始",
+      "numberHandSub": "还有名称和地址"
     },
     "where": {
       "title": "您的企业在哪里注册？",
@@ -1917,14 +1918,18 @@
     "byHand": {
       "title": "介绍一下这家企业",
       "sub": "请按文件上的内容填写。",
-      "founded": "成立日期"
+      "founded": "成立日期",
+      "type": "企业类型",
+      "choose": "请选择",
+      "city": "城市"
     },
     "contact": {
       "title": "如何联系企业？",
       "sub": "有新消息时，我们会发到这里。",
       "email": "邮箱",
       "phone": "电话",
-      "website": "网站（如有）"
+      "website": "网站（如有）",
+      "saving": "正在保存…"
     },
     "error": {
       "taxNumber": "请输入税号，至少 4 个字符。",
@@ -1933,7 +1938,9 @@
       "address": "请输入企业地址。",
       "representative": "请输入法定代表人的姓名。",
       "email": "请输入完整的邮箱，例如 name@company.com。",
-      "phone": "请输入电话，包括国家和地区代码。"
+      "phone": "请输入电话，包括国家和地区代码。",
+      "entityType": "请选择企业类型。",
+      "city": "请输入城市。"
     },
     "languages": {
       "en": "English",
@@ -1946,6 +1953,18 @@
       "ru": "Русский",
       "in": "हिन्दी",
       "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "无法打开您的档案",
+      "sub": "请检查网络后重试。已保存的内容不会丢失。"
+    },
+    "linkOver": {
+      "title": "此链接已失效",
+      "sub": "请向 {{project}} 索取新链接。"
+    },
+    "unavailable": {
+      "title": "{{project}} 目前无法接收申请",
+      "sub": "这与您的企业无关。请稍后再试或联系他们。"
     }
   }
 }

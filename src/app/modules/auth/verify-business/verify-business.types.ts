@@ -100,6 +100,8 @@ export interface CompanyProfile {
 	intendedUseCase?: string;
 	expectedMonthlyVolume?: string;
 	privacyPolicyUrl?: string;
+	/** `yyyy-mm-dd` */
+	incorporationDate?: string;
 }
 
 export interface CorporateDocument {
