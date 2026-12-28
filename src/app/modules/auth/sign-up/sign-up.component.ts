@@ -309,14 +309,16 @@ export class AuthSignUpComponent implements OnInit, OnDestroy {
 			return;
 		}
 
+		const isV4 = this.projectFlow?.enrollmentClient === "v4";
+
 		if (
 			this.project?._id &&
 			this.projectFlow?.target !== "business" &&
-			(this.projectFlow?.enrollmentClient === "v2" || Boolean(this.projectFlow?.verifyStyle))
+			(isV4 || this.projectFlow?.enrollmentClient === "v2" || Boolean(this.projectFlow?.verifyStyle))
 		) {
 			this._projectLoadFinished = true;
 			this._splashScreenService.hide();
-			this._router.navigate(["/verify", this.project._id], {
+			this._router.navigate([isV4 ? "/v4" : "/verify", this.project._id], {
 				queryParamsHandling: "preserve",
 				replaceUrl: true,
 			});

@@ -8,7 +8,7 @@
 			<!-- The person's pass ------------------------------------------------------------------------------- -->
 			<aside class="v4-side">
 				<div class="v4-brand">
-					<span class="v4-logo" *ngIf="session.project?.branding?.logo as logo" [attr.data-shape]="logoMetrics.shape">
+					<span class="v4-logo" *ngIf="logo" [attr.data-shape]="logoMetrics.shape">
 						<img [src]="logo" [alt]="projectName" (load)="onLogoLoad($event)" />
 					</span>
 					<span *ngIf="showBrandName">{{ projectName }}</span>
@@ -16,7 +16,7 @@
 				<div class="v4-pass" *ngIf="seals.length">
 					<v4-pass
 						[project]="projectName"
-						[logo]="session.project?.branding?.logo || null"
+						[logo]="logo"
 						[isLogoWide]="!showBrandName"
 						[name]="passName"
 						[photo]="passPhoto"

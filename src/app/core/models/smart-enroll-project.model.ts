@@ -79,6 +79,8 @@ export interface Branding {
 	image?: string | null;
 	imageBackgroundColor?: string;
 	logo?: string;
+	/** Version of the logo that can be read on white. */
+	logoOnWhite?: string | null;
 	textColor?: string;
 	titleColor?: string;
 }
@@ -222,7 +224,7 @@ export interface LivenessSettings {
 export interface OnboardingSettings {
 	basicInformation: BasicInformationSettings;
 	document: DocumentSettings;
-	enrollmentClient?: "legacy" | "v2";
+	enrollmentClient?: "legacy" | "v2" | "v4";
 	verifyStyle?: "a" | "b" | "c" | "d" | "e" | "f";
 	flowOrder?: "contact_first" | "consent_first";
 	form?: string;
