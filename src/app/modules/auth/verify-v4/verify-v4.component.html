@@ -1,0 +1,881 @@
+<ng-container *transloco="let t">
+	<div class="v4" [attr.data-layout]="layout" [attr.data-view]="view" [class.has-pass]="view !== 'loading'" [ngStyle]="palette">
+		<div *ngIf="view === 'loading'; else flow" class="v4-loading" role="status" [attr.aria-label]="t('verify.identityVerification')">
+			<span class="v4-spinner"></span>
+		</div>
+
+		<ng-template #flow>
+			<!-- The person's pass ------------------------------------------------------------------------------- -->
+			<aside class="v4-side">
+				<div class="v4-brand">
+					<span class="v4-logo" *ngIf="logo" [attr.data-shape]="logoMetrics.shape">
+						<img [src]="logo" [alt]="projectName" (load)="onLogoLoad($event)" />
+					</span>
+					<span *ngIf="showBrandName">{{ projectName }}</span>
+				</div>
+				<div class="v4-pass" *ngIf="seals.length">
+					<v4-pass
+						[project]="projectName"
+						[logo]="logo"
+						[isLogoWide]="!showBrandName"
+						[name]="passName"
+						[photo]="passPhoto"
+						[lines]="passLines"
+						[seals]="seals"
+					></v4-pass>
+				</div>
+				<div class="v4-headline" *ngIf="headline as line">
+					<p class="v4-headline__title">{{ t(line.title, line.params) }}</p>
+					<p>{{ t(line.sub, line.params) }}</p>
+				</div>
+			</aside>
+
+			<!-- One step at a time ------------------------------------------------------------------------------- -->
+			<main class="v4-main">
+				<header class="v4-bar">
+					<button
+						*ngIf="session.showHeader && (session.history.length > 0 || session.sheet || versions.length)"
+						type="button"
+						class="v4-square"
+						[attr.aria-label]="t('verify.back')"
+						(click)="goBack()"
+					>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.5 4.5 12l6.5 6.5" /></svg>
+					</button>
+					<p *ngIf="layout === 'camera'; else stepText" class="v4-step">{{ t(categoryLabel(session.category)) }}</p>
+					<ng-template #stepText>
+						<p class="v4-step">
+							<ng-container *ngIf="isStepShown">{{ t("v4.step", { step: stepNumber, total: stepCount }) }}</ng-container>
+						</p>
+					</ng-template>
+					<button
+						*ngIf="session.languages.length > 1"
+						type="button"
+						class="v4-square v4-lang"
+						[attr.aria-label]="t('verify.languageTitle') + ': ' + languageLabel"
+						(click)="session.openSheet('language')"
+					>
+						{{ activeLangShort }}
+					</button>
+				</header>
+
+				<div class="v4-rep" *ngIf="session.repContext as rep">
+					<strong>{{ rep.fullName }}</strong>
+					<span>{{ rep.documentType }}: {{ rep.documentNumber }}<ng-container *ngIf="rep.companyName"> · {{ rep.companyName }}</ng-container></span>
+				</div>
+
+				<div class="v4-body" [ngSwitch]="view">
+					<!-- Can't start -->
+					<section *ngSwitchCase="'upgrade'" class="v4-note">
+						<ng-container *ngTemplateOutlet="alertSeal"></ng-container>
+						<h1 #title tabindex="-1">{{ t("verify.upgradeTitle") }}</h1>
+						<p>{{ t(session.settings?.humanAuthn ? "verify.humanIdUpgradeBody" : "verify.upgradeBody") }}</p>
+					</section>
+
+					<section *ngSwitchCase="'countryBlocked'" class="v4-note">
+						<ng-container *ngTemplateOutlet="alertSeal"></ng-container>
+						<h1 #title tabindex="-1">{{ t("verify.countryTitle") }}</h1>
+						<p>{{ t("verify.countryBody", { country: session.detectedCountry }) }}</p>
+						<div class="v4-actions" *ngIf="session.projectFlow?.integrations?.redirectUrl">
+							<button type="button" class="v4-button" (click)="session.leaveBlockedCountry()">{{ t("verify.continueToProject") }}</button>
+						</div>
+					</section>
+
+					<section *ngSwitchCase="'error'" class="v4-note">
+						<ng-container *ngTemplateOutlet="alertSeal"></ng-container>
+						<h1 #title tabindex="-1">{{ t(session.errorTitleKey || "verify.errorTitle") }}</h1>
+						<p>{{ session.resolveErrorText(t) }}</p>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" (click)="session.back()">{{ t("verify.back") }}</button>
+						</div>
+					</section>
+
+					<!-- Who are you -->
+					<form *ngSwitchCase="'signup'" class="v4-form" (ngSubmit)="session.continueContact()">
+						<h1 #title tabindex="-1">{{ t("v4.signupTitle") }}</h1>
+						<p *ngIf="session.settings?.document !== 'skip'">{{ t("v4.signupHint") }}</p>
+
+						<label class="v4-field" *ngIf="session.settings?.fullName && !session.settings?.firstName">
+							{{ t("verify.fullName") }}
+							<input [(ngModel)]="session.draft.fullName" name="fullName" autocomplete="name" />
+						</label>
+						<div class="v4-pair" *ngIf="session.settings?.firstName || session.settings?.lastName">
+							<label class="v4-field" *ngIf="session.settings?.firstName">
+								{{ t("verify.firstName") }}
+								<input [(ngModel)]="session.draft.firstName" name="firstName" autocomplete="given-name" />
+							</label>
+							<label class="v4-field" *ngIf="session.settings?.lastName">
+								{{ t("verify.lastName") }}
+								<input [(ngModel)]="session.draft.lastName" name="lastName" autocomplete="family-name" />
+							</label>
+						</div>
+						<label class="v4-field" *ngIf="session.settings?.email">
+							{{ t("verify.emailLabel") }}
+							<input [(ngModel)]="session.draft.email" name="email" type="email" autocomplete="email" />
+						</label>
+						<div class="v4-field" *ngIf="session.settings?.phone">
+							<label for="v4-phone">{{ t("verify.phoneLabel") }}</label>
+							<div class="v4-phone" [class.has-error]="signupPhoneError">
+								<select [(ngModel)]="session.draft.countryCode" name="countryCode" [attr.aria-label]="t('verify.country')">
+									<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
+								</select>
+								<input
+									id="v4-phone"
+									[(ngModel)]="session.draft.phone"
+									name="phone"
+									inputmode="tel"
+									autocomplete="tel-national"
+									(blur)="phoneTouched = true"
+									[attr.aria-invalid]="signupPhoneError ? 'true' : null"
+									[attr.aria-describedby]="signupPhoneError ? 'v4-phone-error' : null"
+								/>
+							</div>
+							<p class="v4-error" id="v4-phone-error" role="alert" *ngIf="signupPhoneError as issue">{{ t(issue.messageKey, issue.params) }}</p>
+						</div>
+						<div class="v4-choices" role="group" [attr.aria-label]="t('verify.phoneLabel')" *ngIf="session.settings?.phoneGateway === 'both'">
+							<button type="button" [attr.aria-pressed]="session.draft.phoneGateway === 'sms'" (click)="session.setGateway('sms')">
+								{{ t("verify.sms") }}
+							</button>
+							<button type="button" [attr.aria-pressed]="session.draft.phoneGateway === 'whatsapp'" (click)="session.setGateway('whatsapp')">
+								{{ t("verify.whatsapp") }}
+							</button>
+						</div>
+						<label class="v4-field" *ngIf="hasAdditionalField('gender')">
+							{{ t("signup.gender") }}
+							<select [(ngModel)]="session.draft.gender" name="gender" autocomplete="sex">
+								<option value="">—</option>
+								<option value="M">{{ t("signup.gender_male") }}</option>
+								<option value="F">{{ t("signup.gender_female") }}</option>
+								<option value="NB">{{ t("signup.gender_non_binary") }}</option>
+								<option value="NA">{{ t("signup.gender_prefer_not_to_say") }}</option>
+							</select>
+						</label>
+						<label class="v4-field" *ngIf="hasAdditionalField('dateOfBirth')">
+							{{ t("signup.date_of_birth") }}
+							<input type="date" [ngModel]="session.draft.dateOfBirth" (ngModelChange)="onDateOfBirthChange($event)" name="dateOfBirth" autocomplete="bday" />
+						</label>
+						<label class="v4-field" *ngIf="hasAdditionalField('age')">
+							{{ t("signup.age") }}
+							<input type="number" min="18" max="120" [(ngModel)]="session.draft.age" name="age" />
+						</label>
+						<ng-container *ngIf="hasAdditionalField('address')">
+							<label class="v4-field">
+								{{ t("signup.addressLine1") }}
+								<input [(ngModel)]="session.draft.addressLine1" name="addressLine1" autocomplete="address-line1" />
+							</label>
+							<label class="v4-field">
+								{{ t("signup.addressLine2") }}
+								<input [(ngModel)]="session.draft.addressLine2" name="addressLine2" autocomplete="address-line2" />
+							</label>
+							<div class="v4-pair">
+								<label class="v4-field">
+									{{ t("signup.city") }}
+									<input [(ngModel)]="session.draft.city" name="city" autocomplete="address-level2" />
+								</label>
+								<label class="v4-field">
+									{{ t("signup.state") }}
+									<input [(ngModel)]="session.draft.state" name="state" autocomplete="address-level1" />
+								</label>
+							</div>
+						</ng-container>
+						<label class="v4-field" *ngIf="hasAdditionalField('postalCode')">
+							{{ t("signup.postalCode") }}
+							<input [(ngModel)]="session.draft.postalCode" name="postalCode" autocomplete="postal-code" />
+						</label>
+						<label class="v4-field" *ngIf="hasAdditionalField('country')">
+							{{ t("signup.country") }}
+							<select [(ngModel)]="session.draft.country" name="country" autocomplete="country-name">
+								<option value="">—</option>
+								<option *ngFor="let option of session.countries" [value]="option.country">{{ option.country }}</option>
+							</select>
+						</label>
+						<div class="v4-check" *ngIf="session.settings?.showTerms || session.settings?.showPrivacy">
+							<input id="v4-agreements" type="checkbox" [(ngModel)]="session.draft.agreements" name="agreements" />
+							<div>
+								<label for="v4-agreements">{{ t("verify.agreeTerms") }}</label>
+								<a *ngIf="session.settings?.showTerms && session.project?.termsAndConditionsUrl as terms" [href]="terms" target="_blank" rel="noopener">{{
+									t("verify.terms")
+								}}</a>
+								<a *ngIf="session.settings?.showPrivacy && session.project?.privacyUrl as privacy" [href]="privacy" target="_blank" rel="noopener">{{
+									t("verify.privacy")
+								}}</a>
+							</div>
+						</div>
+						<div class="v4-actions">
+							<button type="submit" class="v4-button" [disabled]="!canContinue() || session.busy" [class.is-busy]="session.busy" [attr.aria-busy]="session.busy">
+								{{ t("verify.continue") }}
+							</button>
+							<p class="v4-small" *ngIf="signInHref as href">
+								{{ t("signup.auth_question") }} <a [href]="href" (click)="goToSignIn($event)">{{ t("signup.auth_link") }}</a>
+							</p>
+						</div>
+					</form>
+
+					<!-- The code -->
+					<ng-container *ngSwitchCase="'emailCode'"><ng-container *ngTemplateOutlet="codeStep"></ng-container></ng-container>
+					<ng-container *ngSwitchCase="'phoneCode'"><ng-container *ngTemplateOutlet="codeStep"></ng-container></ng-container>
+
+					<!-- What comes next -->
+					<section *ngSwitchCase="'kycPrompt'" class="v4-ask">
+						<ng-container *ngTemplateOutlet="verifiedNotice"></ng-container>
+						<h1 #title tabindex="-1">{{ t("verify.kycPromptTitle") }}</h1>
+						<p>{{ t("verify.kycPromptBody", { project: projectName }) }}</p>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" [disabled]="session.busy" [class.is-busy]="session.busy" (click)="session.proceedToConsent()">
+								{{ t("verify.kycPromptVerifyNow") }}
+							</button>
+							<button type="button" class="v4-link" [disabled]="session.busy" (click)="session.skipKycForNow()">{{ t("verify.kycPromptDoLater") }}</button>
+						</div>
+					</section>
+
+					<section *ngSwitchCase="'consent'" class="v4-ask">
+						<ng-container *ngTemplateOutlet="verifiedNotice"></ng-container>
+						<h1 #title tabindex="-1">{{ t(session.settings?.humanAuthn ? "verify.humanIdConsentTitle" : "v4.consentTitle") }}</h1>
+						<p>{{ t("v4.consentLead", { project: projectName }) }}</p>
+						<ul class="v4-asks">
+							<li *ngIf="session.settings?.document !== 'skip'">
+								<span aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="icons.document" /></svg></span>
+								<div>
+									<strong>{{ t("v4.consentDocTitle") }}</strong>
+									<button type="button" class="v4-inline" (click)="session.openSheet('acceptedIds')">{{ t("v4.consentDocLink") }}</button>
+								</div>
+							</li>
+							<li *ngIf="session.settings?.liveness !== 'skip'">
+								<span aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="icons.selfie" /></svg></span>
+								<div>
+									<strong>{{ t("v4.consentFaceTitle") }}</strong>
+									<p>{{ t(session.settings?.humanAuthn ? "verify.humanIdConsentRow1" : "v4.consentFaceBody") }}</p>
+								</div>
+							</li>
+						</ul>
+						<p class="v4-legal">
+							{{ t(session.settings?.humanAuthn ? "verify.humanIdConsentRow2" : "verify.consentRow2", { project: projectName }) }}
+							{{ t(session.settings?.humanAuthn ? "verify.humanIdConsentRow3" : "verify.consentRow3") }}
+							<a *ngIf="session.project?.privacyUrl as privacy" [href]="privacy" target="_blank" rel="noopener">{{ t("verify.privacyPolicy") }}</a>
+						</p>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" [disabled]="session.busy" [class.is-busy]="session.busy" [attr.aria-busy]="session.busy" (click)="session.agree()">
+								{{ t("verify.agree") }}
+							</button>
+							<button *ngIf="session.canSkipKyc; else declineLink" type="button" class="v4-link" [disabled]="session.busy" (click)="session.skipKycForNow()">
+								{{ t("verify.kycPromptDoLater") }}
+							</button>
+							<ng-template #declineLink>
+								<button type="button" class="v4-link" [disabled]="session.busy" (click)="session.decline()">{{ t("verify.decline") }}</button>
+							</ng-template>
+						</div>
+					</section>
+
+					<section *ngSwitchCase="'decline'" class="v4-note">
+						<ng-container *ngTemplateOutlet="alertSeal"></ng-container>
+						<h1 #title tabindex="-1">{{ t("verify.declineTitle") }}</h1>
+						<p>{{ t("verify.declineBody") }}</p>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" (click)="session.backToConsent()">{{ t("verify.backToConsent") }}</button>
+							<button type="button" class="v4-link" (click)="session.leaveProject()">{{ t("verify.goBackToProject", { project: projectName }) }}</button>
+						</div>
+					</section>
+
+					<!-- Go on with the phone -->
+					<section *ngSwitchCase="'handoff'" class="v4-handoff">
+						<ng-container *ngIf="session.handoffPhase === 'qr' || session.showQrOverride; else onPhone">
+							<h1 #title tabindex="-1">{{ t("v4.handoffTitle") }}</h1>
+							<p>{{ t("v4.handoffBody") }}</p>
+							<div class="v4-qr"><canvas #qr></canvas></div>
+							<p class="v4-waiting" role="status">{{ t("verify.handoffWaitingPhone") }}</p>
+							<div class="v4-links">
+								<button type="button" class="v4-link" *ngIf="session.handoffPhase !== 'qr'" (click)="session.toggleQrOverride(false)">
+									{{ t("verify.handoffBackToProgress") }}
+								</button>
+								<button type="button" class="v4-link" (click)="session.continueOnDevice()">{{ t("v4.handoffHere") }}</button>
+								<button type="button" class="v4-link" (click)="session.copyLink()">{{ t(session.copied ? "verify.copied" : "verify.copyLink") }}</button>
+								<button type="button" class="v4-link" *ngIf="session.canSkipKyc" [disabled]="session.busy" (click)="session.skipKycForNow()">
+									{{ t("verify.kycPromptDoLater") }}
+								</button>
+							</div>
+						</ng-container>
+						<ng-template #onPhone>
+							<h1 #title tabindex="-1">{{ t(session.handoffQuietMinutes > 0 ? "verify.handoffIdleTitle" : "v4.handoffOnTitle") }}</h1>
+							<p>
+								{{
+									session.handoffQuietMinutes > 0
+										? t("verify.handoffIdleBody", { minutes: session.handoffQuietMinutes })
+										: t("verify.handoffConnectedBody")
+								}}
+							</p>
+							<ol class="v4-track" role="status">
+								<li class="is-done"><ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("verify.handoffStepConnected") }}</li>
+								<li
+									*ngIf="session.settings?.document !== 'skip'"
+									[class.is-now]="session.handoffPhase === 'document'"
+									[class.is-done]="session.handoffPhase === 'liveness' || session.handoffPhase === 'completed'"
+								>
+									<ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("verify.handoffStepDocument") }}
+								</li>
+								<li
+									*ngIf="session.settings?.liveness !== 'skip'"
+									[class.is-now]="session.handoffPhase === 'liveness'"
+									[class.is-done]="session.handoffPhase === 'completed'"
+								>
+									<ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("verify.handoffStepSelfie") }}
+								</li>
+								<li [class.is-now]="session.handoffPhase === 'completed'"><ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("verify.handoffStepResult") }}</li>
+							</ol>
+							<div class="v4-links">
+								<button type="button" class="v4-link" (click)="session.toggleQrOverride(true)">{{ t("verify.handoffShowQrAgain") }}</button>
+								<button type="button" class="v4-link" (click)="session.continueOnDevice()">{{ t("v4.handoffHere") }}</button>
+							</div>
+						</ng-template>
+					</section>
+
+					<!-- Which ID -->
+					<section *ngSwitchCase="'pick'" class="v4-pick">
+						<ng-container *ngIf="!versions.length; else pickVersionStep">
+							<h1 #title tabindex="-1">{{ t("v4.pickTitle") }}</h1>
+							<label class="v4-issued" [class.has-error]="countryMissing">
+								{{ t("v4.pickIssued") }}
+								<select [ngModel]="session.country" (ngModelChange)="pickCountry($event)" name="idCountry" [attr.aria-invalid]="countryMissing ? 'true' : null">
+									<option value="" disabled>{{ t("v4.pickCountry") }}</option>
+									<option *ngFor="let option of session.countries" [value]="option.country">{{ option.country }}</option>
+								</select>
+							</label>
+							<p class="v4-error" role="alert" *ngIf="countryMissing">{{ t("v4.pickCountryFirst") }}</p>
+							<div class="v4-ids">
+								<button *ngFor="let category of session.categories" type="button" class="v4-id" [attr.data-kind]="category" (click)="pick(category)">
+									<span>
+										<strong>{{ t(categoryLabel(category)) }}</strong>
+										<small>{{ t(needsBack(category) ? "v4.pickBoth" : "v4.pickOne") }}</small>
+									</span>
+									<v4-art [kind]="category === 'passport' ? 'passport' : 'front'" [category]="category" [country]="session.country"></v4-art>
+								</button>
+							</div>
+							<div class="v4-actions">
+								<button
+									*ngIf="session.bothDocumentMethodsAllowed"
+									type="button"
+									class="v4-outline"
+									(click)="session.selectDocumentMethod(session.effectiveDocumentMethod === 'upload' ? 'scan' : 'upload')"
+								>
+									{{ t(session.effectiveDocumentMethod === "upload" ? "verify.useCameraInstead" : "verify.uploadPhotoInstead") }}
+								</button>
+								<button type="button" class="v4-link" *ngIf="session.canSkipKyc" [disabled]="session.busy" (click)="session.skipKycForNow()">
+									{{ t("verify.kycPromptDoLater") }}
+								</button>
+								<button type="button" class="v4-link" *ngIf="session.canSkipDocumentStep" [disabled]="session.busy" (click)="session.skipDocument()">
+									{{ t("verify.skip") }}
+								</button>
+							</div>
+						</ng-container>
+						<ng-template #pickVersionStep>
+							<h1 #title tabindex="-1">{{ t("v4.pickVersion") }}</h1>
+							<ul class="v4-versions">
+								<li *ngFor="let version of versions">
+									<button type="button" (click)="pickVersion(version)">
+										{{ version.title || version.name || t(categoryLabel(session.category)) }}
+										<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+									</button>
+								</li>
+							</ul>
+						</ng-template>
+					</section>
+
+					<!-- The camera -->
+					<section *ngSwitchCase="'front'" class="v4-shoot"><ng-container *ngTemplateOutlet="shoot; context: { side: 'front' }"></ng-container></section>
+					<section *ngSwitchCase="'back'" class="v4-shoot"><ng-container *ngTemplateOutlet="shoot; context: { side: 'back' }"></ng-container></section>
+
+					<section *ngSwitchCase="'flip'" class="v4-shoot v4-flip">
+						<div class="v4-stage">
+							<h1 #title tabindex="-1">{{ t("v4.flipTitle") }}</h1>
+							<button type="button" class="v4-turn" [attr.aria-label]="t('verify.imReady')" (click)="session.readyForBack()">
+								<v4-art kind="front" [category]="session.category" [country]="session.country"></v4-art>
+								<v4-art kind="back" [category]="session.category" [country]="session.country"></v4-art>
+							</button>
+							<p class="v4-flip__done"><ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("v4.flipDone") }}</p>
+						</div>
+						<div class="v4-deck">
+							<ng-container *ngTemplateOutlet="sides; context: { side: 'back' }"></ng-container>
+							<button type="button" class="v4-button v4-button--light" (click)="session.readyForBack()">{{ t("verify.imReady") }}</button>
+						</div>
+					</section>
+
+					<!-- A photo the person took or uploaded -->
+					<ng-container *ngSwitchCase="'reviewFront'"><ng-container *ngTemplateOutlet="review; context: { titleKey: 'verify.reviewTitle' }"></ng-container></ng-container>
+					<ng-container *ngSwitchCase="'reviewBack'"><ng-container *ngTemplateOutlet="review; context: { titleKey: 'verify.reviewBackTitle' }"></ng-container></ng-container>
+
+					<section *ngSwitchCase="'checking'" class="v4-checking" role="status">
+						<div class="v4-checking__photo">
+							<img *ngIf="session.pending?.rawImage as photo; else drawnPhoto" [src]="photo" alt="" />
+							<ng-template #drawnPhoto><v4-art kind="front" [category]="session.category" [country]="session.country"></v4-art></ng-template>
+							<span class="v4-checking__light" aria-hidden="true"></span>
+						</div>
+						<h1 #title tabindex="-1">{{ t("v4.checkTitle") }}</h1>
+						<p>{{ t("v4.checkBody") }}</p>
+					</section>
+
+					<!-- What the ID says -->
+					<section *ngSwitchCase="'ocrReview'" class="v4-ocr">
+						<h1 #title tabindex="-1">{{ t(session.documentMismatch ? "verify.ocrMismatchTitle" : "v4.ocrTitle") }}</h1>
+						<p>{{ t(session.documentMismatch ? "verify.ocrMismatchBody" : "v4.ocrBody") }}</p>
+
+						<ng-container *ngIf="session.documentMismatch; else ocrFields">
+							<dl class="v4-facts">
+								<div>
+									<dt>{{ t("verify.ocrRequestedDoc") }}</dt>
+									<dd>
+										{{ session.template?.title || session.template?.name || t(categoryLabel(session.category)) }}
+										({{ session.country || session.registration?.documentValidation?.country }})
+									</dd>
+								</div>
+								<div *ngIf="session.documentClassification?.detectedDocumentName || session.documentClassification?.detectedDocumentType as detected">
+									<dt>{{ t("verify.ocrDetectedDoc") }}</dt>
+									<dd>{{ detected }}</dd>
+								</div>
+							</dl>
+							<p *ngIf="session.documentClassification?.reason as reason">{{ reason }}</p>
+							<div class="v4-actions">
+								<button type="button" class="v4-button" (click)="session.retakeFromOcrReview()">{{ t("verify.retake") }}</button>
+								<button type="button" class="v4-link" (click)="session.changeDocumentTypeFromOcrReview()">{{ t("verify.ocrChangeDocumentType") }}</button>
+							</div>
+						</ng-container>
+
+						<ng-template #ocrFields>
+							<div class="v4-ocr__photos" *ngIf="session.documentFaceImage || session.submittedDocument">
+								<img class="v4-ocr__face" *ngIf="session.documentFaceImage as face" [src]="face" alt="" />
+								<img class="v4-ocr__card" *ngIf="session.submittedDocument as card" [src]="card" alt="" (error)="session.onSubmittedDocError()" />
+							</div>
+							<dl class="v4-facts">
+								<div *ngFor="let field of session.ocrFields; trackBy: trackField" [class.is-changed]="session.isOcrFieldModified(field.key)">
+									<dt [id]="'v4-ocr-' + field.key">{{ field.labelKey ? t(field.labelKey) : field.fallbackLabel }}</dt>
+									<dd *ngIf="!session.ocrEditing">{{ session.ocrDraft[field.key] || "—" }}</dd>
+									<dd *ngIf="session.ocrEditing">
+										<input
+											[(ngModel)]="session.ocrDraft[field.key]"
+											[name]="'ocr_' + field.key"
+											[attr.aria-labelledby]="'v4-ocr-' + field.key"
+											(ngModelChange)="session.changed.next()"
+										/>
+										<button type="button" class="v4-inline" *ngIf="session.isOcrFieldModified(field.key)" (click)="session.resetOcrField(field.key)">
+											{{ t("verify.ocrResetField") }}
+										</button>
+									</dd>
+								</div>
+							</dl>
+							<p class="v4-message" role="status" *ngIf="session.verifyNamesEnabled && session.nameValidationState === 'running'">
+								<span class="v4-spinner v4-spinner--small" aria-hidden="true"></span>{{ t("verify.ocrValidatingNames") }}
+							</p>
+							<p class="v4-message is-good" role="status" *ngIf="session.verifyNamesEnabled && session.nameValidationState === 'passed'">
+								<ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("verify.ocrNamesVerified") }}
+							</p>
+							<div class="v4-message is-bad" role="alert" *ngIf="session.verifyNamesEnabled && session.nameValidationState === 'mismatch'">
+								<div>
+									{{ t("verify.ocrNamesMismatchBody") }}
+									<button type="button" class="v4-inline" (click)="session.proceedWithManualVerification()">{{ t("verify.ocrProceedManual") }}</button>
+								</div>
+							</div>
+							<div class="v4-actions">
+								<button type="button" class="v4-button" [disabled]="session.busy" [class.is-busy]="session.busy" [attr.aria-busy]="session.busy" (click)="session.confirmOcrReview()">
+									{{ t("v4.ocrYes") }}
+								</button>
+								<div class="v4-links">
+									<button type="button" class="v4-link" [disabled]="session.busy" (click)="session.toggleOcrEditing()">
+										{{ t(session.ocrEditing ? "verify.ocrDoneEditing" : "v4.ocrFix") }}
+									</button>
+									<button type="button" class="v4-link" [disabled]="session.busy" (click)="session.retakeFromOcrReview()">{{ t("verify.retake") }}</button>
+								</div>
+							</div>
+						</ng-template>
+					</section>
+
+					<!-- The face -->
+					<section *ngSwitchCase="'selfieIntro'" class="v4-face">
+						<div class="v4-ring" aria-hidden="true"><v4-art kind="face"></v4-art></div>
+						<h1 #title tabindex="-1">{{ t(session.settings?.humanAuthn ? "verify.humanIdSelfieTitle" : "v4.selfieTitle") }}</h1>
+						<p>
+							{{
+								t(
+									session.settings?.humanAuthn
+										? "verify.humanIdSelfieBody"
+										: session.selfieCapture === "3d"
+										? "v4.selfieBody"
+										: "verify.selfieBody"
+								)
+							}}
+						</p>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" [disabled]="session.busy" (click)="session.continueSelfie()">{{ t("v4.selfieStart") }}</button>
+							<button type="button" class="v4-link" *ngIf="session.canSkipLivenessStep" [disabled]="session.busy" (click)="session.skipLiveness()">
+								{{ t(session.canSkipKyc && !session.registration?.documentValidation ? "verify.kycPromptDoLater" : "verify.skip") }}
+							</button>
+						</div>
+					</section>
+
+					<section *ngSwitchCase="'selfie'" class="v4-selfie">
+						<h1 #title tabindex="-1" class="v4-hidden">{{ t("v4.selfieTitle") }}</h1>
+						<div *ngIf="isTour; else realSelfie" class="v4-face">
+							<div class="v4-ring is-turning" aria-hidden="true"><v4-art kind="face"></v4-art></div>
+							<p class="v4-tour-note">{{ t("v4.selfieBody") }}</p>
+						</div>
+						<ng-template #realSelfie>
+							<verify-selfie-3d
+								*ngIf="session.selfieCapture === '3d'; else ovalSelfie"
+								[phase]="session.selfiePhase"
+								[isHumanAuthn]="!!session.settings?.humanAuthn"
+								[canSkip]="session.canSkipLivenessStep"
+								(captured)="session.onSelfie($event)"
+								(permissionDenied)="session.openSheet('camera')"
+								(skipped)="session.skipLiveness()"
+								(unavailable)="session.useRegularSelfie()"
+							></verify-selfie-3d>
+							<ng-template #ovalSelfie>
+								<verify-selfie
+									[phase]="session.selfiePhase"
+									[isHumanAuthn]="!!session.settings?.humanAuthn"
+									[canSkip]="session.canSkipLivenessStep"
+									(captured)="session.onSelfie($event)"
+									(permissionDenied)="session.openSheet('camera')"
+									(skipped)="session.skipLiveness()"
+								></verify-selfie>
+							</ng-template>
+						</ng-template>
+					</section>
+
+					<section *ngSwitchCase="'retry'" class="v4-note">
+						<ng-container *ngTemplateOutlet="alertSeal"></ng-container>
+						<h1 #title tabindex="-1">{{ t(session.retryTitleKey || "verify.retryTitle") }}</h1>
+						<p>{{ session.resolveRetryText(t) }}</p>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" (click)="session.tryAgain()">{{ t("verify.tryAgain") }}</button>
+						</div>
+					</section>
+
+					<!-- The end -->
+					<section *ngSwitchCase="'humanId'" class="v4-human">
+						<verify-human-id
+							*ngIf="session.humanId as humanId; else humanIdFallback"
+							[result]="humanId"
+							[publicDataKeys]="session.settings?.humanAuthn?.publicDataKeys || []"
+							[projectName]="projectName"
+							[showContinue]="!!session.projectFlow?.integrations?.redirectUrl || session.isMobileHandoff"
+							(continued)="session.redirectNow()"
+						></verify-human-id>
+						<ng-template #humanIdFallback>
+							<h1 #title tabindex="-1">{{ t(session.registration?.status === "FAILED" ? "verify.errorTitle" : "verify.humanIdAlreadyIssuedTitle") }}</h1>
+							<p>{{ t(session.registration?.status === "FAILED" ? "verify.errorBody" : "verify.humanIdAlreadyIssuedBody") }}</p>
+							<div class="v4-actions" *ngIf="session.projectFlow?.integrations?.redirectUrl">
+								<button type="button" class="v4-button" (click)="session.redirectNow()">{{ t("verify.submittedContinueBtn", { project: projectName }) }}</button>
+							</div>
+						</ng-template>
+						<div class="v4-actions" *ngIf="returnTo">
+							<button type="button" class="v4-button" (click)="continueToSignIn()">{{ t("verify.continue_to_sign_in") }}</button>
+						</div>
+					</section>
+
+					<section *ngSwitchCase="'submitted'" class="v4-end">
+						<ng-container *ngIf="session.finalDocumentError"><ng-container *ngTemplateOutlet="alertSeal"></ng-container></ng-container>
+						<div class="v4-end__text" role="status">
+							<h1 #title tabindex="-1">{{ endTitle(t) }}</h1>
+							<p>{{ endBody(t) }}</p>
+							<p *ngIf="session.showAccountCreated">{{ t("verify.accountCreated") }}</p>
+						</div>
+						<ul class="v4-results" *ngIf="!session.finalDocumentError">
+							<li *ngFor="let result of results">
+								<span class="v4-results__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path [attr.d]="icons[result.icon]" /></svg></span>
+								<div>
+									<strong>{{ t(result.labelKey) }}</strong>
+									<p *ngIf="result.value || result.valueKey">{{ result.value || t(result.valueKey || "") }}</p>
+								</div>
+								<span class="v4-results__status" [attr.data-status]="result.status">
+									<ng-container *ngIf="result.status !== 'later'"><ng-container *ngTemplateOutlet="tick"></ng-container></ng-container>
+									{{
+										t(
+											result.status === "verified"
+												? "verify.submittedStatusVerified"
+												: result.status === "received"
+												? "v4.received"
+												: "verify.submittedStatusDeferred"
+										)
+									}}
+								</span>
+							</li>
+						</ul>
+						<div class="v4-computer" *ngIf="session.isMobileHandoff" role="status">
+							<strong>{{ t("verify.returnToComputerTitle") }}</strong>
+							<p>{{ t("verify.returnToComputerBody") }}</p>
+						</div>
+						<div class="v4-actions">
+							<button type="button" class="v4-button" (click)="onSubmittedPrimaryAction()">
+								{{ returnTo ? t("verify.continue_to_sign_in") : t("verify.submittedContinueBtn", { project: projectName }) }}
+							</button>
+							<p class="v4-small" *ngIf="!session.isMobileHandoff && !returnTo && session.redirectSeconds > 0">
+								{{ t("verify.submittedRedirecting", { seconds: session.redirectSeconds }) }}
+							</p>
+						</div>
+					</section>
+				</div>
+
+				<p class="v4-trust" *ngIf="showTrustFooter && layout !== 'camera'">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 10.5h13v9h-13ZM8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" /></svg>
+					{{ t("login.secured_by") }}
+				</p>
+			</main>
+		</ng-template>
+
+		<!-- Sheets ------------------------------------------------------------------------------------------------ -->
+		<ng-container *ngIf="session.sheet && session.sheet !== 'document'">
+			<div class="v4-shade" (click)="session.closeSheet()" aria-hidden="true"></div>
+			<div class="v4-sheet" role="dialog" aria-modal="true" aria-labelledby="v4-sheet-title" (keydown.escape)="session.closeSheet()" [ngSwitch]="session.sheet">
+				<ng-container *ngSwitchCase="'acceptedIds'">
+					<h2 id="v4-sheet-title">{{ t("verify.acceptedTitle") }}</h2>
+					<p>{{ t("verify.acceptedBody") }}</p>
+					<ul class="v4-accepted">
+						<li *ngIf="session.settings?.useGovernmentId"><v4-art kind="front" category="government_id"></v4-art>{{ t("verify.nationalId") }}</li>
+						<li *ngIf="session.settings?.useLicense"><v4-art kind="front" category="license"></v4-art>{{ t("verify.license") }}</li>
+						<li *ngIf="session.settings?.usePassport"><v4-art kind="passport" category="passport"></v4-art>{{ t("verify.passport") }}</li>
+					</ul>
+				</ng-container>
+				<ng-container *ngSwitchCase="'language'">
+					<h2 id="v4-sheet-title">{{ t("verify.languageTitle") }}</h2>
+					<ul class="v4-options">
+						<li *ngFor="let lang of session.languages">
+							<button type="button" [attr.aria-current]="lang.id === session.activeLang ? 'true' : null" (click)="session.selectLanguage(lang.id)">
+								{{ lang.label }}<ng-container *ngIf="lang.id === session.activeLang"><ng-container *ngTemplateOutlet="tick"></ng-container></ng-container>
+							</button>
+						</li>
+					</ul>
+				</ng-container>
+				<ng-container *ngSwitchCase="'camera'">
+					<h2 id="v4-sheet-title">{{ t("v4.cameraTitle") }}</h2>
+					<p>{{ t(session.errorKey === "verify.cameraBody" ? "v4.cameraBlocked" : "v4.cameraBody") }}</p>
+					<button type="button" class="v4-button" (click)="session.grantCamera()">{{ t("v4.cameraAllow") }}</button>
+				</ng-container>
+				<ng-container *ngSwitchCase="'trouble'">
+					<h2 id="v4-sheet-title">{{ t("verify.troubleTitle") }}</h2>
+					<ul class="v4-options">
+						<li><button type="button" (click)="session.anotherDevice()">{{ t("verify.anotherDevice") }}</button></li>
+						<li *ngIf="session.mode === 'manual'"><button type="button" (click)="session.setMode('auto')">{{ t("verify.captureAuto") }}</button></li>
+						<li *ngIf="session.uploadAllowed"><button type="button" (click)="pickFile()">{{ t("verify.selectFile") }}</button></li>
+					</ul>
+				</ng-container>
+				<button type="button" class="v4-link" (click)="session.closeSheet()">{{ t("verify.back") }}</button>
+			</div>
+		</ng-container>
+		<input #file hidden type="file" accept="image/*" (change)="onFile($event)" />
+	</div>
+
+	<!-- Shared pieces ----------------------------------------------------------------------------------------------- -->
+	<ng-template #tick>
+		<span class="v4-tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5.5 12.5 4.3 4.3 8.7-9.3" /></svg></span>
+	</ng-template>
+
+	<ng-template #alertSeal>
+		<span class="v4-alert" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6v7.5M12 17.6v.2" /></svg></span>
+	</ng-template>
+
+	<ng-template #verifiedNotice>
+		<p class="v4-message is-good" role="status" *ngIf="session.verifiedNoticeKey as notice"><ng-container *ngTemplateOutlet="tick"></ng-container>{{ t(notice) }}</p>
+	</ng-template>
+
+	<ng-template #codeStep>
+		<form class="v4-form v4-code" (ngSubmit)="session.editingContact ? session.saveEditedContact() : session.submitCode()">
+			<ng-container *ngIf="!session.editingContact; else editContact">
+				<ng-container *ngIf="view === 'phoneCode'"><ng-container *ngTemplateOutlet="verifiedNotice"></ng-container></ng-container>
+				<h1 #title tabindex="-1">{{ t(view === "emailCode" ? "v4.codeEmailTitle" : "v4.codePhoneTitle") }}</h1>
+				<p *ngIf="!session.codeNotSent">
+					{{ t("v4.codeBody") }}
+					<strong>{{ codeTarget }}</strong>
+					<button type="button" class="v4-inline" [disabled]="session.busy || session.resendingCode" (click)="session.startEditContact()">
+						{{ t("login.change_contact") }}
+					</button>
+				</p>
+				<p *ngIf="session.codeNotSent">
+					<strong>{{ codeTarget }}</strong>
+					<button type="button" class="v4-inline" [disabled]="session.busy || session.resendingCode" (click)="session.startEditContact()">
+						{{ t("login.change_contact") }}
+					</button>
+				</p>
+				<div class="v4-otp" [class.has-error]="session.otpErrorKey" (paste)="onOtpPaste($event)">
+					<input
+						*ngFor="let box of boxes; let i = index"
+						type="text"
+						[name]="'otp_' + i"
+						[value]="otpAt(i)"
+						(input)="onOtp($event, i)"
+						(keydown)="onOtpKeydown($event, i)"
+						inputmode="numeric"
+						[attr.autocomplete]="i === 0 ? 'one-time-code' : 'off'"
+						[attr.aria-label]="i + 1 + ' / 6'"
+						[attr.aria-invalid]="session.otpErrorKey ? 'true' : null"
+						maxlength="6"
+					/>
+				</div>
+				<p class="v4-error" role="alert" *ngIf="session.otpErrorKey">{{ t(session.otpErrorKey) }}</p>
+				<p class="v4-message is-good" role="status" *ngIf="session.codeSentFeedback">
+					<ng-container *ngTemplateOutlet="tick"></ng-container>{{ t("verify.codeSentBanner", { target: codeTarget }) }}
+				</p>
+				<p class="v4-small" *ngIf="session.resendingCode" role="status">{{ t("verify.sendingCode") }}</p>
+				<p class="v4-small" *ngIf="!session.resendingCode && session.resendSecondsLeft > 0">{{ t("verify.resendIn", { time: session.resendTimerFormatted }) }}</p>
+				<button type="button" class="v4-link v4-link--start" *ngIf="session.canResendCode" (click)="session.resendCode()">{{ t("verify.sendAgain") }}</button>
+				<div class="v4-actions">
+					<button
+						type="submit"
+						class="v4-button"
+						[disabled]="!canContinue() || session.busy || session.resendingCode"
+						[class.is-busy]="session.busy"
+						[attr.aria-busy]="session.busy"
+					>
+						{{ t(session.otpErrorKey === "verify.otpRetry" ? "verify.tryAgain" : "verify.continue") }}
+					</button>
+				</div>
+			</ng-container>
+			<ng-template #editContact>
+				<h1 #title tabindex="-1">{{ t(view === "emailCode" ? "signup.update_email" : "signup.update_phone") }}</h1>
+				<p>{{ t(view === "emailCode" ? "signup.update_email_description" : "signup.update_phone_description") }}</p>
+				<label class="v4-field" *ngIf="view === 'emailCode'; else editPhone">
+					{{ t("verify.emailLabel") }}
+					<input
+						type="email"
+						name="editEmailDraft"
+						[(ngModel)]="session.editEmailDraft"
+						(input)="session.clearOtpMessages()"
+						autocomplete="email"
+						autocapitalize="none"
+						spellcheck="false"
+						required
+					/>
+				</label>
+				<ng-template #editPhone>
+					<div class="v4-field">
+						<label for="v4-edit-phone">{{ t("verify.phoneLabel") }}</label>
+						<div class="v4-phone" [class.has-error]="editPhoneError">
+							<select
+								[(ngModel)]="session.editCountryCodeDraft"
+								name="editCountryCode"
+								[attr.aria-label]="t('verify.country')"
+								(change)="session.clearOtpMessages()"
+							>
+								<option *ngFor="let dial of dialCodes" [value]="dial.code">{{ dial.code }}</option>
+							</select>
+							<input
+								id="v4-edit-phone"
+								type="tel"
+								[(ngModel)]="session.editPhoneDraft"
+								name="editPhone"
+								(input)="session.clearOtpMessages()"
+								(blur)="editPhoneTouched = true"
+								autocomplete="tel-national"
+								required
+								[attr.aria-invalid]="editPhoneError ? 'true' : null"
+							/>
+						</div>
+						<p class="v4-error" role="alert" *ngIf="editPhoneError as issue">{{ t(issue.messageKey, issue.params) }}</p>
+					</div>
+				</ng-template>
+				<p class="v4-error" role="alert" *ngIf="session.otpErrorKey">{{ t(session.otpErrorKey) }}</p>
+				<div class="v4-actions">
+					<button type="submit" class="v4-button" [disabled]="!session.canSaveEditedContact()" [class.is-busy]="session.busy" [attr.aria-busy]="session.busy">
+						{{ t(view === "emailCode" ? "signup.update_email_button" : "signup.update_phone_button") }}
+					</button>
+					<button type="button" class="v4-link" [disabled]="session.busy" (click)="session.cancelEditContact()">{{ t("cancel") }}</button>
+				</div>
+			</ng-template>
+		</form>
+	</ng-template>
+
+	<ng-template #sides let-side="side">
+		<div class="v4-sides" *ngIf="needsBack(session.category)">
+			<span [class.is-done]="side === 'back'" [class.is-now]="side === 'front'">{{ t("v4.camFront") }}</span>
+			<span [class.is-now]="side === 'back'">{{ t("v4.camBack") }}</span>
+		</div>
+	</ng-template>
+
+	<ng-template #shoot let-side="side">
+		<h1 #title tabindex="-1" class="v4-hidden">{{ t(side === "front" ? "verify.frontTitle" : "verify.backTitle") }}</h1>
+		<ng-container *ngIf="session.effectiveDocumentMethod === 'scan'; else uploadStep">
+			<div class="v4-stage">
+				<div *ngIf="isTour; else realCamera" class="v4-pretend">
+					<div class="v4-guide is-ready"></div>
+					<v4-art [kind]="side === 'back' ? 'back' : session.category === 'passport' ? 'passport' : 'front'" [category]="session.category" [country]="session.country"></v4-art>
+					<p class="v4-hint is-ready">{{ t("verify.scanSteady") }}</p>
+				</div>
+				<ng-template #realCamera>
+					<verify-camera
+						#cam
+						[mode]="session.mode"
+						[category]="session.category"
+						[side]="side"
+						[checkBarcode]="side === 'back'"
+						[promptTemplate]="session.template"
+						(captured)="onPhoto($event)"
+						(permissionDenied)="session.openSheet('camera')"
+					>
+						<div class="v4-guide" [class.is-ready]="cam.framed" [style.--guide-aspect]="cam.aspect" aria-hidden="true"></div>
+						<div
+							class="v4-edges"
+							*ngIf="cam.outline as o"
+							[class.is-ok]="cam.outlineOk"
+							[style.left.%]="o.left"
+							[style.top.%]="o.top"
+							[style.width.%]="o.width"
+							[style.height.%]="o.height"
+							aria-hidden="true"
+						></div>
+						<p class="v4-hint" role="status" [class.is-ready]="cam.framed">{{ t(cam.hintKey) }}</p>
+					</verify-camera>
+				</ng-template>
+			</div>
+			<div class="v4-deck">
+				<ng-container *ngTemplateOutlet="sides; context: { side: side }"></ng-container>
+				<button type="button" class="v4-shutter" [attr.aria-label]="t('v4.camShutter')" (click)="shutter()"></button>
+				<div class="v4-links">
+					<button type="button" class="v4-link" *ngIf="session.uploadAllowed" (click)="pickFile()">{{ t("verify.uploadPhotoInstead") }}</button>
+					<button type="button" class="v4-link" (click)="session.openSheet('trouble')">{{ t("verify.havingTrouble") }}</button>
+				</div>
+			</div>
+		</ng-container>
+		<ng-template #uploadStep>
+			<div class="v4-stage">
+				<div
+					class="v4-drop"
+					[class.is-over]="isDraggingFile"
+					role="button"
+					tabindex="0"
+					(click)="pickFile()"
+					(dragover)="onDragOver($event)"
+					(dragleave)="onDragLeave($event)"
+					(drop)="onFileDrop($event)"
+					(keydown.enter)="pickFile()"
+					(keydown.space)="$event.preventDefault(); pickFile()"
+				>
+					<v4-art [kind]="side === 'back' ? 'back' : session.category === 'passport' ? 'passport' : 'front'" [category]="session.category" [country]="session.country"></v4-art>
+					<strong>{{ t(side === "front" ? "verify.uploadDropTitleFront" : "verify.uploadDropTitleBack") }}</strong>
+					<span>{{ t("verify.uploadDropSub") }}</span>
+				</div>
+			</div>
+			<div class="v4-deck">
+				<ng-container *ngTemplateOutlet="sides; context: { side: side }"></ng-container>
+				<button type="button" class="v4-button v4-button--light" (click)="pickFile()">{{ t("verify.uploadChooseFile") }}</button>
+				<div class="v4-links" *ngIf="session.scanAllowed">
+					<button type="button" class="v4-link" (click)="session.selectDocumentMethod('scan')">{{ t("verify.useCameraInstead") }}</button>
+				</div>
+			</div>
+		</ng-template>
+	</ng-template>
+
+	<ng-template #review let-titleKey="titleKey">
+		<section class="v4-review">
+			<h1 #title tabindex="-1">{{ t(titleKey) }}</h1>
+			<p>{{ t(isSameSideTwice ? "v4.reviewSameSide" : "verify.reviewBody") }}</p>
+			<img *ngIf="session.pending?.rawImage as photo" [src]="photo" alt="" />
+			<div class="v4-actions">
+				<ng-container *ngIf="isSameSideTwice; else sendPhoto">
+					<button type="button" class="v4-button" (click)="session.retake()">{{ t("verify.retake") }}</button>
+					<button type="button" class="v4-link" (click)="session.submitPhoto()">{{ t("verify.submitPhoto") }}</button>
+				</ng-container>
+				<ng-template #sendPhoto>
+					<button type="button" class="v4-button" (click)="session.submitPhoto()">{{ t("verify.submitPhoto") }}</button>
+					<button type="button" class="v4-link" (click)="session.retake()">{{ t("verify.retake") }}</button>
+				</ng-template>
+			</div>
+		</section>
+	</ng-template>
+</ng-container>

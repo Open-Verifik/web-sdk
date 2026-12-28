@@ -44,7 +44,7 @@ export class ProjectFlow {
 	client: string;
 	createdAt?: string;
 	documents?: PersonalDocuments | BusinessDocuments;
-	enrollmentClient?: "legacy" | "v2";
+	enrollmentClient?: "legacy" | "v2" | "v4";
 	verifyStyle?: "a" | "b" | "c" | "d" | "e" | "f";
 	flowOrder?: "contact_first" | "consent_first";
 	integrations: PersonalIntegrations | BusinessIntegrations;
@@ -423,8 +423,10 @@ export class ProjectFlow {
 	}
 }
 
-export const enrollmentClientFrom = (data: unknown): "legacy" | "v2" | undefined => {
+export const enrollmentClientFrom = (data: unknown): "legacy" | "v2" | "v4" | undefined => {
 	const nested = (data as { onboardingSettings?: { enrollmentClient?: string } })?.onboardingSettings?.enrollmentClient;
+	// A v4 project keeps the /verify style it had before, so v4 is read first.
+	if (nested === "v4") return "v4";
 	if (nested === "v2") return "v2";
 
 	const root = (data as { enrollmentClient?: string })?.enrollmentClient;

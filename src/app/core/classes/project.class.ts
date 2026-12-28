@@ -170,6 +170,7 @@ export class Project {
                 image: branding.image || defaultBranding.image,
                 imageBackgroundColor: branding.imageBackgroundColor || defaultBranding.imageBackgroundColor,
                 logo: branding.logo || defaultBranding.logo,
+                logoOnWhite: branding.logoOnWhite || null,
                 textColor: branding.textColor || defaultBranding.textColor,
                 titleColor: branding.titleColor || defaultBranding.titleColor,
             };
