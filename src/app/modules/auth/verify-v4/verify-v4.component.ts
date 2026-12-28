@@ -112,6 +112,13 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 		return v4Palette(branding?.buttonColor, branding?.buttonTextColor);
 	}
 
+	/** Both places are white, so a project with a light logo gives a second one for them. */
+	get logo(): string | null {
+		const branding = this.session.project?.branding;
+
+		return branding?.logoOnWhite || branding?.logo || null;
+	}
+
 	get view(): V4View {
 		const { busy, screen, sheet } = this.session;
 

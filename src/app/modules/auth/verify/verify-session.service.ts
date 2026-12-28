@@ -1399,6 +1399,15 @@ export class VerifySessionService implements OnDestroy {
 			this.isRepresentativeKyc = true;
 		}
 
+		if (this.entryPath === "verify" && this.projectFlow?.target !== "business" && this.projectFlow?.enrollmentClient === "v4") {
+			this._router.navigate(["/v4", this.projectId], {
+				queryParams: this._token ? { token: this._token } : {},
+				queryParamsHandling: "merge",
+				replaceUrl: true,
+			});
+			return;
+		}
+
 		if (
 			this.entryPath === "verify" &&
 			enrollmentClientFrom(this.projectFlow?.enrollmentClient) !== "v2" &&

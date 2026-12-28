@@ -53,6 +53,7 @@ describe("verify-flow", () => {
 	it("treats a missing enrollment client as legacy", () => {
 		expect(enrollmentClientFrom(undefined)).toBe("legacy");
 		expect(enrollmentClientFrom("v2")).toBe("v2");
+		expect(enrollmentClientFrom("v4")).toBe("v4");
 	});
 
 	it("builds contact screens from the sign-up flags", () => {
