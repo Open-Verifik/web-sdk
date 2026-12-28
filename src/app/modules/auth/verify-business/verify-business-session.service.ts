@@ -76,6 +76,8 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	busy = false;
 	compact = false;
 	error: string | null = null;
+	/** The error screen offers "Try again" when the session could not be opened. */
+	canRetry = false;
 	history: BusinessScreen[] = [];
 	previewStyle: VerifyStyleId | null = null;
 	project: Project | null = null;
@@ -109,6 +111,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	private _destroy$ = new Subject<void>();
 	private _pollTimer: ReturnType<typeof setInterval> | null = null;
 	private _redirectTimer: ReturnType<typeof setInterval> | null = null;
+	private _queryToken?: string;
 
 	constructor(
 		private _http: HttpClient,
@@ -155,8 +158,10 @@ export class VerifyBusinessSessionService implements OnDestroy {
 
 	open(projectId: string, tokenFromQuery?: string): void {
 		this.projectId = projectId;
+		this._queryToken = tokenFromQuery;
 		this.screen = "loading";
 		this.error = null;
+		this.canRetry = false;
 		this.changed.next();
 
 		const savedToken = this._readSavedToken(projectId);
@@ -193,11 +198,35 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					}
 				},
 				error: (err) => {
-					this.error = err?.error?.message || "Error al cargar la configuración del proyecto";
-					this.screen = "error";
-					this.changed.next();
+					this._failToStart(err);
 				},
 			});
+	}
+
+	retry(): void {
+		this.open(this.projectId, this._queryToken);
+	}
+
+	private _failToStart(err?: any): void {
+		// The texts may not be loaded yet, so the screen translates the default message itself.
+		this.error = this._errorText(err, "") || null;
+		this.canRetry = true;
+		this.screen = "error";
+		this.changed.next();
+	}
+
+	/** Shows the server's message only when it is a sentence, never a bare code. */
+	private _errorText(err: any, fallbackKey: string): string {
+		const message = String(err?.error?.message || "").trim();
+		return /\s/.test(message) && !(err?.status >= 500) ? message : fallbackKey && this._transloco.translate(fallbackKey);
+	}
+
+	/** Without a session on the server nothing can be saved, so never report success. */
+	private _notSaved(messageKey = "verifyBusiness.errNotSaved"): Observable<false> {
+		this.busy = false;
+		this.error = this._transloco.translate(messageKey);
+		this.changed.next();
+		return of(false as const);
 	}
 
 	loadFlowConfig(country?: string): void {
@@ -237,17 +266,18 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					if (res?.success && res?.data) {
 						this._applyDossier(res.data);
 						const regDoc = res.data.businessRegistration || res.data;
+						if (!this.registrationId) {
+							this._failToStart();
+							return;
+						}
 						this._applyResumeScreen(regDoc?.currentStep, regDoc?.status);
 					} else {
-						this.screen = "company";
+						this._failToStart();
+						return;
 					}
 					this.changed.next();
 				},
-				error: () => {
-					// Fallback to local new session if backend sandbox is offline
-					this.screen = "company";
-					this.changed.next();
-				},
+				error: (err) => this._failToStart(err),
 			});
 	}
 
@@ -274,11 +304,17 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						this._applyDossier(res.data);
 						this._applyResumeScreen(regDoc?.currentStep, regDoc?.status);
 					} else {
-						this.screen = "company";
+						this._failToStart();
+						return;
 					}
 					this.changed.next();
 				},
 				error: (err) => {
+					// The server didn't answer: keep the saved session, so the person doesn't lose their work.
+					if (err?.status === 0 || err?.status >= 500) {
+						this._failToStart(err);
+						return;
+					}
 					this._clearSavedToken(this.projectId);
 					this.token = null;
 					this.registrationId = "";
@@ -438,12 +474,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			this.company.checkDigit = calculateCheckDigit(this.company.taxId);
 		}
 
-		if (!this.registrationId) {
-			this.busy = false;
-			this.loadFlowConfig(this.company.country);
-			this.goTo("documents");
-			return of(true);
-		}
+		if (!this.registrationId) return this._notSaved();
 
 		const addr = this.company.address || ({} as any);
 		const apiPayload = {
@@ -472,16 +503,18 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			.pipe(
 				map((res) => {
 					this.busy = false;
-					if (res?.success && res?.data) {
-						this._applyDossier(res.data);
+					if (!res?.success) {
+						this._notSaved();
+						return false;
 					}
+					if (res.data) this._applyDossier(res.data);
 					this.loadFlowConfig(this.company.country);
 					this.goTo("documents");
 					return true;
 				}),
 				catchError((err) => {
 					this.busy = false;
-					this.error = err?.error?.message || "Error al guardar el perfil de la compañía";
+					this.error = this._errorText(err, "verifyBusiness.errNotSaved");
 					this.changed.next();
 					return of(false);
 				}),
@@ -492,10 +525,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 		this.missingDocumentNotes = [...missingDocumentNotes];
 		this.submissionNotes = submissionNotes || "";
 
-		if (!this.registrationId) {
-			this.changed.next();
-			return of(true);
-		}
+		if (!this.registrationId) return this._notSaved();
 
 		this.busy = true;
 		this.error = null;
@@ -512,15 +542,17 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			.pipe(
 				map((res) => {
 					this.busy = false;
-					if (res?.success && res?.data) {
-						this._applyDossier(res.data);
+					if (!res?.success) {
+						this._notSaved();
+						return false;
 					}
+					if (res.data) this._applyDossier(res.data);
 					this.changed.next();
 					return true;
 				}),
 				catchError((err) => {
 					this.busy = false;
-					this.error = err?.error?.message || "Error al guardar las notas de documentos";
+					this.error = this._errorText(err, "verifyBusiness.errNotSaved");
 					this.changed.next();
 					return of(false);
 				}),
@@ -545,24 +577,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			mimeType: file.type || "application/pdf",
 		};
 
-		if (!this.registrationId) {
-			this.busy = false;
-			const localDoc: CorporateDocument = {
-				_id: "local_" + Date.now(),
-				category,
-				documentType: meta?.documentType,
-				documentTypeName: meta?.documentTypeName,
-				promptTemplateId: meta?.promptTemplateId,
-				filename: file.name,
-				mimeType: file.type || "application/pdf",
-				size: file.size,
-				status: "uploaded",
-				uploadedAt: new Date().toISOString(),
-			};
-			this.documents = [...this.documents, localDoc];
-			this.changed.next();
-			return of(localDoc);
-		}
+		if (!this.registrationId) return this._notSaved().pipe(map(() => null));
 
 		return this._http
 			.post<any>(`${this.apiUrl}/v2/business-registrations/${this.registrationId}/documents`, payload, { headers: this._getAuthHeaders() })
@@ -617,11 +632,12 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						this.changed.next();
 						return newDoc;
 					}
+					this._notSaved();
 					return null;
 				}),
 				catchError((err) => {
 					this.busy = false;
-					this.error = err?.error?.message || "Error al subir el documento corporativo";
+					this.error = this._errorText(err, "verifyBusiness.errNotSaved");
 					this.changed.next();
 					return of(null);
 				}),
@@ -637,17 +653,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 		this.busy = true;
 		this.error = null;
 
-		if (!this.registrationId) {
-			this.busy = false;
-			const existingIndex = this.representatives.findIndex((r) => r.documentNumber === rep.documentNumber);
-			if (existingIndex >= 0) {
-				this.representatives[existingIndex] = { ...rep };
-			} else {
-				this.representatives.push({ ...rep, _id: "local_rep_" + Date.now() });
-			}
-			this.changed.next();
-			return of(true);
-		}
+		if (!this.registrationId) return this._notSaved();
 
 		const repPayload = {
 			...rep,
@@ -662,40 +668,42 @@ export class VerifyBusinessSessionService implements OnDestroy {
 				map((res) => {
 					this.busy = false;
 					const updatedRaw = res?.data?.member || res?.data;
-					if (res?.success && updatedRaw) {
-						const full = String(updatedRaw.fullName || "").trim();
-						const parts = full ? full.split(/\s+/) : [];
-						const updated: CompanyRepresentative = {
-							_id: updatedRaw._id,
-							firstName: updatedRaw.firstName || rep.firstName || parts[0] || "",
-							lastName: updatedRaw.lastName || rep.lastName || parts.slice(1).join(" ") || "",
-							role: updatedRaw.role || rep.role,
-							isUBO: Boolean(updatedRaw.isUBO),
-							ownershipPercentage: Number(updatedRaw.ownershipPercentage) || 0,
-							documentType: updatedRaw.documentType || rep.documentType,
-							documentNumber: String(updatedRaw.documentNumber || rep.documentNumber),
-							email: updatedRaw.email || rep.email,
-							phone: updatedRaw.phone || rep.phone,
-							kycStatus: updatedRaw.kycStatus || "PENDING",
-							kycAppRegistration: updatedRaw.kycAppRegistration,
-							kycToken: updatedRaw.kycToken || updatedRaw.invitationToken || "",
-							inviteSentAt: updatedRaw.inviteSentAt || updatedRaw.invitedAt,
-						};
-						const idx = this.representatives.findIndex(
-							(r) => (r._id && r._id === updated._id) || r.documentNumber === updated.documentNumber,
-						);
-						if (idx >= 0) {
-							this.representatives[idx] = updated;
-						} else {
-							this.representatives.push(updated);
-						}
+					if (!res?.success || !updatedRaw) {
+						this._notSaved();
+						return false;
+					}
+					const full = String(updatedRaw.fullName || "").trim();
+					const parts = full ? full.split(/\s+/) : [];
+					const updated: CompanyRepresentative = {
+						_id: updatedRaw._id,
+						firstName: updatedRaw.firstName || rep.firstName || parts[0] || "",
+						lastName: updatedRaw.lastName || rep.lastName || parts.slice(1).join(" ") || "",
+						role: updatedRaw.role || rep.role,
+						isUBO: Boolean(updatedRaw.isUBO),
+						ownershipPercentage: Number(updatedRaw.ownershipPercentage) || 0,
+						documentType: updatedRaw.documentType || rep.documentType,
+						documentNumber: String(updatedRaw.documentNumber || rep.documentNumber),
+						email: updatedRaw.email || rep.email,
+						phone: updatedRaw.phone || rep.phone,
+						kycStatus: updatedRaw.kycStatus || "PENDING",
+						kycAppRegistration: updatedRaw.kycAppRegistration,
+						kycToken: updatedRaw.kycToken || updatedRaw.invitationToken || "",
+						inviteSentAt: updatedRaw.inviteSentAt || updatedRaw.invitedAt,
+					};
+					const idx = this.representatives.findIndex(
+						(r) => (r._id && r._id === updated._id) || r.documentNumber === updated.documentNumber,
+					);
+					if (idx >= 0) {
+						this.representatives[idx] = updated;
+					} else {
+						this.representatives.push(updated);
 					}
 					this.changed.next();
 					return true;
 				}),
 				catchError((err) => {
 					this.busy = false;
-					this.error = err?.error?.message || "Error al registrar el representante";
+					this.error = this._errorText(err, "verifyBusiness.errNotSaved");
 					this.changed.next();
 					return of(false);
 				}),
@@ -711,11 +719,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 		rep: CompanyRepresentative,
 		channel: "email" | "sms" | "whatsapp" | "both" = "email",
 	): Observable<boolean> {
-		if (!this.registrationId || !rep._id) {
-			rep.inviteSentAt = new Date().toISOString();
-			this.changed.next();
-			return of(true);
-		}
+		if (!this.registrationId || !rep._id) return this._notSaved("verifyBusiness.inviteFailed");
 
 		const body = {
 			channel,
@@ -737,9 +741,10 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						this.changed.next();
 						return true;
 					}
+					this._notSaved("verifyBusiness.inviteFailed");
 					return false;
 				}),
-				catchError(() => of(false)),
+				catchError(() => this._notSaved("verifyBusiness.inviteFailed")),
 			);
 	}
 
@@ -805,24 +810,19 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			submissionNotes: this.submissionNotes,
 		};
 
-		if (!this.registrationId) {
-			this.busy = false;
-			this.screen = "submitted";
-			this.submissionResult = {
-				status: "COMPLETED",
-				registrationId: "REG-" + Date.now().toString().slice(-6),
-			};
-			this._startRedirectCountdown();
-			this.changed.next();
-			return of(true);
-		}
+		if (!this.registrationId) return this._notSaved("verifyBusiness.errSubmitFailed");
 
 		return this._http
 			.post<any>(`${this.apiUrl}/v2/business-registrations/${this.registrationId}/submit`, payload, { headers: this._getAuthHeaders() })
 			.pipe(
 				map((res) => {
 					this.busy = false;
-					this.submissionResult = res?.data || { status: "COMPLETED" };
+					if (!res?.success || !res?.data) {
+						this._notSaved("verifyBusiness.errSubmitFailed");
+						return false;
+					}
+					this.submissionResult = res.data.businessRegistration || res.data;
+					this.dossierStatus = this.submissionResult.status || this.dossierStatus;
 					this.screen = "submitted";
 					if (this._embedBridge?.isEmbedded) {
 						this._embedBridge.emit("verifik:completed", {
@@ -845,8 +845,10 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						this.error =
 							this._transloco.translate("verifyBusiness.errRepresentativeKycRequired") ||
 							"At least one legal representative must complete identity verification (KYC) before submitting.";
+					} else if (err?.status === 409) {
+						this.error = this._transloco.translate("verifyBusiness.errAlreadyReviewed");
 					} else {
-						this.error = errMsg || "Error al completar la verificación empresarial";
+						this.error = this._errorText(err, "verifyBusiness.errSubmitFailed");
 					}
 					this.changed.next();
 					return of(false);
@@ -974,7 +976,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			case "company":
 				return canProceedFromCompany(this.company);
 			case "documents":
-				return canProceedFromDocuments(this.documents, undefined, {
+				return canProceedFromDocuments(this.documents, this._mandatorySlots(), {
 					allowPartialSubmissionWithNotes: this.flowPolicy.allowPartialSubmissionWithNotes,
 				});
 			case "representatives":
@@ -986,6 +988,19 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			default:
 				return false;
 		}
+	}
+
+	/** The first step that still misses something the project requires, so nobody signs an incomplete application. */
+	firstIncompleteStep(): BusinessStep | null {
+		return (["company", "documents", "representatives"] as BusinessStep[]).find((step) => !this.canProceedFromStep(step)) || null;
+	}
+
+	/** Same slots the documents step shows: no conditional power of attorney, no bank document in tiered projects. */
+	private _mandatorySlots(): DocumentSlotFromApi[] | undefined {
+		const slots = this.apiDocumentSlots.filter(
+			(slot) => !slot.conditional && !(this.flowPolicy.enableProgressiveTiers && slot.category === "bank_document"),
+		);
+		return slots.length ? slots : undefined;
 	}
 
 	private _saveToken(projectId: string, token: string): void {

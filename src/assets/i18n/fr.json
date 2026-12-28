@@ -1622,7 +1622,21 @@
     "errRepresentativeKycRequired": "Au moins un représentant légal doit terminer la vérification d'identité (KYC) avant l'envoi.",
     "errAttestationRequired": "Veuillez accepter la déclaration sur l'honneur avant d'envoyer.",
     "submittedPartialTitle": "Inscription partielle soumise (Niveau 1)",
-    "submittedPartialDesc": "Votre dossier d'entreprise initial et vos notes ont été reçus pour examen Niveau 1. Vous pourrez téléverser les documents restants dès qu'ils seront prêts."
+    "submittedPartialDesc": "Votre dossier d'entreprise initial et vos notes ont été reçus pour examen Niveau 1. Vous pourrez téléverser les documents restants dès qu'ils seront prêts.",
+    "retry": "Réessayer",
+    "errStartFailed": "Impossible d'ouvrir votre dossier. Vérifiez votre connexion et réessayez.",
+    "errNotSaved": "Impossible d'enregistrer les données. Vérifiez votre connexion et réessayez.",
+    "errSubmitFailed": "Impossible d'envoyer votre dossier : rien n'a été transmis. Réessayez.",
+    "errAlreadyReviewed": "Ce dossier a déjà été examiné et ne peut pas être envoyé à nouveau. Contactez l'entreprise qui vous l'a demandé.",
+    "inviteFailed": "Impossible d'envoyer le lien. Réessayez dans un instant.",
+    "repLinkUnavailable": "Le lien n'est pas encore prêt. Envoyez-le par e-mail ou SMS.",
+    "submittedReviewDesc": "Nous avons reçu les informations de votre entreprise. Un examinateur les vérifiera avant de prendre une décision.",
+    "submittedPendingRepsDesc": "Nous avons reçu les informations de votre entreprise. Un ou plusieurs représentants doivent encore vérifier leur identité.",
+    "submittedApprovedDesc": "L'examen est terminé et votre entreprise a été approuvée.",
+    "submittedRejectedDesc": "L'examen est terminé et votre entreprise n'a pas été approuvée. Contactez l'entreprise qui a demandé cette vérification.",
+    "statusInReview": "En cours d'examen",
+    "statusApproved": "Approuvée",
+    "statusRejected": "Non approuvée"
   },
   "human_id_login": {
     "title": "Vérification HumanID",

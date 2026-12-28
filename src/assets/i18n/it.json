@@ -1622,7 +1622,21 @@
     "errRepresentativeKycRequired": "Almeno un rappresentante legale deve completare la verifica dell'identità (KYC) prima di inviare.",
     "errAttestationRequired": "Accetta la dichiarazione sostitutiva prima di inviare.",
     "submittedPartialTitle": "Registrazione Parziale Inviata (Livello 1)",
-    "submittedPartialDesc": "Il dossier aziendale iniziale e le note sui documenti in sospeso sono stati ricevuti per la revisione Livello 1. Potrai caricare i documenti rimanenti appena pronti."
+    "submittedPartialDesc": "Il dossier aziendale iniziale e le note sui documenti in sospeso sono stati ricevuti per la revisione Livello 1. Potrai caricare i documenti rimanenti appena pronti.",
+    "retry": "Riprova",
+    "errStartFailed": "Non siamo riusciti ad aprire la tua richiesta. Controlla la connessione e riprova.",
+    "errNotSaved": "Non siamo riusciti a salvare i dati. Controlla la connessione e riprova.",
+    "errSubmitFailed": "Non siamo riusciti a inviare la richiesta, quindi non è stato inviato nulla. Riprova.",
+    "errAlreadyReviewed": "Questa richiesta è già stata esaminata e non può essere inviata di nuovo. Contatta l'azienda che te l'ha chiesta.",
+    "inviteFailed": "Non siamo riusciti a inviare il link. Riprova tra poco.",
+    "repLinkUnavailable": "Il link non è ancora pronto. Invialo per email o SMS.",
+    "submittedReviewDesc": "Abbiamo ricevuto i dati della tua azienda. Un revisore li controllerà prima di decidere.",
+    "submittedPendingRepsDesc": "Abbiamo ricevuto i dati della tua azienda. Uno o più rappresentanti devono ancora verificare la propria identità.",
+    "submittedApprovedDesc": "L'esame è terminato e la tua azienda è stata approvata.",
+    "submittedRejectedDesc": "L'esame è terminato e la tua azienda non è stata approvata. Contatta l'azienda che ha chiesto questa verifica.",
+    "statusInReview": "In esame",
+    "statusApproved": "Approvata",
+    "statusRejected": "Non approvata"
   },
   "human_id_login": {
     "title": "Verifica HumanID",

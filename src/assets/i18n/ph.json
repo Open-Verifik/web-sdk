@@ -1622,7 +1622,21 @@
     "errRepresentativeKycRequired": "Hindi bababa sa isang legal na kinatawan ang dapat makakumpleto ng identity verification (KYC) bago magsumite.",
     "errAttestationRequired": "Pakitanggap ang sinumpaang deklarasyon bago magsumite.",
     "submittedPartialTitle": "Naisumite ang Bahagyang Pagpaparehistro (Tier 1)",
-    "submittedPartialDesc": "Natanggap na ang iyong paunang corporate dossier at mga tala para sa Tier 1 review. Maaari mong i-upload ang natitirang mga dokumento kapag handa na."
+    "submittedPartialDesc": "Natanggap na ang iyong paunang corporate dossier at mga tala para sa Tier 1 review. Maaari mong i-upload ang natitirang mga dokumento kapag handa na.",
+    "retry": "Subukan muli",
+    "errStartFailed": "Hindi namin mabuksan ang iyong aplikasyon. Suriin ang iyong koneksyon at subukan muli.",
+    "errNotSaved": "Hindi namin ito ma-save. Suriin ang iyong koneksyon at subukan muli.",
+    "errSubmitFailed": "Hindi namin naisumite ang iyong aplikasyon, kaya walang naipadala. Subukan muli.",
+    "errAlreadyReviewed": "Nasuri na ang aplikasyong ito kaya hindi na ito maisusumite muli. Makipag-ugnayan sa kumpanyang humiling nito.",
+    "inviteFailed": "Hindi namin naipadala ang link. Subukan muli mamaya.",
+    "repLinkUnavailable": "Hindi pa handa ang link. Ipadala ito sa email o SMS.",
+    "submittedReviewDesc": "Natanggap namin ang impormasyon ng iyong kumpanya. Susuriin ito ng isang tagasuri bago magpasya.",
+    "submittedPendingRepsDesc": "Natanggap namin ang impormasyon ng iyong kumpanya. May isa o higit pang kinatawan na kailangan pang magberipika ng pagkakakilanlan.",
+    "submittedApprovedDesc": "Tapos na ang pagsusuri at naaprubahan ang iyong kumpanya.",
+    "submittedRejectedDesc": "Tapos na ang pagsusuri at hindi naaprubahan ang iyong kumpanya. Makipag-ugnayan sa kumpanyang humiling ng beripikasyong ito.",
+    "statusInReview": "Sinusuri",
+    "statusApproved": "Naaprubahan",
+    "statusRejected": "Hindi naaprubahan"
   },
   "human_id_login": {
     "title": "Pag-verify ng HumanID",
