@@ -1965,6 +1965,89 @@
     "unavailable": {
       "title": "{{project}} no puede recibir solicitudes ahora",
       "sub": "No tiene que ver con tu empresa. Inténtalo más tarde o escríbeles."
+    },
+    "papers": {
+      "title": "Agrega los documentos de la empresa",
+      "sub": "En PDF o en fotos, como los tengas.",
+      "optional": "Si los tienes",
+      "sent": "Recibido",
+      "approved": "Aprobado",
+      "explained": "Nos dijiste por qué falta",
+      "rejected": "Este no se puede usar. Agrega otro.",
+      "done": "Ya están los documentos",
+      "doneSub": "{{project}} los revisa cuando envíes tu expediente.",
+      "first": "Agregar el primero",
+      "next": "Agregar el siguiente",
+      "go": "Ir a los dueños",
+      "why": {
+        "deed": "Muestra que la empresa existe y quién puede firmar por ella.",
+        "tax": "Muestra el número fiscal de la empresa.",
+        "address": "Muestra dónde trabaja hoy la empresa.",
+        "bank": "Muestra que la cuenta está a nombre de la empresa.",
+        "other": "{{project}} lo pide."
+      },
+      "looks": {
+        "title": "Buscamos",
+        "name": "El nombre de la empresa",
+        "date": "La fecha",
+        "stamp": "El sello o la firma",
+        "number": "El número fiscal",
+        "address": "La dirección",
+        "bank": "El nombre del banco",
+        "account": "El número de cuenta"
+      },
+      "add": {
+        "sub": "Agrega todas sus páginas: un PDF, o fotos en JPG o PNG. Hasta {{size}} MB.",
+        "file": "Elegir un archivo",
+        "photos": "Tomar fotos",
+        "opening": "Abriendo…",
+        "without": "No lo tengo conmigo"
+      },
+      "pages": {
+        "title": "¿Se lee bien cada página?",
+        "sub": "Revisa que nada esté borroso, oscuro o cortado.",
+        "page": "Página {{number}}",
+        "remove": "Quitar la página {{number}}",
+        "send": "Sí, enviar",
+        "more": "Agregar otra página"
+      },
+      "sending": {
+        "title": "Enviando tu documento",
+        "sub": "Deja esta página abierta. Puede tardar hasta un minuto.",
+        "now": "Enviándolo de forma segura"
+      },
+      "says": {
+        "title": "¿Esto es lo que dice?",
+        "sub": "Lo leímos en tu documento.",
+        "yes": "Sí, es correcto",
+        "other": "Elegir otro archivo",
+        "number": "Número de registro",
+        "issued": "Fecha de expedición"
+      },
+      "differs": {
+        "name": "¿Cuál nombre es el correcto?",
+        "taxNumber": "¿Cuál número fiscal es el correcto?",
+        "sub": "Tu respuesta y el documento no dicen lo mismo.",
+        "answer": "Escribiste",
+        "paper": "El documento dice"
+      },
+      "problem": {
+        "big": "Este archivo es muy pesado",
+        "bigSub": "Puede pesar hasta {{size}} MB. Usa una copia más ligera o menos fotos.",
+        "kind": "No podemos usar estos archivos",
+        "kindSub": "Envía un solo PDF, o solo fotos en JPG o PNG.",
+        "broken": "No podemos abrir este archivo",
+        "brokenSub": "Puede estar dañado. Prueba con otra copia o toma fotos de sus páginas.",
+        "offline": "No tienes conexión",
+        "offlineSub": "Tu documento sigue aquí. Envíalo cuando vuelva la conexión.",
+        "failed": "Tu documento no llegó",
+        "failedSub": "Sigue aquí, no tienes que elegirlo de nuevo.",
+        "retry": "Enviar de nuevo"
+      },
+      "without": {
+        "title": "¿Por qué no lo tienes?",
+        "sub": "{{project}} verá tu respuesta y puede pedirte el documento más adelante."
+      }
     }
   }
 }

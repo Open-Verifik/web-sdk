@@ -3,8 +3,7 @@ import { Component, ElementRef, EventEmitter, inject, Input, OnChanges, Output, 
 import { FormsModule } from "@angular/forms";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
-import { ICONS, SEAL_ICONS, SEAL_SHAPE, sealIconOf } from "./company-art";
-import { CompanyFileComponent } from "./company-file.component";
+import { ICONS, SEAL_ICONS } from "./company-art";
 import {
 	ANY_COUNTRY,
 	CompanyAction,
@@ -17,17 +16,14 @@ import {
 	missingFields,
 	OTHER_COUNTRIES,
 	RegistryAnswer,
-	SEAL_KEYS,
 	SealKey,
 	SealState,
 	TAX_NUMBER_NAMES,
 } from "./company-flow";
-import { companyPalette } from "./company-palette";
+import { CompanyShellComponent } from "./company-shell.component";
+import { localeOf, nameOfCountry } from "./company-words";
 import { COUNTRY_JURISDICTIONS } from "../verify-business/verify-business-flow";
 import { EntityTypeOption } from "../verify-business/verify-business.types";
-
-/** The app's own language ids, as the browser knows them. */
-const LOCALES: Record<string, string> = { br: "pt-BR", cn: "zh-CN", in: "hi", kr: "ko", ph: "fil" };
 
 const FILE_ON_TOP = new Set<CompanyScreen>(["start", "found", "cannotOpen", "linkOver", "unavailable"]);
 const OUTSIDE_STEPS = new Set<CompanyScreen>(["start", "opening", "cannotOpen", "linkOver", "unavailable"]);
@@ -36,8 +32,8 @@ const OUTSIDE_STEPS = new Set<CompanyScreen>(["start", "opening", "cannotOpen", 
 @Component({
 	selector: "company-page",
 	standalone: true,
-	imports: [CommonModule, CompanyFileComponent, FormsModule, TranslocoModule],
-	styleUrls: ["./company-page.component.scss"],
+	imports: [CommonModule, CompanyShellComponent, FormsModule, TranslocoModule],
+	styleUrls: ["./company-body.scss"],
 	templateUrl: "./company-page.component.html",
 })
 export class CompanyPageComponent implements OnChanges {
@@ -57,12 +53,9 @@ export class CompanyPageComponent implements OnChanges {
 
 	errors: CompanyField[] = [];
 	isListOpen = false;
-	palette = companyPalette();
 
 	readonly anyCountry = ANY_COUNTRY;
 	readonly icons = { ...ICONS, ...SEAL_ICONS };
-	readonly sealKeys = SEAL_KEYS;
-	readonly sealShape = SEAL_SHAPE;
 	readonly startRows: { icon: string; key: string }[] = [
 		{ icon: SEAL_ICONS.company, key: "number" },
 		{ icon: SEAL_ICONS.papers, key: "papers" },
@@ -72,8 +65,6 @@ export class CompanyPageComponent implements OnChanges {
 
 	private readonly _host: HTMLElement = inject(ElementRef).nativeElement;
 	private readonly _transloco = inject(TranslocoService);
-
-	readonly languages = this._transloco.getAvailableLangs() as { id: string; label: string }[];
 
 	get aside(): string {
 		if (this.screen === "start") return "start";
@@ -100,7 +91,9 @@ export class CompanyPageComponent implements OnChanges {
 
 		if (!year || !month || !day) return "";
 
-		return new Intl.DateTimeFormat(this._locale, { dateStyle: "long", timeZone: "UTC" }).format(Date.UTC(year, month - 1, day));
+		return new Intl.DateTimeFormat(localeOf(this._transloco.getActiveLang()), { dateStyle: "long", timeZone: "UTC" }).format(
+			Date.UTC(year, month - 1, day),
+		);
 	}
 
 	get isFileOnTop(): boolean {
@@ -123,14 +116,6 @@ export class CompanyPageComponent implements OnChanges {
 		return this._accepted([ANY_COUNTRY]).length > 0;
 	}
 
-	get language(): string {
-		return this._transloco.getActiveLang();
-	}
-
-	set language(id: string) {
-		this._transloco.setActiveLang(id);
-	}
-
 	get seals(): Partial<Record<SealKey, SealState>> {
 		return { company: companySeal(this.registry) };
 	}
@@ -139,12 +124,7 @@ export class CompanyPageComponent implements OnChanges {
 		return TAX_NUMBER_NAMES[this.draft.country] || "";
 	}
 
-	private get _locale(): string {
-		return LOCALES[this.language] || this.language;
-	}
-
 	ngOnChanges(changes: SimpleChanges): void {
-		if (changes.color || changes.textColor) this.palette = companyPalette(this.color, this.textColor);
 		if (!changes.screen) return;
 
 		this.errors = [];
@@ -165,13 +145,7 @@ export class CompanyPageComponent implements OnChanges {
 	}
 
 	nameOf(code: string): string {
-		if (!code || code === ANY_COUNTRY) return "";
-
-		return new Intl.DisplayNames([this._locale], { type: "region" }).of(code) || code;
-	}
-
-	sealIcon(key: SealKey): string {
-		return sealIconOf(key, this.seals[key]);
+		return nameOfCountry(code, this._transloco.getActiveLang());
 	}
 
 	private _accepted(codes: string[]): string[] {
