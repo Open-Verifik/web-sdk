@@ -1,0 +1,301 @@
+<div *transloco="let t" class="company" [class.is-tall]="isFileOnTop" [ngStyle]="palette">
+	<aside class="side">
+		<svg class="side__mini" viewBox="0 0 66 60" aria-hidden="true">
+			<path fill="#c9d0e4" d="M4 14a4 4 0 0 1 4-4H26l5 6H60a4 4 0 0 1 4 4V56H4Z" />
+			<rect *ngIf="registry === 'found'" x="34" y="10" width="24" height="30" rx="1.5" fill="#fff" stroke="#8b93ad" />
+			<rect x="4" y="22" width="60" height="38" rx="4" fill="#fff" />
+			<path d="M4 26a4 4 0 0 1 4-4H60a4 4 0 0 1 4 4" fill="none" stroke="#8b93ad" />
+			<path d="M12 33h28M12 41h18" stroke="#aeb7cf" stroke-width="4" stroke-linecap="round" />
+		</svg>
+		<p class="side__project side__project--phone">{{ draft.name || project }}</p>
+		<p class="side__project side__project--wide">{{ project }}</p>
+		<div class="side__seals" role="img" [attr.aria-label]="t('company.file.label', { count: registry === 'found' ? 1 : 0 })">
+			<svg *ngFor="let key of sealKeys" viewBox="0 0 48 48" [class.is-done]="seals[key] === 'done'" aria-hidden="true">
+				<path [attr.d]="sealShape" />
+				<path transform="translate(12 12)" [attr.d]="sealIcon(key)" />
+			</svg>
+		</div>
+		<div class="side__file">
+			<company-file
+				[project]="project"
+				[name]="draft.name"
+				[taxNumber]="draft.taxNumber"
+				[country]="countryName"
+				[representative]="draft.representative"
+				[seals]="seals"
+				[sheets]="registry === 'found' ? 1 : 0"
+			></company-file>
+		</div>
+		<div class="side__words">
+			<p class="side__title">{{ t("company.aside." + aside) }}</p>
+			<p>{{ t("company.aside." + aside + "Sub") }}</p>
+		</div>
+	</aside>
+
+	<main class="main">
+		<header class="bar">
+			<button *ngIf="screen !== 'start'; else noBack" type="button" class="square" [attr.aria-label]="t('company.back')" (click)="acted.emit('back')">
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.back }"></ng-container>
+			</button>
+			<ng-template #noBack><span></span></ng-template>
+			<p>
+				<ng-container *ngIf="screen !== 'start'">{{ t("company.step", { step: 1, total: 4 }) }}</ng-container>
+			</p>
+			<label class="square lang">
+				<span aria-hidden="true">{{ language }}</span>
+				<select [attr.aria-label]="t('company.language')" [ngModel]="language" (ngModelChange)="language = $event">
+					<option *ngFor="let lang of languages" [value]="lang.id">{{ t("company.languages." + lang.id) }}</option>
+				</select>
+			</label>
+		</header>
+
+		<form class="body" novalidate [ngSwitch]="screen" (ngSubmit)="submit()">
+			<ng-container *ngSwitchCase="'start'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.start.title") }}</h1>
+					<p>{{ t("company.start.sub", { project: project }) }}</p>
+				</div>
+				<ul class="rows">
+					<li *ngFor="let row of startRows">
+						<span class="box"><ng-container *ngTemplateOutlet="icon; context: { $implicit: row.icon }"></ng-container></span>
+						<div>
+							<strong>{{ t("company.start." + row.key) }}</strong>
+							<span>{{ t("company.start." + row.key + "Sub") }}</span>
+						</div>
+					</li>
+				</ul>
+				<div class="acts">
+					<button type="submit" class="main-button">{{ t("company.start.go") }}</button>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'country'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.where.title") }}</h1>
+				</div>
+				<div class="countries">
+					<button *ngFor="let code of mainCountries" type="button" [attr.aria-pressed]="draft.country === code" (click)="pick(code)">
+						<img [src]="'assets/images/company-flags/' + code + '.svg'" alt="" width="66" height="44" />
+						<span>{{ nameOf(code) }}</span>
+					</button>
+				</div>
+				<div class="acts">
+					<button *ngIf="!isListOpen; else list" type="button" class="plain-button" (click)="isListOpen = true">{{ t("company.where.other") }}</button>
+					<ng-template #list>
+						<div class="field">
+							<label for="company-country">{{ t("company.where.other") }}</label>
+							<select id="company-country" name="country" [ngModel]="otherCountries.includes(draft.country) || draft.country === anyCountry ? draft.country : ''" (ngModelChange)="pick($event)">
+								<option value="" disabled>{{ t("company.where.choose") }}</option>
+								<option *ngFor="let code of otherCountries" [value]="code">{{ nameOf(code) }}</option>
+								<option [value]="anyCountry">{{ t("company.where.any") }}</option>
+							</select>
+						</div>
+					</ng-template>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'taxNumber'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.number.title") }}</h1>
+					<p *ngIf="taxNumberName">{{ t("company.number.sub", { country: countryName, name: taxNumberName }) }}</p>
+				</div>
+				<div class="field field--big">
+					<label for="company-taxNumber">{{ taxNumberName || t("company.taxNumber") }}</label>
+					<input id="company-taxNumber" name="taxNumber" autocomplete="off" autocapitalize="characters" spellcheck="false" [(ngModel)]="draft.taxNumber" [attr.aria-invalid]="errors.includes('taxNumber')" aria-describedby="company-taxNumber-error" />
+					<ng-container *ngTemplateOutlet="error; context: { $implicit: 'taxNumber' }"></ng-container>
+				</div>
+				<div class="example">
+					<svg viewBox="0 0 224 170" aria-hidden="true">
+						<rect x="7" y="8" width="216" height="162" rx="4" opacity=".14" />
+						<rect width="216" height="162" rx="4" fill="#fff" stroke="#c6ccdc" />
+						<rect x="18" y="20" width="124" height="13" rx="5" fill="#26313f" />
+						<rect x="18" y="52" width="60" height="8" rx="4" fill="#aeb7cf" />
+						<rect x="12" y="66" width="150" height="32" rx="6" fill="#fff" stroke="#0c0a08" stroke-width="2.4" stroke-dasharray="6 4" />
+						<text x="22" y="88" font-size="15" font-weight="800">ABC000000X00</text>
+						<path d="M18 118h180M18 134h150" stroke="#d3d8e6" stroke-width="7" stroke-linecap="round" />
+					</svg>
+					<div>
+						<strong>{{ t("company.number.where") }}</strong>
+						<p>{{ t("company.number.whereSub") }}</p>
+					</div>
+				</div>
+				<div class="acts">
+					<button type="submit" class="main-button">{{ t("company.number.go") }}</button>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'lookup'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.lookup.title") }}</h1>
+					<p>{{ t("company.lookup.sub") }}</p>
+				</div>
+				<ul class="rows" role="status">
+					<li>
+						<span class="spinner"></span>
+						<div>
+							<strong>{{ t("company.lookup.asking") }}</strong>
+							<span>{{ t("company.lookup.askingSub") }}</span>
+						</div>
+					</li>
+					<li>
+						<span class="dot"></span>
+						<div>
+							<strong>{{ t("company.lookup.opening") }}</strong>
+						</div>
+					</li>
+				</ul>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'found'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.found.title") }}</h1>
+					<p>{{ t("company.found.sub") }}</p>
+				</div>
+				<dl class="facts">
+					<div class="facts__name">
+						<dt>{{ t("company.name") }}</dt>
+						<dd>{{ draft.name }}</dd>
+					</div>
+					<div *ngIf="founded">
+						<dt>{{ t("company.registered") }}</dt>
+						<dd>{{ founded }}</dd>
+					</div>
+					<div *ngIf="draft.address">
+						<dt>{{ t("company.address") }}</dt>
+						<dd>{{ draft.address }}</dd>
+					</div>
+					<div *ngIf="draft.representative">
+						<dt>{{ t("company.representedBy") }}</dt>
+						<dd>{{ draft.representative }}</dd>
+					</div>
+				</dl>
+				<div class="acts">
+					<button type="submit" class="main-button">{{ t("company.found.yes") }}</button>
+					<div class="links">
+						<button type="button" (click)="acted.emit('fix')">{{ t("company.found.wrong") }}</button>
+						<button type="button" (click)="acted.emit('notMine')">{{ t("company.found.notMine") }}</button>
+					</div>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'fix'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.fix.title") }}</h1>
+					<p>{{ t("company.fix.sub") }}</p>
+				</div>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'name', label: 'company.name', auto: 'organization' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'address', label: 'company.address', auto: 'street-address' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'representative', label: 'company.representedBy', auto: 'off' }"></ng-container>
+				<div class="acts">
+					<button type="submit" class="main-button">{{ t("company.fix.go") }}</button>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'notFound'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.notFound.title") }}</h1>
+					<p>{{ t("company.notFound.sub") }}</p>
+				</div>
+				<p class="wrote">
+					<span>{{ t("company.notFound.wrote") }}</span>
+					<strong>{{ draft.taxNumber }}</strong>
+				</p>
+				<ng-container *ngTemplateOutlet="note; context: { $implicit: 'company.notFound.note', icon: icons.clock }"></ng-container>
+				<div class="acts">
+					<button type="button" class="main-button" (click)="acted.emit('notMine')">{{ t("company.notFound.correct") }}</button>
+					<button type="button" class="plain-button" (click)="acted.emit('byHand')">{{ t("company.notFound.byHand") }}</button>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'noAnswer'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.noAnswer.title") }}</h1>
+					<p>{{ t("company.noAnswer.sub") }}</p>
+				</div>
+				<ul class="rows">
+					<li>
+						<span class="dot dot--clock"><ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.clock }"></ng-container></span>
+						<div>
+							<strong>{{ t("company.noAnswer.check") }}</strong>
+							<span>{{ t("company.noAnswer.checkSub") }}</span>
+						</div>
+					</li>
+					<li>
+						<span class="dot"></span>
+						<div>
+							<strong>{{ t("company.noAnswer.rest") }}</strong>
+							<span>{{ t("company.noAnswer.restSub") }}</span>
+						</div>
+					</li>
+				</ul>
+				<ng-container *ngTemplateOutlet="note; context: { $implicit: 'company.noAnswer.note', icon: icons.mail }"></ng-container>
+				<div class="acts">
+					<button type="button" class="main-button" (click)="acted.emit('byHand')">{{ t("company.noAnswer.go") }}</button>
+					<button type="button" class="plain-button" (click)="acted.emit('retry')">{{ t("company.noAnswer.retry") }}</button>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'byHand'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.byHand.title") }}</h1>
+					<p>{{ t("company.byHand.sub") }}</p>
+				</div>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'name', label: 'company.name', auto: 'organization' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'foundedOn', label: 'company.byHand.founded', type: 'date', auto: 'off' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'address', label: 'company.address', auto: 'street-address' }"></ng-container>
+				<div class="acts">
+					<button type="submit" class="main-button">{{ t("company.continue") }}</button>
+				</div>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'contact'">
+				<div class="head">
+					<h1 tabindex="-1">{{ t("company.contact.title") }}</h1>
+					<p>{{ t("company.contact.sub") }}</p>
+				</div>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'email', label: 'company.contact.email', type: 'email', auto: 'email' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'phone', label: 'company.contact.phone', type: 'tel', auto: 'tel' }"></ng-container>
+				<ng-container *ngTemplateOutlet="field; context: { $implicit: 'website', label: 'company.contact.website', auto: 'url' }"></ng-container>
+				<div class="acts">
+					<button type="submit" class="main-button">{{ t("company.continue") }}</button>
+				</div>
+			</ng-container>
+		</form>
+
+		<footer class="foot">
+			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.lock }"></ng-container>
+			{{ t("company.secured") }}
+		</footer>
+	</main>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>
+	</ng-template>
+
+	<ng-template #note let-key let-path="icon">
+		<p class="note">
+			<ng-container *ngTemplateOutlet="icon; context: { $implicit: path }"></ng-container>
+			<span>{{ t(key, { project: project }) }}</span>
+		</p>
+	</ng-template>
+
+	<ng-template #field let-key let-label="label" let-type="type" let-auto="auto">
+		<div class="field">
+			<label [for]="'company-' + key">{{ t(label) }}</label>
+			<input
+				[id]="'company-' + key"
+				[name]="key"
+				[type]="type || 'text'"
+				[attr.autocomplete]="auto"
+				[(ngModel)]="draft[key]"
+				[attr.aria-invalid]="errors.includes(key)"
+				[attr.aria-describedby]="'company-' + key + '-error'"
+			/>
+			<ng-container *ngTemplateOutlet="error; context: { $implicit: key }"></ng-container>
+		</div>
+	</ng-template>
+
+	<ng-template #error let-key>
+		<p class="error" [id]="'company-' + key + '-error'" *ngIf="errors.includes(key)">{{ t("company.error." + key) }}</p>
+	</ng-template>
+</div>

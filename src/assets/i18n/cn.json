@@ -1812,5 +1812,140 @@
       "recoveryCta": "使用身份证件重新验证",
       "noAnchorBody": "您的资料处于零知识保护模式，未保存证件或照片。请出示原始 HumanID 二维码或字符串继续，或联系发送方获取新链接。"
     }
+  },
+  "company": {
+    "step": "第 {{step}} 步，共 {{total}} 步",
+    "back": "返回",
+    "language": "语言",
+    "secured": "由 Verifik 保护",
+    "continue": "继续",
+    "name": "法定名称",
+    "address": "地址",
+    "country": "国家",
+    "taxNumber": "税号",
+    "registered": "注册日期",
+    "representedBy": "法定代表人",
+    "file": {
+      "label": "企业档案。4 枚印章中已盖 {{count}} 枚。",
+      "for": "致 {{project}}",
+      "record": "登记信息",
+      "papers": "文件",
+      "owners": "所有人"
+    },
+    "seal": {
+      "company": "企业",
+      "papers": "文件",
+      "owners": "所有人",
+      "you": "您"
+    },
+    "aside": {
+      "start": "打开您的企业档案",
+      "startSub": "每通过一项核验，档案就更完整。",
+      "which": "告诉我们是哪家企业",
+      "whichSub": "其余信息由登记机构补全。",
+      "open": "您的档案已打开",
+      "openSub": "每项核验都会增加一枚印章。",
+      "wait": "这枚印章需要等一等",
+      "waitSub": "您可以先完成其他部分。",
+      "missing": "我们换一种方式",
+      "missingSub": "您的文件可以证明。"
+    },
+    "start": {
+      "title": "来核验您的企业",
+      "sub": "{{project}} 需要先完成核验，再为您开户。",
+      "number": "企业税号",
+      "numberSub": "其余信息由登记机构补全",
+      "papers": "企业文件",
+      "papersSub": "每份提供 PDF 或照片",
+      "owners": "企业所有人",
+      "ownersSub": "他们的邮箱或电话",
+      "you": "您的证件和面部",
+      "youSub": "拍一张照片，再看一下镜头",
+      "go": "开始"
+    },
+    "where": {
+      "title": "您的企业在哪里注册？",
+      "other": "其他国家",
+      "choose": "选择国家",
+      "any": "不在此列表中"
+    },
+    "number": {
+      "title": "企业税号是多少？",
+      "sub": "在{{country}}，它叫 {{name}}。",
+      "where": "在哪里找到",
+      "whereSub": "在您企业的税务登记证明上。",
+      "go": "查找我的企业"
+    },
+    "lookup": {
+      "title": "正在查找您的企业",
+      "sub": "需要几秒钟。",
+      "asking": "正在查询官方登记机构",
+      "askingSub": "名称、地址和法定代表人",
+      "opening": "正在打开您的企业档案"
+    },
+    "found": {
+      "title": "这是您的企业吗？",
+      "sub": "这是官方登记机构的信息。",
+      "yes": "是的，就是它",
+      "wrong": "信息有误",
+      "notMine": "不是我的企业"
+    },
+    "fix": {
+      "title": "需要修改什么？",
+      "sub": "审核人员会同时看到您的修改和登记信息。",
+      "go": "保存并继续"
+    },
+    "notFound": {
+      "title": "登记机构没有使用该税号的企业",
+      "sub": "它已答复，但没有这个税号的记录。",
+      "wrote": "您输入的是",
+      "note": "如果企业刚成立，可能还未收录。请手动填写，您的文件可以证明。",
+      "correct": "更正税号",
+      "byHand": "手动填写"
+    },
+    "noAnswer": {
+      "title": "登记机构没有响应",
+      "sub": "是对方系统的问题，与您的企业无关。",
+      "check": "企业核验",
+      "checkSub": "尚无答复",
+      "rest": "文件、所有人和您",
+      "restSub": "现在就可以完成",
+      "note": "如果仍无答复，{{project}} 会看到此项核验待完成。这不会对您不利。",
+      "go": "手动填写",
+      "retry": "立即重试"
+    },
+    "byHand": {
+      "title": "介绍一下这家企业",
+      "sub": "请按文件上的内容填写。",
+      "founded": "成立日期"
+    },
+    "contact": {
+      "title": "如何联系企业？",
+      "sub": "有新消息时，我们会发到这里。",
+      "email": "邮箱",
+      "phone": "电话",
+      "website": "网站（如有）"
+    },
+    "error": {
+      "taxNumber": "请输入税号，至少 4 个字符。",
+      "name": "请输入企业的法定名称。",
+      "foundedOn": "请选择成立日期。",
+      "address": "请输入企业地址。",
+      "representative": "请输入法定代表人的姓名。",
+      "email": "请输入完整的邮箱，例如 name@company.com。",
+      "phone": "请输入电话，包括国家和地区代码。"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    }
   }
 }

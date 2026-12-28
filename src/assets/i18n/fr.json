@@ -1812,5 +1812,140 @@
       "recoveryCta": "Revérifier avec votre document d'identité",
       "noAnchorBody": "Votre profil a été protégé en mode zéro connaissance sans conserver votre document ni votre photo. Présentez votre QR code ou code HumanID d'origine pour continuer, ou demandez un nouveau lien."
     }
+  },
+  "company": {
+    "step": "Étape {{step}} sur {{total}}",
+    "back": "Retour",
+    "language": "Langue",
+    "secured": "Sécurisé par Verifik",
+    "continue": "Continuer",
+    "name": "Raison sociale",
+    "address": "Adresse",
+    "country": "Pays",
+    "taxNumber": "Numéro fiscal",
+    "registered": "Immatriculée",
+    "representedBy": "Représentée par",
+    "file": {
+      "label": "Le dossier de l'entreprise. {{count}} sceaux sur 4 en place.",
+      "for": "Pour {{project}}",
+      "record": "Extrait du registre",
+      "papers": "Documents",
+      "owners": "Associés"
+    },
+    "seal": {
+      "company": "Entreprise",
+      "papers": "Papiers",
+      "owners": "Associés",
+      "you": "Vous"
+    },
+    "aside": {
+      "start": "Ouvrez le dossier de votre entreprise",
+      "startSub": "Il se remplit à chaque vérification.",
+      "which": "Dites-nous de quelle entreprise il s'agit",
+      "whichSub": "Le registre complète le reste.",
+      "open": "Votre dossier est ouvert",
+      "openSub": "Chaque vérification ajoute un sceau.",
+      "wait": "Ce sceau devra attendre",
+      "waitSub": "Vous pouvez continuer le reste.",
+      "missing": "Nous ferons autrement",
+      "missingSub": "Vos documents le confirmeront."
+    },
+    "start": {
+      "title": "Vérifions votre entreprise",
+      "sub": "{{project}} le demande avant d'ouvrir votre compte.",
+      "number": "Son numéro fiscal",
+      "numberSub": "Le registre complète le reste",
+      "papers": "Ses documents",
+      "papersSub": "Un PDF ou une photo de chacun",
+      "owners": "Ses associés",
+      "ownersSub": "Leur e-mail ou leur téléphone",
+      "you": "Votre pièce d'identité et votre visage",
+      "youSub": "Une photo et un court regard vers la caméra",
+      "go": "Commencer"
+    },
+    "where": {
+      "title": "Où votre entreprise est-elle immatriculée ?",
+      "other": "Un autre pays",
+      "choose": "Choisissez un pays",
+      "any": "Il n'est pas dans cette liste"
+    },
+    "number": {
+      "title": "Quel est son numéro fiscal ?",
+      "sub": "Pour ce pays ({{country}}), il s'appelle {{name}}.",
+      "where": "Où le trouver",
+      "whereSub": "Il figure sur l'attestation fiscale de votre entreprise.",
+      "go": "Trouver mon entreprise"
+    },
+    "lookup": {
+      "title": "Nous cherchons votre entreprise",
+      "sub": "Cela prend quelques secondes.",
+      "asking": "Consultation du registre officiel",
+      "askingSub": "Nom, adresse et représentant légal",
+      "opening": "Ouverture du dossier de votre entreprise"
+    },
+    "found": {
+      "title": "Est-ce votre entreprise ?",
+      "sub": "Voici ce qu'indique le registre officiel.",
+      "yes": "Oui, c'est elle",
+      "wrong": "Il y a une erreur",
+      "notMine": "Ce n'est pas mon entreprise"
+    },
+    "fix": {
+      "title": "Que faut-il modifier ?",
+      "sub": "La personne qui examine le dossier verra votre modification à côté des données du registre.",
+      "go": "Enregistrer et continuer"
+    },
+    "notFound": {
+      "title": "Le registre n'a aucune entreprise avec ce numéro",
+      "sub": "Il a répondu, mais ne connaît pas ce numéro.",
+      "wrote": "Vous avez écrit",
+      "note": "Si l'entreprise est récente, elle n'y figure peut-être pas encore. Saisissez les données à la main, vos documents les confirmeront.",
+      "correct": "Corriger le numéro",
+      "byHand": "Saisir à la main"
+    },
+    "noAnswer": {
+      "title": "Le registre ne répond pas",
+      "sub": "C'est leur système, pas votre entreprise.",
+      "check": "Vérification de l'entreprise",
+      "checkSub": "Pas encore de réponse",
+      "rest": "Documents, associés et vous",
+      "restSub": "Vous pouvez le faire maintenant",
+      "note": "S'il ne répond toujours pas, {{project}} verra que cette vérification est en attente. Cela ne joue pas contre vous.",
+      "go": "Saisir à la main",
+      "retry": "Réessayer"
+    },
+    "byHand": {
+      "title": "Parlez-nous de l'entreprise",
+      "sub": "Écrivez-le comme sur ses documents.",
+      "founded": "Date de création"
+    },
+    "contact": {
+      "title": "Comment joindre l'entreprise ?",
+      "sub": "Nous écrirons ici dès qu'il y aura du nouveau.",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "website": "Site web, s'il existe"
+    },
+    "error": {
+      "taxNumber": "Écrivez le numéro fiscal, avec au moins 4 caractères.",
+      "name": "Écrivez la raison sociale de l'entreprise.",
+      "foundedOn": "Choisissez la date de création.",
+      "address": "Écrivez l'adresse de l'entreprise.",
+      "representative": "Écrivez le nom de son représentant légal.",
+      "email": "Écrivez un e-mail complet, comme nom@entreprise.com.",
+      "phone": "Écrivez le téléphone avec l'indicatif du pays."
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    }
   }
 }
