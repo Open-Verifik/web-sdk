@@ -1,4 +1,4 @@
-export type EnrollmentClient = "legacy" | "v2";
+export type EnrollmentClient = "legacy" | "v2" | "v4";
 export type StepFlag = "skip" | "optional" | "mandatory";
 export type DocumentCategory = "government_id" | "passport" | "license";
 
@@ -146,7 +146,7 @@ export const calibrateArcFaceCompareThreshold = (
 const hasKycEvidence = (evidence?: Pick<ResumeInput, "hasBiometric" | "hasDocument">): boolean =>
 	Boolean(evidence?.hasDocument || evidence?.hasBiometric);
 
-export const enrollmentClientFrom = (value: unknown): EnrollmentClient => (value === "v2" ? "v2" : "legacy");
+export const enrollmentClientFrom = (value: unknown): EnrollmentClient => (value === "v2" || value === "v4" ? value : "legacy");
 
 /** V1 and the setup preview collect name, email, phone and terms on a single sign-up screen, so v2 does the same. */
 export const contactScreens = (settings: VerifySettings): ContactScreen[] =>
