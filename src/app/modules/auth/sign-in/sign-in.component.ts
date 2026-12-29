@@ -161,6 +161,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     v2OtpDigits: string[] = ["", "", "", "", "", ""];
     private _otpAbortController: AbortController | null = null;
     showSignUpPicker: boolean = false;
+    /** Signed in, but the project has no app to open. */
+    staysHere: boolean = false;
     antiBotHeaders: Record<string, string> | null = null;
 
     get verifyStyleId(): VerifyStyleId | null {
@@ -1082,13 +1084,22 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             void this._completeOidcAndRedirect(token);
             return;
         }
-        this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+        this._leave(token);
+    }
+
+    /** Opens the project's app. With no app to open, the person stays here and the page says they are in. */
+    private _leave(token: string): void {
+        this.staysHere = !this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login", false, {
+            opensVerifik: this.project.opensVerifik,
+        });
+        if (this.staysHere) this.loading = false;
+        this._changeDetectorRef.markForCheck();
     }
 
     private async _completeOidcAndRedirect(token: string): Promise<void> {
         const requestId = this.oidcRequestId;
         if (!requestId) {
-            this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+            this._leave(token);
             return;
         }
 

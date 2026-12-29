@@ -89,6 +89,8 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 
 	// State Machine
 	step: HumanIdStep = "loading";
+	/** Signed in, but the project has no app to open. */
+	staysHere = false;
 	inputMode: HumanIdInputMode = "qr_camera";
 
 	projectId = "";
@@ -832,7 +834,10 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 					}
 
 					// Redirect to host application
-					this._authService.handleRedirect(this.projectFlow!, this.projectId, res.data?.token, "login");
+					this.staysHere = !this._authService.handleRedirect(this.projectFlow!, this.projectId, res.data?.token, "login", false, {
+						opensVerifik: this.project?.opensVerifik,
+					});
+					this._cdr.markForCheck();
 				},
 				error: (err) => {
 					if (!isTurnstileRetry && this._antiBotChallengeService?.isFallbackRequired(err)) {

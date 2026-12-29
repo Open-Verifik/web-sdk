@@ -2489,6 +2489,7 @@
     "closed_sub": "Contactez l’entreprise qui vous a donné accès.",
     "open_title": "C’est ouvert",
     "open_sub": "Ouverture de {{app}}",
+    "stay_sub": "Vous pouvez fermer cette page.",
     "human_id_title": "Montrez le code de votre HumanID",
     "human_id_sub": "Placez le code QR devant la caméra. Ensuite vient un selfie.",
     "human_id_picture": "Utiliser une image du code",

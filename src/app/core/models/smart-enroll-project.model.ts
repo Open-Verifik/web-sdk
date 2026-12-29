@@ -26,6 +26,7 @@ export interface Project<T extends SmartEnrollProjectFlow = SmartEnrollProjectFl
 	currentStep: number;
 	dataProtection: DataProtection;
 	demoMode?: boolean;
+	opensVerifik?: boolean;
 	identifier?: string;
 	lastStep: number;
 	name: string;
