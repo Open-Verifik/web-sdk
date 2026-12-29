@@ -19,6 +19,8 @@ const GOES_ON = ".v4-button, .v4-id, .v4-shutter, .v4-turn";
 	template: `<verify-v4 [canLeavePage]="canLeave" [colors]="colors" [page]="insert" [side]="side" (pageLeft)="left.emit()"></verify-v4>`,
 })
 export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy {
+	/** Where the document on the page comes from. */
+	@Input() country = "Mexico";
 	@Input() canLeave = false;
 	@Input() color = "";
 	@Input() colors: VerifyV4Component["colors"] = {};
@@ -84,7 +86,7 @@ export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy 
 		session.sheet = null;
 		session.redirectSeconds = 0;
 		session.history = step === "signup" || step === "submitted" ? [] : ["signup"];
-		session.country = "Mexico";
+		session.country = this.country;
 		session.category = "license";
 		session.draft.otp = step === "emailCode" ? "4821" : "";
 		session.captureSide = step === "back" ? "back" : "front";

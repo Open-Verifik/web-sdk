@@ -96,6 +96,7 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 						[canLeave]="canLeavePerson"
 						[color]="color"
 						[colors]="buttons"
+						country="Colombia"
 						[insert]="step.person ? onePerson : null"
 						[side]="side"
 						[step]="step.camera || 'consent'"
@@ -105,7 +106,7 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 				</ng-template>
 				<ng-template #side>
 					<company-side
-						country="Mexico"
+						country="Colombia"
 						[isOnlyWide]="step.camera === 'front' || step.camera === 'selfie'"
 						[name]="draft.name"
 						[project]="project"
@@ -324,7 +325,7 @@ export class CompanyTourComponent implements OnInit {
 		const mine: Partial<Record<SealKey, SealState>> =
 			person === "passed" ? { you: "done" } : person === "received" ? { you: "waiting" } : {};
 
-		return isMe ? { company: "done", owners: "waiting", papers: "done", ...mine } : mine;
+		return isMe ? { company: "done", owners: "waiting", papers: "waiting", ...mine } : mine;
 	}
 
 	get words(): [string, string] {
