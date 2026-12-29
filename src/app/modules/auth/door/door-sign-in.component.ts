@@ -162,6 +162,11 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 		return tiles;
 	}
 
+	/** The list is worked out again on every check. Without this its buttons would be replaced, and the keyboard would lose its place. */
+	tileWay(_index: number, tile: DoorTile): DoorWay {
+		return tile.way;
+	}
+
 	goHome(): void {
 		const known = rememberedWay(this.projectId);
 

@@ -48,7 +48,7 @@
 				<h1 tabindex="-1">{{ t("door.first") }}</h1>
 				<p class="dp-sub dp-sub--small">{{ t("door.first_sub", { app: brand.app }) }}</p>
 				<ul class="dp-tiles">
-					<li *ngFor="let tile of tiles">
+					<li *ngFor="let tile of tiles; trackBy: tileWay">
 						<button type="button" (click)="pick(tile.way)">
 							<span class="dp-art" [attr.data-way]="tile.way">
 								<v4-art *ngIf="tile.way === 'face'; else icon" kind="face"></v4-art>
