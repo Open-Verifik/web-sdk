@@ -144,6 +144,8 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
 	ngOnInit(): void {
+		this._readContactFromHistory();
+
 		const projectId = this._route.snapshot.paramMap.get("id") || "";
 
 		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"), knownDesign(projectId)) || this._combined.isAt("face", projectId);
@@ -177,6 +179,9 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 
 			if (sessionCode || humanId || (identifier && direct === "selfie")) {
 				this._skipToSelfie();
+			}
+			if (identifier) {
+				this._takeContactOutOfAddress(identifier, direct);
 			}
 		});
 	}
@@ -353,6 +358,28 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 		void this._router.navigate(["/verify", rec.recoveryEnrollProjectId], {
 			queryParams,
 			replaceUrl: true,
+		});
+	}
+
+	/** The sign-in page hands over the email or phone in the history entry, which also survives a reload. */
+	private _readContactFromHistory(): void {
+		if (!isPlatformBrowser(this.platformId)) return;
+
+		const { identifier, direct } = window.history.state ?? {};
+		if (typeof identifier !== "string" || !identifier) return;
+
+		this.identifier = identifier;
+		if (direct === "selfie") this._skipToSelfie();
+	}
+
+	/** Links may still bring the email or phone in the address. It moves to the history entry, so the address stays clean. */
+	private _takeContactOutOfAddress(identifier: string, direct: string | null): void {
+		void this._router.navigate([], {
+			relativeTo: this._route,
+			queryParams: { identifier: null, direct: null },
+			queryParamsHandling: "merge",
+			replaceUrl: true,
+			state: { identifier, direct },
 		});
 	}
 

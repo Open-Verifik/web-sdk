@@ -344,3 +344,46 @@ describe("HumanIdLoginComponent - postMessage origin trust", () => {
 		expect(typeof allow).toBe("boolean");
 	});
 });
+
+describe("HumanIdLoginComponent - the contact stays out of the address", () => {
+	let component: any;
+
+	beforeEach(() => {
+		component = Object.create(HumanIdLoginComponent.prototype);
+		component.platformId = "browser";
+		component.identifier = null;
+		component._route = {};
+		component._router = jasmine.createSpyObj("Router", ["navigate"]);
+		component._skipToSelfie = jasmine.createSpy("_skipToSelfie");
+	});
+
+	afterEach(() => window.history.replaceState(null, ""));
+
+	it("takes the contact the sign-in page left in the history entry", () => {
+		window.history.replaceState({ identifier: "user@example.com", direct: "selfie" }, "");
+
+		component._readContactFromHistory();
+
+		expect(component.identifier).toBe("user@example.com");
+		expect(component._skipToSelfie).toHaveBeenCalledTimes(1);
+	});
+
+	it("asks for the HumanID when there is no contact", () => {
+		component._readContactFromHistory();
+
+		expect(component.identifier).toBeNull();
+		expect(component._skipToSelfie).not.toHaveBeenCalled();
+	});
+
+	it("moves a contact that came in a link out of the address", () => {
+		component._takeContactOutOfAddress("user@example.com", "selfie");
+
+		expect(component._router.navigate).toHaveBeenCalledOnceWith([], {
+			relativeTo: component._route,
+			queryParams: { identifier: null, direct: null },
+			queryParamsHandling: "merge",
+			replaceUrl: true,
+			state: { identifier: "user@example.com", direct: "selfie" },
+		});
+	});
+});
