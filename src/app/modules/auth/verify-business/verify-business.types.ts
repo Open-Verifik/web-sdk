@@ -191,3 +191,22 @@ export interface CountryJurisdiction {
 	hasCheckDigit: boolean;
 	entityTypes: EntityTypeOption[];
 }
+
+/** What the official registry says about a company. The people come without their document numbers. */
+export interface RegistryCompany {
+	address?: string;
+	city?: string;
+	foundedOn?: string;
+	/** `null`: the registry doesn't say. */
+	isActive?: boolean | null;
+	legalForm?: string;
+	name: string;
+	representatives?: string[];
+	tradeName?: string;
+}
+
+export interface CompanyLookup {
+	/** `invalid`: the number has a typing mistake, so nobody was asked. */
+	answer: "found" | "invalid" | "noAnswer" | "notCovered" | "notFound";
+	company: RegistryCompany | null;
+}

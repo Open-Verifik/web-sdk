@@ -2,7 +2,20 @@ import { CommonModule } from "@angular/common";
 import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
-import { catchError, combineLatest, defaultIfEmpty, firstValueFrom, map, Observable, of, Subject, take, takeUntil, tap } from "rxjs";
+import {
+	catchError,
+	combineLatest,
+	defaultIfEmpty,
+	firstValueFrom,
+	map,
+	Observable,
+	of,
+	Subject,
+	take,
+	takeUntil,
+	Subscription,
+	tap,
+} from "rxjs";
 
 import { parseOptionalSdkField, parseVerifyEntry, sdkTokenSchema } from "app/core/validation";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
@@ -13,10 +26,20 @@ import {
 	CorporateDocumentCategory,
 	DocumentSlotFromApi,
 	MissingDocumentNote,
+	RegistryCompany,
 } from "../verify-business/verify-business.types";
-import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen } from "./company-flow";
+import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen, RegistryAnswer } from "./company-flow";
 import { CompanyPageComponent } from "./company-page.component";
-import { acceptedCountries, countryCode, draftFrom, profileFrom, withoutCheckDigit } from "./company-profile";
+import {
+	acceptedCountries,
+	canAskWith,
+	countryCode,
+	draftFrom,
+	draftFromRegistry,
+	profileFrom,
+	taxNumberParts,
+	withoutCheckDigit,
+} from "./company-profile";
 import { base64Of } from "./paper-file";
 import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom } from "./papers-flow";
 import { PapersPageComponent } from "./papers-page.component";
@@ -44,6 +67,7 @@ const ON_TODAYS_PAGES = new Set<BusinessScreen>(["representatives", "review", "s
 			[paper]="papersStep.paper"
 			[papers]="papers"
 			[problem]="papersStep.problem"
+			[registry]="seenRegistry"
 			[project]="project"
 			[screen]="papersStep.screen"
 			[textColor]="session.rawBranding['buttonTextColor']"
@@ -52,12 +76,13 @@ const ON_TODAYS_PAGES = new Set<BusinessScreen>(["representatives", "review", "s
 		<ng-template #company>
 			<company-page
 				[busy]="session.busy"
-				[canLookUp]="false"
+				[canLookUp]="canLookUp"
 				[color]="session.rawBranding['buttonColor']"
 				[countries]="countries"
 				[draft]="draft"
 				[error]="session.error || ''"
 				[project]="project"
+				[registry]="seenRegistry"
 				[screen]="screen"
 				[textColor]="session.rawBranding['buttonTextColor']"
 				(acted)="act($event)"
@@ -66,6 +91,8 @@ const ON_TODAYS_PAGES = new Set<BusinessScreen>(["representatives", "review", "s
 	`,
 })
 export class VerifyCompanyComponent implements OnInit, OnDestroy {
+	/** Whether the chosen country has a registry this project can ask. */
+	canLookUp = false;
 	countries: string[] = [];
 	draft: CompanyDraft = emptyCompany();
 	isInPapers = false;
@@ -74,10 +101,13 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 	readonly session = inject(VerifyBusinessSessionService);
 
+	private _asking: Subscription | null = null;
 	private readonly _changes = inject(ChangeDetectorRef);
 	private readonly _destroyed = new Subject<void>();
+	private _found: RegistryCompany | null = null;
 	private _isLeaving = false;
 	private _isOpeningPapers = false;
+	private _registry: RegistryAnswer = null;
 	private readonly _route = inject(ActivatedRoute);
 	private readonly _router = inject(Router);
 	private readonly _smartLink = inject(SmartLinkRuntimeService, { optional: true });
@@ -97,6 +127,13 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 	get project(): string {
 		return this.session.project?.name?.trim() || "";
+	}
+
+	/** A company with another name, or one that the registry says is closed, waits for the reviewer. */
+	get seenRegistry(): RegistryAnswer {
+		if (this._registry !== "found") return this._registry;
+
+		return this._found?.isActive === false || this._found?.name !== this.draft.name.trim() ? "noAnswer" : "found";
 	}
 
 	ngOnInit(): void {
@@ -133,6 +170,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	}
 
 	ngOnDestroy(): void {
+		this._asking?.unsubscribe();
 		this._destroyed.next();
 		this._destroyed.complete();
 	}
@@ -151,7 +189,61 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		}
 
 		this.session.error = null;
-		this.screen = nextCompanyScreen(this.screen, action, null, false);
+		this._asking?.unsubscribe();
+
+		if (this.screen === "country" && action === "next") this._readCoverage();
+
+		const canAsk = this.canLookUp && canAskWith(this.draft.taxNumber, this.draft.country);
+
+		this.screen = nextCompanyScreen(this.screen, action, this._registry, canAsk);
+
+		if (this.screen === "lookup") this._lookUp();
+		else if (this.screen === "taxNumber" || this.screen === "country") this._forgetRegistry();
+		// Going back drops the changes, so the page only shows what the registry said.
+		else if (this.screen === "found" && this._found) this.draft = draftFromRegistry(this.draft, this._found);
+	}
+
+	private _readCoverage(): void {
+		this.canLookUp = false;
+		this._asking = this.session.canLookUp(this.draft.country).subscribe((canLookUp) => {
+			this.canLookUp = canLookUp;
+			this._changes.detectChanges();
+		});
+	}
+
+	private _lookUp(): void {
+		const { checkDigit, taxId } = taxNumberParts(this.draft.taxNumber, this.draft.country);
+
+		this._registry = null;
+		this._asking = this.session.lookUpCompany(this.draft.country, taxId, checkDigit).subscribe(({ answer, company }) => {
+			if (answer === "invalid") {
+				this.session.error = this._transloco.translate("verifyBusiness.errTaxId");
+				this.screen = "taxNumber";
+			} else if (answer === "notCovered") {
+				this.canLookUp = false;
+				this.screen = "byHand";
+			} else {
+				this._registry = answer === "found" && !company ? "noAnswer" : answer;
+				if (this._registry === "found") {
+					this._found = company;
+					this.draft = draftFromRegistry(this.draft, company);
+				}
+				this.screen = nextCompanyScreen("lookup", "next", this._registry);
+			}
+
+			this._changes.detectChanges();
+		});
+	}
+
+	/** Another number is another company, so nothing from the last one stays. */
+	private _forgetRegistry(): void {
+		if (this._found) {
+			const { country, email, phone, taxNumber, website } = this.draft;
+
+			this.draft = { ...emptyCompany(), country, email, phone, taxNumber, website };
+		}
+		this._found = null;
+		this._registry = null;
 	}
 
 	async actOnPapers(action: PaperAction): Promise<void> {
@@ -190,7 +282,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 		this._isOpeningPapers = true;
 		this.screen = "opening";
-		this.draft = draftFrom(this.session.company);
+		this.draft = { ...draftFrom(this.session.company), representative: this.draft.representative };
 
 		const country = this.draft.country || countryCode(this.session.company.country);
 		const slots = await firstValueFrom(this.session.readFlowConfig(country).pipe(defaultIfEmpty(null)));

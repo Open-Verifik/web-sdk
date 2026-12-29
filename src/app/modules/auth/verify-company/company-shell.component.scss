@@ -116,6 +116,8 @@ $wide: 960px;
 
 .side__project {
 	flex: 1;
+	/* A long name must not make the page wider than the phone. */
+	width: 0;
 	min-width: 0;
 	overflow: hidden;
 	font-size: 1rem;
@@ -245,6 +247,7 @@ $wide: 960px;
 		.side__project {
 			display: block;
 			flex: none;
+			width: auto;
 			font-size: 1.0625rem;
 		}
 
