@@ -2258,7 +2258,8 @@
       "without": {
         "title": "¿Por qué no lo tienes?",
         "sub": "{{project}} verá tu respuesta y puede pedirte el documento más adelante."
-      }
+      },
+      "asked": "{{project}} pide este documento."
     },
     "owners": {
       "aside": "Ahora, las personas detrás",
@@ -2439,6 +2440,90 @@
       },
       "cannotOpen": "No pudimos abrir esta página",
       "return": "Volver al expediente de la empresa"
+    },
+    "end": {
+      "review": {
+        "aside": "Último paso",
+        "asideSub": "Cuando lo envíes, {{project}} lo revisa.",
+        "title": "Revísalo y envíalo",
+        "sub": "Toca cualquier parte para cambiarla.",
+        "swear": "Declaro bajo juramento que esta información y estos documentos son verdaderos y vigentes, y que puedo actuar en nombre de la empresa.",
+        "swearFirst": "Marca la casilla para enviar el expediente.",
+        "send": "Enviar a {{project}}",
+        "missing": "Completar lo que falta"
+      },
+      "part": {
+        "missing": "Todavía falta: {{names}}",
+        "nobody": "Nadie todavía",
+        "first": "{{count}} de {{total}} verificados. {{project}} necesita al menos {{needed}} antes de que lo envíes.",
+        "later": "{{count}} de {{total}} verificados. Los demás pueden terminar después."
+      },
+      "inReview": {
+        "aside": "Lo tiene {{project}}",
+        "asideSub": "Puedes seguirlo desde aquí.",
+        "title": "Enviado. Ahora está en revisión",
+        "sub": "Puedes cerrar esta página.",
+        "sent": "Enviaste el expediente",
+        "pending": "Todavía tienen que verificarse",
+        "decides": "{{project}} decide",
+        "decidesSub": "Vuelve a esta página para ver la respuesta.",
+        "who": "Ver quién falta",
+        "link": "Enviarme un enlace a esta página"
+      },
+      "approved": {
+        "aside": "El expediente está completo",
+        "asideSub": "{{project}} lo aceptó.",
+        "title": "{{company}} está aprobada",
+        "sub": "Desde el {{date}}."
+      },
+      "declined": {
+        "aside": "{{project}} ya decidió",
+        "asideSub": "El expediente está cerrado.",
+        "title": "{{project}} no lo aprobó",
+        "sub": "Lo decidió el {{date}}.",
+        "note": "La decisión es suya, no de Verifik. Si crees que es un error, escríbeles."
+      },
+      "leave": "Ir a {{project}}",
+      "another": "Verificar otra empresa",
+      "changes": {
+        "aside": "Ya casi",
+        "asideSub": "El resto de tu expediente está guardado.",
+        "title": "Falta un documento",
+        "titleMany": "Faltan {{count}} documentos",
+        "titleAny": "{{project}} necesita que lo revises otra vez",
+        "sub": "{{project}} miró tu expediente y pide esto.",
+        "subAny": "Revisa tus respuestas y documentos, y envía el expediente otra vez.",
+        "go": "Agregarlo ahora",
+        "goMany": "Agregarlos ahora",
+        "goAny": "Abrir mi expediente"
+      },
+      "later": {
+        "ask": "Terminar después",
+        "aside": "Tu expediente te espera",
+        "asideSub": "Retómalo en cualquier dispositivo.",
+        "title": "¿Lo dejas para otro momento?",
+        "sub": "Lo que hiciste está guardado. Te enviaremos por correo un enlace para volver, que funciona durante una semana.",
+        "note": "Quien tenga el enlace puede ver y cambiar el expediente.",
+        "go": "Enviarme el enlace",
+        "tooSoon": "Acabamos de enviarte uno. Búscalo, o inténtalo de nuevo en un minuto."
+      },
+      "saved": {
+        "aside": "Tu expediente te espera",
+        "asideSub": "Retómalo en cualquier dispositivo.",
+        "title": "Guardado. Vuelve cuando quieras",
+        "sub": "Enviamos el enlace a {{to}}. Funciona hasta el {{date}}."
+      },
+      "welcome": {
+        "aside": "Justo donde lo dejaste",
+        "asideSub": "Tus respuestas están guardadas.",
+        "title": "Hola de nuevo",
+        "sub": "Esto es lo que tiene tu expediente."
+      },
+      "expired": {
+        "aside": "El expediente sigue aquí",
+        "asideSub": "Solo venció el enlace.",
+        "to": "Enviaremos el nuevo al correo de la empresa."
+      }
     }
   }
 }

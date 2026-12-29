@@ -1,12 +1,13 @@
 import { TestBed } from "@angular/core/testing";
-import { ActivatedRoute, Router } from "@angular/router";
+import { ActivatedRoute, convertToParamMap, Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
-import { of, Subject } from "rxjs";
+import { of, Subject, throwError } from "rxjs";
 
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifyBusinessSessionService } from "../verify-business/verify-business-session.service";
 import { CompanyLookup, RegistryCompany } from "../verify-business/verify-business.types";
 import { emptyCompany } from "./company-flow";
+import { FinishLater } from "./finish-later";
 import { VerifyCompanyComponent } from "./verify-company.component";
 
 const LUNA: RegistryCompany = {
@@ -49,7 +50,7 @@ describe("company lookup", () => {
 				{ provide: TranslocoService, useValue: { translate: (key: string) => key } },
 			],
 		}).overrideComponent(VerifyCompanyComponent, {
-			set: { imports: [], providers: [{ provide: VerifyBusinessSessionService, useValue: session }], template: "" },
+			set: { imports: [], providers: [FinishLater, { provide: VerifyBusinessSessionService, useValue: session }], template: "" },
 		});
 		page = TestBed.createComponent(VerifyCompanyComponent).componentInstance;
 		page.draft = { ...emptyCompany(), country: "CO", email: "hola@luna.example" };
@@ -112,5 +113,138 @@ describe("company lookup", () => {
 		reply("found", LUNA);
 		page.act("notMine");
 		expect([page.draft.name, page.draft.email, page.seenRegistry]).toEqual(["", "hola@luna.example", null]);
+	});
+});
+
+describe("the end of the company flow", () => {
+	let navigate: jasmine.Spy;
+	let page: VerifyCompanyComponent;
+	let session: any;
+
+	const tick = () => new Promise((done) => setTimeout(done));
+	const open = async (more = {}) => {
+		Object.assign(session, more);
+		page.ngOnInit();
+		session.changed.next();
+		await tick();
+	};
+
+	beforeEach(() => {
+		navigate = jasmine.createSpy().and.resolveTo(true);
+		session = {
+			apiDocumentSlots: [{ category: "business_document", documentType: "DEED", required: true, title: "Deed" }],
+			canProceedFromStep: () => true,
+			changed: new Subject<void>(),
+			company: { address: {}, country: "CO", email: "hola@luna.example", legalName: "LUNA SAS", taxId: "900123456" },
+			documents: [{ category: "business_document", documentType: "DEED", status: "PENDING" }],
+			dossierStatus: "ONGOING",
+			error: null,
+			flowPolicy: {},
+			missingDocumentNotes: [],
+			open: jasmine.createSpy(),
+			projectId: "p1",
+			rawBranding: {},
+			readFlowConfig: () => of(null),
+			representatives: [],
+			requestedDocuments: [],
+			screen: "documents",
+			sendLink: jasmine.createSpy().and.returnValue(of({ openUntil: "2027-01-04", sentTo: "h•••@luna.example" })),
+			startOver: jasmine.createSpy(),
+			startPollingRepKyc: jasmine.createSpy(),
+			stopPolling: jasmine.createSpy(),
+			submitRegistration: jasmine.createSpy().and.callFake(() => {
+				Object.assign(session, { dossierStatus: "PENDING_REPRESENTATIVES", sentAt: "2026-12-28" });
+				return of(true);
+			}),
+		};
+		TestBed.configureTestingModule({
+			imports: [VerifyCompanyComponent],
+			providers: [
+				{
+					provide: ActivatedRoute,
+					useValue: {
+						paramMap: of(convertToParamMap({ projectId: "65a000000000000000000001" })),
+						queryParamMap: of(convertToParamMap({})),
+					},
+				},
+				{ provide: Router, useValue: { navigate } },
+				{ provide: SmartLinkRuntimeService, useValue: null },
+				{
+					provide: TranslocoService,
+					useValue: { getActiveLang: () => "es", load: () => of({}), translate: (key: string) => key },
+				},
+			],
+		}).overrideComponent(VerifyCompanyComponent, {
+			set: { imports: [], providers: [FinishLater, { provide: VerifyBusinessSessionService, useValue: session }], template: "" },
+		});
+		page = TestBed.createComponent(VerifyCompanyComponent).componentInstance;
+	});
+
+	it("greets whoever comes back, and sends the file once they check it", async () => {
+		await open();
+		expect(page.ending).toBe("welcome");
+
+		await page.actOnEnding({ do: "goOn" });
+		expect(page.ending).toBe("review");
+
+		await page.actOnEnding({ do: "send" });
+		expect(session.submitRegistration).toHaveBeenCalledTimes(1);
+		expect(page.ending as string).toBe("inReview");
+	});
+
+	it("goes on with what is missing", async () => {
+		await open({ documents: [] });
+		await page.actOnEnding({ do: "goOn" });
+		expect([page.ending, page.isInPapers]).toEqual([null, true]);
+	});
+
+	it("changes one part and comes back to the last look", async () => {
+		await open();
+		await page.actOnEnding({ do: "open", part: "papers" });
+		expect([page.ending, page.isInPapers, page.isReviewing]).toEqual([null, true, true]);
+		await page.actOnPapers({ do: "next" });
+		expect(page.ending as string | null).toBe("review");
+	});
+
+	it("drops the changes to the company when going back", async () => {
+		await open();
+		await page.actOnEnding({ do: "open", part: "company" });
+		page.draft.name = "OTRA SAS";
+		page.act("back");
+		expect([page.ending, page.draft.name]).toEqual(["review", "LUNA SAS"]);
+	});
+
+	it("shows the server's answer", async () => {
+		await open({ dossierStatus: "COMPLETED", sentAt: "2026-12-28" });
+		expect(page.ending).toBe("approved");
+		session.dossierStatus = "FAILED";
+		expect(page.outcome).toBe("declined");
+	});
+
+	it("asks for the paper the reviewer wants, then for one more look", async () => {
+		const ask = { category: "other", documentType: "SHAREHOLDER_LIST", reason: "" };
+
+		await open({ dossierStatus: "CHANGES_REQUESTED", requestedDocuments: [ask], sentAt: "2026-12-28" });
+		expect([page.ending, page.asked.map(({ code }) => code)]).toEqual(["changes", ["SHAREHOLDER_LIST"]]);
+
+		await page.actOnEnding({ do: "fix" });
+		expect([page.isInPapers, page.papersStep.paper?.code]).toEqual([true, "SHAREHOLDER_LIST"]);
+	});
+
+	it("emails the link to come back, and says when it was too soon for another", async () => {
+		await open();
+		await page.actOnEnding({ do: "later" });
+		await page.actOnEnding({ do: "link" });
+		expect([page.ending, page.sentTo]).toEqual(["saved", "h•••@luna.example"]);
+
+		session.sendLink.and.returnValue(throwError(() => ({ status: 429 })));
+		await page.actOnEnding({ do: "later" });
+		await page.actOnEnding({ do: "link" });
+		expect([page.ending, page.endingError]).toEqual(["later", "company.end.later.tooSoon"]);
+	});
+
+	it("offers a new link when the saved session ran out", async () => {
+		await open({ expiredToken: "old" });
+		expect(navigate).toHaveBeenCalledOnceWith(["/company/link", "p1"], { replaceUrl: true, state: { token: "old" } });
 	});
 });

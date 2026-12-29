@@ -2,6 +2,7 @@ import { Paper, PaperDifference, PaperFact, PaperProblem, PaperScreen } from "..
 import { CompanyRepresentative } from "../../verify-business/verify-business.types";
 import { emptyPerson, OwnersScreen, PersonDraft, PersonKind, personNamed } from "../owners-flow";
 import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../company-flow";
+import { EndingScreen } from "../ending-flow";
 import { PersonScreen } from "../person-flow";
 import { TourStep as CameraStep } from "../../verify-v4/tour/v4-tour.data";
 
@@ -59,10 +60,18 @@ export interface PersonTourStep extends Omit<CompanyTourStep, "screen"> {
 	/** Whoever fills the company in. Everyone else opened a link. */
 	isMe?: boolean;
 	isOnlyLink?: boolean;
+	/** The link was the company's own. */
+	isCompanys?: boolean;
 	person: PersonScreen | null;
 }
 
-export type TourStep = CompanyTourStep | OwnersTourStep | PapersTourStep | PersonTourStep;
+/** The end of the file, and leaving it to come back. */
+export interface EndingTourStep extends Omit<CompanyTourStep, "screen"> {
+	ending: EndingScreen;
+	kyc: OwnersTourStep["kyc"];
+}
+
+export type TourStep = CompanyTourStep | EndingTourStep | OwnersTourStep | PapersTourStep | PersonTourStep;
 
 const ASKED: (keyof CompanyDraft)[] = ["country", "taxNumber"];
 const KNOWN: (keyof CompanyDraft)[] = [...ASKED, "name", "foundedOn", "address", "city", "representative"];
@@ -72,6 +81,7 @@ const IN_OWNERS = { has: ALL, registry: "found" as const };
 const NEW = "NOT_INVITED" as const;
 const MINE = { has: ALL, isMe: true, registry: "found" as const };
 const THEIRS = { has: ALL, registry: "found" as const };
+const ENDING = { has: ALL, kyc: ["COMPLETED", "COMPLETED", "INVITED"] as OwnersTourStep["kyc"], registry: "found" as const };
 const IN_PAPERS = { has: ALL, registry: "found" as const, sent: 0 };
 
 export const TOUR_STEPS: TourStep[] = [
@@ -105,6 +115,9 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...THEIRS, name: "Their share", person: "share" },
 	{ ...THEIRS, name: "Their ID and face", person: "you" },
 	{ ...THEIRS, name: "The owner is done", person: "passed" },
+	{ ...ENDING, ending: "review", name: "Check it and send it" },
+	{ ...ENDING, ending: "inReview", name: "In review" },
+	{ ...ENDING, ending: "approved", kyc: ["COMPLETED", "COMPLETED", "COMPLETED"], name: "Approved" },
 	{ has: ASKED, name: "Company not found", registry: "notFound", screen: "notFound" },
 	{ has: ASKED, name: "The registry doesn't answer", registry: "noAnswer", screen: "noAnswer" },
 	{
@@ -127,6 +140,12 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...THEIRS, isOnlyLink: true, name: "The link expired", person: "expired" },
 	{ ...THEIRS, isOnlyLink: true, name: "A new link is on its way", person: "renewed" },
 	{ ...THEIRS, isOnlyLink: true, name: "An older link", person: "replaced" },
+	{ ...ENDING, ending: "changes", name: "One paper is missing" },
+	{ ...ENDING, ending: "declined", name: "Not approved" },
+	{ ...ENDING, ending: "later", kyc: ["COMPLETED", "INVITED", "STARTED"], name: "Leave it for later" },
+	{ ...ENDING, ending: "saved", kyc: ["COMPLETED", "INVITED", "STARTED"], name: "The company's link is on its way" },
+	{ ...ENDING, ending: "welcome", kyc: ["COMPLETED", "INVITED", "STARTED"], name: "Back on another day" },
+	{ ...THEIRS, isCompanys: true, isOnlyLink: true, name: "The company's link expired", person: "expired" },
 ];
 
 const person = (firstName: string, lastName: string, share: number, email: string, phone = ""): CompanyRepresentative => ({
@@ -157,6 +176,13 @@ const TOUR_ANSWERS: CompanyRepresentative["ownAnswer"][] = [
 /** The owner whose link the tour opens. */
 export const TOUR_OWNER = { name: "Diego Salas Prieto", sentTo: "d•••@example.com", share: 25 };
 
+/** The company's own address, as its pages show it once the link left. */
+export const TOUR_COMPANY_SENT_TO = "h•••@lunaclara.example";
+
+export const TOUR_DECIDED = "2026-12-28T17:20:00Z";
+export const TOUR_SENT = "2026-12-28T15:04:00Z";
+export const TOUR_OPEN_UNTIL = "2027-01-04T12:00:00Z";
+
 export const TOUR_EXPIRED = "2026-12-20T12:00:00Z";
 
 export const TOUR_ME = "Valeria";
@@ -166,7 +192,11 @@ export const tourPeople = (at: number): CompanyRepresentative[] => {
 
 	if (!("kyc" in step)) return [];
 
-	return step.kyc.map((kycStatus, index) => ({ ...TOUR_PEOPLE[index], kycStatus, ownAnswer: step.answers ? TOUR_ANSWERS[index] : null }));
+	return step.kyc.map((kycStatus, index) => ({
+		...TOUR_PEOPLE[index],
+		kycStatus,
+		ownAnswer: "answers" in step && step.answers ? TOUR_ANSWERS[index] : null,
+	}));
 };
 
 export const tourPerson = (at: number): PersonDraft => {
@@ -177,6 +207,8 @@ export const tourPerson = (at: number): PersonDraft => {
 
 	return { ...emptyPerson("MX"), documentNumber: "SAMPLE-25", firstName: "Diego", lastName: "Salas Prieto", share: "25" };
 };
+
+const TOUR_REASON = "One from the last 3 months, please";
 
 const TOUR_PAPERS: Paper[] = [
 	{
@@ -230,9 +262,14 @@ export const TOUR_PAGES = [10, 7].map((rows) => ({ bytes: new Uint8Array(), heig
 
 export const tourPapers = (at: number): Paper[] => {
 	const step = TOUR_STEPS[at];
-	const sent = "sent" in step ? step.sent : "owners" in step || "person" in step ? 2 : 0;
+	const sent = "sent" in step ? step.sent : "owners" in step || "person" in step || "ending" in step ? 2 : 0;
 
-	return TOUR_PAPERS.map((paper, index) => ({ ...paper, state: index < sent ? "sent" : "missing" }));
+	const papers = TOUR_PAPERS.map((paper, index): Paper => ({ ...paper, state: index < sent ? "sent" : "missing" }));
+
+	// The words are the reviewer's own, so they are not translated.
+	return "ending" in step && step.ending === "changes"
+		? papers.map((paper) => (paper.kind === "address" ? { ...paper, isNeeded: true, reason: TOUR_REASON, state: "asked" } : paper))
+		: papers;
 };
 
 export const tourDraft = (at: number): CompanyDraft => {

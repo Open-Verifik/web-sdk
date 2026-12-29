@@ -2258,7 +2258,8 @@
       "without": {
         "title": "Perché non ce l'hai?",
         "sub": "{{project}} vedrà la tua risposta e potrà chiederti il documento più avanti."
-      }
+      },
+      "asked": "{{project}} chiede questo documento."
     },
     "owners": {
       "aside": "Ora le persone che ci sono dietro",
@@ -2439,6 +2440,90 @@
       },
       "cannotOpen": "Non siamo riusciti ad aprire questa pagina",
       "return": "Torna alla pratica dell'azienda"
+    },
+    "end": {
+      "review": {
+        "aside": "Ultimo passo",
+        "asideSub": "Quando la invii, {{project}} la controlla.",
+        "title": "Controlla e invia",
+        "sub": "Tocca una parte per cambiarla.",
+        "swear": "Dichiaro sotto la mia responsabilità che queste informazioni e questi documenti sono veri e aggiornati, e che posso agire per conto dell'azienda.",
+        "swearFirst": "Spunta la casella per inviare la pratica.",
+        "send": "Invia a {{project}}",
+        "missing": "Completa quello che manca"
+      },
+      "part": {
+        "missing": "Manca ancora: {{names}}",
+        "nobody": "Ancora nessuno",
+        "first": "{{count}} di {{total}} verificati. {{project}} ne chiede almeno {{needed}} prima dell'invio.",
+        "later": "{{count}} di {{total}} verificati. Gli altri possono finire dopo."
+      },
+      "inReview": {
+        "aside": "Ora ce l'ha {{project}}",
+        "asideSub": "Puoi seguirla da qui.",
+        "title": "Inviata. Ora è in revisione",
+        "sub": "Puoi chiudere questa pagina.",
+        "sent": "Hai inviato la pratica",
+        "pending": "Devono ancora verificarsi",
+        "decides": "{{project}} decide",
+        "decidesSub": "Torna su questa pagina per vedere la risposta.",
+        "who": "Vedi chi manca",
+        "link": "Inviami un link a questa pagina"
+      },
+      "approved": {
+        "aside": "La pratica è completa",
+        "asideSub": "{{project}} l'ha accettata.",
+        "title": "{{company}} è approvata",
+        "sub": "Dal {{date}}."
+      },
+      "declined": {
+        "aside": "{{project}} ha deciso",
+        "asideSub": "La pratica è chiusa.",
+        "title": "{{project}} non l'ha approvata",
+        "sub": "Decisione presa il {{date}}.",
+        "note": "La decisione è loro, non di Verifik. Se pensi che sia un errore, scrivi a loro."
+      },
+      "leave": "Vai a {{project}}",
+      "another": "Verifica un'altra azienda",
+      "changes": {
+        "aside": "Ci siamo quasi",
+        "asideSub": "Il resto della tua pratica è salvato.",
+        "title": "Manca un documento",
+        "titleMany": "Mancano {{count}} documenti",
+        "titleAny": "{{project}} ti chiede di ricontrollarla",
+        "sub": "{{project}} ha guardato la tua pratica e chiede questo.",
+        "subAny": "Controlla risposte e documenti, e invia di nuovo la pratica.",
+        "go": "Aggiungilo ora",
+        "goMany": "Aggiungili ora",
+        "goAny": "Apri la mia pratica"
+      },
+      "later": {
+        "ask": "Finisci dopo",
+        "aside": "La tua pratica ti aspetta",
+        "asideSub": "Riprendila su qualsiasi dispositivo.",
+        "title": "Vuoi continuare un'altra volta?",
+        "sub": "Quello che hai fatto è salvato. Ti invieremo per email un link per tornare, che funziona per una settimana.",
+        "note": "Chi ha il link può vedere e cambiare la pratica.",
+        "go": "Inviami il link",
+        "tooSoon": "Te ne abbiamo appena inviato uno. Cercalo, o riprova tra un minuto."
+      },
+      "saved": {
+        "aside": "La tua pratica ti aspetta",
+        "asideSub": "Riprendila su qualsiasi dispositivo.",
+        "title": "Salvata. Torna quando vuoi",
+        "sub": "Abbiamo inviato il link a {{to}}. Funziona fino al {{date}}."
+      },
+      "welcome": {
+        "aside": "Proprio dove l'avevi lasciata",
+        "asideSub": "Le tue risposte sono salvate.",
+        "title": "Ciao di nuovo",
+        "sub": "Ecco che cosa c'è nella tua pratica."
+      },
+      "expired": {
+        "aside": "La pratica è ancora qui",
+        "asideSub": "È scaduto solo il link.",
+        "to": "Invieremo quello nuovo all'email dell'azienda."
+      }
     }
   }
 }

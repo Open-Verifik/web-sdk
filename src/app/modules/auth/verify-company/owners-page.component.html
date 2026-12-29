@@ -222,7 +222,7 @@
 					<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.alert }"></ng-container>
 					<span>
 						{{ t("company.owners.live.otherShare", { name: nameOf(person), said: saysOtherShare(person), share: person.ownershipPercentage }) }}
-						<button type="button" class="other" [attr.aria-label]="t('company.owners.all.change') + ', ' + nameOf(person)" (click)="acted.emit({ do: 'edit', id: person._id || '' })">
+						<button *ngIf="!isSent" type="button" class="other" [attr.aria-label]="t('company.owners.all.change') + ', ' + nameOf(person)" (click)="acted.emit({ do: 'edit', id: person._id || '' })">
 							{{ t("company.owners.all.change") }}
 						</button>
 					</span>
@@ -273,13 +273,13 @@
 				<button *ngIf="isMyTurn; else goOn" type="button" class="main-button" [attr.aria-disabled]="busy" (click)="acted.emit({ do: 'verifyMe' })">
 					{{ t("company.owners.live.me") }}
 				</button>
-				<button *ngIf="isMyTurn" type="submit" class="plain-button">{{ t("company.owners.live.without") }}</button>
+				<button *ngIf="isMyTurn" type="submit" class="plain-button">{{ t(isSent ? "company.person.return" : "company.owners.live.without") }}</button>
 				<ng-template #goOn>
 					<button type="submit" class="main-button">
-						{{ t(doneCount === needed.length ? "company.continue" : "company.owners.live.without") }}
+						{{ t(isSent ? "company.person.return" : doneCount === needed.length ? "company.continue" : "company.owners.live.without") }}
 					</button>
 				</ng-template>
-				<div class="links">
+				<div class="links" *ngIf="!isSent">
 					<button type="button" (click)="acted.emit({ do: 'change' })">{{ t("company.owners.live.change") }}</button>
 				</div>
 			</div>

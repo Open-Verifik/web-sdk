@@ -2258,7 +2258,8 @@
       "without": {
         "title": "Bakit wala ito sa iyo?",
         "sub": "Makikita ng {{project}} ang sagot mo at maaaring hingin ang papeles sa ibang araw."
-      }
+      },
+      "asked": "Hinihingi ng {{project}} ang dokumentong ito."
     },
     "owners": {
       "aside": "Ngayon, ang mga taong nasa likod nito",
@@ -2439,6 +2440,90 @@
       },
       "cannotOpen": "Hindi namin mabuksan ang page na ito",
       "return": "Bumalik sa file ng kumpanya"
+    },
+    "end": {
+      "review": {
+        "aside": "Huling hakbang",
+        "asideSub": "Kapag ipinadala mo ito, susuriin ito ng {{project}}.",
+        "title": "Tingnan at ipadala",
+        "sub": "I-tap ang anumang bahagi para baguhin ito.",
+        "swear": "Ipinapahayag ko, sa ilalim ng parusa ng batas, na totoo at kasalukuyan ang impormasyon at mga dokumentong ito, at na maaari akong kumilos para sa kumpanya.",
+        "swearFirst": "Lagyan ng tsek ang kahon para maipadala ang file.",
+        "send": "Ipadala sa {{project}}",
+        "missing": "Kumpletuhin ang kulang"
+      },
+      "part": {
+        "missing": "Kulang pa: {{names}}",
+        "nobody": "Wala pa",
+        "first": "{{count}} sa {{total}} ang na-verify. Kailangan ng {{project}} ng hindi bababa sa {{needed}} bago mo ito ipadala.",
+        "later": "{{count}} sa {{total}} ang na-verify. Puwedeng tapusin ng iba sa ibang pagkakataon."
+      },
+      "inReview": {
+        "aside": "Nasa {{project}} na ito",
+        "asideSub": "Masusubaybayan mo ito rito.",
+        "title": "Naipadala na. Sinusuri na ito",
+        "sub": "Puwede mo nang isara ang page na ito.",
+        "sent": "Ipinadala mo ang file",
+        "pending": "Kailangan pang mag-verify",
+        "decides": "Magpapasya ang {{project}}",
+        "decidesSub": "Bumalik sa page na ito para makita ang sagot.",
+        "who": "Tingnan kung sino ang kulang",
+        "link": "I-email sa akin ang link sa page na ito"
+      },
+      "approved": {
+        "aside": "Kumpleto na ang file",
+        "asideSub": "Tinanggap ito ng {{project}}.",
+        "title": "Aprobado na ang {{company}}",
+        "sub": "Mula noong {{date}}."
+      },
+      "declined": {
+        "aside": "Nagpasya na ang {{project}}",
+        "asideSub": "Sarado na ang file.",
+        "title": "Hindi ito inaprobahan ng {{project}}",
+        "sub": "Nagpasya sila noong {{date}}.",
+        "note": "Sa kanila ang desisyon, hindi sa Verifik. Kung sa tingin mo ay may mali, sumulat sa kanila."
+      },
+      "leave": "Pumunta sa {{project}}",
+      "another": "Mag-verify ng ibang kumpanya",
+      "changes": {
+        "aside": "Malapit na",
+        "asideSub": "Naka-save ang iba pang bahagi ng file mo.",
+        "title": "May kulang na isang dokumento",
+        "titleMany": "May kulang na {{count}} dokumento",
+        "titleAny": "Gusto ng {{project}} na tingnan mo ulit ito",
+        "sub": "Tiningnan ng {{project}} ang file mo at hinihingi ito.",
+        "subAny": "Tingnan ang mga sagot at dokumento mo, at ipadala ulit ang file.",
+        "go": "Idagdag ngayon",
+        "goMany": "Idagdag ang mga ito ngayon",
+        "goAny": "Buksan ang file ko"
+      },
+      "later": {
+        "ask": "Tapusin mamaya",
+        "aside": "Naghihintay ang file mo",
+        "asideSub": "Ituloy ito sa kahit anong device.",
+        "title": "Itutuloy mo ba sa ibang pagkakataon?",
+        "sub": "Naka-save ang mga nagawa mo. Mag-e-email kami ng link para makabalik ka, at gagana ito nang isang linggo.",
+        "note": "Makikita at mababago ng sinumang may link ang file.",
+        "go": "Ipadala sa akin ang link",
+        "tooSoon": "Kakapadala lang namin ng isa. Hanapin ito, o subukan ulit pagkalipas ng isang minuto."
+      },
+      "saved": {
+        "aside": "Naghihintay ang file mo",
+        "asideSub": "Ituloy ito sa kahit anong device.",
+        "title": "Naka-save na. Bumalik kahit kailan",
+        "sub": "Ipinadala namin ang link sa {{to}}. Gagana ito hanggang {{date}}."
+      },
+      "welcome": {
+        "aside": "Kung saan ka huminto",
+        "asideSub": "Naka-save ang mga sagot mo.",
+        "title": "Maligayang pagbabalik",
+        "sub": "Ito ang laman ng file mo."
+      },
+      "expired": {
+        "aside": "Narito pa rin ang file",
+        "asideSub": "Ang link lang ang nag-expire.",
+        "to": "Ipapadala namin ang bago sa email ng kumpanya."
+      }
     }
   }
 }

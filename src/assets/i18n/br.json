@@ -2258,7 +2258,8 @@
       "without": {
         "title": "Por que você não tem o documento?",
         "sub": "{{project}} verá sua resposta e pode pedir o documento mais tarde."
-      }
+      },
+      "asked": "{{project}} pede este documento."
     },
     "owners": {
       "aside": "Agora, as pessoas por trás",
@@ -2439,6 +2440,90 @@
       },
       "cannotOpen": "Não conseguimos abrir esta página",
       "return": "Voltar ao cadastro da empresa"
+    },
+    "end": {
+      "review": {
+        "aside": "Último passo",
+        "asideSub": "Quando você enviar, {{project}} analisa.",
+        "title": "Confira e envie",
+        "sub": "Toque em qualquer parte para mudar.",
+        "swear": "Declaro, sob as penas da lei, que estas informações e estes documentos são verdadeiros e atuais, e que posso agir em nome da empresa.",
+        "swearFirst": "Marque a caixa para enviar o cadastro.",
+        "send": "Enviar para {{project}}",
+        "missing": "Completar o que falta"
+      },
+      "part": {
+        "missing": "Ainda falta: {{names}}",
+        "nobody": "Ninguém ainda",
+        "first": "{{count}} de {{total}} verificados. {{project}} precisa de pelo menos {{needed}} antes do envio.",
+        "later": "{{count}} de {{total}} verificados. Os outros podem terminar depois."
+      },
+      "inReview": {
+        "aside": "Está com {{project}}",
+        "asideSub": "Você pode acompanhar por aqui.",
+        "title": "Enviado. Agora está em análise",
+        "sub": "Você pode fechar esta página.",
+        "sent": "Você enviou o cadastro",
+        "pending": "Ainda precisam se verificar",
+        "decides": "{{project}} decide",
+        "decidesSub": "Volte a esta página para ver a resposta.",
+        "who": "Ver quem falta",
+        "link": "Me enviar um link para esta página"
+      },
+      "approved": {
+        "aside": "O cadastro está completo",
+        "asideSub": "{{project}} aceitou.",
+        "title": "{{company}} foi aprovada",
+        "sub": "Desde {{date}}."
+      },
+      "declined": {
+        "aside": "{{project}} já decidiu",
+        "asideSub": "O cadastro está encerrado.",
+        "title": "{{project}} não aprovou",
+        "sub": "A decisão foi em {{date}}.",
+        "note": "A decisão é deles, não da Verifik. Se você acha que é um erro, escreva para eles."
+      },
+      "leave": "Ir para {{project}}",
+      "another": "Verificar outra empresa",
+      "changes": {
+        "aside": "Quase lá",
+        "asideSub": "O resto do seu cadastro está salvo.",
+        "title": "Falta um documento",
+        "titleMany": "Faltam {{count}} documentos",
+        "titleAny": "{{project}} precisa que você revise de novo",
+        "sub": "{{project}} olhou seu cadastro e pede isto.",
+        "subAny": "Confira suas respostas e documentos, e envie o cadastro de novo.",
+        "go": "Adicionar agora",
+        "goMany": "Adicionar todos agora",
+        "goAny": "Abrir meu cadastro"
+      },
+      "later": {
+        "ask": "Terminar depois",
+        "aside": "Seu cadastro espera por você",
+        "asideSub": "Continue em qualquer aparelho.",
+        "title": "Quer deixar para outra hora?",
+        "sub": "O que você fez está salvo. Vamos enviar por e-mail um link para voltar, que funciona por uma semana.",
+        "note": "Quem tiver o link pode ver e mudar o cadastro.",
+        "go": "Me enviar o link",
+        "tooSoon": "Acabamos de enviar um. Procure por ele, ou tente de novo em um minuto."
+      },
+      "saved": {
+        "aside": "Seu cadastro espera por você",
+        "asideSub": "Continue em qualquer aparelho.",
+        "title": "Salvo. Volte quando quiser",
+        "sub": "Enviamos o link para {{to}}. Ele funciona até {{date}}."
+      },
+      "welcome": {
+        "aside": "Bem onde você parou",
+        "asideSub": "Suas respostas estão salvas.",
+        "title": "Que bom ver você de novo",
+        "sub": "Isto é o que seu cadastro tem."
+      },
+      "expired": {
+        "aside": "O cadastro continua aqui",
+        "asideSub": "Só o link venceu.",
+        "to": "Vamos enviar o novo para o e-mail da empresa."
+      }
     }
   }
 }
