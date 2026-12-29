@@ -9,15 +9,15 @@ import { TourStep as CameraStep } from "../../verify-v4/tour/v4-tour.data";
 /** An invented company, so every page can be shown without a real one. */
 const TOUR_COMPANY: CompanyDraft = {
 	address: "Av. Roble 120",
-	city: "Ciudad de México",
-	country: "MX",
+	city: "Bogotá",
+	country: "CO",
 	email: "hola@lunaclara.example",
-	entityType: "SA_DE_CV",
+	entityType: "SAS",
 	foundedOn: "2019-03-14",
 	name: "Tostadora Luna Clara",
-	phone: "+52 55 5010 2030",
+	phone: "+57 601 555 0130",
 	representative: "Valeria Montes Ruiz",
-	taxNumber: "TLC000000AB1",
+	taxNumber: "900000000-0",
 	website: "lunaclara.example",
 };
 
@@ -151,7 +151,7 @@ export const TOUR_STEPS: TourStep[] = [
 const person = (firstName: string, lastName: string, share: number, email: string, phone = ""): CompanyRepresentative => ({
 	_id: firstName,
 	documentNumber: `SAMPLE-${share}`,
-	documentType: "ID",
+	documentType: "CC",
 	email,
 	firstName,
 	isUBO: true,
@@ -163,7 +163,7 @@ const person = (firstName: string, lastName: string, share: number, email: strin
 
 const TOUR_PEOPLE: CompanyRepresentative[] = [
 	{ ...person("Valeria", "Montes Ruiz", 47, "hola@lunaclara.example"), role: "legal_representative" },
-	person("Inés", "Cerro Alto", 28, "", "+52 55 5010 4060"),
+	person("Inés", "Cerro Alto", 28, "", "+57 300 555 0160"),
 	person("Diego", "Salas Prieto", 25, "diego@example.com"),
 ];
 
@@ -202,10 +202,10 @@ export const tourPeople = (at: number): CompanyRepresentative[] => {
 export const tourPerson = (at: number): PersonDraft => {
 	const step = TOUR_STEPS[at];
 
-	if (!("kind" in step)) return emptyPerson("MX");
-	if (step.kind === "me") return { ...personNamed(TOUR_COMPANY.representative, "MX"), documentNumber: "SAMPLE-47", share: "47" };
+	if (!("kind" in step)) return emptyPerson("CO");
+	if (step.kind === "me") return { ...personNamed(TOUR_COMPANY.representative, "CO"), documentNumber: "SAMPLE-47", share: "47" };
 
-	return { ...emptyPerson("MX"), documentNumber: "SAMPLE-25", firstName: "Diego", lastName: "Salas Prieto", share: "25" };
+	return { ...emptyPerson("CO"), documentNumber: "SAMPLE-25", firstName: "Diego", lastName: "Salas Prieto", share: "25" };
 };
 
 const TOUR_REASON = "One from the last 3 months, please";
@@ -213,30 +213,30 @@ const TOUR_REASON = "One from the last 3 months, please";
 const TOUR_PAPERS: Paper[] = [
 	{
 		category: "business_document",
-		code: "ACTA_CONST_MX",
+		code: "CAMCOM_CO",
 		isNeeded: true,
 		kind: "deed",
-		name: "Acta Constitutiva",
+		name: "Certificado de Existencia y Representación Legal (Cámara de Comercio)",
 		nameKey: "",
 		reason: "",
 		state: "missing",
 	},
 	{
 		category: "tax_document",
-		code: "CSF_SAT_MX",
+		code: "RUT_CO",
 		isNeeded: true,
 		kind: "tax",
-		name: "Constancia de Situación Fiscal (RFC)",
+		name: "Registro Único Tributario (RUT)",
 		nameKey: "",
 		reason: "",
 		state: "missing",
 	},
 	{
 		category: "proof_of_address",
-		code: "COMP_DOM_MX",
+		code: "DOMICILIO_CO",
 		isNeeded: false,
 		kind: "address",
-		name: "Comprobante de Domicilio Fiscal",
+		name: "Comprobante de Domicilio Fiscal / Recibo de Servicios Públicos",
 		nameKey: "",
 		reason: "",
 		state: "missing",
