@@ -11,6 +11,7 @@ import {
 	map,
 	Observable,
 	of,
+	shareReplay,
 	Subject,
 	take,
 	takeUntil,
@@ -185,6 +186,8 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 	/** Where to go back to from the page about leaving. */
 	private _before: EndingScreen | null = null;
 	private _asking: Subscription | null = null;
+	/** Whether the chosen country's registry can be asked, once the server says so. */
+	private _coverage: Observable<boolean> | null = null;
 	private readonly _changes = inject(ChangeDetectorRef);
 	private readonly _destroyed = new Subject<void>();
 	private _found: RegistryCompany | null = null;
@@ -343,20 +346,38 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 
 		if (this.screen === "country" && action === "next") this._readCoverage();
 
-		const canAsk = this.canLookUp && canAskWith(this.draft.taxNumber, this.draft.country);
+		// A quick tap can come before the server has said whether the registry can be asked: the search waits for it.
+		const canAsk = (this.canLookUp || !!this._coverage) && canAskWith(this.draft.taxNumber, this.draft.country);
 
 		this.screen = nextCompanyScreen(this.screen, action, this._registry, canAsk);
 
-		if (this.screen === "lookup") this._lookUp();
+		if (this.screen === "lookup" && this._coverage) this._lookUpWhenCovered(this._coverage);
+		else if (this.screen === "lookup") this._lookUp();
 		else if (this.screen === "taxNumber" || this.screen === "country") this._forgetRegistry();
 		// Going back drops the changes, so the page only shows what the registry said.
 		else if (this.screen === "found" && this._found) this.draft = draftFromRegistry(this.draft, this._found);
 	}
 
 	private _readCoverage(): void {
+		const coverage = this.session.canLookUp(this.draft.country).pipe(takeUntil(this._destroyed), shareReplay(1));
+
 		this.canLookUp = false;
-		this._asking = this.session.canLookUp(this.draft.country).subscribe((canLookUp) => {
+		this._coverage = coverage;
+		coverage.subscribe((canLookUp) => {
+			// Another country was chosen meanwhile.
+			if (this._coverage !== coverage) return;
+
+			this._coverage = null;
 			this.canLookUp = canLookUp;
+			this._changes.detectChanges();
+		});
+	}
+
+	private _lookUpWhenCovered(coverage: Observable<boolean>): void {
+		this._asking = coverage.subscribe((canLookUp) => {
+			if (canLookUp) return this._lookUp();
+
+			this.screen = "byHand";
 			this._changes.detectChanges();
 		});
 	}
