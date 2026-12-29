@@ -3,12 +3,12 @@ import { ChangeDetectionStrategy, Component, Input } from "@angular/core";
 import { TranslocoModule } from "@ngneat/transloco";
 
 import { SEAL_SHAPE, sealIconOf } from "./company-art";
-import { nameLines, SEAL_KEYS, SealKey, SealState } from "./company-flow";
+import { FileSheet, nameLines, SEAL_KEYS, SealKey, SealState } from "./company-flow";
 
-const SHEETS = [
-	{ label: "company.file.record", x: 206, y: 38 },
-	{ label: "company.file.papers", x: 222, y: 14 },
-	{ label: "company.file.owners", x: 238, y: -10 },
+const PLACES = [
+	{ x: 206, y: 38 },
+	{ x: 222, y: 14 },
+	{ x: 238, y: -10 },
 ];
 
 /** The company's file: it fills in, and gets a seal for each check that passes. */
@@ -19,14 +19,31 @@ const SHEETS = [
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	styleUrls: ["./company-file.component.scss"],
 	template: `
-		<svg *transloco="let t" class="file" viewBox="0 0 440 574" role="img" [attr.aria-label]="t('company.file.label', { count: doneCount })">
+		<svg
+			*transloco="let t"
+			class="file"
+			viewBox="0 0 440 574"
+			role="img"
+			[attr.aria-label]="t('company.file.label', { count: doneCount })"
+		>
 			<path d="M14 86a14 14 0 0 1 14-14H440V560a14 14 0 0 1-14 14H28a14 14 0 0 1-14-14Z" opacity=".18" />
 			<path fill="#d3d9ea" d="M0 60a14 14 0 0 1 14-14H176a14 14 0 0 1 11 5.3L202 70H406a14 14 0 0 1 14 14V300H0Z" />
 			<text *ngIf="project" x="18" y="78" class="file__tab">{{ t("company.file.for", { project: shortProject }) }}</text>
 
 			<g *ngFor="let sheet of shownSheets; trackBy: trackSheet" class="file__sheet">
-				<rect [attr.x]="sheet.x" [attr.y]="sheet.y" width="168" height="200" rx="5" fill="#fff" stroke="#aeb7cf" stroke-width="1.2" />
-				<text [attr.x]="sheet.x + 13" [attr.y]="sheet.y + 17" class="file__tab file__tab--small">{{ t(sheet.label) }}</text>
+				<rect
+					[attr.x]="sheet.x"
+					[attr.y]="sheet.y"
+					width="168"
+					height="200"
+					rx="5"
+					fill="#fff"
+					stroke="#aeb7cf"
+					stroke-width="1.2"
+				/>
+				<text [attr.x]="sheet.x + 13" [attr.y]="sheet.y + 17" class="file__tab file__tab--small">
+					{{ t("company.file." + sheet.key) }}
+				</text>
 			</g>
 
 			<rect y="104" width="420" height="456" rx="14" fill="#fff" />
@@ -57,7 +74,17 @@ const SHEETS = [
 				<svg:rect x="220" y="262" width="90" height="13" rx="5" fill="#dce0ec" />
 			</ng-template>
 
-			<rect x="30.8" y="312.8" width="64.5" height="76.5" rx="8" fill="#f4f5fb" stroke="#a3abc4" stroke-width="1.6" stroke-dasharray="5 4" />
+			<rect
+				x="30.8"
+				y="312.8"
+				width="64.5"
+				height="76.5"
+				rx="8"
+				fill="#f4f5fb"
+				stroke="#a3abc4"
+				stroke-width="1.6"
+				stroke-dasharray="5 4"
+			/>
 			<circle cx="63" cy="344" r="11" fill="#c5cce0" />
 			<path d="M41 389c1-18 10-25 22-25s21 7 22 25Z" fill="#c5cce0" />
 			<ng-container *ngIf="representative; else noPerson">
@@ -88,8 +115,8 @@ export class CompanyFileComponent {
 	@Input() project = "";
 	@Input() representative = "";
 	@Input() seals: Partial<Record<SealKey, SealState>> = {};
-	/** How many papers show behind the cover: the registry's record, the documents, the owners. */
-	@Input() sheets = 0;
+	/** What shows behind the cover, from front to back. */
+	@Input() sheets: FileSheet[] = [];
 	@Input() taxNumber = "";
 
 	readonly keys = SEAL_KEYS;
@@ -108,8 +135,8 @@ export class CompanyFileComponent {
 	}
 
 	/** The last one goes first, so the first one ends up in front. */
-	get shownSheets(): typeof SHEETS {
-		return SHEETS.slice(0, this.sheets).reverse();
+	get shownSheets(): { key: FileSheet; x: number; y: number }[] {
+		return this.sheets.map((key, index) => ({ key, ...PLACES[index] })).reverse();
 	}
 
 	iconOf(key: SealKey): string {
@@ -120,7 +147,7 @@ export class CompanyFileComponent {
 		return this.seals[key] || "empty";
 	}
 
-	trackSheet(_index: number, sheet: (typeof SHEETS)[number]): string {
-		return sheet.label;
+	trackSheet(_index: number, sheet: { key: FileSheet }): string {
+		return sheet.key;
 	}
 }

@@ -27,6 +27,7 @@ import {
 	canProceedFromDocuments,
 	canProceedFromRepresentatives,
 	canSubmitReview,
+	documentSlotFromApi,
 	resolveResumeStep,
 } from "./verify-business-flow";
 import { VerifyStyleId } from "../verify/verify-style";
@@ -230,25 +231,30 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	}
 
 	loadFlowConfig(country?: string): void {
-		if (!this.projectId) return;
+		this.readFlowConfig(country).subscribe();
+	}
+
+	/** Hands over this country's document slots, for whoever can't use the last ones that arrived. */
+	readFlowConfig(country?: string): Observable<DocumentSlotFromApi[] | null> {
+		if (!this.projectId) return of(null);
 		const countryParam = encodeURIComponent(country || this.company.country || "Colombia");
-		this._http
+		return this._http
 			.get<any>(`${this.apiUrl}/v2/business-registrations/flow-config/${this.projectId}?country=${countryParam}`)
 			.pipe(
 				takeUntil(this._destroy$),
 				catchError(() => of(null)),
-			)
-			.subscribe((res) => {
-				if (res?.success && res?.data) {
+				map((res) => {
+					if (!res?.success || !res?.data) return null;
 					if (res.data.flowPolicy) {
 						this.flowPolicy = { ...DEFAULT_BUSINESS_FLOW_POLICY, ...res.data.flowPolicy };
 					}
 					if (Array.isArray(res.data.documentSlots)) {
-						this.apiDocumentSlots = res.data.documentSlots;
+						this.apiDocumentSlots = res.data.documentSlots.map(documentSlotFromApi);
 					}
 					this.changed.next();
-				}
-			});
+					return Array.isArray(res.data.documentSlots) ? this.apiDocumentSlots : null;
+				}),
+			);
 	}
 
 	private _createNewSession(forceNew = true): void {
@@ -361,7 +367,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 
 		const incomingSlots = dossier.documentSlots || regDoc?.documentSlots;
 		if (Array.isArray(incomingSlots)) {
-			this.apiDocumentSlots = incomingSlots;
+			this.apiDocumentSlots = incomingSlots.map(documentSlotFromApi);
 		}
 
 		if (regDoc?.status || dossier.status) {

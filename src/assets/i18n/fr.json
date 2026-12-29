@@ -1965,6 +1965,89 @@
     "unavailable": {
       "title": "{{project}} ne peut pas recevoir de demandes pour le moment",
       "sub": "Cela ne concerne pas votre entreprise. Réessayez plus tard ou écrivez-leur."
+    },
+    "papers": {
+      "title": "Ajoutez les documents de l'entreprise",
+      "sub": "En PDF ou en photos, comme vous les avez.",
+      "optional": "Si vous les avez",
+      "sent": "Reçu",
+      "approved": "Approuvé",
+      "explained": "Vous nous avez dit pourquoi il manque",
+      "rejected": "Celui-ci est inutilisable. Ajoutez-en un autre.",
+      "done": "Les documents sont là",
+      "doneSub": "{{project}} les vérifie une fois le dossier envoyé.",
+      "first": "Ajouter le premier",
+      "next": "Ajouter le suivant",
+      "go": "Passer aux propriétaires",
+      "why": {
+        "deed": "Il montre que l'entreprise existe et qui peut signer pour elle.",
+        "tax": "Il montre le numéro fiscal de l'entreprise.",
+        "address": "Il montre où l'entreprise travaille aujourd'hui.",
+        "bank": "Il montre que le compte est au nom de l'entreprise.",
+        "other": "{{project}} le demande."
+      },
+      "looks": {
+        "title": "Nous cherchons",
+        "name": "Le nom de l'entreprise",
+        "date": "La date",
+        "stamp": "Le cachet ou la signature",
+        "number": "Le numéro fiscal",
+        "address": "L'adresse",
+        "bank": "Le nom de la banque",
+        "account": "Le numéro de compte"
+      },
+      "add": {
+        "sub": "Ajoutez toutes ses pages : un PDF, ou des photos en JPG ou PNG. Jusqu'à {{size}} Mo.",
+        "file": "Choisir un fichier",
+        "photos": "Prendre des photos",
+        "opening": "Ouverture…",
+        "without": "Je ne l'ai pas avec moi"
+      },
+      "pages": {
+        "title": "Chaque page est-elle lisible ?",
+        "sub": "Vérifiez que rien n'est flou, sombre ou coupé.",
+        "page": "Page {{number}}",
+        "remove": "Retirer la page {{number}}",
+        "send": "Oui, envoyer",
+        "more": "Ajouter une page"
+      },
+      "sending": {
+        "title": "Envoi de votre document",
+        "sub": "Gardez cette page ouverte. Cela peut prendre une minute.",
+        "now": "Envoi sécurisé en cours"
+      },
+      "says": {
+        "title": "Est-ce bien ce qu'il dit ?",
+        "sub": "Nous l'avons lu dans votre document.",
+        "yes": "Oui, c'est exact",
+        "other": "Choisir un autre fichier",
+        "number": "Numéro d'immatriculation",
+        "issued": "Date de délivrance"
+      },
+      "differs": {
+        "name": "Quel nom est le bon ?",
+        "taxNumber": "Quel numéro fiscal est le bon ?",
+        "sub": "Votre réponse et le document ne disent pas la même chose.",
+        "answer": "Vous avez écrit",
+        "paper": "Le document dit"
+      },
+      "problem": {
+        "big": "Ce fichier est trop lourd",
+        "bigSub": "La limite est de {{size}} Mo. Essayez une copie plus légère ou moins de photos.",
+        "kind": "Nous ne pouvons pas utiliser ces fichiers",
+        "kindSub": "Envoyez un seul PDF, ou seulement des photos en JPG ou PNG.",
+        "broken": "Nous ne pouvons pas ouvrir ce fichier",
+        "brokenSub": "Il est peut-être endommagé. Essayez une autre copie ou photographiez ses pages.",
+        "offline": "Vous êtes hors ligne",
+        "offlineSub": "Votre document est toujours là. Envoyez-le quand la connexion reviendra.",
+        "failed": "Votre document n'est pas arrivé",
+        "failedSub": "Il est toujours là, inutile de le choisir à nouveau.",
+        "retry": "Envoyer à nouveau"
+      },
+      "without": {
+        "title": "Pourquoi ne l'avez-vous pas ?",
+        "sub": "{{project}} verra votre réponse et pourra vous demander le document plus tard."
+      }
     }
   },
   "v4": {

@@ -1965,6 +1965,89 @@
     "unavailable": {
       "title": "Hindi makatanggap ng aplikasyon ang {{project}} ngayon",
       "sub": "Walang kinalaman dito ang iyong kompanya. Subukan ulit mamaya o sumulat sa kanila."
+    },
+    "papers": {
+      "title": "Idagdag ang mga papeles ng kumpanya",
+      "sub": "PDF o mga litrato, alinman ang mayroon ka.",
+      "optional": "Kung mayroon ka",
+      "sent": "Natanggap",
+      "approved": "Aprubado",
+      "explained": "Sinabi mo kung bakit wala ito",
+      "rejected": "Hindi ito magagamit. Magdagdag ng iba.",
+      "done": "Nandito na ang mga papeles",
+      "doneSub": "Susuriin ito ng {{project}} kapag naipadala mo na ang iyong file.",
+      "first": "Idagdag ang una",
+      "next": "Idagdag ang susunod",
+      "go": "Pumunta sa mga may-ari",
+      "why": {
+        "deed": "Ipinapakita nito na umiiral ang kumpanya at kung sino ang puwedeng pumirma para dito.",
+        "tax": "Ipinapakita nito ang tax number ng kumpanya.",
+        "address": "Ipinapakita nito kung saan nagtatrabaho ang kumpanya ngayon.",
+        "bank": "Ipinapakita nito na nakapangalan sa kumpanya ang account.",
+        "other": "Hinihingi ito ng {{project}}."
+      },
+      "looks": {
+        "title": "Hinahanap namin",
+        "name": "Ang pangalan ng kumpanya",
+        "date": "Ang petsa",
+        "stamp": "Ang selyo o pirma",
+        "number": "Ang tax number",
+        "address": "Ang address",
+        "bank": "Ang pangalan ng bangko",
+        "account": "Ang account number"
+      },
+      "add": {
+        "sub": "Idagdag ang lahat ng pahina: isang PDF, o mga litratong JPG o PNG. Hanggang {{size}} MB.",
+        "file": "Pumili ng file",
+        "photos": "Kumuha ng litrato",
+        "opening": "Binubuksan…",
+        "without": "Hindi ko ito dala ngayon"
+      },
+      "pages": {
+        "title": "Nababasa ba ang bawat pahina?",
+        "sub": "Tiyaking walang malabo, madilim o putol.",
+        "page": "Pahina {{number}}",
+        "remove": "Alisin ang pahina {{number}}",
+        "send": "Oo, ipadala",
+        "more": "Magdagdag ng pahina"
+      },
+      "sending": {
+        "title": "Ipinapadala ang iyong papeles",
+        "sub": "Panatilihing bukas ang pahinang ito. Maaaring umabot ng isang minuto.",
+        "now": "Ligtas na ipinapadala"
+      },
+      "says": {
+        "title": "Ito ba ang nakasulat?",
+        "sub": "Nabasa namin ito sa iyong papeles.",
+        "yes": "Oo, tama iyan",
+        "other": "Pumili ng ibang file",
+        "number": "Numero ng rehistro",
+        "issued": "Petsa ng pagkakaloob"
+      },
+      "differs": {
+        "name": "Aling pangalan ang tama?",
+        "taxNumber": "Aling tax number ang tama?",
+        "sub": "Magkaiba ang sagot mo at ang nasa papeles.",
+        "answer": "Isinulat mo",
+        "paper": "Ayon sa papeles"
+      },
+      "problem": {
+        "big": "Masyadong malaki ang file na ito",
+        "bigSub": "Hanggang {{size}} MB lang. Gumamit ng mas magaan na kopya o mas kaunting litrato.",
+        "kind": "Hindi namin magagamit ang mga file na ito",
+        "kindSub": "Magpadala ng isang PDF, o mga litratong JPG o PNG lang.",
+        "broken": "Hindi namin mabuksan ang file na ito",
+        "brokenSub": "Maaaring sira ito. Subukan ang ibang kopya o kunan ng litrato ang mga pahina.",
+        "offline": "Offline ka",
+        "offlineSub": "Nandito pa ang iyong papeles. Ipadala ito kapag bumalik ang koneksyon.",
+        "failed": "Hindi dumating ang iyong papeles",
+        "failedSub": "Nandito pa ito, hindi mo na kailangang piliin ulit.",
+        "retry": "Ipadala ulit"
+      },
+      "without": {
+        "title": "Bakit wala ito sa iyo?",
+        "sub": "Makikita ng {{project}} ang sagot mo at maaaring hingin ang papeles sa ibang araw."
+      }
     }
   },
   "v4": {

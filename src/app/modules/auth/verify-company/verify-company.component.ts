@@ -1,43 +1,75 @@
+import { CommonModule } from "@angular/common";
 import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
-import { catchError, combineLatest, of, Subject, take, takeUntil } from "rxjs";
+import { catchError, combineLatest, defaultIfEmpty, firstValueFrom, map, Observable, of, Subject, take, takeUntil, tap } from "rxjs";
 
 import { parseOptionalSdkField, parseVerifyEntry, sdkTokenSchema } from "app/core/validation";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifyBusinessSessionService } from "../verify-business/verify-business-session.service";
-import { BusinessScreen } from "../verify-business/verify-business.types";
+import {
+	BusinessScreen,
+	CorporateDocument,
+	CorporateDocumentCategory,
+	DocumentSlotFromApi,
+	MissingDocumentNote,
+} from "../verify-business/verify-business.types";
 import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen } from "./company-flow";
 import { CompanyPageComponent } from "./company-page.component";
-import { acceptedCountries, draftFrom, profileFrom } from "./company-profile";
+import { acceptedCountries, countryCode, draftFrom, profileFrom, withoutCheckDigit } from "./company-profile";
+import { base64Of } from "./paper-file";
+import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom } from "./papers-flow";
+import { PapersPageComponent } from "./papers-page.component";
+import { PapersSession } from "./papers-session";
 
 /** The steps that only today's pages have for now. */
-const ON_TODAYS_PAGES = new Set<BusinessScreen>(["documents", "representatives", "review", "submitted"]);
+const ON_TODAYS_PAGES = new Set<BusinessScreen>(["representatives", "review", "submitted"]);
 
-/** The new company step on today's engine: `/company/:projectId`. The next steps open on today's pages. */
+/** The new company and papers steps on today's engine: `/company/:projectId`. The next steps open on today's pages. */
 @Component({
 	selector: "verify-company",
 	standalone: true,
-	imports: [CompanyPageComponent],
+	imports: [CommonModule, CompanyPageComponent, PapersPageComponent],
 	providers: [VerifyBusinessSessionService],
 	template: `
-		<company-page
+		<papers-page
+			*ngIf="isInPapers; else company"
 			[busy]="session.busy"
-			[canLookUp]="false"
+			[canExplain]="session.flowPolicy.allowPartialSubmissionWithNotes"
 			[color]="session.rawBranding['buttonColor']"
-			[countries]="countries"
+			[differences]="papersStep.differences"
 			[draft]="draft"
 			[error]="session.error || ''"
+			[facts]="papersStep.facts"
+			[paper]="papersStep.paper"
+			[papers]="papers"
+			[problem]="papersStep.problem"
 			[project]="project"
-			[screen]="screen"
+			[screen]="papersStep.screen"
 			[textColor]="session.rawBranding['buttonTextColor']"
-			(acted)="act($event)"
-		></company-page>
+			(acted)="actOnPapers($event)"
+		></papers-page>
+		<ng-template #company>
+			<company-page
+				[busy]="session.busy"
+				[canLookUp]="false"
+				[color]="session.rawBranding['buttonColor']"
+				[countries]="countries"
+				[draft]="draft"
+				[error]="session.error || ''"
+				[project]="project"
+				[screen]="screen"
+				[textColor]="session.rawBranding['buttonTextColor']"
+				(acted)="act($event)"
+			></company-page>
+		</ng-template>
 	`,
 })
 export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	countries: string[] = [];
 	draft: CompanyDraft = emptyCompany();
+	isInPapers = false;
+	papers: Paper[] = [];
 	screen: CompanyScreen = "opening";
 
 	readonly session = inject(VerifyBusinessSessionService);
@@ -45,11 +77,23 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	private readonly _changes = inject(ChangeDetectorRef);
 	private readonly _destroyed = new Subject<void>();
 	private _isLeaving = false;
+	private _isOpeningPapers = false;
 	private readonly _route = inject(ActivatedRoute);
 	private readonly _router = inject(Router);
 	private readonly _smartLink = inject(SmartLinkRuntimeService, { optional: true });
 
+	private _slots: DocumentSlotFromApi[] = [];
 	private readonly _transloco = inject(TranslocoService);
+
+	readonly papersStep = new PapersSession(
+		{
+			correct: (changes) => this._correct(changes),
+			explain: (paper, reason) => this._explain(paper, reason),
+			papers: () => this.papers,
+			send: (paper, file) => this._sendPaper(paper, file),
+		},
+		(to) => this._leavePapers(to),
+	);
 
 	get project(): string {
 		return this.session.project?.name?.trim() || "";
@@ -99,7 +143,10 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 			return;
 		}
 		if (this.screen === "contact" && action === "next") {
-			this.session.saveCompany(profileFrom(this.draft, this.session.company)).pipe(takeUntil(this._destroyed)).subscribe();
+			this.session
+				.saveCompany(profileFrom(this.draft, this.session.company))
+				.pipe(takeUntil(this._destroyed))
+				.subscribe((isSaved) => isSaved && void this._openPapers());
 			return;
 		}
 
@@ -107,17 +154,127 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		this.screen = nextCompanyScreen(this.screen, action, null, false);
 	}
 
+	async actOnPapers(action: PaperAction): Promise<void> {
+		this.session.error = null;
+		await this.papersStep.act(action);
+		this._changes.detectChanges();
+	}
+
 	/** Shows what the session is doing. The company's own screens stay where the person left them. */
 	private _follow(): void {
 		const { screen } = this.session;
 
-		if (ON_TODAYS_PAGES.has(screen)) this._goOn();
+		this._refreshPapers();
+
+		// These steps lead themselves. The session only opens them.
+		if (this.isInPapers || (this.screen !== "opening" && (screen === "documents" || screen === "representatives"))) {
+			this._changes.detectChanges();
+			return;
+		}
+
+		// A request for changes stays on today's pages until the results have their own.
+		if (this.session.dossierStatus?.toUpperCase() === "CHANGES_REQUESTED" && screen === "documents") this._goOn();
+		else if (screen === "documents" || screen === "representatives") void this._openPapers(screen === "representatives");
+		else if (ON_TODAYS_PAGES.has(screen)) this._goOn();
 		else if (screen === "loading") this.screen = "opening";
 		else if (screen === "upgrade") this._show("unavailable");
 		else if (screen === "error") this._show(this.session.canRetry ? "cannotOpen" : "linkOver");
 		else if (this.screen === "opening") this._start();
 
 		this._changes.detectChanges();
+	}
+
+	/** The engine calls the papers done after the first one, so what is missing decides. */
+	private async _openPapers(isPast = false): Promise<void> {
+		if (this._isOpeningPapers || this._isLeaving) return;
+
+		this._isOpeningPapers = true;
+		this.screen = "opening";
+		this.draft = draftFrom(this.session.company);
+
+		const country = this.draft.country || countryCode(this.session.company.country);
+		const slots = await firstValueFrom(this.session.readFlowConfig(country).pipe(defaultIfEmpty(null)));
+
+		await firstValueFrom(
+			this._transloco.load(this._transloco.getActiveLang()).pipe(
+				catchError(() => of(null)),
+				defaultIfEmpty(null),
+			),
+		);
+
+		this._slots = slots || this.session.apiDocumentSlots;
+		this._isOpeningPapers = false;
+		this.isInPapers = true;
+		this._refreshPapers();
+
+		if (isPast && !nextPaper(this.papers)) this._goOn();
+		else this.papersStep.screen = "papers";
+
+		this._changes.detectChanges();
+	}
+
+	private _refreshPapers(): void {
+		if (this.isInPapers) this.papers = papersFrom(this._slots, this.session.documents, this.session.missingDocumentNotes);
+	}
+
+	private _leavePapers(to: "back" | "next"): void {
+		if (to === "next") {
+			this._goOn();
+			return;
+		}
+
+		this.isInPapers = false;
+		this.screen = "contact";
+	}
+
+	private _correct(changes: Pick<PaperDifference, "field" | "paper">[]): Promise<boolean> {
+		const draft = { ...this.draft };
+
+		for (const { field, paper } of changes) draft[field] = field === "taxNumber" ? withoutCheckDigit(paper, draft.country) : paper;
+
+		return this._answerOf(
+			this.session.saveCompany(profileFrom(draft, this.session.company)).pipe(
+				tap((isSaved) => {
+					if (isSaved) this.draft = draft;
+				}),
+			),
+		);
+	}
+
+	private _explain(paper: Paper, reason: string): Promise<boolean> {
+		const isAnother = (note: MissingDocumentNote) => (note.documentType || note.category) !== paper.code;
+		const note: MissingDocumentNote = {
+			addedAt: new Date().toISOString(),
+			category: paper.category,
+			documentType: paper.code,
+			note: "",
+			reason,
+		};
+
+		return this._answerOf(
+			this.session.saveDocumentNotes([...this.session.missingDocumentNotes.filter(isAnother), note], this.session.submissionNotes),
+		);
+	}
+
+	private async _sendPaper(paper: Paper, file: File): Promise<CorporateDocument | null> {
+		const category = paper.category as CorporateDocumentCategory;
+
+		return firstValueFrom(
+			this.session
+				.uploadDocument(category, file, await base64Of(file), {
+					documentType: paper.code,
+					documentTypeName: paper.name,
+				})
+				.pipe(
+					map((sent) => sent || null),
+					takeUntil(this._destroyed),
+					defaultIfEmpty(null),
+				),
+		);
+	}
+
+	private _answerOf(answer: Observable<boolean>): Promise<boolean> {
+		return firstValueFrom(answer.pipe(takeUntil(this._destroyed), defaultIfEmpty(false)));
 	}
 
 	private _start(): void {
@@ -154,6 +311,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		if (this._isLeaving) return;
 
 		this._isLeaving = true;
+		this.isInPapers = false;
 		this.screen = "opening";
 		void this._router.navigate(["/verify-business", this.session.projectId], {
 			queryParams: { token: null },

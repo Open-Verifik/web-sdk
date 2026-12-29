@@ -6,6 +6,7 @@ import {
 	CompanyRepresentative,
 	CorporateDocument,
 	CountryJurisdiction,
+	DocumentSlotFromApi,
 } from "./verify-business.types";
 
 /**
@@ -287,6 +288,23 @@ export function canProceedFromCompany(profile: Partial<CompanyProfile>): boolean
 function isActiveValidDoc(doc: CorporateDocument): boolean {
 	const status = String(doc.status || "").toUpperCase();
 	return status !== "REJECTED" && !doc.supersededAt;
+}
+
+/**
+ * The API names a slot with `code`, `name` and `required: "mandatory" | "optional"`.
+ * Read as it comes, every optional document would be asked for as if it were needed.
+ */
+export function documentSlotFromApi(slot: any): DocumentSlotFromApi {
+	const documentType = slot?.documentType || slot?.code;
+	const ocrFields = slot?.ocrFields || (Array.isArray(slot?.fields) ? slot.fields.slice(0, 5).map((field: any) => field?.name) : undefined);
+
+	return {
+		...slot,
+		documentType,
+		ocrFields: ocrFields?.filter(Boolean),
+		required: slot?.required === true || slot?.required === "mandatory",
+		title: slot?.title || slot?.name,
+	};
 }
 
 /**

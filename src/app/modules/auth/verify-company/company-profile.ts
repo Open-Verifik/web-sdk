@@ -52,6 +52,13 @@ export const profileFrom = (draft: CompanyDraft, company: CompanyProfile): Compa
 	};
 };
 
+/** Colombia prints the check digit after the number, and the service keeps them apart. */
+export const withoutCheckDigit = (number: string, country: string): string => {
+	const digits = number.replace(/\D/g, "");
+
+	return country === "CO" && digits.length === 10 ? digits.slice(0, 9) : number;
+};
+
 /** The countries a project accepts, as codes. Empty: it accepts them all. */
 export const acceptedCountries = (fromDocuments: unknown[] = [], fromProject: unknown[] = []): string[] => {
 	const names = fromDocuments.length ? fromDocuments : fromProject;
