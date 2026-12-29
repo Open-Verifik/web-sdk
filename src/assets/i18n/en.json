@@ -2523,6 +2523,22 @@
     "mfa_save_title": "Save these codes",
     "mfa_save_sub": "If you lose your phone, one of them lets you in. We show them only now.",
     "mfa_download": "Download them",
-    "mfa_saved": "I saved them"
+    "mfa_saved": "I saved them",
+    "both_title": "Sign in to {{app}}",
+    "both_open": "Open the door",
+    "both_note": "Two quick checks: this device, then a selfie that is sent to Verifik.",
+    "both_no_passkey": "I don’t have a passkey yet",
+    "both_first_sub": "We use it to find your HumanID. Next comes a selfie, and then you save a passkey.",
+    "both_not_working": "This isn’t working",
+    "both_face_title": "Now look at the camera",
+    "both_save_title": "Save a passkey to finish",
+    "both_save_sub": "From now on you sign in with this device and a selfie.",
+    "both_save_failed": "The passkey wasn’t saved. Try once more.",
+    "both_cancel": "Cancel",
+    "both_failed_sub": "Use the device where you saved your passkey, in good light. Then start again.",
+    "both_again": "Start again",
+    "both_late_title": "That took a little long",
+    "both_late_sub": "Both checks go together within 5 minutes. Start again, it’s quick.",
+    "both_done": "{{done}} of 2 checks done"
   }
 }

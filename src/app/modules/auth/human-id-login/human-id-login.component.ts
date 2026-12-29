@@ -28,9 +28,12 @@ import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
+import { OidcV3Service } from "app/core/services/oidc-v3.service";
 import { LanguagesComponent } from "app/layout/common/languages/languages.component";
 import { ImageScan } from "app/modules/auth/project";
 import { VerifySelfieComponent } from "app/modules/auth/verify/verify-selfie.component";
+import { CombinedSignInService, isCombinedSignIn } from "../door/combined-sign-in.service";
+import { bothProblem } from "../door/door-both.component";
 import { DoorFaceComponent } from "../door/door-face.component";
 import { doorProblem } from "../door/door-error";
 import { ringPath } from "../door/door-icons";
@@ -74,6 +77,8 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	private _authService = inject(AuthService);
 	private _transloco = inject(TranslocoService);
 	private _antiBotChallengeService = inject(AntiBotChallengeService);
+	private _combined = inject(CombinedSignInService);
+	private _oidc = inject(OidcV3Service);
 	private _embedBridge = inject(VerifikEmbedBridgeService, { optional: true });
 	private _smartLinkRuntime = inject(SmartLinkRuntimeService, { optional: true });
 	private _destroy$ = new Subject<void>();
@@ -131,10 +136,15 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	@HostBinding("class.door-host") isDoor = false;
 	readonly fullRing = ringPath();
 
+	// Combined sign-in
+	combinedProblem: ReturnType<typeof bothProblem> = "failed";
+
 	constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
 	ngOnInit(): void {
-		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"), knownDesign(this._route.snapshot.paramMap.get("id") || ""));
+		const projectId = this._route.snapshot.paramMap.get("id") || "";
+
+		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"), knownDesign(projectId)) || this._combined.isAt("face", projectId);
 		this._smartLinkRuntime?.captureFromUrl();
 		this.smartLinkRecovery = this._smartLinkRuntime?.getHumanIdRecoveryContext() || null;
 		this._route.paramMap.pipe(takeUntil(this._destroy$)).subscribe((params) => {
@@ -289,6 +299,10 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 		this.project = project;
 		this.projectFlow = flow;
 		this.brand = doorBrand(project);
+		if (this.isCombined) {
+			this._startCombinedFaceStep();
+			return;
+		}
 		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"), flow.loginSettings?.signInDesign);
 		if (this.sessionCode || this.humanId || this.identifier) {
 			this._skipToSelfie();
@@ -297,6 +311,24 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			setTimeout(() => {
 				void this._startQrCameraMode();
 			}, 100);
+		}
+		this._cdr.markForCheck();
+	}
+
+	/** The face is one of two checks here, so this page needs the sign-in that brought the person to it. */
+	private _startCombinedFaceStep(): void {
+		this.isDoor = true;
+
+		if (!this._combined.isAt("face", this.projectId)) {
+			this._combined.openSignIn(this.projectId);
+			return;
+		}
+
+		if (this._isHumanIdKeptByPerson && !this.humanId) {
+			this.step = "input";
+			setTimeout(() => void this._startQrCameraMode(), 100);
+		} else {
+			this._skipToSelfie();
 		}
 		this._cdr.markForCheck();
 	}
@@ -686,6 +718,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	}
 
 	onSelfiePermissionDenied(): void {
+		this.combinedProblem = "failed";
 		this.errorMessageKey = "human_id_login.camera_permission_denied";
 		this.step = "error";
 		this._cdr.markForCheck();
@@ -735,6 +768,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			humanId: this.humanId || undefined,
 			qrImageBase64: this.qrImageBase64 || undefined,
 			sessionCode: this.sessionCode || undefined,
+			...(this.isCombined ? await this._combined.faceFields() : {}),
 		};
 
 		const antiBotHeaders = await this._resolveAntiBotHeaders();
@@ -751,6 +785,12 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			.pipe(takeUntil(this._destroy$))
 			.subscribe({
 				next: (res) => {
+					if (res.data?.passkeyRequired) {
+						this._combined.waitForFirstPasskey(res.data.token);
+						this._combined.openSignIn(this.projectId);
+						return;
+					}
+
 					this.step = "success";
 					if (this.isDoor) this._rememberFace();
 					this._cdr.markForCheck();
@@ -786,6 +826,11 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 						return;
 					}
 
+					if (this.isCombined && this._route.snapshot.queryParamMap.get("oidc_request")) {
+						void this._returnToOpenIdApp(res.data?.token);
+						return;
+					}
+
 					// Redirect to host application
 					this._authService.handleRedirect(this.projectFlow!, this.projectId, res.data?.token, "login");
 				},
@@ -796,12 +841,25 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 					}
 
 					this.rawErrorMessage = err?.error?.message || err?.message;
+					this.combinedProblem = bothProblem(err);
 					this.errorMessageKey = "human_id_login.verification_failed";
 					this.step = "error";
 					this.selfiePhase = "idle";
 					this._cdr.markForCheck();
 				},
 			});
+	}
+
+	private async _returnToOpenIdApp(token: string): Promise<void> {
+		try {
+			const { data } = await this._oidc.completeAuthorization(token, this._route.snapshot.queryParamMap.get("oidc_request")!);
+
+			window.location.href = data.redirectTo;
+		} catch {
+			this.combinedProblem = "failed";
+			this.step = "error";
+			this._cdr.markForCheck();
+		}
 	}
 
 	private async _handleTurnstileFallbackAndRetry(payload: HumanIdLoginPayload, err: any): Promise<void> {
@@ -823,6 +881,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			this._sendHumanIdLogin(payload, retryHeaders, true);
 		} catch (fallbackErr: any) {
 			this.rawErrorMessage = fallbackErr?.error?.message || fallbackErr?.message || err?.error?.message;
+			this.combinedProblem = "failed";
 			this.errorMessageKey = "human_id_login.verification_failed";
 			this.step = "error";
 			this.selfiePhase = "idle";
@@ -856,6 +915,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	// Door design
 	// ------------------------------------------------------------------------
 	get doorScreen(): string {
+		if (this.step === "error" && this.isCombined) return this.combinedProblem;
 		if (this.step === "error") {
 			if (this.errorMessageKey === "human_id_login.camera_permission_denied") return "camera";
 
@@ -886,11 +946,54 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 		const login = this.projectFlow?.loginSettings;
 		const ways: DoorWay[] = [];
 
+		if (this.isCombined) return ways;
+
 		if (login?.allowPasskeys && typeof window.PublicKeyCredential === "function") ways.push("passkey");
 		if (login?.email || login?.phone) ways.push("code");
 		if (login?.magicLink) ways.push("link");
 
 		return ways;
+	}
+
+	get isCombined(): boolean {
+		return isCombinedSignIn(this.projectFlow);
+	}
+
+	/** The face step says what to do next. Only its first title changes after a passkey. */
+	get faceTitleKey(): string {
+		const title = this.face?.titleKey || "door.face_title";
+
+		return title === "door.face_title" && this.isCombined && this.checksDone ? "door.both_face_title" : title;
+	}
+
+	/** Checks passed out of two. Empty when the face is the only one. */
+	get checksDone(): number | null {
+		if (!this.isCombined) return null;
+		if (this.step === "success") return 2;
+
+		return this._combined.hasUsedPasskey && this.step !== "error" ? 1 : 0;
+	}
+
+	/** The person has their HumanID as a file or a code, and shows it on this page. */
+	private get _isHumanIdKeptByPerson(): boolean {
+		const sources = (this.projectFlow?.linkedProjectsMeta || []).filter((project) => project.status === "active");
+		const source =
+			sources.find((project) => project.flowType === "humanAuthn") ||
+			sources.find((project) => project.flowType === "onboarding" && project.humanAuthn?.enabled === true);
+
+		return source?.humanAuthn?.storageProvider === "none";
+	}
+
+	/** Both checks start again. When the problem was ours, the passkey still counts and only the photo is taken again. */
+	startCombinedAgain(): void {
+		if (this.combinedProblem === "down" || this.combinedProblem === "break") {
+			this.faceBase64 = null;
+			this._startCombinedFaceStep();
+			return;
+		}
+
+		this._combined.clear();
+		this._combined.openSignIn(this.projectId);
 	}
 
 	tryAgain(): void {
@@ -909,6 +1012,6 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 		}
 
 		keepHeldContact(this.projectId);
-		rememberWay(this.projectId, "face");
+		rememberWay(this.projectId, this.isCombined ? "passkey" : "face");
 	}
 }

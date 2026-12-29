@@ -28,6 +28,8 @@ export interface PasskeyVerifyAuthResponse {
 	data: {
 		verified: boolean;
 		token: string;
+		/** The passkey is one of two checks: the token is only for the next one. */
+		nextStep?: "human_id";
 		appLogin?: any;
 		authUser?: {
 			_id: string;
@@ -93,6 +95,7 @@ export class PasskeyV3Service {
 	}
 
 	verifyAuthentication(payload: {
+		bindingHash?: string;
 		challengeId: string;
 		projectId: string;
 		credential: AuthenticationResponseJSON;
@@ -103,6 +106,25 @@ export class PasskeyV3Service {
 				payload
 			)
 		);
+	}
+
+	/** First passkey of a person who just passed the HumanID check of a combined sign-in. */
+	getFirstPasskeyOptions(payload: {
+		binding: string;
+		humanIdToken: string;
+	}): Promise<PasskeyOptionsResponse<PublicKeyCredentialCreationOptionsJSON>> {
+		return firstValueFrom(
+			this._http.post<PasskeyOptionsResponse<PublicKeyCredentialCreationOptionsJSON>>(`${this._baseUrl}/first/options`, payload)
+		);
+	}
+
+	verifyFirstPasskey(payload: {
+		binding: string;
+		challengeId: string;
+		credential: RegistrationResponseJSON;
+		humanIdToken: string;
+	}): Promise<PasskeyVerifyAuthResponse> {
+		return firstValueFrom(this._http.post<PasskeyVerifyAuthResponse>(`${this._baseUrl}/first/verify`, payload));
 	}
 
 	getRegistrationOptions(

@@ -2523,6 +2523,22 @@
     "mfa_save_title": "Salve estes códigos",
     "mfa_save_sub": "Se você perder o telefone, um deles deixa você entrar. Só mostramos agora.",
     "mfa_download": "Baixar",
-    "mfa_saved": "Já salvei"
+    "mfa_saved": "Já salvei",
+    "both_title": "Entre em {{app}}",
+    "both_open": "Abrir a porta",
+    "both_note": "Dois passos rápidos: este aparelho e depois uma selfie que é enviada à Verifik.",
+    "both_no_passkey": "Ainda não tenho uma chave",
+    "both_first_sub": "Com ele encontramos seu HumanID. Depois vem uma selfie e você salva uma chave.",
+    "both_not_working": "Isto não está funcionando",
+    "both_face_title": "Agora olhe para a câmera",
+    "both_save_title": "Salve uma chave para terminar",
+    "both_save_sub": "A partir de agora você entra com este aparelho e uma selfie.",
+    "both_save_failed": "A chave não foi salva. Tente de novo.",
+    "both_cancel": "Cancelar",
+    "both_failed_sub": "Use o aparelho onde você salvou sua chave, com boa luz. Depois comece de novo.",
+    "both_again": "Começar de novo",
+    "both_late_title": "Demorou um pouco demais",
+    "both_late_sub": "Os dois passos vão juntos em 5 minutos. Comece de novo, é rápido.",
+    "both_done": "{{done}} de 2 passos concluídos"
   }
 }

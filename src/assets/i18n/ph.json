@@ -2523,6 +2523,22 @@
     "mfa_save_title": "Itabi ang mga code na ito",
     "mfa_save_sub": "Kung mawala ang telepono mo, isa sa mga ito ang magpapapasok sa iyo. Ngayon lang namin ito ipapakita.",
     "mfa_download": "I-download",
-    "mfa_saved": "Naitabi ko na"
+    "mfa_saved": "Naitabi ko na",
+    "both_title": "Mag-sign in sa {{app}}",
+    "both_open": "Buksan ang pinto",
+    "both_note": "Dalawang mabilis na hakbang: ang device na ito, tapos isang selfie na ipapadala sa Verifik.",
+    "both_no_passkey": "Wala pa akong passkey",
+    "both_first_sub": "Ginagamit namin ito para hanapin ang HumanID mo. Susunod ang selfie, tapos magse-save ka ng passkey.",
+    "both_not_working": "Hindi ito gumagana",
+    "both_face_title": "Ngayon, tumingin sa camera",
+    "both_save_title": "Mag-save ng passkey para matapos",
+    "both_save_sub": "Mula ngayon, magsa-sign in ka gamit ang device na ito at isang selfie.",
+    "both_save_failed": "Hindi na-save ang passkey. Subukan ulit.",
+    "both_cancel": "Kanselahin",
+    "both_failed_sub": "Gamitin ang device kung saan mo na-save ang passkey mo, sa maliwanag na lugar. Tapos magsimula ulit.",
+    "both_again": "Magsimula ulit",
+    "both_late_title": "Medyo natagalan",
+    "both_late_sub": "Magkasama ang dalawang hakbang sa loob ng 5 minuto. Magsimula ulit, mabilis lang ito.",
+    "both_done": "{{done}} sa 2 hakbang ang tapos na"
   }
 }

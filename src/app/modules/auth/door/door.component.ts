@@ -20,6 +20,7 @@ export type DoorWindow = DoorIcon | "custom" | "glass";
 	template: `
 		<ng-container *transloco="let t">
 			<span class="door__alt">{{ t(isOpen ? "door.alt_open" : app ? "door.alt_closed" : "door.alt_blank", { app }) }}</span>
+			<span *ngIf="checksDone !== null && !isOpen" class="door__alt">{{ t("door.both_done", { done: checksDone }) }}</span>
 			<div class="door__frame"></div>
 
 			<ng-container *ngIf="isOpen">
@@ -51,6 +52,14 @@ export type DoorWindow = DoorIcon | "custom" | "glass";
 					<img *ngIf="logo" [src]="logo" alt="" />
 					<ng-template #blank><i></i><i></i></ng-template>
 				</div>
+				<div *ngIf="checksDone !== null" class="door__checks" aria-hidden="true">
+					<span *ngFor="let check of [1, 2]">
+						<svg *ngIf="checksDone >= check" viewBox="0 0 48 48">
+							<path fill="#297a3a" [attr.d]="seal" />
+							<path d="M15.5 24.5l5.7 5.6L33 18.2" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.4" />
+						</svg>
+					</span>
+				</div>
 				<div class="door__handle"><i></i></div>
 			</div>
 		</ng-container>
@@ -58,6 +67,8 @@ export type DoorWindow = DoorIcon | "custom" | "glass";
 })
 export class DoorComponent {
 	@Input() app = "";
+	/** Checks passed out of two. Empty when the sign-in has only one. */
+	@Input() checksDone: number | null = null;
 	@Input() isOpen = false;
 	@Input() logo = "";
 	@Input() window: DoorWindow = "glass";
