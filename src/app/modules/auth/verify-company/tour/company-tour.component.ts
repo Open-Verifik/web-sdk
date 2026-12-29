@@ -5,18 +5,25 @@ import { ActivatedRoute } from "@angular/router";
 
 import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen } from "../company-flow";
 import { CompanyPageComponent } from "../company-page.component";
-import { Paper, PaperAction, PaperScreen } from "../papers-flow";
+import { CompanyRepresentative } from "../../verify-business/verify-business.types";
+import { emptyPerson, OwnersAction, OwnersScreen, PersonDraft } from "../owners-flow";
+import { OwnersPageComponent } from "../owners-page.component";
+import { Paper, PaperAction, PaperScreen, papersSeal } from "../papers-flow";
 import { PapersPageComponent } from "../papers-page.component";
 import {
+	OwnersTourStep,
 	PapersTourStep,
 	TOUR_COLORS,
 	TOUR_DIFFERENCES,
 	TOUR_FACTS,
+	TOUR_ME,
 	TOUR_PAGES,
 	TOUR_PROJECT,
 	TOUR_STEPS,
 	tourDraft,
 	tourPapers,
+	tourPeople,
+	tourPerson,
 	tourRegistry,
 	TourStep,
 } from "./company-tour.data";
@@ -31,26 +38,43 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 @Component({
 	selector: "company-tour",
 	standalone: true,
-	imports: [CommonModule, CompanyPageComponent, PapersPageComponent],
+	imports: [CommonModule, CompanyPageComponent, OwnersPageComponent, PapersPageComponent],
 	styleUrls: ["./company-tour.component.scss"],
 	template: `
 		<ng-container *ngIf="isPage; else outside">
-			<papers-page
-				*ngIf="papersStep as step; else company"
-				[canExplain]="true"
+			<owners-page
+				*ngIf="ownersStep as step; else before"
 				[color]="color"
-				[differences]="differences"
 				[draft]="draft"
-				[facts]="facts"
-				[pages]="step.paper === 'pages' ? pages : none"
-				[paper]="papers[0]"
-				[papers]="papers"
-				[problem]="step.problem || null"
+				[inviting]="invited"
+				[kind]="step.kind || 'owner'"
+				[me]="me"
+				[papers]="papersSeal(papers)"
+				[people]="people"
+				[person]="person"
 				[project]="project"
 				[registry]="registry"
-				[screen]="step.paper"
-				(acted)="actOnPapers($event)"
-			></papers-page>
+				[screen]="step.owners"
+				(acted)="actOnOwners($event)"
+			></owners-page>
+			<ng-template #before>
+				<papers-page
+					*ngIf="papersStep as step; else company"
+					[canExplain]="true"
+					[color]="color"
+					[differences]="differences"
+					[draft]="draft"
+					[facts]="facts"
+					[pages]="step.paper === 'pages' ? pages : none"
+					[paper]="papers[0]"
+					[papers]="papers"
+					[problem]="step.problem || null"
+					[project]="project"
+					[registry]="registry"
+					[screen]="step.paper"
+					(acted)="actOnPapers($event)"
+				></papers-page>
+			</ng-template>
 			<ng-template #company>
 				<company-page
 					[color]="color"
@@ -104,6 +128,8 @@ export class CompanyTourComponent implements OnInit {
 	draft: CompanyDraft = emptyCompany();
 	papers: Paper[] = tourPapers(0);
 	isPage = false;
+	people: CompanyRepresentative[] = [];
+	person: PersonDraft = emptyPerson();
 	isPhone = true;
 	isSmall = false;
 	src: SafeResourceUrl | null = null;
@@ -111,8 +137,13 @@ export class CompanyTourComponent implements OnInit {
 	readonly colors = TOUR_COLORS;
 	readonly differences = TOUR_DIFFERENCES;
 	readonly facts = TOUR_FACTS;
+	readonly invited = tourPeople(TOUR_STEPS.findIndex((step) => "owners" in step && step.owners === "links"))
+		.map(({ _id }) => _id || "")
+		.filter((id) => id !== TOUR_ME);
+	readonly me = TOUR_ME;
 	readonly none = [];
 	readonly pages = TOUR_PAGES;
+	readonly papersSeal = papersSeal;
 	readonly project = TOUR_PROJECT;
 	readonly steps = TOUR_STEPS;
 
@@ -125,6 +156,10 @@ export class CompanyTourComponent implements OnInit {
 
 	get companyScreen(): CompanyScreen {
 		return "screen" in this.step ? this.step.screen : "start";
+	}
+
+	get ownersStep(): OwnersTourStep | null {
+		return "owners" in this.step ? this.step : null;
 	}
 
 	get papersStep(): PapersTourStep | null {
@@ -148,7 +183,7 @@ export class CompanyTourComponent implements OnInit {
 		const screen = nextCompanyScreen(from, action, answer);
 
 		// The last screen of this step opens the next one.
-		if (from === "contact" && action === "next") this._move(this.at + 1);
+		if (from === "contact" && action === "next") this._move((this.at + 1) % this.steps.length);
 		else this._goTo((step) => "screen" in step && step.screen === screen, action !== "back");
 	}
 
@@ -161,9 +196,25 @@ export class CompanyTourComponent implements OnInit {
 		else if (action.do === "without" || action.do === "pages" || action.do === "add") goTo(action.do);
 		else if (action.do === "other") goTo("add");
 		else if (action.do === "answer" || action.do === "explain") goTo("papers", true);
-		else if (action.do === "next") this._move(this.at + 1);
+		else if (action.do === "next") this._move((this.at + 1) % this.steps.length);
 		else if (from === "papers") this._goTo((step) => "screen" in step && step.screen === "contact");
 		else goTo(from === "add" || from === "says" ? "papers" : from === "differs" ? "says" : "add");
+	}
+
+	actOnOwners(action: OwnersAction): void {
+		const from = this.ownersStep?.owners;
+		const goTo = (owners: OwnersScreen, isMe = false) =>
+			this._goTo((step) => "owners" in step && step.owners === owners && (owners !== "person" || (step.kind === "me") === isMe));
+
+		if (action.do === "iSign" || action.do === "otherSigns") goTo("person", true);
+		else if (action.do === "add" || action.do === "edit") goTo("person");
+		else if (action.do === "save" || action.do === "remove" || action.do === "change") goTo("owners");
+		else if (action.do === "contact") goTo("links");
+		else if (action.do === "send" || action.do === "later" || action.do === "remind") goTo("live");
+		else if (action.do === "next") from === "owners" ? goTo("links") : this._move((this.at + 1) % this.steps.length);
+		else if (from === "person") goTo(this.people.length ? "owners" : "sign");
+		else if (from === "sign" || from === "owners") this._goTo((step) => "sent" in step && step.sent === 2);
+		else goTo("owners");
 	}
 
 	go(to: number): void {
@@ -184,6 +235,8 @@ export class CompanyTourComponent implements OnInit {
 			this.color = event.data.color;
 			this.draft = tourDraft(this.at);
 			this.papers = tourPapers(this.at);
+			this.people = tourPeople(this.at);
+			this.person = tourPerson(this.at);
 		}
 		if (!this.isPage && event.data?.type === "company-tour-moved") this.go(event.data.at);
 	}

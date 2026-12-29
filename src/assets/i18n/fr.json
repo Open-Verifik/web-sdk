@@ -2048,6 +2048,95 @@
         "title": "Pourquoi ne l'avez-vous pas ?",
         "sub": "{{project}} verra votre réponse et pourra vous demander le document plus tard."
       }
+    },
+    "owners": {
+      "aside": "Maintenant, les personnes derrière",
+      "asideSub": "Qui signe, et à qui elle appartient.",
+      "asideLive": "Presque complet",
+      "asideLiveSub": "Le sceau des propriétaires arrive quand tous sont vérifiés.",
+      "sign": {
+        "title": "Pouvez-vous signer pour l'entreprise ?",
+        "sub": "Le registre indique {{name}}.",
+        "me": "Oui, c'est moi",
+        "meSub": "Je la représente légalement",
+        "other": "Quelqu'un d'autre signe",
+        "otherSub": "Je remplis le dossier pour cette personne"
+      },
+      "person": {
+        "me": "Maintenant, vous",
+        "signer": "Qui signe pour l'entreprise ?",
+        "owner": "Qui manque-t-il ?",
+        "edit": "Que faut-il changer ?",
+        "sub": "Exactement comme sur la pièce d'identité.",
+        "locked": "Cette personne est déjà vérifiée : son nom et sa pièce d'identité ne changent plus.",
+        "first": "Prénom",
+        "last": "Nom",
+        "id": "Quelle pièce d'identité ?",
+        "number": "Numéro de la pièce",
+        "share": "Part de l'entreprise, en pourcentage",
+        "none": "Écrivez 0 si elle n'en possède aucune part.",
+        "verifies": "Avec {{share}} % ou plus, cette personne se fait aussi vérifier.",
+        "add": "Ajouter à l'entreprise",
+        "save": "Enregistrer le changement",
+        "remove": "Retirer cette personne",
+        "removeYes": "Oui, la retirer"
+      },
+      "id": {
+        "ID": "Carte d'identité",
+        "CC": "Carte de citoyenneté",
+        "CE": "Carte d'étranger",
+        "PASSPORT": "Passeport"
+      },
+      "all": {
+        "title": "Est-ce que ce sont les propriétaires ?",
+        "titleSigners": "Est-ce que ce sont les bonnes personnes ?",
+        "sub": "Chaque personne qui a {{share}} % ou plus doit se faire vérifier, tout comme celle qui signe.",
+        "subSigners": "La personne qui signe pour l'entreprise doit se faire vérifier.",
+        "rest": "{{free}} % n'ont pas encore de propriétaire. Si quelqu'un a {{share}} % ou plus, ajoutez-le.",
+        "yes": "Oui, tout le monde est là",
+        "add": "Ajouter quelqu'un",
+        "change": "Modifier"
+      },
+      "links": {
+        "title": "Où envoyer leurs liens ?",
+        "sub": "Chaque personne se fait vérifier seule, sur son propre téléphone.",
+        "how": "Comment joindre {{name}}",
+        "failed": "Le lien n'est pas arrivé. Vérifiez, ou essayez l'autre moyen.",
+        "send": "Envoyer les liens",
+        "sending": "Envoi…",
+        "later": "Je le ferai plus tard"
+      },
+      "live": {
+        "title": "{{count}} sur {{total}} vérifiés",
+        "sub": "La page se met à jour toute seule.",
+        "all": "Toutes les personnes concernées sont vérifiées.",
+        "me": "Me faire vérifier maintenant",
+        "without": "Continuer sans attendre",
+        "change": "Changer les personnes",
+        "send": "Envoyer le lien",
+        "again": "Renvoyer",
+        "sent": "Envoyé à l'instant",
+        "other": "Utiliser un autre e-mail ou téléphone"
+      },
+      "state": {
+        "done": "Vérification faite",
+        "failed": "Vérification impossible",
+        "invited": "Lien envoyé",
+        "review": "En cours d'examen",
+        "started": "A commencé",
+        "waiting": "Pas encore de lien",
+        "hasTo": "Doit se faire vérifier",
+        "noNeed": "Vérification non requise",
+        "you": "Vous"
+      },
+      "error": {
+        "name": "Écrivez le nom.",
+        "number": "Écrivez le numéro de la pièce, avec au moins 4 caractères.",
+        "share": "Écrivez un nombre de 0 à {{free}}. Le reste a déjà un propriétaire.",
+        "email": "Écrivez un e-mail complet, comme nom@entreprise.com.",
+        "phone": "Commencez par + et l'indicatif du pays.",
+        "shareAny": "Écrivez un nombre de 0 à {{free}}."
+      }
     }
   },
   "v4": {

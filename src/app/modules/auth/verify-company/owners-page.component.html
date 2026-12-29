@@ -1,0 +1,309 @@
+<company-shell
+	*transloco="let t"
+	[canGoBack]="true"
+	[color]="color"
+	[country]="country"
+	[name]="draft.name"
+	[project]="project"
+	[representative]="signer"
+	[seals]="seals"
+	[sheets]="sheets"
+	[step]="screen === 'live' ? 4 : 3"
+	[sub]="t('company.owners.aside' + (screen === 'live' ? 'LiveSub' : 'Sub'))"
+	[taxNumber]="draft.taxNumber"
+	[textColor]="textColor"
+	[title]="t('company.owners.aside' + (screen === 'live' ? 'Live' : ''))"
+	(back)="acted.emit({ do: 'back' })"
+>
+	<form class="body" novalidate [ngSwitch]="screen" (ngSubmit)="submit()">
+		<ng-container *ngSwitchCase="'sign'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.owners.sign.title") }}</h1>
+				<p *ngIf="draft.representative">{{ t("company.owners.sign.sub", { name: draft.representative }) }}</p>
+			</div>
+			<div class="picks">
+				<button type="button" (click)="acted.emit({ do: 'iSign' })">
+					<svg viewBox="0 0 88 88" aria-hidden="true">
+						<rect width="88" height="88" rx="16" fill="#dfe5f7" />
+						<circle cx="44" cy="35" r="15" fill="#fff" stroke="#0c0a08" stroke-width="2.4" />
+						<path d="M16 88c1-22 12-31 28-31s27 9 28 31Z" fill="#fff" stroke="#0c0a08" stroke-width="2.4" />
+						<path d="M38 34v2M50 34v2M39 41c3 2.600 7 2.600 10 0" fill="none" stroke="#0c0a08" stroke-width="2.4" stroke-linecap="round" />
+					</svg>
+					<span
+						><strong>{{ t("company.owners.sign.me") }}</strong
+						>{{ t("company.owners.sign.meSub") }}</span
+					>
+				</button>
+				<button type="button" (click)="acted.emit({ do: 'otherSigns' })">
+					<svg viewBox="0 0 88 88" aria-hidden="true">
+						<rect width="88" height="88" rx="16" fill="#ece7da" />
+						<path d="M24 14h28l14 14v48H24Z" fill="#fff" stroke="#0c0a08" stroke-width="2.4" stroke-linejoin="round" />
+						<path d="M33 36h22M33 45h22" stroke="#b9b2a6" stroke-width="3" stroke-linecap="round" />
+						<path d="M33 64c5-9 8-9 8-2s4 5 7 0 5-1 9 0" fill="none" stroke="#0c0a08" stroke-width="2.4" stroke-linecap="round" />
+					</svg>
+					<span
+						><strong>{{ t("company.owners.sign.other") }}</strong
+						>{{ t("company.owners.sign.otherSub") }}</span
+					>
+				</button>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'person'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.owners.person." + (id ? "edit" : kind)) }}</h1>
+				<p>{{ t(isLocked ? "company.owners.person.locked" : "company.owners.person.sub") }}</p>
+			</div>
+			<div class="pair">
+				<div class="field">
+					<label for="owner-first">{{ t("company.owners.person.first") }}</label>
+					<input
+						id="owner-first"
+						[readonly]="isLocked"
+						name="firstName"
+						[attr.autocomplete]="kind === 'me' ? 'given-name' : 'off'"
+						[(ngModel)]="answers.firstName"
+						[attr.aria-invalid]="missing.includes('firstName')"
+						[attr.aria-describedby]="missing.includes('firstName') ? 'owner-first-error' : null"
+					/>
+					<p id="owner-first-error" class="error" *ngIf="missing.includes('firstName')">{{ t("company.owners.error.name") }}</p>
+				</div>
+				<div class="field">
+					<label for="owner-last">{{ t("company.owners.person.last") }}</label>
+					<input
+						id="owner-last"
+						[readonly]="isLocked"
+						name="lastName"
+						[attr.autocomplete]="kind === 'me' ? 'family-name' : 'off'"
+						[(ngModel)]="answers.lastName"
+						[attr.aria-invalid]="missing.includes('lastName')"
+						[attr.aria-describedby]="missing.includes('lastName') ? 'owner-last-error' : null"
+					/>
+					<p id="owner-last-error" class="error" *ngIf="missing.includes('lastName')">{{ t("company.owners.error.name") }}</p>
+				</div>
+			</div>
+			<fieldset class="kinds" *ngIf="!isLocked">
+				<legend>{{ t("company.owners.person.id") }}</legend>
+				<label *ngFor="let type of idTypes">
+					<input type="radio" name="documentType" [value]="type" [(ngModel)]="answers.documentType" />
+					<span>{{ t("company.owners.id." + type) }}</span>
+				</label>
+			</fieldset>
+			<div class="field">
+				<label for="owner-number">{{ t("company.owners.person.number") }}</label>
+				<input
+					id="owner-number"
+					[readonly]="isLocked"
+					name="documentNumber"
+					autocomplete="off"
+					[(ngModel)]="answers.documentNumber"
+					[attr.aria-invalid]="missing.includes('documentNumber')"
+					[attr.aria-describedby]="missing.includes('documentNumber') ? 'owner-number-error' : null"
+				/>
+				<p id="owner-number-error" class="error" *ngIf="missing.includes('documentNumber')">
+					{{ t("company.owners.error.number") }}
+				</p>
+			</div>
+			<div class="field" *ngIf="asksShare">
+				<label for="owner-share">{{ t("company.owners.person.share") }}</label>
+				<input
+					id="owner-share"
+					name="share"
+					inputmode="decimal"
+					autocomplete="off"
+					[(ngModel)]="answers.share"
+					[attr.aria-invalid]="missing.includes('share')"
+					aria-describedby="owner-share-note"
+				/>
+				<p id="owner-share-note" [class.error]="missing.includes('share')" [class.hint]="!missing.includes('share')">
+					{{
+						missing.includes("share")
+							? t(free < 100 ? "company.owners.error.share" : "company.owners.error.shareAny", { free: free })
+							: isOwner && kind === "owner"
+								? t("company.owners.person.verifies", { share: ownerShare })
+								: t("company.owners.person.none")
+					}}
+				</p>
+			</div>
+			<div class="acts">
+				<ng-container *ngTemplateOutlet="failure"></ng-container>
+				<button type="submit" class="main-button" [attr.aria-disabled]="busy">
+					{{ t(busy ? "company.contact.saving" : id ? "company.owners.person.save" : "company.owners.person.add") }}
+				</button>
+				<div class="links" *ngIf="id">
+					<button type="button" [attr.aria-disabled]="busy" (click)="remove()">
+						{{ t(isRemoving ? "company.owners.person.removeYes" : "company.owners.person.remove") }}
+					</button>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'owners'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t(asksShare ? "company.owners.all.title" : "company.owners.all.titleSigners") }}</h1>
+				<p>{{ t(asksShare ? "company.owners.all.sub" : "company.owners.all.subSigners", { share: ownerShare }) }}</p>
+			</div>
+			<ng-container *ngTemplateOutlet="tree; context: { canChange: true }"></ng-container>
+			<p class="note" *ngIf="asksShare && free >= ownerShare">
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.alert }"></ng-container>
+				<span>{{ t("company.owners.all.rest", { free: free, share: ownerShare }) }}</span>
+			</p>
+			<div class="acts">
+				<ng-container *ngTemplateOutlet="failure"></ng-container>
+				<button type="submit" class="main-button">{{ t("company.owners.all.yes") }}</button>
+				<button type="button" class="plain-button" (click)="acted.emit({ do: 'add' })">{{ t("company.owners.all.add") }}</button>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'links'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.owners.links.title") }}</h1>
+				<p>{{ t("company.owners.links.sub") }}</p>
+			</div>
+			<ul class="contacts">
+				<li *ngFor="let contact of contacts; let i = index">
+					<ng-container *ngIf="personOf(contact.id) as person">
+						<div class="contacts__who">
+							<owner-ring [initials]="initialsOf(person)" [share]="person.ownershipPercentage"></owner-ring>
+							<p>
+								<strong>{{ nameOf(person) }}</strong>
+								<span *ngIf="person.ownershipPercentage">{{ person.ownershipPercentage }}%</span>
+							</p>
+							<div class="switch" role="group" [attr.aria-label]="t('company.owners.links.how', { name: nameOf(person) })">
+								<button type="button" [attr.aria-pressed]="contact.by === 'email'" (click)="switchTo(contact, 'email')">
+									{{ t("company.contact.email") }}
+								</button>
+								<button type="button" [attr.aria-pressed]="contact.by === 'phone'" (click)="switchTo(contact, 'phone')">
+									{{ t("company.contact.phone") }}
+								</button>
+							</div>
+						</div>
+						<div class="field">
+							<input
+								[id]="'owner-contact-' + i"
+								[name]="'contact' + i"
+								autocomplete="off"
+								[type]="contact.by === 'email' ? 'email' : 'tel'"
+								[placeholder]="contact.by === 'email' ? 'name@example.com' : phoneExample"
+								[attr.aria-label]="t('company.contact.' + contact.by) + ', ' + nameOf(person)"
+								[(ngModel)]="contact.to"
+								[attr.aria-invalid]="isWrong(contact)"
+								[attr.aria-describedby]="isWrong(contact) ? 'owner-contact-error-' + i : null"
+							/>
+							<p [id]="'owner-contact-error-' + i" class="error" *ngIf="isWrong(contact)">
+								{{ t(isContact(contact) ? "company.owners.links.failed" : "company.owners.error." + contact.by) }}
+							</p>
+						</div>
+					</ng-container>
+				</li>
+			</ul>
+			<div class="acts">
+				<button type="submit" class="main-button" [attr.aria-disabled]="busy">
+					{{ t(busy ? "company.owners.links.sending" : "company.owners.links.send") }}
+				</button>
+				<div class="links">
+					<button type="button" [attr.aria-disabled]="busy" (click)="acted.emit({ do: 'later' })">
+						{{ t("company.owners.links.later") }}
+					</button>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'live'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.owners.live.title", { count: doneCount, total: needed.length }) }}</h1>
+				<p aria-live="polite">
+					{{ t(doneCount === needed.length ? "company.owners.live.all" : "company.owners.live.sub") }}
+				</p>
+			</div>
+			<ng-container *ngTemplateOutlet="tree; context: { canChange: false }"></ng-container>
+			<ul class="rows" *ngIf="others.length">
+				<li *ngFor="let person of others; trackBy: idOf">
+					<div class="rows__who">
+						<strong>{{ nameOf(person) }}</strong>
+						<span [class.error]="failed.includes(person._id || '')" role="status">{{
+							t(
+								failed.includes(person._id || "")
+									? "company.owners.links.failed"
+									: reminded === person._id
+										? "company.owners.live.sent"
+										: "company.owners.state." + stateOf(person)
+							)
+						}}</span>
+						<button
+							*ngIf="person.email || person.phone"
+							type="button"
+							class="other"
+							[attr.aria-label]="t('company.owners.live.other') + ', ' + nameOf(person)"
+							(click)="acted.emit({ do: 'contact', id: person._id || '' })"
+						>
+							{{ t("company.owners.live.other") }}
+						</button>
+					</div>
+					<button
+						type="button"
+						class="again"
+						[attr.aria-disabled]="busy"
+						[attr.aria-label]="t(stateOf(person) === 'waiting' ? 'company.owners.live.send' : 'company.owners.live.again') + ', ' + nameOf(person)"
+						(click)="acted.emit({ do: 'remind', id: person._id || '' })"
+					>
+						{{ t(stateOf(person) === "waiting" ? "company.owners.live.send" : "company.owners.live.again") }}
+					</button>
+				</li>
+			</ul>
+			<div class="acts">
+				<a *ngIf="isMyTurn; else goOn" class="main-button main-button--link" [href]="myLink" target="_blank" rel="noopener">
+					{{ t("company.owners.live.me") }}
+				</a>
+				<button *ngIf="isMyTurn" type="submit" class="plain-button">{{ t("company.owners.live.without") }}</button>
+				<ng-template #goOn>
+					<button type="submit" class="main-button">
+						{{ t(doneCount === needed.length ? "company.continue" : "company.owners.live.without") }}
+					</button>
+				</ng-template>
+				<div class="links">
+					<button type="button" (click)="acted.emit({ do: 'change' })">{{ t("company.owners.live.change") }}</button>
+				</div>
+			</div>
+		</ng-container>
+	</form>
+
+	<ng-template #tree let-canChange="canChange">
+		<div class="tree" [class.is-long]="people.length > 3">
+			<p class="tree__company">
+				<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+					<path d="M5 21V5.500A1.500 1.500 0 0 1 6.500 4h7A1.500 1.500 0 0 1 15 5.500V21M15 10h3.500A1.500 1.500 0 0 1 20 11.500V21M3 21h18" />
+				</svg>
+				{{ draft.name }}
+			</p>
+			<ul>
+				<li *ngFor="let person of people; trackBy: idOf">
+					<div class="tree__person">
+						<owner-ring [initials]="initialsOf(person)" [share]="person.ownershipPercentage" [state]="mustVerify(person) ? stateOf(person) : null"></owner-ring>
+						<p>
+							<b *ngIf="asksShare">{{ person.ownershipPercentage }}%</b>
+							<strong>{{ nameOf(person) }}</strong>
+							<span>{{ t("company.owners.state." + lineOf(person)) }}</span>
+						</p>
+						<button
+							*ngIf="canChange"
+							type="button"
+							[attr.aria-label]="t('company.owners.all.change') + ', ' + nameOf(person)"
+							(click)="acted.emit({ do: 'edit', id: person._id || '' })"
+						>
+							{{ t("company.owners.all.change") }}
+						</button>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</ng-template>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>
+	</ng-template>
+
+	<ng-template #failure>
+		<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+	</ng-template>
+</company-shell>

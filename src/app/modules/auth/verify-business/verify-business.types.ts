@@ -26,6 +26,9 @@ export type RepresentativeRole =
 
 export type KycMemberStatus =
 	| "PENDING"
+	| "NOT_INVITED"
+	| "INVITED"
+	| "STARTED"
 	| "IN_PROGRESS"
 	| "COMPLETED"
 	| "FAILED"
@@ -137,6 +140,7 @@ export interface CompanyRepresentative {
 	firstName: string;
 	lastName: string;
 	role: RepresentativeRole;
+	isPrimaryRepresentative?: boolean;
 	isUBO: boolean;
 	ownershipPercentage: number;
 	documentType: string;
