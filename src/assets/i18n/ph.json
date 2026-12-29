@@ -2253,13 +2253,18 @@
         "offlineSub": "Nandito pa ang iyong papeles. Ipadala ito kapag bumalik ang koneksyon.",
         "failed": "Hindi dumating ang iyong papeles",
         "failedSub": "Nandito pa ito, hindi mo na kailangang piliin ulit.",
-        "retry": "Ipadala ulit"
+        "retry": "Ipadala ulit",
+        "unread": "Hindi namin mabasa ang dokumentong ito",
+        "unreadSub": "Dumating ito, pero hindi namin maintindihan ang nakasulat. Subukan ang mas malinaw na kopya. Kung ito na ang pinakamaayos mong kopya, iwan ito at may taong titingin dito.",
+        "keep": "Iwan ang kopyang ito"
       },
       "without": {
         "title": "Bakit wala ito sa iyo?",
         "sub": "Makikita ng {{project}} ang sagot mo at maaaring hingin ang papeles sa ibang araw."
       },
-      "asked": "Hinihingi ng {{project}} ang dokumentong ito."
+      "asked": "Hinihingi ng {{project}} ang dokumentong ito.",
+      "question": "May tanong kami tungkol dito.",
+      "answer": "Sagutin ang tanong"
     },
     "owners": {
       "aside": "Ngayon, ang mga taong nasa likod nito",

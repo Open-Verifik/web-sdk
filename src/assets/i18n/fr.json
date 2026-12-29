@@ -2253,13 +2253,18 @@
         "offlineSub": "Votre document est toujours là. Envoyez-le quand la connexion reviendra.",
         "failed": "Votre document n'est pas arrivé",
         "failedSub": "Il est toujours là, inutile de le choisir à nouveau.",
-        "retry": "Envoyer à nouveau"
+        "retry": "Envoyer à nouveau",
+        "unread": "Nous n'avons pas pu lire ce document",
+        "unreadSub": "Il est bien arrivé, mais nous n'arrivons pas à le déchiffrer. Essayez une copie plus nette. Si c'est la meilleure que vous avez, gardez-la et une personne l'examinera.",
+        "keep": "Garder celle-ci"
       },
       "without": {
         "title": "Pourquoi ne l'avez-vous pas ?",
         "sub": "{{project}} verra votre réponse et pourra vous demander le document plus tard."
       },
-      "asked": "{{project}} demande ce document."
+      "asked": "{{project}} demande ce document.",
+      "question": "Nous avons une question sur celui-ci.",
+      "answer": "Répondre à la question"
     },
     "owners": {
       "aside": "Maintenant, les personnes derrière",

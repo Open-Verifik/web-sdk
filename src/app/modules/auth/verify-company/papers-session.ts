@@ -2,6 +2,8 @@ import { CorporateDocument } from "../verify-business/verify-business.types";
 import {
 	differencesFrom,
 	factsFrom,
+	hasQuestion,
+	isUnread,
 	nextPaper,
 	Paper,
 	PaperAction,
@@ -13,6 +15,8 @@ import {
 
 /** What the papers need from the engine. */
 export interface PapersEngine {
+	/** The person said which answer is right, so nobody asks again. */
+	answered(paper: Paper): void;
 	/** Saves the company with what the paper says. */
 	correct(changes: Pick<PaperDifference, "field" | "paper">[]): Promise<boolean>;
 	explain(paper: Paper, reason: string): Promise<boolean>;
@@ -47,6 +51,7 @@ export class PapersSession {
 			case "add":
 				this.code = action.code;
 				this.screen = "add";
+				if (this.paper && hasQuestion(this.paper)) this._ask(this.paper);
 				return;
 			case "answer":
 				return this._answer(action.keeps);
@@ -91,7 +96,13 @@ export class PapersSession {
 			return;
 		}
 
-		const next = nextPaper(this._engine.papers());
+		// They keep a paper that nobody could read, and the reviewer looks at it.
+		if (this.screen === "problem") {
+			this.screen = "papers";
+			return;
+		}
+
+		const next = this._engine.papers().find(hasQuestion) || nextPaper(this._engine.papers());
 
 		if (next) void this.act({ code: next.code, do: "add" });
 		else this._leave("next");
@@ -115,7 +126,8 @@ export class PapersSession {
 		this.facts = factsFrom(sent);
 
 		// A paper that nobody read is never shown as read.
-		if (this.facts.length) this.screen = "says";
+		if (isUnread(sent)) this._show("unread");
+		else if (this.facts.length) this.screen = "says";
 		else this.screen = this.differences.length ? "differs" : "papers";
 	}
 
@@ -131,7 +143,17 @@ export class PapersSession {
 
 		this._changes = rest.length ? changes : [];
 		this.differences = rest;
-		if (!rest.length) this.screen = "papers";
+		if (rest.length) return;
+
+		if (this.paper) this._engine.answered(this.paper);
+		this.screen = "papers";
+	}
+
+	private _ask(paper: Paper): void {
+		this._changes = [];
+		this.differences = paper.differences || [];
+		this.facts = [];
+		this.screen = "differs";
 	}
 
 	private _show(problem: PaperProblem): void {

@@ -2253,13 +2253,18 @@
         "offlineSub": "Seu documento continua aqui. Envie quando a conexão voltar.",
         "failed": "Seu documento não chegou",
         "failedSub": "Ele continua aqui, você não precisa escolher de novo.",
-        "retry": "Enviar de novo"
+        "retry": "Enviar de novo",
+        "unread": "Não conseguimos ler este documento",
+        "unreadSub": "Ele chegou, mas não deu para entender o que diz. Tente uma cópia mais nítida. Se esta é a melhor que você tem, deixe assim e uma pessoa vai analisar.",
+        "keep": "Deixar esta"
       },
       "without": {
         "title": "Por que você não tem o documento?",
         "sub": "{{project}} verá sua resposta e pode pedir o documento mais tarde."
       },
-      "asked": "{{project}} pede este documento."
+      "asked": "{{project}} pede este documento.",
+      "question": "Temos uma pergunta sobre este.",
+      "answer": "Responder à pergunta"
     },
     "owners": {
       "aside": "Agora, as pessoas por trás",

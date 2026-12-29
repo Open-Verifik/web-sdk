@@ -12,6 +12,7 @@ import { pageFrom, PaperPage, pdfFrom, problemOf, sortFiles } from "./paper-file
 import {
 	MAX_PAPER_MB,
 	MISSING_REASONS,
+	hasQuestion,
 	nextPaper,
 	isPendingPaper,
 	Paper,
@@ -60,6 +61,7 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 	isOpening = false;
 	isOver = false;
 
+	readonly asks = hasQuestion;
 	readonly icons = ICONS;
 	readonly isPending = isPendingPaper;
 	readonly marks = PAPER_MARKS;
@@ -82,6 +84,11 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 				papers: this.papers.filter((paper) => paper.isNeeded === isNeeded),
 			}))
 			.filter((group) => group.papers.length);
+	}
+
+	/** A paper was left with a question open. */
+	get isAsking(): boolean {
+		return this.papers.some(hasQuestion);
 	}
 
 	get isDone(): boolean {

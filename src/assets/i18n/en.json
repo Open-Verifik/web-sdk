@@ -2253,13 +2253,18 @@
         "offlineSub": "Your paper is still here. Send it when the connection is back.",
         "failed": "Your paper didn't arrive",
         "failedSub": "It's still here, so you don't have to choose it again.",
-        "retry": "Send it again"
+        "retry": "Send it again",
+        "unread": "We couldn't read this paper",
+        "unreadSub": "It arrived, but we couldn't make out what it says. Try a clearer copy. If this is the best one you have, keep it and a person will look at it.",
+        "keep": "Keep this one"
       },
       "without": {
         "title": "Why don't you have it?",
         "sub": "{{project}} will see your answer and may ask you for the paper later."
       },
-      "asked": "{{project}} asks for this one."
+      "asked": "{{project}} asks for this one.",
+      "question": "We have a question about this one.",
+      "answer": "Answer the question"
     },
     "owners": {
       "aside": "Now the people behind it",
