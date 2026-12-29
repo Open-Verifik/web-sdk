@@ -13,6 +13,7 @@ import {
 	BusinessFlowPolicy,
 	BusinessScreen,
 	BusinessStep,
+	CompanyLookup,
 	CompanyProfile,
 	CompanyRepresentative,
 	CorporateDocument,
@@ -70,6 +71,10 @@ const DEFAULT_COMPANY_PROFILE: CompanyProfile = {
 	expectedMonthlyVolume: "",
 	privacyPolicyUrl: "",
 };
+
+const CONFIG_WAIT_MS = 10_000;
+/** The server answers within 45 seconds, with the registry or without it. */
+const LOOKUP_WAIT_MS = 60_000;
 
 @Injectable()
 export class VerifyBusinessSessionService implements OnDestroy {
@@ -254,6 +259,34 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					this.changed.next();
 					return Array.isArray(res.data.documentSlots) ? this.apiDocumentSlots : null;
 				}),
+			);
+	}
+
+	/** Whether this project can ask the country's official registry. */
+	canLookUp(country: string): Observable<boolean> {
+		return this._http
+			.get<any>(`${this.apiUrl}/v2/business-registrations/flow-config/${this.projectId}?country=${encodeURIComponent(country)}`)
+			.pipe(
+				timeout(CONFIG_WAIT_MS),
+				map((res) => res?.data?.canLookUpCompany === true),
+				catchError(() => of(false)),
+			);
+	}
+
+	/** Asks the official registry. The server keeps each answer, so the same number is charged once. */
+	lookUpCompany(country: string, taxId: string, checkDigit: string): Observable<CompanyLookup> {
+		return this._http
+			.post<any>(
+				`${this.apiUrl}/v2/business-registrations/${this.registrationId}/company/lookup`,
+				{ checkDigit, country, taxId },
+				{ headers: this._getAuthHeaders() },
+			)
+			.pipe(
+				timeout(LOOKUP_WAIT_MS),
+				map((res): CompanyLookup => (res?.success && res.data?.answer ? res.data : { answer: "noAnswer", company: null })),
+				catchError((err) =>
+					of<CompanyLookup>({ answer: /invalid_tax_id/.test(JSON.stringify(err?.error || "")) ? "invalid" : "noAnswer", company: null }),
+				),
 			);
 	}
 

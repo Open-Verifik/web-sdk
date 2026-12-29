@@ -94,6 +94,7 @@
 					aria-describedby="company-taxNumber-error"
 				/>
 				<ng-container *ngTemplateOutlet="problem; context: { $implicit: 'taxNumber' }"></ng-container>
+				<p class="error" role="alert" *ngIf="error && !errors.length">{{ error }}</p>
 			</div>
 			<div class="example">
 				<svg viewBox="0 0 224 170" aria-hidden="true">
