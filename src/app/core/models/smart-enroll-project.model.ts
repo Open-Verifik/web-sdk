@@ -143,6 +143,10 @@ export interface LoginSettings {
 	magicLinkSameBrowser?: boolean;
 	mfaPolicy?: "off" | "optional" | "required";
 	mfaIssuer?: string;
+	/** How the hosted sign-in looks. Unset is the classic one. */
+	signInDesign?: "classic" | "door";
+	/** The door greets a person who signed in before on this browser. Only false turns it off. */
+	rememberLastSignIn?: boolean;
 }
 
 export interface LinkSettings {

@@ -368,7 +368,7 @@
 			<ng-container *ngSwitchDefault>
 				<h1 tabindex="-1">{{ t("door." + doorScreen + "_title") }}</h1>
 				<p class="dp-sub" role="alert">{{ t(doorScreen === "failed" ? "door.failed_sub_face" : "door." + doorScreen + "_sub") }}</p>
-				<button class="dp-main" type="button" (click)="tryAgain()">{{ t("door.try_again") }}</button>
+				<button *ngIf="doorScreen !== 'closed'" class="dp-main" type="button" (click)="tryAgain()">{{ t("door.try_again") }}</button>
 				<button *ngIf="otherWays.length" class="dp-link" type="button" (click)="useAnotherWay()">{{ t("door.other") }}</button>
 			</ng-container>
 		</div>
