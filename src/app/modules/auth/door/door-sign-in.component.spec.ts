@@ -64,6 +64,13 @@ describe("DoorSignInComponent", () => {
 		expect(ways(open({ email: false }, { canOfferMagicLink: false, showBiometricButton: false }))).toEqual(["passkey"]);
 	});
 
+	it("keeps the same buttons when the list is worked out again", () => {
+		const door = open();
+
+		expect(door.tiles[0]).not.toBe(door.tiles[0]);
+		expect(door.tileWay(0, door.tiles[0])).toBe(door.tileWay(0, door.tiles[0]));
+	});
+
 	it("skips the list when a code is the only way", () => {
 		expect(open({}, { canOfferMagicLink: false, canOfferPasskey: false, showBiometricButton: false }).screen).toBe("contact");
 	});
