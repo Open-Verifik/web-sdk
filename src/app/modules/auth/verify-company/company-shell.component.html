@@ -1,0 +1,76 @@
+<div *transloco="let t" class="company" [class.is-tall]="isTall" [ngStyle]="palette">
+	<aside class="side">
+		<svg class="side__mini" viewBox="0 0 66 60" aria-hidden="true">
+			<path fill="#c9d0e4" d="M4 14a4 4 0 0 1 4-4H26l5 6H60a4 4 0 0 1 4 4V56H4Z" />
+			<rect
+				*ngFor="let sheet of miniSheets"
+				[attr.x]="sheet.x"
+				[attr.y]="sheet.y"
+				width="24"
+				height="30"
+				rx="1.5"
+				fill="#fff"
+				stroke="#8b93ad"
+			/>
+			<rect x="4" y="22" width="60" height="38" rx="4" fill="#fff" />
+			<path d="M4 26a4 4 0 0 1 4-4H60a4 4 0 0 1 4 4" fill="none" stroke="#8b93ad" />
+			<path d="M12 33h28M12 41h18" stroke="#aeb7cf" stroke-width="4" stroke-linecap="round" />
+		</svg>
+		<p class="side__project side__project--phone">{{ name || project }}</p>
+		<p class="side__project side__project--wide">{{ project }}</p>
+		<div class="side__seals" role="img" [attr.aria-label]="t('company.file.label', { count: doneCount })">
+			<svg *ngFor="let key of sealKeys" viewBox="0 0 48 48" [class.is-done]="seals[key] === 'done'" aria-hidden="true">
+				<path [attr.d]="sealShape" />
+				<path transform="translate(12 12)" [attr.d]="sealIcon(key)" />
+			</svg>
+		</div>
+		<div class="side__file">
+			<company-file
+				[project]="project"
+				[name]="name"
+				[taxNumber]="taxNumber"
+				[country]="country"
+				[representative]="representative"
+				[seals]="seals"
+				[sheets]="sheets"
+			></company-file>
+		</div>
+		<div class="side__words">
+			<p class="side__title">{{ title }}</p>
+			<p>{{ sub }}</p>
+		</div>
+	</aside>
+
+	<main class="main">
+		<header class="bar">
+			<button *ngIf="canGoBack; else noBack" type="button" class="square" [attr.aria-label]="t('company.back')" (click)="back.emit()">
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.back }"></ng-container>
+			</button>
+			<ng-template #noBack><span></span></ng-template>
+			<p>
+				<ng-container *ngIf="step">{{ t("company.step", { step: step, total: 4 }) }}</ng-container>
+			</p>
+			<label class="square lang">
+				<span aria-hidden="true">{{ language }}</span>
+				<select [attr.aria-label]="t('company.language')" [ngModel]="language" (ngModelChange)="language = $event">
+					<option *ngFor="let lang of languages" [value]="lang.id">
+						{{ t("company.languages." + lang.id) }}
+					</option>
+				</select>
+			</label>
+		</header>
+
+		<ng-content></ng-content>
+
+		<footer class="foot">
+			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.lock }"></ng-container>
+			{{ t("company.secured") }}
+		</footer>
+	</main>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+			<path [attr.d]="path" />
+		</svg>
+	</ng-template>
+</div>

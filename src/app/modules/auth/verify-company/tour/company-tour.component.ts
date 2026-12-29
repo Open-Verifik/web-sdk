@@ -5,7 +5,21 @@ import { ActivatedRoute } from "@angular/router";
 
 import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen } from "../company-flow";
 import { CompanyPageComponent } from "../company-page.component";
-import { TOUR_COLORS, TOUR_PROJECT, TOUR_STEPS, tourDraft, tourRegistry } from "./company-tour.data";
+import { Paper, PaperAction, PaperScreen } from "../papers-flow";
+import { PapersPageComponent } from "../papers-page.component";
+import {
+	PapersTourStep,
+	TOUR_COLORS,
+	TOUR_DIFFERENCES,
+	TOUR_FACTS,
+	TOUR_PAGES,
+	TOUR_PROJECT,
+	TOUR_STEPS,
+	tourDraft,
+	tourPapers,
+	tourRegistry,
+	TourStep,
+} from "./company-tour.data";
 
 /** To the framed page: what to show. From it: where the person went. */
 type TourMessage = { at: number; color: string; type: "company-tour-show" } | { at: number; type: "company-tour-moved" };
@@ -17,18 +31,37 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 @Component({
 	selector: "company-tour",
 	standalone: true,
-	imports: [CommonModule, CompanyPageComponent],
+	imports: [CommonModule, CompanyPageComponent, PapersPageComponent],
 	styleUrls: ["./company-tour.component.scss"],
 	template: `
-		<company-page
-			*ngIf="isPage; else outside"
-			[color]="color"
-			[draft]="draft"
-			[project]="project"
-			[registry]="registry"
-			[screen]="step.screen"
-			(acted)="act($event)"
-		></company-page>
+		<ng-container *ngIf="isPage; else outside">
+			<papers-page
+				*ngIf="papersStep as step; else company"
+				[canExplain]="true"
+				[color]="color"
+				[differences]="differences"
+				[draft]="draft"
+				[facts]="facts"
+				[pages]="step.paper === 'pages' ? pages : none"
+				[paper]="papers[0]"
+				[papers]="papers"
+				[problem]="step.problem || null"
+				[project]="project"
+				[registry]="registry"
+				[screen]="step.paper"
+				(acted)="actOnPapers($event)"
+			></papers-page>
+			<ng-template #company>
+				<company-page
+					[color]="color"
+					[draft]="draft"
+					[project]="project"
+					[registry]="registry"
+					[screen]="companyScreen"
+					(acted)="act($event)"
+				></company-page>
+			</ng-template>
+		</ng-container>
 
 		<ng-template #outside>
 			<div class="tour" [class.is-phone]="isPhone" [class.is-small]="isSmall">
@@ -41,7 +74,9 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 						<strong>{{ at + 1 }} of {{ steps.length }}</strong>
 						<span>{{ step.name }}</span>
 					</p>
-					<button type="button" class="is-main" (click)="go(at + 1)">{{ at === steps.length - 1 ? "Start over" : "Next" }}</button>
+					<button type="button" class="is-main" (click)="go(at + 1)">
+						{{ at === steps.length - 1 ? "Start over" : "Next" }}
+					</button>
 					<div class="tour__colors" role="group" aria-label="Brand color">
 						<button
 							*ngFor="let option of colors"
@@ -67,12 +102,17 @@ export class CompanyTourComponent implements OnInit {
 	at = 0;
 	color = TOUR_COLORS[0].color;
 	draft: CompanyDraft = emptyCompany();
+	papers: Paper[] = tourPapers(0);
 	isPage = false;
 	isPhone = true;
 	isSmall = false;
 	src: SafeResourceUrl | null = null;
 
 	readonly colors = TOUR_COLORS;
+	readonly differences = TOUR_DIFFERENCES;
+	readonly facts = TOUR_FACTS;
+	readonly none = [];
+	readonly pages = TOUR_PAGES;
 	readonly project = TOUR_PROJECT;
 	readonly steps = TOUR_STEPS;
 
@@ -83,7 +123,15 @@ export class CompanyTourComponent implements OnInit {
 		return tourRegistry(this.at);
 	}
 
-	get step(): (typeof TOUR_STEPS)[number] {
+	get companyScreen(): CompanyScreen {
+		return "screen" in this.step ? this.step.screen : "start";
+	}
+
+	get papersStep(): PapersTourStep | null {
+		return "paper" in this.step ? this.step : null;
+	}
+
+	get step(): TourStep {
 		return this.steps[this.at];
 	}
 
@@ -95,15 +143,27 @@ export class CompanyTourComponent implements OnInit {
 
 	/** The page's own buttons lead where they will in the real flow. */
 	act(action: CompanyAction): void {
-		const answer = this.step.screen === "lookup" ? "found" : this.registry;
-		const screen: CompanyScreen = nextCompanyScreen(this.step.screen, action, answer);
-		const ahead = this.steps.findIndex((step, index) => index > this.at && step.screen === screen);
-		const isEnd = this.step.screen === "contact" && action === "next";
+		const from = this.companyScreen;
+		const answer = from === "lookup" ? "found" : this.registry;
+		const screen = nextCompanyScreen(from, action, answer);
 
-		// The last screen of this step opens the ones for when something goes wrong.
-		const to = isEnd ? this.at + 1 : ahead >= 0 && action !== "back" ? ahead : this.steps.findIndex((step) => step.screen === screen);
+		// The last screen of this step opens the next one.
+		if (from === "contact" && action === "next") this._move(this.at + 1);
+		else this._goTo((step) => "screen" in step && step.screen === screen, action !== "back");
+	}
 
-		this._post(window.parent, { at: to, type: "company-tour-moved" });
+	actOnPapers(action: PaperAction): void {
+		const from = this.papersStep?.paper;
+		const goTo = (paper: PaperScreen, isAhead = false) => this._goTo((step) => "paper" in step && step.paper === paper, isAhead);
+
+		if (action.do === "problem") this._goTo((step) => "problem" in step && step.problem === "broken");
+		else if (action.do === "send" || action.do === "retry") goTo("sending");
+		else if (action.do === "without" || action.do === "pages" || action.do === "add") goTo(action.do);
+		else if (action.do === "other") goTo("add");
+		else if (action.do === "answer" || action.do === "explain") goTo("papers", true);
+		else if (action.do === "next") this._move(this.at + 1);
+		else if (from === "papers") this._goTo((step) => "screen" in step && step.screen === "contact");
+		else goTo(from === "add" || from === "says" ? "papers" : from === "differs" ? "says" : "add");
 	}
 
 	go(to: number): void {
@@ -123,8 +183,19 @@ export class CompanyTourComponent implements OnInit {
 			this.at = event.data.at;
 			this.color = event.data.color;
 			this.draft = tourDraft(this.at);
+			this.papers = tourPapers(this.at);
 		}
 		if (!this.isPage && event.data?.type === "company-tour-moved") this.go(event.data.at);
+	}
+
+	private _goTo(is: (step: TourStep) => boolean, isAhead = false): void {
+		const ahead = isAhead ? this.steps.findIndex((step, index) => index > this.at && is(step)) : -1;
+
+		this._move(ahead >= 0 ? ahead : this.steps.findIndex(is));
+	}
+
+	private _move(at: number): void {
+		this._post(window.parent, { at, type: "company-tour-moved" });
 	}
 
 	private _post(target: Window | null | undefined, message: TourMessage): void {

@@ -2176,6 +2176,89 @@
     "unavailable": {
       "title": "{{project}} can't take applications right now",
       "sub": "It's not about your company. Try again later or write to them."
+    },
+    "papers": {
+      "title": "Add the company's papers",
+      "sub": "A PDF or photos, whichever you have.",
+      "optional": "If you have them",
+      "sent": "Received",
+      "approved": "Approved",
+      "explained": "You told us why it's missing",
+      "rejected": "This one can't be used. Add another.",
+      "done": "The papers are in",
+      "doneSub": "{{project}} checks them once you send your file.",
+      "first": "Add the first one",
+      "next": "Add the next one",
+      "go": "Go to the owners",
+      "why": {
+        "deed": "It shows the company exists and who can sign for it.",
+        "tax": "It shows the company's tax number.",
+        "address": "It shows where the company works today.",
+        "bank": "It shows the account is in the company's name.",
+        "other": "{{project}} asks for it."
+      },
+      "looks": {
+        "title": "We look for",
+        "name": "The company's name",
+        "date": "The date",
+        "stamp": "The stamp or signature",
+        "number": "The tax number",
+        "address": "The address",
+        "bank": "The bank's name",
+        "account": "The account number"
+      },
+      "add": {
+        "sub": "Add all its pages: one PDF, or photos in JPG or PNG. Up to {{size}} MB.",
+        "file": "Choose a file",
+        "photos": "Take photos",
+        "opening": "Opening…",
+        "without": "I don't have it with me"
+      },
+      "pages": {
+        "title": "Can you read every page?",
+        "sub": "Check that nothing is blurred, dark or cut off.",
+        "page": "Page {{number}}",
+        "remove": "Remove page {{number}}",
+        "send": "Yes, send it",
+        "more": "Add another page"
+      },
+      "sending": {
+        "title": "Sending your paper",
+        "sub": "Keep this page open. It can take up to a minute.",
+        "now": "Sending it safely"
+      },
+      "says": {
+        "title": "Is this what it says?",
+        "sub": "We read this from your paper.",
+        "yes": "Yes, that's right",
+        "other": "Choose another file",
+        "number": "Registration number",
+        "issued": "Issued on"
+      },
+      "differs": {
+        "name": "Which name is right?",
+        "taxNumber": "Which tax number is right?",
+        "sub": "Your answer and the paper don't say the same.",
+        "answer": "You wrote",
+        "paper": "The paper says"
+      },
+      "problem": {
+        "big": "This file is too big",
+        "bigSub": "It can be up to {{size}} MB. A lighter copy or fewer photos will work.",
+        "kind": "We can't use these files",
+        "kindSub": "Send one PDF, or only photos in JPG or PNG.",
+        "broken": "We can't open this file",
+        "brokenSub": "It may be damaged. Try another copy, or take photos of its pages.",
+        "offline": "You're offline",
+        "offlineSub": "Your paper is still here. Send it when the connection is back.",
+        "failed": "Your paper didn't arrive",
+        "failedSub": "It's still here, so you don't have to choose it again.",
+        "retry": "Send it again"
+      },
+      "without": {
+        "title": "Why don't you have it?",
+        "sub": "{{project}} will see your answer and may ask you for the paper later."
+      }
     }
   }
 }

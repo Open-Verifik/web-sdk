@@ -20,6 +20,9 @@ export type SealKey = "company" | "papers" | "owners" | "you";
 /** `waiting`: the check started, but its source has not answered. It is never shown as passed. */
 export type SealState = "empty" | "waiting" | "done";
 
+/** The papers inside the file: the registry's record, the documents, the owners. */
+export type FileSheet = "record" | "papers" | "owners";
+
 /** What the official registry said. `null`: nobody asked it yet. */
 export type RegistryAnswer = "found" | "notFound" | "noAnswer" | null;
 
