@@ -35,11 +35,12 @@
 				<h2 *ngIf="!group.isNeeded">{{ t("company.papers.optional") }}</h2>
 				<ul class="papers">
 					<li *ngFor="let paper of group.papers">
-						<button type="button" [class.is-in]="!isPending(paper)" (click)="acted.emit({ do: 'add', code: paper.code })">
+						<button type="button" [class.is-in]="!isPending(paper) && !asks(paper)" (click)="acted.emit({ do: 'add', code: paper.code })">
 							<paper-art [kind]="paper.kind"></paper-art>
 							<span class="papers__words">
 								<strong>{{ split(paper).title }}</strong>
-								<span [ngSwitch]="paper.state" [class.is-bad]="paper.state === 'rejected' || paper.state === 'asked'">
+								<span *ngIf="asks(paper); else state" class="is-bad">{{ t("company.papers.question") }}</span>
+								<ng-template #state><span [ngSwitch]="paper.state" [class.is-bad]="paper.state === 'rejected' || paper.state === 'asked'">
 									<ng-container *ngSwitchCase="'missing'">{{ t("company.papers.why." + paper.kind) }}</ng-container>
 									<ng-container *ngSwitchCase="'asked'">
 										{{ t("company.papers.asked", { project: project })
@@ -50,13 +51,13 @@
 										}}<ng-container *ngIf="paper.reason"> “{{ paper.reason }}”</ng-container>
 									</ng-container>
 									<ng-container *ngSwitchDefault>{{ t("company.papers." + paper.state) }}</ng-container>
-								</span>
+								</span></ng-template>
 							</span>
 							<ng-container
 								*ngTemplateOutlet="
 									icon;
 									context: {
-										$implicit: isPending(paper)
+										$implicit: isPending(paper) || asks(paper)
 											? icons.forward
 											: paper.state === 'explained'
 												? icons.clock
@@ -70,7 +71,7 @@
 			</section>
 			<div class="acts">
 				<button type="submit" class="main-button">
-					{{ t(isDone ? (isReviewing ? "company.continue" : "company.papers.go") : isStarted ? "company.papers.next" : "company.papers.first") }}
+					{{ t(isAsking ? "company.papers.answer" : isDone ? (isReviewing ? "company.continue" : "company.papers.go") : isStarted ? "company.papers.next" : "company.papers.first") }}
 				</button>
 			</div>
 		</ng-container>
@@ -231,6 +232,9 @@
 				<ng-template #another>
 					<button type="button" class="main-button" (click)="acted.emit({ do: 'other' })">
 						{{ t("company.papers.says.other") }}
+					</button>
+					<button *ngIf="problem === 'unread'" type="button" class="plain-button" (click)="acted.emit({ do: 'next' })">
+						{{ t("company.papers.problem.keep") }}
 					</button>
 				</ng-template>
 			</div>

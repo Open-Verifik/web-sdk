@@ -3,7 +3,7 @@ import { CorporateDocument, DocumentSlotFromApi, MissingDocumentNote, RequestedD
 
 export type PaperKind = "deed" | "tax" | "address" | "bank" | "other";
 export type PaperScreen = "papers" | "add" | "pages" | "sending" | "says" | "differs" | "problem" | "without";
-export type PaperProblem = "big" | "kind" | "broken" | "offline" | "failed";
+export type PaperProblem = "big" | "kind" | "broken" | "offline" | "failed" | "unread";
 /** `sent`: it arrived, and a person still has to look at it. Only the reviewer approves a paper. `asked`: the reviewer wants it now. */
 export type PaperState = "asked" | "missing" | "explained" | "sent" | "approved" | "rejected";
 
@@ -11,6 +11,10 @@ export interface Paper {
 	category: string;
 	/** The engine's code for this paper. */
 	code: string;
+	/** What it says differently from the person's answers, until they say which one is right. */
+	differences?: PaperDifference[];
+	/** The file that the server has now. */
+	documentId?: string;
 	isNeeded: boolean;
 	kind: PaperKind;
 	/** The paper's official name. The client or the country gives it, so it is not translated. */
@@ -168,6 +172,7 @@ export const papersFrom = (
 			return {
 				category: slot.category,
 				code,
+				documentId: document?._id || "",
 				isNeeded: slot.required,
 				kind: KINDS[slot.category] || "other",
 				name: slot.title || "",
@@ -184,6 +189,26 @@ export const papersFrom = (
 
 	return [...papers.filter((paper) => paper.isNeeded), ...papers.filter((paper) => !paper.isNeeded)];
 };
+
+/** The questions that a paper left open: somebody closed the page before saying which answer is right. */
+export const withQuestions = (
+	papers: Paper[],
+	documents: CorporateDocument[],
+	draft: { name: string; taxNumber: string },
+	isAnswered: (documentId: string) => boolean,
+): Paper[] =>
+	papers.map((paper): Paper => {
+		if (paper.state !== "sent" || !paper.documentId || isAnswered(paper.documentId)) return paper;
+
+		const document = documents.find(({ _id }) => _id === paper.documentId) || null;
+		const differences = differencesFrom(document)
+			.map((one) => ({ ...one, answer: draft[one.field].trim() || one.answer }))
+			.filter((one) => (one.field === "name" ? !same(one.answer, one.paper) : !isSameNumber(one.answer, one.paper)));
+
+		return differences.length ? { ...paper, differences } : paper;
+	});
+
+export const hasQuestion = (paper: Paper): boolean => !!paper.differences?.length;
 
 export const isPendingPaper = (paper: Paper): boolean => ["asked", "missing", "rejected"].includes(paper.state);
 
@@ -232,11 +257,16 @@ export const factsFrom = (document: CorporateDocument | null): PaperFact[] => {
 
 	return Object.keys(FACTS)
 		.map((name) => ({
-			key: FACTS[name],
+			// On the bylaws this is the date of the paper itself.
+			key: name === "incorporationDate" && /^ESTATUTOS/i.test(document?.documentType || "") ? FACTS["issuanceDate"] : FACTS[name],
 			value: String(read[name] ?? "").trim(),
 		}))
 		.filter((fact) => fact.value);
 };
+
+/** The reader looked at it and found nothing. When nobody read it, the company has nothing to fix. */
+export const isUnread = (document: CorporateDocument | null): boolean =>
+	document?.ocrData?.["ocrSource"] === "gemini" && !document.ocrData["fields"]?.length && !factsFrom(document).length;
 
 const digits = (value: string): string => value.replace(/\D/g, "");
 

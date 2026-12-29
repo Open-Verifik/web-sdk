@@ -1,5 +1,5 @@
 import { documentSlotFromApi } from "../verify-business/verify-business-flow";
-import { differencesFrom, factsFrom, nextPaper, papersFrom, papersSeal, splitName } from "./papers-flow";
+import { differencesFrom, factsFrom, hasQuestion, nextPaper, papersFrom, papersSeal, splitName, withQuestions } from "./papers-flow";
 
 const SLOTS = [
 	{ category: "proof_of_address", code: "COMP_DOM_MX", name: "Comprobante", required: "optional" },
@@ -89,5 +89,26 @@ describe("papers", () => {
 		expect(last([asked], [])).toEqual([jasmine.objectContaining({ reason: "A recent bill", state: "asked" })]);
 		expect(last([{ ...asked, fulfilledAt: "2026-12-29" }], [document])).toEqual([jasmine.objectContaining({ reason: "", state: "sent" })]);
 		expect(last([{ ...asked, fulfilledAt: "2026-12-29" }, asked], [document])).toEqual([jasmine.objectContaining({ state: "asked" })]);
+	});
+
+	it("keeps the question of a paper until somebody answers it or the company says the same", () => {
+		const document: any = {
+			_id: "d1",
+			category: "business_document",
+			documentType: "CAMCOM_CO",
+			ocrData: { discrepancies: [{ declared: "Luna", extracted: "LUNA CLARA", field: "legalName" }] },
+			status: "NEEDS_MANUAL_REVIEW",
+		};
+		const [paper] = papersFrom([{ category: "business_document", documentType: "CAMCOM_CO", required: true } as any], [document]);
+		const open = (name: string, answered = "") =>
+			hasQuestion(withQuestions([paper], [document], { name, taxNumber: "" }, (id) => id === answered)[0]);
+
+		expect([open("Luna"), open("Luna Clara"), open("Luna", "d1")]).toEqual([true, false, false]);
+	});
+
+	it("calls the date of the bylaws the paper's own date", () => {
+		const keyOf = (documentType: string) => factsFrom({ documentType, ocrData: { extraction: { incorporationDate: "2020-01-02" } } } as any)[0].key;
+
+		expect([keyOf("ESTATUTOS_CO"), keyOf("CAMCOM_CO")]).toEqual(["company.papers.says.issued", "company.byHand.founded"]);
 	});
 });

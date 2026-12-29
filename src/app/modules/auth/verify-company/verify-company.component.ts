@@ -61,7 +61,7 @@ import { Contact, isContact, OwnersAction, ownersSeal, signerOf } from "./owners
 import { OwnersPageComponent } from "./owners-page.component";
 import { OwnersEngine, OwnersSession } from "./owners-session";
 import { CompanyBefore } from "./person-flow";
-import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom, papersSeal, splitName } from "./papers-flow";
+import { hasQuestion, nextPaper, Paper, PaperAction, PaperDifference, papersFrom, papersSeal, splitName, withQuestions } from "./papers-flow";
 import { PapersPageComponent } from "./papers-page.component";
 import { PapersSession } from "./papers-session";
 
@@ -185,6 +185,7 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 
 	/** Where to go back to from the page about leaving. */
 	private _before: EndingScreen | null = null;
+	private readonly _answered = new Set<string>();
 	private _asking: Subscription | null = null;
 	/** Whether the chosen country's registry can be asked, once the server says so. */
 	private _coverage: Observable<boolean> | null = null;
@@ -209,6 +210,7 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 
 	readonly papersStep = new PapersSession(
 		{
+			answered: (paper) => this._rememberAnswered(paper),
 			correct: (changes) => this._correct(changes),
 			explain: (paper, reason) => this._explain(paper, reason),
 			papers: () => this.papers,
@@ -536,7 +538,7 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 
 	/** Opens the first step that still needs the person. */
 	private _land(isPast = true): void {
-		if (nextPaper(this.papers) || !isPast) return;
+		if (this.papers.some(hasQuestion) || nextPaper(this.papers) || !isPast) return;
 
 		this._openOwners();
 	}
@@ -546,7 +548,11 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 
 		const { documents, missingDocumentNotes, requestedDocuments } = this.session;
 
-		this.papers = papersFrom(this._slots, documents, missingDocumentNotes, requestedDocuments);
+		const papers = papersFrom(this._slots, documents, missingDocumentNotes, requestedDocuments);
+
+		// Once it is sent, the reviewer settles what doesn't match.
+		this.papers =
+			this.outcome === "open" ? withQuestions(papers, documents, this.draft, (id) => this._answeredPapers.has(id)) : papers;
 	}
 
 	private _refreshParts(): void {
@@ -637,6 +643,27 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 		return isSent;
 	}
 
+	/** The papers whose questions are settled in this browser. Another browser asks once more. */
+	private get _answeredPapers(): Set<string> {
+		try {
+			return new Set((localStorage.getItem(`kyb_answered:${this.session.registrationId}`) || "").split(","));
+		} catch {
+			return this._answered;
+		}
+	}
+
+	private _rememberAnswered({ documentId }: Paper): void {
+		if (!documentId) return;
+
+		this._answered.add(documentId);
+		try {
+			localStorage.setItem(`kyb_answered:${this.session.registrationId}`, [...this._answeredPapers, documentId].filter(Boolean).join(","));
+		} catch {
+			// Without storage the page only asks again on the next visit.
+		}
+		this._refreshPapers();
+	}
+
 	private _rememberedMe(): string {
 		try {
 			return localStorage.getItem(`kyb_me:${this.session.registrationId}`) || "";
@@ -704,6 +731,8 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 	}
 
 	private _start(): void {
+		// Nothing is saved yet, so nobody is coming back.
+		this._isReturning = false;
 		const { project, projectFlow } = this.session;
 
 		this.countries = acceptedCountries(

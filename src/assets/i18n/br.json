@@ -1977,6 +1977,8 @@
       "rejected": "Este não pode ser usado. Adicione outro.",
       "done": "Os documentos já estão aqui",
       "doneSub": "{{project}} confere os documentos quando você enviar o cadastro.",
+      "question": "Temos uma pergunta sobre este.",
+      "answer": "Responder à pergunta",
       "first": "Adicionar o primeiro",
       "next": "Adicionar o próximo",
       "go": "Ir para os sócios",
@@ -2043,6 +2045,9 @@
         "offlineSub": "Seu documento continua aqui. Envie quando a conexão voltar.",
         "failed": "Seu documento não chegou",
         "failedSub": "Ele continua aqui, você não precisa escolher de novo.",
+        "unread": "Não conseguimos ler este documento",
+        "unreadSub": "Ele chegou, mas não deu para entender o que diz. Tente uma cópia mais nítida. Se esta é a melhor que você tem, deixe assim e uma pessoa vai analisar.",
+        "keep": "Deixar esta",
         "retry": "Enviar de novo"
       },
       "without": {
