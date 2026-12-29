@@ -2047,7 +2047,8 @@
       "without": {
         "title": "Pourquoi ne l'avez-vous pas ?",
         "sub": "{{project}} verra votre réponse et pourra vous demander le document plus tard."
-      }
+      },
+      "asked": "{{project}} demande ce document."
     },
     "owners": {
       "aside": "Maintenant, les personnes derrière",
@@ -2228,6 +2229,90 @@
       },
       "cannotOpen": "Nous n'avons pas pu ouvrir cette page",
       "return": "Revenir au dossier de l'entreprise"
+    },
+    "end": {
+      "review": {
+        "aside": "Dernière étape",
+        "asideSub": "Une fois envoyé, {{project}} l'examine.",
+        "title": "Vérifiez et envoyez",
+        "sub": "Touchez une partie pour la modifier.",
+        "swear": "Je déclare sur l'honneur que ces informations et ces documents sont exacts et à jour, et que je peux agir au nom de l'entreprise.",
+        "swearFirst": "Cochez la case pour envoyer le dossier.",
+        "send": "Envoyer à {{project}}",
+        "missing": "Compléter ce qui manque"
+      },
+      "part": {
+        "missing": "Il manque encore : {{names}}",
+        "nobody": "Personne pour l'instant",
+        "first": "{{count}} sur {{total}} vérifiés. {{project}} en demande au moins {{needed}} avant l'envoi.",
+        "later": "{{count}} sur {{total}} vérifiés. Les autres peuvent finir plus tard."
+      },
+      "inReview": {
+        "aside": "{{project}} a votre dossier",
+        "asideSub": "Vous pouvez le suivre ici.",
+        "title": "Envoyé. Il est en cours d'examen",
+        "sub": "Vous pouvez fermer cette page.",
+        "sent": "Vous avez envoyé le dossier",
+        "pending": "Doivent encore se faire vérifier",
+        "decides": "{{project}} décide",
+        "decidesSub": "Revenez sur cette page pour voir la réponse.",
+        "who": "Voir qui manque",
+        "link": "M'envoyer un lien vers cette page"
+      },
+      "approved": {
+        "aside": "Le dossier est complet",
+        "asideSub": "{{project}} l'a accepté.",
+        "title": "{{company}} est approuvée",
+        "sub": "Depuis le {{date}}."
+      },
+      "declined": {
+        "aside": "{{project}} a décidé",
+        "asideSub": "Le dossier est clos.",
+        "title": "{{project}} ne l'a pas approuvé",
+        "sub": "Décision prise le {{date}}.",
+        "note": "La décision vient d'eux, pas de Verifik. Si vous pensez que c'est une erreur, écrivez-leur."
+      },
+      "leave": "Aller chez {{project}}",
+      "another": "Vérifier une autre entreprise",
+      "changes": {
+        "aside": "Presque fini",
+        "asideSub": "Le reste de votre dossier est enregistré.",
+        "title": "Il manque un document",
+        "titleMany": "Il manque {{count}} documents",
+        "titleAny": "{{project}} vous demande de le revoir",
+        "sub": "{{project}} a regardé votre dossier et demande ceci.",
+        "subAny": "Vérifiez vos réponses et vos documents, puis renvoyez le dossier.",
+        "go": "L'ajouter maintenant",
+        "goMany": "Les ajouter maintenant",
+        "goAny": "Ouvrir mon dossier"
+      },
+      "later": {
+        "ask": "Finir plus tard",
+        "aside": "Votre dossier vous attend",
+        "asideSub": "Reprenez-le sur n'importe quel appareil.",
+        "title": "Continuer une autre fois ?",
+        "sub": "Ce que vous avez fait est enregistré. Nous vous enverrons par e-mail un lien pour revenir, valable une semaine.",
+        "note": "Toute personne qui a le lien peut voir et modifier le dossier.",
+        "go": "M'envoyer le lien",
+        "tooSoon": "Nous venons de vous en envoyer un. Cherchez-le, ou réessayez dans une minute."
+      },
+      "saved": {
+        "aside": "Votre dossier vous attend",
+        "asideSub": "Reprenez-le sur n'importe quel appareil.",
+        "title": "Enregistré. Revenez quand vous voulez",
+        "sub": "Nous avons envoyé le lien à {{to}}. Il fonctionne jusqu'au {{date}}."
+      },
+      "welcome": {
+        "aside": "Là où vous l'avez laissé",
+        "asideSub": "Vos réponses sont enregistrées.",
+        "title": "Vous revoilà",
+        "sub": "Voici ce que contient votre dossier."
+      },
+      "expired": {
+        "aside": "Le dossier est toujours là",
+        "asideSub": "Seul le lien a expiré.",
+        "to": "Nous enverrons le nouveau à l'e-mail de l'entreprise."
+      }
     }
   },
   "v4": {

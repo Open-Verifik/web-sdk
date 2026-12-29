@@ -39,8 +39,12 @@
 							<paper-art [kind]="paper.kind"></paper-art>
 							<span class="papers__words">
 								<strong>{{ split(paper).title }}</strong>
-								<span [ngSwitch]="paper.state" [class.is-bad]="paper.state === 'rejected'">
+								<span [ngSwitch]="paper.state" [class.is-bad]="paper.state === 'rejected' || paper.state === 'asked'">
 									<ng-container *ngSwitchCase="'missing'">{{ t("company.papers.why." + paper.kind) }}</ng-container>
+									<ng-container *ngSwitchCase="'asked'">
+										{{ t("company.papers.asked", { project: project })
+										}}<ng-container *ngIf="paper.reason"> “{{ paper.reason }}”</ng-container>
+									</ng-container>
 									<ng-container *ngSwitchCase="'rejected'">
 										{{ t("company.papers.rejected")
 										}}<ng-container *ngIf="paper.reason"> “{{ paper.reason }}”</ng-container>
@@ -66,7 +70,7 @@
 			</section>
 			<div class="acts">
 				<button type="submit" class="main-button">
-					{{ t(isDone ? "company.papers.go" : isStarted ? "company.papers.next" : "company.papers.first") }}
+					{{ t(isDone ? (isReviewing ? "company.continue" : "company.papers.go") : isStarted ? "company.papers.next" : "company.papers.first") }}
 				</button>
 			</div>
 		</ng-container>

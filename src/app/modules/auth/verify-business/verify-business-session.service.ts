@@ -76,6 +76,19 @@ const CONFIG_WAIT_MS = 10_000;
 /** The server answers within 45 seconds, with the registry or without it. */
 const LOOKUP_WAIT_MS = 60_000;
 
+/** Forgets the file this browser was filling in for a project. */
+export const forgetBusinessToken = (projectId: string): void => {
+	const key = `verifik_business_token_${projectId}`;
+
+	for (const storage of ["localStorage", "sessionStorage"] as const) {
+		try {
+			window[storage].removeItem(key);
+		} catch {
+			// Without storage there is nothing to forget.
+		}
+	}
+};
+
 @Injectable()
 export class VerifyBusinessSessionService implements OnDestroy {
 	apiUrl: string = environment.apiUrl;
@@ -101,6 +114,16 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	submissionNotes = "";
 	requestedDocuments: RequestedDocument[] = [];
 	dossierStatus = "ONGOING";
+	/** What the official registry said about the company, as the server keeps it. */
+	registryStatus = "";
+	/** When the company sent its file. Empty: it hasn't. */
+	sentAt = "";
+	/** When the file got the status it has now. */
+	decidedAt = "";
+	/** The new company flow: a finished file stays open to show its result, and an old session can ask for a new link. */
+	isCompanyFlow = false;
+	/** The session that ran out, for asking for a new link. */
+	expiredToken = "";
 	kybTier = "none";
 
 	company: CompanyProfile = { ...DEFAULT_COMPANY_PROFILE, address: { ...DEFAULT_COMPANY_PROFILE.address } };
@@ -294,6 +317,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 		const payload = {
 			projectId: this.projectId,
 			projectFlowId: this.projectFlow?._id,
+			...(this.isCompanyFlow ? { experience: "company" } : {}),
 			forceNew,
 		};
 
@@ -331,6 +355,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						const regDoc = res.data.businessRegistration || res.data;
 						const status = String(regDoc?.status || "").toUpperCase();
 						if (
+							!this.isCompanyFlow &&
 							!isExplicitQueryToken &&
 							["COMPLETED", "COMPLETED_WITHOUT_REPRESENTATIVES", "FAILED", "EXPIRED"].includes(status)
 						) {
@@ -352,6 +377,14 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					// The server didn't answer: keep the saved session, so the person doesn't lose their work.
 					if (err?.status === 0 || err?.status >= 500) {
 						this._failToStart(err);
+						return;
+					}
+					// What they did is still there. A new link opens it again.
+					if (this.isCompanyFlow && err?.status === 401) {
+						this.expiredToken = token;
+						this.token = null;
+						this.screen = "error";
+						this.changed.next();
 						return;
 					}
 					this._clearSavedToken(this.projectId);
@@ -405,6 +438,13 @@ export class VerifyBusinessSessionService implements OnDestroy {
 
 		if (regDoc?.status || dossier.status) {
 			this.dossierStatus = regDoc?.status || dossier.status;
+		}
+		this.registryStatus = regDoc?.officialRegistryVerification?.status || "";
+		this.sentAt = regDoc?.legalAttestation?.attested ? regDoc.legalAttestation.attestedAt || regDoc.legalAttestation.signatureDate || "" : "";
+		if (Array.isArray(regDoc?.manualReviewLog)) {
+			const entries = regDoc.manualReviewLog.filter((entry: any) => entry?.newStatus === this.dossierStatus);
+
+			this.decidedAt = entries[entries.length - 1]?.createdAt || "";
 		}
 		if (regDoc?.kybTier || dossier.kybTier) {
 			this.kybTier = regDoc?.kybTier || dossier.kybTier;
@@ -906,6 +946,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					}
 					this.submissionResult = res.data.businessRegistration || res.data;
 					this.dossierStatus = this.submissionResult.status || this.dossierStatus;
+					if (this.isCompanyFlow) this._applyDossier({ businessRegistration: this.submissionResult });
 					this.screen = "submitted";
 					if (this._embedBridge?.isEmbedded) {
 						this._embedBridge.emit("verifik:completed", {
@@ -914,7 +955,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 							projectFlowId: (this.projectFlow as any)?._id || null,
 							linkedRecordId: this.registrationId || null,
 						});
-					} else {
+					} else if (!this.isCompanyFlow || this._smartLink?.hasActiveSession()) {
 						this._startRedirectCountdown();
 					}
 					this.changed.next();
@@ -942,6 +983,40 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	private _isFinalizedSubmission(): boolean {
 		const status = String(this.submissionResult?.status || "").trim();
 		return status === "COMPLETED" || status === "COMPLETED_WITHOUT_REPRESENTATIVES";
+	}
+
+	/** Whether there is somewhere to go once this is over. */
+	get canLeave(): boolean {
+		if (this._smartLink?.hasActiveSession()) return this._isFinalizedSubmission() && !!this.token;
+
+		return isAllowedExternalRedirectUrl(redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || ""));
+	}
+
+	/** Emails the company a link to this file. It goes to the address on file. */
+	sendLink(): Observable<{ openUntil: string; sentTo: string }> {
+		return this._http
+			.post<any>(`${this.apiUrl}/v2/business-registrations/session/link`, {
+				language: this.activeLang,
+				origin: window.location.origin,
+				token: this.token,
+			})
+			.pipe(map((res) => res.data));
+	}
+
+	/** Another company, in a file of its own. */
+	startOver(): void {
+		this.stopPolling();
+		this._clearSavedToken(this.projectId);
+		this.company = { ...DEFAULT_COMPANY_PROFILE, address: { ...DEFAULT_COMPANY_PROFILE.address } };
+		this.decidedAt = this.registrationId = this.sentAt = this.submissionNotes = "";
+		this.documents = [];
+		this.dossierStatus = "ONGOING";
+		this.missingDocumentNotes = [];
+		this.representatives = [];
+		this.requestedDocuments = [];
+		this.screen = "loading";
+		this.submissionResult = this.token = null;
+		this._createNewSession(true);
 	}
 
 	redirectNow(): void {
@@ -1115,12 +1190,6 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	}
 
 	private _clearSavedToken(projectId: string): void {
-		const key = `verifik_business_token_${projectId}`;
-		try {
-			localStorage.removeItem(key);
-		} catch {}
-		try {
-			sessionStorage.removeItem(key);
-		} catch {}
+		forgetBusinessToken(projectId);
 	}
 }

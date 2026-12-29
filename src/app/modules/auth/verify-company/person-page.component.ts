@@ -23,6 +23,8 @@ export class PersonPageComponent implements OnChanges {
 	@Input() busy = false;
 	/** This page came from the company's file, and goes back to it. */
 	@Input() canReturn = false;
+	/** It's the company's own page, so another file can start from it. */
+	@Input() canStartOver = false;
 	@Input() channel: "email" | "phone" = "email";
 	@Input() company = "";
 	@Input() confirmedShare: number | null = null;

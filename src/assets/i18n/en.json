@@ -2047,7 +2047,8 @@
       "without": {
         "title": "Why don't you have it?",
         "sub": "{{project}} will see your answer and may ask you for the paper later."
-      }
+      },
+      "asked": "{{project}} asks for this one."
     },
     "owners": {
       "aside": "Now the people behind it",
@@ -2228,6 +2229,90 @@
       },
       "cannotOpen": "We couldn't open this page",
       "return": "Back to the company's file"
+    },
+    "end": {
+      "review": {
+        "aside": "Last step",
+        "asideSub": "Once you send it, {{project}} reviews it.",
+        "title": "Check it and send it",
+        "sub": "Tap any part to change it.",
+        "swear": "I declare under penalty of perjury that this information and these papers are true and current, and that I can act for the company.",
+        "swearFirst": "Tick the box to send the file.",
+        "send": "Send to {{project}}",
+        "missing": "Complete what's missing"
+      },
+      "part": {
+        "missing": "Still missing: {{names}}",
+        "nobody": "Nobody yet",
+        "first": "{{count}} of {{total}} verified. {{project}} needs at least {{needed}} before you send it.",
+        "later": "{{count}} of {{total}} verified. The rest can finish later."
+      },
+      "inReview": {
+        "aside": "It's with {{project}}",
+        "asideSub": "You can follow it from here.",
+        "title": "Sent. Now it's in review",
+        "sub": "You can close this page.",
+        "sent": "You sent the file",
+        "pending": "Still have to verify",
+        "decides": "{{project}} decides",
+        "decidesSub": "Come back to this page to see the answer.",
+        "who": "See who is missing",
+        "link": "Email me a link to this page"
+      },
+      "approved": {
+        "aside": "The file is complete",
+        "asideSub": "{{project}} accepted it.",
+        "title": "{{company}} is approved",
+        "sub": "Since {{date}}."
+      },
+      "declined": {
+        "aside": "{{project}} has decided",
+        "asideSub": "The file is closed.",
+        "title": "{{project}} didn't approve it",
+        "sub": "It decided on {{date}}.",
+        "note": "The decision is theirs, not Verifik's. If you think it's a mistake, write to them."
+      },
+      "leave": "Go to {{project}}",
+      "another": "Verify another company",
+      "changes": {
+        "aside": "Almost there",
+        "asideSub": "The rest of your file is saved.",
+        "title": "One paper is missing",
+        "titleMany": "{{count}} papers are missing",
+        "titleAny": "{{project}} needs you to look at it again",
+        "sub": "{{project}} looked at your file and asks for this.",
+        "subAny": "Check your answers and papers, and send the file again.",
+        "go": "Add it now",
+        "goMany": "Add them now",
+        "goAny": "Open my file"
+      },
+      "later": {
+        "ask": "Finish later",
+        "aside": "Your file waits for you",
+        "asideSub": "Pick it up on any device.",
+        "title": "Leave it for another time?",
+        "sub": "What you've done is saved. We'll email you a link to come back, and it works for a week.",
+        "note": "Anyone with the link can see and change the file.",
+        "go": "Send me the link",
+        "tooSoon": "We just sent you one. Look for it, or try again in a minute."
+      },
+      "saved": {
+        "aside": "Your file waits for you",
+        "asideSub": "Pick it up on any device.",
+        "title": "Saved. Come back any time",
+        "sub": "We sent the link to {{to}}. It works until {{date}}."
+      },
+      "welcome": {
+        "aside": "Right where you left it",
+        "asideSub": "Your answers are saved.",
+        "title": "Welcome back",
+        "sub": "This is what your file has."
+      },
+      "expired": {
+        "aside": "The file is still here",
+        "asideSub": "Only the link has expired.",
+        "to": "We'll send the new one to the company's email."
+      }
     }
   },
   "v4": {

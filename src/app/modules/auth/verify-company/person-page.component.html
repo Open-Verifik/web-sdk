@@ -166,13 +166,16 @@
 		</div>
 		<p class="note">
 			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.mail }"></ng-container>
-			<span>{{ t("company.person.expired.to", { to: sentTo }) }}</span>
+			<span>{{ sentTo ? t("company.person.expired.to", { to: sentTo }) : t("company.end.expired.to") }}</span>
 		</p>
 		<div class="acts">
 			<ng-container *ngTemplateOutlet="failure"></ng-container>
 			<button type="button" class="main-button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'renew' })">
 				{{ t(busy ? "company.owners.links.sending" : "company.person.expired.go") }}
 			</button>
+			<div class="links" *ngIf="canStartOver">
+				<button type="button" (click)="busy || acted.emit({ do: 'another' })">{{ t("company.end.another") }}</button>
+			</div>
 		</div>
 	</ng-container>
 

@@ -1,11 +1,11 @@
 import { SealState } from "./company-flow";
-import { CorporateDocument, DocumentSlotFromApi, MissingDocumentNote } from "../verify-business/verify-business.types";
+import { CorporateDocument, DocumentSlotFromApi, MissingDocumentNote, RequestedDocument } from "../verify-business/verify-business.types";
 
 export type PaperKind = "deed" | "tax" | "address" | "bank" | "other";
 export type PaperScreen = "papers" | "add" | "pages" | "sending" | "says" | "differs" | "problem" | "without";
 export type PaperProblem = "big" | "kind" | "broken" | "offline" | "failed";
-/** `sent`: it arrived, and a person still has to look at it. Only the reviewer approves a paper. */
-export type PaperState = "missing" | "explained" | "sent" | "approved" | "rejected";
+/** `sent`: it arrived, and a person still has to look at it. Only the reviewer approves a paper. `asked`: the reviewer wants it now. */
+export type PaperState = "asked" | "missing" | "explained" | "sent" | "approved" | "rejected";
 
 export interface Paper {
 	category: string;
@@ -17,7 +17,7 @@ export interface Paper {
 	name: string;
 	/** For a paper without an official name of its own, the text that names it. */
 	nameKey: string;
-	/** Why the reviewer turned it down, in the reviewer's words. */
+	/** Why the reviewer turned it down or asks for it, in the reviewer's words. */
 	reason: string;
 	state: PaperState;
 }
@@ -97,11 +97,49 @@ const stateOf = (document: CorporateDocument | undefined, isExplained: boolean):
 	return ["APPROVED", "VALIDATED", "VERIFIED"].includes(status) ? "approved" : "sent";
 };
 
+/** "SHAREHOLDER_LIST" reads as "Shareholder list". A name that somebody wrote stays as it is. */
+const readable = (name: string): string =>
+	/^([A-Z0-9]+|[a-z0-9]+)(_[A-Za-z0-9]+)*$/.test(name)
+		? name.charAt(0).toUpperCase() + name.slice(1).toLowerCase().replace(/_/g, " ")
+		: name;
+
+/** What the reviewer asked for and hasn't arrived. A paper that was asked for without a type is any of its category. */
+const isAskedFor = (paper: Pick<Paper, "category" | "code">, { category, documentType }: RequestedDocument): boolean =>
+	same(documentType, paper.code) || (!documentType && same(category, paper.category));
+
+const withRequests = (papers: Paper[], requests: RequestedDocument[]): Paper[] => {
+	const open = requests.filter(({ fulfilledAt }) => !fulfilledAt);
+	const others = open.filter((request) => !papers.some((paper) => isAskedFor(paper, request)));
+
+	return [
+		...papers.map((paper): Paper => {
+			const request = open.find((one) => isAskedFor(paper, one));
+
+			return request ? { ...paper, isNeeded: true, reason: request.reason || paper.reason, state: "asked" } : paper;
+		}),
+		...others.map(({ category, documentType, reason }): Paper => ({
+			category: category || "other",
+			code: documentType || category || "other",
+			isNeeded: true,
+			kind: KINDS[category || ""] || "other",
+			name: readable(documentType || category || ""),
+			nameKey: "",
+			reason: reason || "",
+			state: "asked",
+		})),
+	];
+};
+
 /** The papers a company has to send, the needed ones first, with what the server already has of each one. */
-export const papersFrom = (slots: DocumentSlotFromApi[], documents: CorporateDocument[], notes: MissingDocumentNote[] = []): Paper[] => {
+export const papersFrom = (
+	slots: DocumentSlotFromApi[],
+	documents: CorporateDocument[],
+	notes: MissingDocumentNote[] = [],
+	requests: RequestedDocument[] = [],
+): Paper[] => {
 	const current = documents.filter((document) => !document.supersededAt);
 
-	const papers = (slots.length ? slots : EVERY_COMPANY)
+	const own = (slots.length ? slots : EVERY_COMPANY)
 		// The power of attorney belongs to the person who signs, not to the company's papers.
 		.filter((slot) => slot?.category && !slot.conditional)
 		.map((slot): Paper => {
@@ -126,24 +164,26 @@ export const papersFrom = (slots: DocumentSlotFromApi[], documents: CorporateDoc
 			};
 		});
 
+	const papers = withRequests(own, requests);
+
 	return [...papers.filter((paper) => paper.isNeeded), ...papers.filter((paper) => !paper.isNeeded)];
 };
 
-const isPending = (paper: Paper): boolean => paper.state === "missing" || paper.state === "rejected";
+export const isPendingPaper = (paper: Paper): boolean => ["asked", "missing", "rejected"].includes(paper.state);
 
 /** The paper to ask for next. With nothing marked as needed, the engine still wants one. */
 export const nextPaper = (papers: Paper[]): Paper | null => {
 	const needed = papers.filter((paper) => paper.isNeeded);
 
-	if (needed.length) return needed.find(isPending) || null;
+	if (needed.length) return needed.find(isPendingPaper) || null;
 
-	return papers.every(isPending) ? papers[0] || null : null;
+	return papers.every(isPendingPaper) ? papers[0] || null : null;
 };
 
 /** Nobody has approved the papers when the person sends them, so the seal waits for the reviewer. */
 export const papersSeal = (papers: Paper[]): SealState => {
 	const needed = papers.filter((paper) => paper.isNeeded);
-	const counted = needed.length ? needed : papers.filter((paper) => !isPending(paper));
+	const counted = needed.length ? needed : papers.filter((paper) => !isPendingPaper(paper));
 
 	if (!counted.length || nextPaper(papers)) return "empty";
 

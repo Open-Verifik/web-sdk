@@ -29,6 +29,7 @@ import "./app/modules/auth/verify-business/verify-business-session.spec";
 import "./app/modules/auth/verify-company/company-flow.spec";
 import "./app/modules/auth/verify-company/company-palette.spec";
 import "./app/modules/auth/verify-company/company-profile.spec";
+import "./app/modules/auth/verify-company/ending-flow.spec";
 import "./app/modules/auth/verify-company/owners-flow.spec";
 import "./app/modules/auth/verify-company/owners-session.spec";
 import "./app/modules/auth/verify-company/paper-file.spec";

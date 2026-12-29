@@ -2,12 +2,16 @@ import { CommonModule } from "@angular/common";
 import { Component, ElementRef, HostListener, inject, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
-import { TranslocoModule } from "@ngneat/transloco";
+import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
 import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen } from "../company-flow";
 import { CompanyPageComponent } from "../company-page.component";
 import { CompanyRepresentative } from "../../verify-business/verify-business.types";
+import { DEFAULT_BUSINESS_FLOW_POLICY } from "../../verify-business/verify-business-session.service";
 import { emptyPerson, OwnersAction, OwnersScreen, PersonDraft } from "../owners-flow";
+import { EndingAction, EndingScreen, FilePart, partsOf, pendingPeople } from "../ending-flow";
+import { EndingPageComponent } from "../ending-page.component";
+import { FinishLater } from "../finish-later";
 import { OwnersPageComponent } from "../owners-page.component";
 import { PersonAction, PersonScreen } from "../person-flow";
 import { PersonPageComponent } from "../person-page.component";
@@ -16,20 +20,25 @@ import { CompanyShellComponent } from "../company-shell.component";
 import { CompanySideComponent } from "../company-side.component";
 import { SealKey, SealState } from "../company-flow";
 import { V4TourPageComponent } from "../../verify-v4/tour/v4-tour-page.component";
-import { Paper, PaperAction, PaperScreen, papersSeal } from "../papers-flow";
+import { Paper, PaperAction, PaperScreen, papersSeal, splitName } from "../papers-flow";
 import { PapersPageComponent } from "../papers-page.component";
 import {
+	EndingTourStep,
 	OwnersTourStep,
 	PapersTourStep,
 	PersonTourStep,
 	TOUR_COLORS,
+	TOUR_COMPANY_SENT_TO,
+	TOUR_DECIDED,
 	TOUR_DIFFERENCES,
 	TOUR_FACTS,
 	TOUR_EXPIRED,
 	TOUR_ME,
+	TOUR_OPEN_UNTIL,
 	TOUR_OWNER,
 	TOUR_PAGES,
 	TOUR_PROJECT,
+	TOUR_SENT,
 	TOUR_STEPS,
 	tourDraft,
 	tourPapers,
@@ -54,12 +63,14 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 		CompanyPageComponent,
 		CompanyShellComponent,
 		CompanySideComponent,
+		EndingPageComponent,
 		OwnersPageComponent,
 		PapersPageComponent,
 		PersonPageComponent,
 		TranslocoModule,
 		V4TourPageComponent,
 	],
+	providers: [FinishLater],
 	styleUrls: ["./company-tour.component.scss"],
 	template: `
 		<ng-container *ngIf="isPage; else outside">
@@ -68,8 +79,15 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 					*ngIf="step.isOnlyLink; else inFile"
 					[color]="color"
 					[project]="project"
-					[sub]="(step.person === 'replaced' ? 'company.person.aside.ownerSub' : 'company.person.aside.open') | transloco"
-					[title]="'company.person.aside.owner' | transloco"
+					[sub]="
+						(step.isCompanys
+							? 'company.end.expired.asideSub'
+							: step.person === 'replaced'
+								? 'company.person.aside.ownerSub'
+								: 'company.person.aside.open'
+						) | transloco
+					"
+					[title]="(step.isCompanys ? 'company.end.expired.aside' : 'company.person.aside.owner') | transloco"
 				>
 					<ng-container *ngTemplateOutlet="onePerson"></ng-container>
 				</company-shell>
@@ -112,7 +130,7 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 						[name]="personName"
 						[project]="project"
 						[screen]="screen"
-						[sentTo]="owner.sentTo"
+						[sentTo]="step.isCompanys ? companySentTo : owner.sentTo"
 						[share]="owner.share"
 						(acted)="actOnPerson($event)"
 					></person-page>
@@ -120,6 +138,26 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 			</ng-container>
 		</ng-container>
 		<ng-template #notPerson>
+			<ending-page
+				*ngIf="endingStep as step; else notEnding"
+				[asked]="asked"
+				[canLeave]="true"
+				[color]="color"
+				[decidedAt]="decidedAt"
+				[draft]="draft"
+				[openUntil]="openUntil"
+				[parts]="parts"
+				[pending]="pending"
+				[project]="project"
+				[representative]="draft.representative"
+				[screen]="step.ending"
+				[sentAt]="sentAt"
+				[sentTo]="companySentTo"
+				[sheets]="['record', 'papers', 'owners']"
+				(acted)="actOnEnding($event)"
+			></ending-page>
+		</ng-template>
+		<ng-template #notEnding>
 			<owners-page
 				*ngIf="ownersStep as step; else before"
 				[canVerify]="true"
@@ -207,6 +245,7 @@ export class CompanyTourComponent implements OnInit {
 	draft: CompanyDraft = emptyCompany();
 	papers: Paper[] = tourPapers(0);
 	isPage = false;
+	parts: FilePart[] = [];
 	people: CompanyRepresentative[] = [];
 	person: PersonDraft = emptyPerson();
 	isPhone = true;
@@ -215,6 +254,10 @@ export class CompanyTourComponent implements OnInit {
 
 	readonly colors = TOUR_COLORS;
 	readonly buttons = PERSON_BUTTONS;
+	readonly companySentTo = TOUR_COMPANY_SENT_TO;
+	readonly decidedAt = TOUR_DECIDED;
+	readonly openUntil = TOUR_OPEN_UNTIL;
+	readonly sentAt = TOUR_SENT;
 	readonly differences = TOUR_DIFFERENCES;
 	readonly expiredAt = TOUR_EXPIRED;
 	readonly owner = TOUR_OWNER;
@@ -230,6 +273,8 @@ export class CompanyTourComponent implements OnInit {
 	readonly steps = TOUR_STEPS;
 
 	private readonly _route = inject(ActivatedRoute);
+	private readonly _later = inject(FinishLater);
+	private readonly _transloco = inject(TranslocoService);
 	private readonly _sanitizer = inject(DomSanitizer);
 
 	get registry() {
@@ -238,6 +283,18 @@ export class CompanyTourComponent implements OnInit {
 
 	get companyScreen(): CompanyScreen {
 		return "screen" in this.step ? this.step.screen : "start";
+	}
+
+	get asked(): Paper[] {
+		return this.papers.filter(({ state }) => state === "asked");
+	}
+
+	get pending(): string[] {
+		return pendingPeople(this.people, DEFAULT_BUSINESS_FLOW_POLICY);
+	}
+
+	get endingStep(): EndingTourStep | null {
+		return "ending" in this.step ? this.step : null;
 	}
 
 	get ownersStep(): OwnersTourStep | null {
@@ -281,6 +338,7 @@ export class CompanyTourComponent implements OnInit {
 	ngOnInit(): void {
 		this.isPage = this._route.snapshot.queryParamMap.get("page") === "1";
 		this.isSmall = window.innerWidth < 760;
+		this._later.asked.subscribe(() => this.actOnEnding({ do: "later" }));
 		this.src = this._sanitizer.bypassSecurityTrustResourceUrl("/company/tour?page=1");
 	}
 
@@ -320,10 +378,31 @@ export class CompanyTourComponent implements OnInit {
 		else if (action.do === "save" || action.do === "remove" || action.do === "change") goTo("owners");
 		else if (action.do === "contact") goTo("links");
 		else if (action.do === "send" || action.do === "later" || action.do === "remind") goTo("live");
-		else if (action.do === "next") from === "owners" ? goTo("links") : this._move((this.at + 1) % this.steps.length);
+		else if (action.do === "next")
+			from === "owners" ? goTo("links") : this._goTo((step) => "ending" in step && step.ending === "review");
 		else if (from === "person") goTo(this.people.length ? "owners" : "sign");
 		else if (from === "sign" || from === "owners") this._goTo((step) => "sent" in step && step.sent === 2);
 		else goTo("owners");
+	}
+
+	actOnEnding(action: EndingAction): void {
+		const from = this.endingStep?.ending;
+		const goTo = (ending: EndingScreen) => this._goTo((step) => "ending" in step && step.ending === ending);
+		const isLive = (step: TourStep) => "owners" in step && step.owners === "live" && step.kyc[0] === "COMPLETED";
+
+		if (action.do === "send") goTo("inReview");
+		else if (action.do === "link") goTo("saved");
+		else if (action.do === "later") goTo("later");
+		else if (action.do === "another") this._move(0);
+		else if (action.do === "fix") this._goTo((step) => "paper" in step && step.paper === "add");
+		else if (action.do === "who" || action.do === "goOn") this._goTo(isLive);
+		else if (action.do === "leave") this._move((this.at + 1) % this.steps.length);
+		else if (action.do === "stay") from === "review" ? this._goTo(isLive) : goTo("review");
+		else if (action.do === "open") {
+			if (action.part === "company") this._goTo((step) => "screen" in step && step.screen === "fix");
+			else if (action.part === "papers") this._goTo((step) => "sent" in step && step.sent === 2);
+			else this._goTo(isLive);
+		}
 	}
 
 	actOnPerson(action: PersonAction): void {
@@ -370,6 +449,17 @@ export class CompanyTourComponent implements OnInit {
 			this.papers = tourPapers(this.at);
 			this.people = tourPeople(this.at);
 			this.person = tourPerson(this.at);
+			this._later.isOffered = !!this.papersStep || !!this.ownersStep || this.endingStep?.ending === "review";
+			this.parts = partsOf({
+				company: { name: this.draft.name, state: "done" },
+				me: TOUR_ME,
+				nameOfPaper: ({ name, nameKey }) => splitName(nameKey ? this._transloco.translate(nameKey) : name).title,
+				needsPeople: false,
+				papers: this.papers,
+				people: this.people,
+				policy: DEFAULT_BUSINESS_FLOW_POLICY,
+				project: TOUR_PROJECT,
+			});
 		}
 		if (!this.isPage && event.data?.type === "company-tour-moved") this.go(event.data.at);
 	}

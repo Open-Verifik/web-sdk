@@ -13,6 +13,7 @@ import {
 	MAX_PAPER_MB,
 	MISSING_REASONS,
 	nextPaper,
+	isPendingPaper,
 	Paper,
 	PaperAction,
 	PaperDifference,
@@ -48,6 +49,8 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 	@Input() pages: Pick<PaperPage, "bytes" | "height" | "url" | "width">[] = [];
 	@Input() papers: Paper[] = [];
 	@Input() problem: PaperProblem | null = null;
+	/** The list leads back to the last look, not to the owners. */
+	@Input() isReviewing = false;
 	@Input() project = "";
 	@Input() registry: RegistryAnswer = null;
 	@Input() screen: PaperScreen = "papers";
@@ -58,6 +61,7 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 	isOver = false;
 
 	readonly icons = ICONS;
+	readonly isPending = isPendingPaper;
 	readonly marks = PAPER_MARKS;
 	readonly maxMb = MAX_PAPER_MB;
 	readonly reasons = MISSING_REASONS;
@@ -112,10 +116,6 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 
 	ngOnDestroy(): void {
 		this._drop();
-	}
-
-	isPending(paper: Paper): boolean {
-		return paper.state === "missing" || paper.state === "rejected";
 	}
 
 	split(paper: Paper): { detail: string; title: string } {

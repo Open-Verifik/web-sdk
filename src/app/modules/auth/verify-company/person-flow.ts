@@ -22,7 +22,7 @@ export type PersonScreen =
 export type Denial = "fraud" | "not_owner" | "wrong_person";
 
 export type PersonAction =
-	| { do: "agree" | "back" | "decline" | "ids" | "next" | "otherShare" | "renew" | "retry" | "return" | "stranger" }
+	| { do: "agree" | "another" | "back" | "decline" | "ids" | "next" | "otherShare" | "renew" | "retry" | "return" | "stranger" }
 	| { answer: Denial; do: "deny" }
 	| { do: "share"; share: number };
 
@@ -46,6 +46,8 @@ export interface DeadLink {
 	canRenew: boolean;
 	channel?: "email" | "phone";
 	expiredAt?: string;
+	/** The link was the company's own, not a person's. */
+	isCompanys?: boolean;
 	projectId: string;
 	sentTo?: string;
 }

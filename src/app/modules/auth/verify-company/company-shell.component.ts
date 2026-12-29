@@ -7,6 +7,7 @@ import { ICONS } from "./company-art";
 import { FileSheet, SealKey, SealState } from "./company-flow";
 import { companyPalette } from "./company-palette";
 import { CompanySideComponent } from "./company-side.component";
+import { FinishLater } from "./finish-later";
 
 /** The page around every step: the file on the project's color, and the white page with the question. */
 @Component({
@@ -38,6 +39,7 @@ export class CompanyShellComponent implements OnChanges {
 	palette = companyPalette();
 
 	readonly icons = ICONS;
+	readonly later = inject(FinishLater, { optional: true });
 
 	private readonly _transloco = inject(TranslocoService);
 
