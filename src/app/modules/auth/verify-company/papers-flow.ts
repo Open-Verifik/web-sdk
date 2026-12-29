@@ -107,9 +107,19 @@ const readable = (name: string): string =>
 const isAskedFor = (paper: Pick<Paper, "category" | "code">, { category, documentType }: RequestedDocument): boolean =>
 	same(documentType, paper.code) || (!documentType && same(category, paper.category));
 
-const withRequests = (papers: Paper[], requests: RequestedDocument[]): Paper[] => {
+const withRequests = (papers: Paper[], requests: RequestedDocument[], documents: CorporateDocument[]): Paper[] => {
 	const open = requests.filter(({ fulfilledAt }) => !fulfilledAt);
-	const others = open.filter((request) => !papers.some((paper) => isAskedFor(paper, request)));
+	const isOther = (request: RequestedDocument): boolean => !papers.some((paper) => isAskedFor(paper, request));
+	const codeOf = ({ category, documentType }: RequestedDocument): string => documentType || category || "other";
+	const others = open.filter(isOther);
+	// One that already arrived stays on the list, so the person sees that we have it.
+	const arrived = requests.filter(
+		(request, index) =>
+			request.fulfilledAt &&
+			isOther(request) &&
+			!others.some((one) => codeOf(one) === codeOf(request)) &&
+			requests.findIndex((one) => one.fulfilledAt && codeOf(one) === codeOf(request)) === index,
+	);
 
 	return [
 		...papers.map((paper): Paper => {
@@ -117,16 +127,22 @@ const withRequests = (papers: Paper[], requests: RequestedDocument[]): Paper[] =
 
 			return request ? { ...paper, isNeeded: true, reason: request.reason || paper.reason, state: "asked" } : paper;
 		}),
-		...others.map(({ category, documentType, reason }): Paper => ({
-			category: category || "other",
-			code: documentType || category || "other",
-			isNeeded: true,
-			kind: KINDS[category || ""] || "other",
-			name: readable(documentType || category || ""),
-			nameKey: "",
-			reason: reason || "",
-			state: "asked",
-		})),
+		...[...others, ...arrived].map((request): Paper => {
+			const { category, documentType, fulfilledAt, reason } = request;
+			const code = codeOf(request);
+			const document = documents.filter((one) => same(one.documentType || one.category, code)).pop();
+
+			return {
+				category: category || "other",
+				code,
+				isNeeded: true,
+				kind: KINDS[category || ""] || "other",
+				name: readable(documentType || category || ""),
+				nameKey: "",
+				reason: (fulfilledAt ? document?.rejectionReason : reason) || "",
+				state: !fulfilledAt ? "asked" : document ? stateOf(document, false) : "sent",
+			};
+		}),
 	];
 };
 
@@ -164,7 +180,7 @@ export const papersFrom = (
 			};
 		});
 
-	const papers = withRequests(own, requests);
+	const papers = withRequests(own, requests, current);
 
 	return [...papers.filter((paper) => paper.isNeeded), ...papers.filter((paper) => !paper.isNeeded)];
 };

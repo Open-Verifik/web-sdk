@@ -6,7 +6,7 @@ import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 import { ICONS } from "./company-art";
 import { CompanyDraft, emptyCompany, FileSheet, RegistryAnswer, companySeal, SealKey, SealState } from "./company-flow";
 import { CompanyShellComponent } from "./company-shell.component";
-import { nameOfCountry } from "./company-words";
+import { longDate, nameOfCountry } from "./company-words";
 import { PAPER_MARKS, PaperArtComponent } from "./paper-art.component";
 import { pageFrom, PaperPage, pdfFrom, problemOf, sortFiles } from "./paper-file";
 import {
@@ -103,6 +103,10 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 		const sheets: FileSheet[] = this.registry === "found" ? ["record"] : [];
 
 		return this.papers.some((paper) => paper.state === "sent" || paper.state === "approved") ? [...sheets, "papers"] : sheets;
+	}
+
+	shown(value: string): string {
+		return longDate(value, this._transloco.getActiveLang());
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

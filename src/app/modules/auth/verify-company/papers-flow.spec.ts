@@ -80,4 +80,14 @@ describe("papers", () => {
 		expect(splitName("Registro Único Tributario (RUT)")).toEqual({ detail: "RUT", title: "Registro Único Tributario" });
 		expect(splitName("Acta")).toEqual({ detail: "", title: "Acta" });
 	});
+
+	it("keeps a paper that was asked for on the list once it arrives", () => {
+		const asked = { category: "proof_of_address", documentType: "Proof of address", reason: "A recent bill" };
+		const document = { category: "proof_of_address", documentType: "Proof of address", status: "PENDING" };
+		const last = (requests: object[], documents: object[]) => papersFrom([], documents as any, [], requests as any).filter(({ code }) => code === "Proof of address");
+
+		expect(last([asked], [])).toEqual([jasmine.objectContaining({ reason: "A recent bill", state: "asked" })]);
+		expect(last([{ ...asked, fulfilledAt: "2026-12-29" }], [document])).toEqual([jasmine.objectContaining({ reason: "", state: "sent" })]);
+		expect(last([{ ...asked, fulfilledAt: "2026-12-29" }, asked], [document])).toEqual([jasmine.objectContaining({ state: "asked" })]);
+	});
 });
