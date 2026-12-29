@@ -53,7 +53,7 @@ describe("AuthSignInComponent - Biometric Sign-In AntiBot Wiring", () => {
         );
         expect(mockRouter.navigate).toHaveBeenCalledWith(
             ["/sign-in", "proj_test_123", "human-id"],
-            { queryParams: { identifier: "user@example.com", direct: "selfie" } }
+            { state: { identifier: "user@example.com", direct: "selfie" } }
         );
     });
 
@@ -68,7 +68,7 @@ describe("AuthSignInComponent - Biometric Sign-In AntiBot Wiring", () => {
         expect(component.antiBotHeaders).toBeNull();
         expect(mockRouter.navigate).toHaveBeenCalledWith(
             ["/sign-in", "proj_test_123", "human-id"],
-            { queryParams: { identifier: "user@example.com", direct: "selfie" } }
+            { state: { identifier: "user@example.com", direct: "selfie" } }
         );
     });
 
@@ -142,7 +142,7 @@ describe("AuthSignInComponent - Biometric Sign-In AntiBot Wiring", () => {
             expect(component.humanIdSourceProject).toBeUndefined();
             expect(mockRouter.navigate).toHaveBeenCalledOnceWith(
                 ["/sign-in", "proj_test_123", "human-id"],
-                { queryParams: { identifier: "user@example.com", direct: "selfie" } }
+                { state: { identifier: "user@example.com", direct: "selfie" } }
             );
         });
     });
