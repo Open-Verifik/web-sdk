@@ -178,7 +178,15 @@ describe("VerifyBusinessSessionService", () => {
 					phone: "456",
 				},
 			];
-			service.removeRepresentative(0);
+			service.registrationId = "reg-1";
+			service.representatives[0]._id = "rep-1";
+			mockHttp.delete = jasmine.createSpy().and.returnValue(throwError(() => ({ status: 0 })));
+			service.removeRepresentative(0).subscribe();
+			expect(service.representatives.length).toBe(2);
+
+			mockHttp.delete.and.returnValue(of({ success: true }));
+			service.removeRepresentative(0).subscribe();
+			expect(mockHttp.delete.calls.mostRecent().args[0]).toContain("/reg-1/representatives/rep-1");
 			expect(service.representatives.length).toBe(1);
 			expect(service.representatives[0].firstName).toBe("C");
 		});
@@ -255,6 +263,21 @@ describe("VerifyBusinessSessionService", () => {
 			expect(results).toEqual([false, false, null, false, false]);
 			expect(service.documents.length + service.representatives.length).toBe(0);
 			expect(rep.inviteSentAt).toBeUndefined();
+		});
+
+		it("says a link was sent only when it left", () => {
+			const sent = (data: any, channel: "email" | "sms") => {
+				let result: boolean | undefined;
+				mockHttp.post = () => of({ success: true, data });
+				service.dispatchRepInvite({ _id: "rep-1" } as CompanyRepresentative, channel).subscribe((ok) => (result = ok));
+				return result;
+			};
+			service.registrationId = "reg-1";
+
+			expect(sent({ emailSent: true, smsSent: false }, "email")).toBe(true);
+			expect(sent({ emailSent: false, smsSent: false }, "email")).toBe(false);
+			expect(sent({ emailSent: false, smsSent: true }, "sms")).toBe(true);
+			expect(sent({}, "email")).toBe(true);
 		});
 
 		it("offers a retry, and keeps the saved session, when the server does not answer", () => {

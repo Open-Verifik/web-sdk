@@ -1,4 +1,6 @@
 import { Paper, PaperDifference, PaperFact, PaperProblem, PaperScreen } from "../papers-flow";
+import { CompanyRepresentative } from "../../verify-business/verify-business.types";
+import { emptyPerson, OwnersScreen, PersonDraft, PersonKind, personNamed } from "../owners-flow";
 import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../company-flow";
 
 /** An invented company, so every page can be shown without a real one. */
@@ -40,12 +42,21 @@ export interface PapersTourStep extends Omit<CompanyTourStep, "screen"> {
 	sent: number;
 }
 
-export type TourStep = CompanyTourStep | PapersTourStep;
+export interface OwnersTourStep extends Omit<CompanyTourStep, "screen"> {
+	/** How far each person has got. */
+	kyc: ("COMPLETED" | "FAILED" | "INVITED" | "NOT_INVITED" | "STARTED")[];
+	kind?: PersonKind;
+	owners: OwnersScreen;
+}
+
+export type TourStep = CompanyTourStep | OwnersTourStep | PapersTourStep;
 
 const ASKED: (keyof CompanyDraft)[] = ["country", "taxNumber"];
 const KNOWN: (keyof CompanyDraft)[] = [...ASKED, "name", "foundedOn", "address", "city", "representative"];
 
 const ALL = Object.keys(TOUR_COMPANY) as (keyof CompanyDraft)[];
+const IN_OWNERS = { has: ALL, registry: "found" as const };
+const NEW = "NOT_INVITED" as const;
 const IN_PAPERS = { has: ALL, registry: "found" as const, sent: 0 };
 
 export const TOUR_STEPS: TourStep[] = [
@@ -63,6 +74,12 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...IN_PAPERS, name: "What it says", paper: "says", sent: 1 },
 	{ ...IN_PAPERS, name: "Two answers", paper: "differs", sent: 1 },
 	{ ...IN_PAPERS, name: "The papers are in", paper: "papers", sent: 2 },
+	{ ...IN_OWNERS, kyc: [], name: "Who signs", owners: "sign" },
+	{ ...IN_OWNERS, kind: "me", kyc: [], name: "Whoever signs", owners: "person" },
+	{ ...IN_OWNERS, kind: "owner", kyc: [NEW, NEW], name: "Add an owner", owners: "person" },
+	{ ...IN_OWNERS, kyc: [NEW, NEW, NEW], name: "The owners", owners: "owners" },
+	{ ...IN_OWNERS, kyc: [NEW, NEW, NEW], name: "A link for each owner", owners: "links" },
+	{ ...IN_OWNERS, kyc: ["COMPLETED", "INVITED", "STARTED"], name: "Who has verified", owners: "live" },
 	{ has: ASKED, name: "Company not found", registry: "notFound", screen: "notFound" },
 	{ has: ASKED, name: "The registry doesn't answer", registry: "noAnswer", screen: "noAnswer" },
 	{
@@ -74,7 +91,44 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...IN_PAPERS, name: "A paper that can't be opened", paper: "problem", problem: "broken" },
 	{ ...IN_PAPERS, name: "The connection drops", paper: "problem", problem: "offline" },
 	{ ...IN_PAPERS, name: "A paper they don't have", paper: "without" },
+	{ ...IN_OWNERS, kyc: ["COMPLETED", "COMPLETED", "FAILED"], name: "An owner couldn't verify", owners: "live" },
 ];
+
+const person = (firstName: string, lastName: string, share: number, email: string, phone = ""): CompanyRepresentative => ({
+	_id: firstName,
+	documentNumber: `SAMPLE-${share}`,
+	documentType: "ID",
+	email,
+	firstName,
+	isUBO: true,
+	lastName,
+	ownershipPercentage: share,
+	phone,
+	role: "beneficial_owner",
+});
+
+const TOUR_PEOPLE: CompanyRepresentative[] = [
+	{ ...person("Valeria", "Montes Ruiz", 47, "hola@lunaclara.example"), role: "legal_representative" },
+	person("Inés", "Cerro Alto", 28, "", "+52 55 5010 4060"),
+	person("Diego", "Salas Prieto", 25, "diego@example.com"),
+];
+
+export const TOUR_ME = "Valeria";
+
+export const tourPeople = (at: number): CompanyRepresentative[] => {
+	const step = TOUR_STEPS[at];
+
+	return "kyc" in step ? step.kyc.map((kycStatus, index) => ({ ...TOUR_PEOPLE[index], kycStatus })) : [];
+};
+
+export const tourPerson = (at: number): PersonDraft => {
+	const step = TOUR_STEPS[at];
+
+	if (!("kind" in step)) return emptyPerson("MX");
+	if (step.kind === "me") return { ...personNamed(TOUR_COMPANY.representative, "MX"), documentNumber: "SAMPLE-47", share: "47" };
+
+	return { ...emptyPerson("MX"), documentNumber: "SAMPLE-25", firstName: "Diego", lastName: "Salas Prieto", share: "25" };
+};
 
 const TOUR_PAPERS: Paper[] = [
 	{
@@ -128,7 +182,7 @@ export const TOUR_PAGES = [10, 7].map((rows) => ({ bytes: new Uint8Array(), heig
 
 export const tourPapers = (at: number): Paper[] => {
 	const step = TOUR_STEPS[at];
-	const sent = "sent" in step ? step.sent : 0;
+	const sent = "sent" in step ? step.sent : "owners" in step ? 2 : 0;
 
 	return TOUR_PAPERS.map((paper, index) => ({ ...paper, state: index < sent ? "sent" : "missing" }));
 };

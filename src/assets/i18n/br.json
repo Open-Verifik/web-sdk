@@ -2048,6 +2048,95 @@
         "title": "Por que você não tem o documento?",
         "sub": "{{project}} verá sua resposta e pode pedir o documento mais tarde."
       }
+    },
+    "owners": {
+      "aside": "Agora, as pessoas por trás",
+      "asideSub": "Quem assina e de quem ela é.",
+      "asideLive": "Quase completo",
+      "asideLiveSub": "O selo dos donos chega quando todos se verificam.",
+      "sign": {
+        "title": "Você pode assinar pela empresa?",
+        "sub": "O registro indica {{name}}.",
+        "me": "Sim, sou eu",
+        "meSub": "Sou o representante legal",
+        "other": "Outra pessoa assina",
+        "otherSub": "Estou preenchendo por ela"
+      },
+      "person": {
+        "me": "Agora, sobre você",
+        "signer": "Quem assina pela empresa?",
+        "owner": "Quem falta?",
+        "edit": "O que precisa mudar?",
+        "sub": "Exatamente como está no documento.",
+        "locked": "Esta pessoa já se verificou, então o nome e o documento não mudam.",
+        "first": "Nome",
+        "last": "Sobrenome",
+        "id": "Qual documento?",
+        "number": "Número do documento",
+        "share": "Parte da empresa, em porcentagem",
+        "none": "Escreva 0 se não for dona de nenhuma parte.",
+        "verifies": "Com {{share}}% ou mais, esta pessoa também se verifica.",
+        "add": "Adicionar à empresa",
+        "save": "Salvar a mudança",
+        "remove": "Remover esta pessoa",
+        "removeYes": "Sim, remover"
+      },
+      "id": {
+        "ID": "Documento nacional",
+        "CC": "Cédula de cidadania",
+        "CE": "Cédula de estrangeiro",
+        "PASSPORT": "Passaporte"
+      },
+      "all": {
+        "title": "Estes são os donos?",
+        "titleSigners": "São estas as pessoas?",
+        "sub": "Quem tem {{share}}% ou mais precisa se verificar, e quem assina também.",
+        "subSigners": "Quem assina pela empresa precisa se verificar.",
+        "rest": "Falta dizer de quem são {{free}}%. Se alguém tem {{share}}% ou mais, adicione.",
+        "yes": "Sim, são todos",
+        "add": "Adicionar alguém",
+        "change": "Mudar"
+      },
+      "links": {
+        "title": "Para onde enviamos os links?",
+        "sub": "Cada pessoa se verifica sozinha, no próprio celular.",
+        "how": "Como falar com {{name}}",
+        "failed": "Não chegou. Confira ou tente do outro jeito.",
+        "send": "Enviar os links",
+        "sending": "Enviando…",
+        "later": "Vou fazer depois"
+      },
+      "live": {
+        "title": "{{count}} de {{total}} verificados",
+        "sub": "Atualiza sozinho.",
+        "all": "Todos que precisavam já se verificaram.",
+        "me": "Me verificar agora",
+        "without": "Continuar sem esperar",
+        "change": "Mudar quem está aqui",
+        "send": "Enviar o link",
+        "again": "Enviar de novo",
+        "sent": "Enviado agora",
+        "other": "Usar outro e-mail ou telefone"
+      },
+      "state": {
+        "done": "Verificação pronta",
+        "failed": "Não foi possível verificar",
+        "invited": "Link enviado",
+        "review": "Em análise",
+        "started": "Já começou",
+        "waiting": "Ainda sem link",
+        "hasTo": "Precisa se verificar",
+        "noNeed": "Não precisa se verificar",
+        "you": "Você"
+      },
+      "error": {
+        "name": "Escreva o nome.",
+        "number": "Escreva o número do documento, com pelo menos 4 caracteres.",
+        "share": "Escreva um número de 0 a {{free}}. O resto já tem dono.",
+        "email": "Escreva um e-mail completo, como nome@empresa.com.",
+        "phone": "Comece com + e o código do país.",
+        "shareAny": "Escreva um número de 0 a {{free}}."
+      }
     }
   },
   "v4": {

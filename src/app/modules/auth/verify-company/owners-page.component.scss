@@ -1,0 +1,412 @@
+$ink: #0c0a08;
+$muted: #5c5b5a;
+$line: #dfdcd8;
+$tint: #eceef8;
+$wide: 960px;
+$branch: 1.5px solid #7b83a0;
+
+.picks {
+	display: grid;
+	gap: 12px;
+
+	button {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 14px;
+		border: 2.5px solid transparent;
+		border-radius: 18px;
+		background: $tint;
+		text-align: left;
+
+		&:hover {
+			border-color: $ink;
+		}
+	}
+
+	svg {
+		flex: none;
+		width: 88px;
+	}
+
+	span {
+		min-width: 0;
+		color: #45443f;
+		font-size: 0.9375rem;
+		line-height: 1.38;
+		overflow-wrap: anywhere;
+	}
+
+	strong {
+		display: block;
+		margin-bottom: 4px;
+		color: $ink;
+		font-size: 1.125rem;
+		line-height: 1.2;
+		letter-spacing: -0.02em;
+	}
+}
+
+.pair {
+	display: grid;
+	gap: 18px;
+}
+
+input[readonly] {
+	border-color: transparent;
+	background-color: #f4f2f0;
+}
+
+.hint {
+	color: $muted;
+	font-size: 0.9375rem;
+}
+
+.kinds {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 6px;
+		padding: 0;
+		font-size: 0.9375rem;
+		font-weight: 600;
+	}
+
+	label {
+		position: relative;
+		flex: 1 1 auto;
+		cursor: pointer;
+	}
+
+	input {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	span {
+		display: grid;
+		place-items: center;
+		min-height: 48px;
+		padding: 6px 16px;
+		border: 2.5px solid transparent;
+		border-radius: 12px;
+		background: $tint;
+		font-weight: 600;
+		line-height: 1.25;
+		text-align: center;
+	}
+
+	input:checked + span {
+		border-color: $ink;
+	}
+
+	input:focus-visible + span {
+		outline: 3px solid $ink;
+		outline-offset: 3px;
+	}
+}
+
+/* The tree ---------------------------------------------------------------------------------------------------------- */
+
+.tree {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	justify-items: center;
+
+	ul {
+		display: grid;
+		grid-auto-columns: minmax(0, 1fr);
+		grid-auto-flow: column;
+		width: 100%;
+		border-top: 0;
+	}
+
+	li {
+		position: relative;
+		padding-top: 32px;
+
+		/* From the company down to everyone. */
+		&::before {
+			content: "";
+			position: absolute;
+			top: 0;
+			left: 50%;
+			height: 32px;
+			border-left: $branch;
+		}
+
+		&::after {
+			content: "";
+			position: absolute;
+			top: 16px;
+			right: 0;
+			left: 0;
+			border-top: $branch;
+		}
+
+		&:first-child::after {
+			left: 50%;
+		}
+
+		&:last-child::after {
+			right: 50%;
+		}
+
+		/* The line leaves the company only from the middle. */
+		&:not(:only-child)::before {
+			top: 16px;
+			height: 16px;
+		}
+	}
+}
+
+.tree__company {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: 100%;
+	padding: 10px 16px;
+	border: 1.5px solid $ink;
+	border-radius: 12px;
+	font-weight: 700;
+	line-height: 1.25;
+	letter-spacing: -0.015em;
+	overflow-wrap: anywhere;
+
+	&::after {
+		content: "";
+		position: absolute;
+		top: 100%;
+		left: 50%;
+		height: 17px;
+		border-left: $branch;
+	}
+}
+
+.tree__person {
+	display: grid;
+	justify-items: center;
+	gap: 6px;
+	padding: 0 4px;
+	text-align: center;
+
+	p {
+		min-width: 0;
+		max-width: 100%;
+	}
+
+	b,
+	strong,
+	span {
+		display: block;
+		overflow-wrap: anywhere;
+	}
+
+	b {
+		font-size: 1.375rem;
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.04em;
+	}
+
+	strong {
+		margin-top: 3px;
+		font-size: 0.9375rem;
+		line-height: 1.2;
+	}
+
+	span {
+		margin-top: 3px;
+		color: $muted;
+		font-size: 0.875rem;
+		line-height: 1.25;
+	}
+
+	button {
+		min-height: 44px;
+		padding: 0 6px;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+}
+
+/* More than three people don't fit side by side, so the tree grows down. */
+.tree.is-long {
+	justify-items: stretch;
+
+	.tree__company {
+		justify-self: start;
+
+		&::after {
+			/* Its own border counts too. */
+			left: 22.5px;
+		}
+	}
+
+	ul {
+		grid-auto-flow: row;
+	}
+
+	li {
+		padding: 16px 0 0 56px;
+
+		&::before,
+		&:not(:only-child)::before {
+			top: 0;
+			left: 24px;
+			height: 100%;
+		}
+
+		&:last-child::before {
+			height: 48px;
+		}
+
+		&::after,
+		&:first-child::after,
+		&:last-child::after {
+			top: 48px;
+			right: auto;
+			left: 24px;
+			width: 28px;
+		}
+	}
+
+	.tree__person {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: center;
+		justify-items: start;
+		gap: 12px;
+		padding: 0;
+		text-align: left;
+	}
+}
+
+/* Where each link goes ---------------------------------------------------------------------------------------------- */
+
+.contacts {
+	display: grid;
+	gap: 12px;
+
+	li {
+		display: grid;
+		gap: 12px;
+		padding: 14px 16px 16px;
+		border: 1.5px solid $line;
+		border-radius: 18px;
+	}
+
+	owner-ring {
+		width: 50px;
+	}
+}
+
+.contacts__who {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px;
+
+	p {
+		flex: 1 1 100px;
+		min-width: 0;
+		line-height: 1.25;
+		overflow-wrap: anywhere;
+	}
+
+	p span {
+		display: block;
+		color: $muted;
+		font-size: 0.875rem;
+	}
+}
+
+.switch {
+	display: flex;
+	padding: 3px;
+	border-radius: 12px;
+	background: #e9e6e2;
+
+	button {
+		min-height: 40px;
+		padding: 0 12px;
+		border-radius: 9px;
+		font-size: 0.875rem;
+		font-weight: 700;
+
+		&[aria-pressed="true"] {
+			background: #fff;
+			box-shadow: 0 1px 3px rgb(12 10 8 / 25%);
+		}
+	}
+}
+
+/* Who has verified -------------------------------------------------------------------------------------------------- */
+
+.rows__who {
+	flex: 1;
+	min-width: 0;
+	overflow-wrap: anywhere;
+
+	.error {
+		color: #b3261e;
+	}
+}
+
+.other {
+	min-height: 32px;
+	color: $muted;
+	font-size: 0.875rem;
+	text-align: left;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.again {
+	flex: none;
+	max-width: 45%;
+	min-height: 44px;
+	padding: 6px 14px;
+	border: 1.5px solid #8a8682;
+	border-radius: 12px;
+	background: #fff;
+	font-size: 0.9375rem;
+	font-weight: 600;
+	line-height: 1.25;
+}
+
+.main-button--link {
+	display: grid;
+	place-items: center;
+	color: $ink;
+	text-decoration: none;
+}
+
+@media (min-width: $wide) {
+	.pair {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.tree__person {
+		b {
+			font-size: 1.625rem;
+		}
+
+		strong {
+			font-size: 1rem;
+		}
+	}
+}

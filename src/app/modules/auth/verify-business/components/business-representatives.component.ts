@@ -204,7 +204,7 @@ export class BusinessRepresentativesComponent {
 	}
 
 	removeMember(index: number): void {
-		this.session.removeRepresentative(index);
+		if (!this.session.busy) this.session.removeRepresentative(index).subscribe();
 	}
 
 	verifyIdentity(rep: CompanyRepresentative): void {
