@@ -1973,6 +1973,7 @@
     "closed_sub": "请联系为您开通访问权限的公司。",
     "open_title": "您已登录",
     "open_sub": "正在打开 {{app}}",
+    "stay_sub": "您可以关闭此页面。",
     "human_id_title": "出示您的 HumanID 二维码",
     "human_id_sub": "将二维码对准摄像头，然后拍一张自拍。",
     "human_id_picture": "使用二维码图片",

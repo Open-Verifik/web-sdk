@@ -1973,6 +1973,7 @@
     "closed_sub": "Contact the company that gave you access.",
     "open_title": "You’re in",
     "open_sub": "Opening {{app}}",
+    "stay_sub": "You can close this page.",
     "human_id_title": "Show your HumanID code",
     "human_id_sub": "Hold the QR code in front of the camera. After that comes a selfie.",
     "human_id_picture": "Use a picture of it",

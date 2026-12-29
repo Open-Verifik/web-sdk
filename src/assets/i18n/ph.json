@@ -1973,6 +1973,7 @@
     "closed_sub": "Makipag-ugnayan sa kompanyang nagbigay sa iyo ng access.",
     "open_title": "Nakapasok ka na",
     "open_sub": "Binubuksan ang {{app}}",
+    "stay_sub": "Maaari mo nang isara ang page na ito.",
     "human_id_title": "Ipakita ang HumanID code mo",
     "human_id_sub": "Itapat ang QR code sa camera. Selfie ang kasunod.",
     "human_id_picture": "Gumamit ng larawan nito",
