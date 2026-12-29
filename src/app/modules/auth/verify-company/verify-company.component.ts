@@ -22,6 +22,7 @@ import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.servic
 import { VerifyBusinessSessionService } from "../verify-business/verify-business-session.service";
 import {
 	BusinessScreen,
+	CompanyRepresentative,
 	CorporateDocument,
 	CorporateDocumentCategory,
 	DocumentSlotFromApi,
@@ -41,38 +42,68 @@ import {
 	withoutCheckDigit,
 } from "./company-profile";
 import { base64Of } from "./paper-file";
-import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom } from "./papers-flow";
+import { Contact, isContact, OwnersAction } from "./owners-flow";
+import { OwnersPageComponent } from "./owners-page.component";
+import { OwnersEngine, OwnersSession } from "./owners-session";
+import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom, papersSeal } from "./papers-flow";
 import { PapersPageComponent } from "./papers-page.component";
 import { PapersSession } from "./papers-session";
 
 /** The steps that only today's pages have for now. */
-const ON_TODAYS_PAGES = new Set<BusinessScreen>(["representatives", "review", "submitted"]);
+const ON_TODAYS_PAGES = new Set<BusinessScreen>(["submitted"]);
+/** These steps lead themselves. The session only opens them. */
+const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "review"]);
 
-/** The new company and papers steps on today's engine: `/company/:projectId`. The next steps open on today's pages. */
+/** The new company, papers and owners steps on today's engine: `/company/:projectId`. The next steps open on today's pages. */
 @Component({
 	selector: "verify-company",
 	standalone: true,
-	imports: [CommonModule, CompanyPageComponent, PapersPageComponent],
+	imports: [CommonModule, CompanyPageComponent, OwnersPageComponent, PapersPageComponent],
 	providers: [VerifyBusinessSessionService],
 	template: `
-		<papers-page
-			*ngIf="isInPapers; else company"
-			[busy]="session.busy"
-			[canExplain]="session.flowPolicy.allowPartialSubmissionWithNotes"
+		<owners-page
+			*ngIf="isInOwners; else before"
+			[busy]="ownersStep.isBusy"
 			[color]="session.rawBranding['buttonColor']"
-			[differences]="papersStep.differences"
 			[draft]="draft"
 			[error]="session.error || ''"
-			[facts]="papersStep.facts"
-			[paper]="papersStep.paper"
-			[papers]="papers"
-			[problem]="papersStep.problem"
-			[registry]="seenRegistry"
+			[failed]="ownersStep.failed"
+			[id]="ownersStep.id"
+			[inviting]="ownersStep.inviting"
+			[kind]="ownersStep.kind"
+			[me]="me"
+			[myLink]="myLink"
+			[papers]="papersSeal(papers)"
+			[people]="session.representatives"
+			[person]="ownersStep.draft"
+			[policy]="session.flowPolicy"
 			[project]="project"
-			[screen]="papersStep.screen"
+			[registry]="seenRegistry"
+			[reminded]="ownersStep.reminded"
+			[screen]="ownersStep.screen"
 			[textColor]="session.rawBranding['buttonTextColor']"
-			(acted)="actOnPapers($event)"
-		></papers-page>
+			(acted)="actOnOwners($event)"
+		></owners-page>
+		<ng-template #before>
+			<papers-page
+				*ngIf="isInPapers; else company"
+				[busy]="session.busy"
+				[canExplain]="session.flowPolicy.allowPartialSubmissionWithNotes"
+				[color]="session.rawBranding['buttonColor']"
+				[differences]="papersStep.differences"
+				[draft]="draft"
+				[error]="session.error || ''"
+				[facts]="papersStep.facts"
+				[paper]="papersStep.paper"
+				[papers]="papers"
+				[problem]="papersStep.problem"
+				[registry]="seenRegistry"
+				[project]="project"
+				[screen]="papersStep.screen"
+				[textColor]="session.rawBranding['buttonTextColor']"
+				(acted)="actOnPapers($event)"
+			></papers-page>
+		</ng-template>
 		<ng-template #company>
 			<company-page
 				[busy]="session.busy"
@@ -95,10 +126,14 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	canLookUp = false;
 	countries: string[] = [];
 	draft: CompanyDraft = emptyCompany();
+	isInOwners = false;
 	isInPapers = false;
+	/** Whoever is filling this in, among the people. */
+	me = "";
 	papers: Paper[] = [];
 	screen: CompanyScreen = "opening";
 
+	readonly papersSeal = papersSeal;
 	readonly session = inject(VerifyBusinessSessionService);
 
 	private _asking: Subscription | null = null;
@@ -124,6 +159,22 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		},
 		(to) => this._leavePapers(to),
 	);
+
+	readonly ownersStep = new OwnersSession(this._ownersEngine(), (to) => {
+		this.isInOwners = false;
+
+		if (to === "next") this._goOn();
+		else this.isInPapers = true;
+	});
+
+	/** Where whoever fills this in verifies, on today's page. */
+	get myLink(): string | null {
+		const token = this.session.representatives.find(({ _id }) => _id === this.me)?.kycToken;
+
+		return token
+			? `${window.location.origin}/verify/${this.session.projectId}?token=${encodeURIComponent(token)}&rep=1&handoff=1`
+			: null;
+	}
 
 	get project(): string {
 		return this.session.project?.name?.trim() || "";
@@ -252,21 +303,30 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		this._changes.detectChanges();
 	}
 
+	async actOnOwners(action: OwnersAction): Promise<void> {
+		this.session.error = null;
+
+		const acting = this.ownersStep.act(action);
+
+		this._changes.detectChanges();
+		await acting;
+		this._changes.detectChanges();
+	}
+
 	/** Shows what the session is doing. The company's own screens stay where the person left them. */
 	private _follow(): void {
 		const { screen } = this.session;
 
 		this._refreshPapers();
 
-		// These steps lead themselves. The session only opens them.
-		if (this.isInPapers || (this.screen !== "opening" && (screen === "documents" || screen === "representatives"))) {
+		if (this.isInOwners || this.isInPapers || (this.screen !== "opening" && LED_HERE.has(screen))) {
 			this._changes.detectChanges();
 			return;
 		}
 
 		// A request for changes stays on today's pages until the results have their own.
-		if (this.session.dossierStatus?.toUpperCase() === "CHANGES_REQUESTED" && screen === "documents") this._goOn();
-		else if (screen === "documents" || screen === "representatives") void this._openPapers(screen === "representatives");
+		if (this.session.dossierStatus?.toUpperCase() === "CHANGES_REQUESTED" && LED_HERE.has(screen)) this._goOn();
+		else if (LED_HERE.has(screen)) void this._openPapers(screen !== "documents");
 		else if (ON_TODAYS_PAGES.has(screen)) this._goOn();
 		else if (screen === "loading") this.screen = "opening";
 		else if (screen === "upgrade") this._show("unavailable");
@@ -299,7 +359,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		this.isInPapers = true;
 		this._refreshPapers();
 
-		if (isPast && !nextPaper(this.papers)) this._goOn();
+		if (isPast && !nextPaper(this.papers)) this._openOwners();
 		else this.papersStep.screen = "papers";
 
 		this._changes.detectChanges();
@@ -311,12 +371,86 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 	private _leavePapers(to: "back" | "next"): void {
 		if (to === "next") {
-			this._goOn();
+			this._openOwners();
 			return;
 		}
 
 		this.isInPapers = false;
 		this.screen = "contact";
+	}
+
+	private _openOwners(): void {
+		this.me = this._rememberedMe();
+		this.isInPapers = false;
+		this.isInOwners = true;
+		this.ownersStep.open();
+	}
+
+	private _ownersEngine(): OwnersEngine {
+		const page = this;
+
+		return {
+			contact: () => {
+				const { email, phone } = this.session.company;
+
+				return { email, phone: isContact({ by: "phone", to: phone }) ? phone : "" };
+			},
+			country: () => this.draft.country,
+			follow: (isOn) => (isOn ? this.session.startPollingRepKyc() : this.session.stopPolling()),
+			get me() {
+				return page.me;
+			},
+			set me(id: string) {
+				page.me = id;
+				page._rememberMe(id);
+			},
+			people: () => this.session.representatives,
+			policy: () => this.session.flowPolicy,
+			registryName: () => this.draft.representative,
+			remove: (person) => this._answerOf(this.session.removeRepresentative(this.session.representatives.indexOf(person))),
+			save: (person) => this._savePerson(person),
+			send: (person, by) => this._sendLink(person, by),
+		};
+	}
+
+	private async _savePerson(person: CompanyRepresentative): Promise<CompanyRepresentative | null> {
+		const known = new Set(this.session.representatives.map(({ _id }) => _id));
+
+		if (!(await this._answerOf(this.session.saveRepresentative(person)))) return null;
+
+		const people = this.session.representatives;
+
+		return (
+			people.find(({ _id }) => (person._id ? _id === person._id : !known.has(_id))) ||
+			people.find(({ documentNumber }) => documentNumber === person.documentNumber) ||
+			null
+		);
+	}
+
+	/** The page shows which link didn't leave, next to its person. */
+	private async _sendLink(person: CompanyRepresentative, by: Contact["by"]): Promise<boolean> {
+		const isSent = await this._answerOf(this.session.dispatchRepInvite(person, by === "email" ? "email" : "sms"));
+
+		this.session.error = null;
+		if (isSent) person.kycStatus = "INVITED";
+
+		return isSent;
+	}
+
+	private _rememberedMe(): string {
+		try {
+			return localStorage.getItem(`kyb_me:${this.session.registrationId}`) || "";
+		} catch {
+			return "";
+		}
+	}
+
+	private _rememberMe(id: string): void {
+		try {
+			localStorage.setItem(`kyb_me:${this.session.registrationId}`, id);
+		} catch {
+			// Without storage the page only forgets who this is on the next visit.
+		}
 	}
 
 	private _correct(changes: Pick<PaperDifference, "field" | "paper">[]): Promise<boolean> {

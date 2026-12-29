@@ -490,6 +490,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					firstName: r.firstName || parts[0] || "",
 					lastName: r.lastName || parts.slice(1).join(" ") || "",
 					role: r.role || "legal_representative",
+					isPrimaryRepresentative: Boolean(r.isPrimaryRepresentative),
 					isUBO: Boolean(r.isUBO),
 					ownershipPercentage: Number(r.ownershipPercentage) || 0,
 					documentType: r.documentType || "CC",
@@ -720,6 +721,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						firstName: updatedRaw.firstName || rep.firstName || parts[0] || "",
 						lastName: updatedRaw.lastName || rep.lastName || parts.slice(1).join(" ") || "",
 						role: updatedRaw.role || rep.role,
+						isPrimaryRepresentative: Boolean(updatedRaw.isPrimaryRepresentative),
 						isUBO: Boolean(updatedRaw.isUBO),
 						ownershipPercentage: Number(updatedRaw.ownershipPercentage) || 0,
 						documentType: updatedRaw.documentType || rep.documentType,
@@ -751,15 +753,47 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			);
 	}
 
-	removeRepresentative(repIndex: number): void {
-		this.representatives.splice(repIndex, 1);
-		this.changed.next();
+	/** Takes a person out on the server too, or they would be back on the next visit. */
+	removeRepresentative(repIndex: number): Observable<boolean> {
+		const rep = this.representatives[repIndex];
+
+		if (!this.registrationId || !rep?._id) return this._notSaved();
+
+		this.busy = true;
+		this.error = null;
+
+		return this._http
+			.delete<any>(`${this.apiUrl}/v2/business-registrations/${this.registrationId}/representatives/${rep._id}`, {
+				headers: this._getAuthHeaders(),
+			})
+			.pipe(
+				map((res) => {
+					this.busy = false;
+					if (!res?.success) {
+						this._notSaved();
+						return false;
+					}
+					this.representatives = this.representatives.filter(({ _id }) => _id !== rep._id);
+					this.changed.next();
+					return true;
+				}),
+				catchError((err) => {
+					this.busy = false;
+					this.error = this._errorText(err, "verifyBusiness.errNotSaved");
+					this.changed.next();
+					return of(false);
+				}),
+			);
 	}
 
 	dispatchRepInvite(
 		rep: CompanyRepresentative,
 		channel: "email" | "sms" | "whatsapp" | "both" = "email",
 	): Observable<boolean> {
+		// The server says which messages really left. An older one doesn't say.
+		const isSent = (data: any) =>
+			![data?.emailSent, data?.smsSent].includes(false) || (channel !== "sms" && data.emailSent) || (channel !== "email" && data.smsSent);
+
 		if (!this.registrationId || !rep._id) return this._notSaved("verifyBusiness.inviteFailed");
 
 		const body = {
@@ -774,7 +808,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			})
 			.pipe(
 				map((res) => {
-					if (res?.success) {
+					if (res?.success && isSent(res.data)) {
 						rep.inviteSentAt = new Date().toISOString();
 						if (res?.data?.kycToken) {
 							rep.kycToken = res.data.kycToken;

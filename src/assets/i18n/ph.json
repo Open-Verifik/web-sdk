@@ -2259,6 +2259,95 @@
         "title": "Bakit wala ito sa iyo?",
         "sub": "Makikita ng {{project}} ang sagot mo at maaaring hingin ang papeles sa ibang araw."
       }
+    },
+    "owners": {
+      "aside": "Ngayon, ang mga taong nasa likod nito",
+      "asideSub": "Sino ang pumipirma at sino ang may-ari.",
+      "asideLive": "Malapit nang makumpleto",
+      "asideLiveSub": "Lalabas ang selyo ng mga may-ari kapag na-verify na ang lahat.",
+      "sign": {
+        "title": "Maaari ka bang pumirma para sa kumpanya?",
+        "sub": "Si {{name}} ang nasa rehistro.",
+        "me": "Oo, ako iyon",
+        "meSub": "Ako ang legal na kinatawan nito",
+        "other": "Ibang tao ang pumipirma",
+        "otherSub": "Pinupunan ko ito para sa kanya"
+      },
+      "person": {
+        "me": "Ngayon, tungkol sa iyo",
+        "signer": "Sino ang pumipirma para sa kumpanya?",
+        "owner": "Sino ang kulang?",
+        "edit": "Ano ang kailangang baguhin?",
+        "sub": "Eksakto kung paano nakasulat sa ID.",
+        "locked": "Na-verify na ang taong ito, kaya hindi na mababago ang pangalan at ID.",
+        "first": "Pangalan",
+        "last": "Apelyido",
+        "id": "Aling ID?",
+        "number": "Numero ng ID",
+        "share": "Bahagi sa kumpanya, sa porsiyento",
+        "none": "Isulat ang 0 kung wala siyang bahagi.",
+        "verifies": "Kapag {{share}}% o higit pa, magve-verify din ang taong ito.",
+        "add": "Idagdag sa kumpanya",
+        "save": "I-save ang pagbabago",
+        "remove": "Alisin ang taong ito",
+        "removeYes": "Oo, alisin"
+      },
+      "id": {
+        "ID": "Pambansang ID",
+        "CC": "Citizen card",
+        "CE": "Foreigner card",
+        "PASSPORT": "Pasaporte"
+      },
+      "all": {
+        "title": "Sila ba ang mga may-ari?",
+        "titleSigners": "Sila ba ang mga tao?",
+        "sub": "Kailangang mag-verify ang may {{share}}% o higit pa, pati ang pumipirma.",
+        "subSigners": "Kailangang mag-verify ang pumipirma para sa kumpanya.",
+        "rest": "Wala pang may-ari ang {{free}}%. Kung may taong may {{share}}% o higit pa, idagdag siya.",
+        "yes": "Oo, kumpleto na",
+        "add": "Magdagdag ng tao",
+        "change": "Baguhin"
+      },
+      "links": {
+        "title": "Saan namin ipapadala ang mga link?",
+        "sub": "Mag-isang nagve-verify ang bawat tao, sa sarili niyang telepono.",
+        "how": "Paano makontak si {{name}}",
+        "failed": "Hindi ito dumating. Suriin, o subukan ang isa pang paraan.",
+        "send": "Ipadala ang mga link",
+        "sending": "Ipinapadala…",
+        "later": "Gagawin ko mamaya"
+      },
+      "live": {
+        "title": "{{count}} sa {{total}} ang na-verify",
+        "sub": "Kusa itong nag-a-update.",
+        "all": "Na-verify na ang lahat ng kailangan.",
+        "me": "I-verify ang sarili ko ngayon",
+        "without": "Magpatuloy nang hindi naghihintay",
+        "change": "Baguhin ang mga tao",
+        "send": "Ipadala ang link",
+        "again": "Ipadala ulit",
+        "sent": "Kakapadala lang",
+        "other": "Gumamit ng ibang email o telepono"
+      },
+      "state": {
+        "done": "Na-verify na",
+        "failed": "Hindi na-verify",
+        "invited": "Naipadala ang link",
+        "review": "Sinusuri",
+        "started": "Nagsimula na",
+        "waiting": "Wala pang link",
+        "hasTo": "Kailangang mag-verify",
+        "noNeed": "Hindi kailangang mag-verify",
+        "you": "Ikaw"
+      },
+      "error": {
+        "name": "Isulat ang pangalan.",
+        "number": "Isulat ang numero ng ID, hindi bababa sa 4 na karakter.",
+        "share": "Sumulat ng numero mula 0 hanggang {{free}}. May may-ari na ang natitira.",
+        "email": "Isulat ang buong email, tulad ng name@company.com.",
+        "phone": "Magsimula sa + at country code.",
+        "shareAny": "Sumulat ng numero mula 0 hanggang {{free}}."
+      }
     }
   }
 }

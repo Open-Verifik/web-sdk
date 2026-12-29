@@ -2259,6 +2259,95 @@
         "title": "Why don't you have it?",
         "sub": "{{project}} will see your answer and may ask you for the paper later."
       }
+    },
+    "owners": {
+      "aside": "Now the people behind it",
+      "asideSub": "Who signs, and who owns it.",
+      "asideLive": "Almost complete",
+      "asideLiveSub": "The owners' seal lands when everyone has verified.",
+      "sign": {
+        "title": "Can you sign for the company?",
+        "sub": "The registry names {{name}}.",
+        "me": "Yes, that's me",
+        "meSub": "I'm its legal representative",
+        "other": "Someone else signs",
+        "otherSub": "I'm filling this in for them"
+      },
+      "person": {
+        "me": "Now, about you",
+        "signer": "Who signs for the company?",
+        "owner": "Who is missing?",
+        "edit": "What needs to change?",
+        "sub": "Exactly as it is on the ID.",
+        "locked": "This person has already verified, so their name and ID stay as they are.",
+        "first": "First name",
+        "last": "Last name",
+        "id": "Which ID?",
+        "number": "ID number",
+        "share": "Share of the company, in percent",
+        "none": "Write 0 if they own no part of it.",
+        "verifies": "With {{share}}% or more, this person verifies too.",
+        "add": "Add to the company",
+        "save": "Save the change",
+        "remove": "Take this person out",
+        "removeYes": "Yes, take them out"
+      },
+      "id": {
+        "ID": "National ID",
+        "CC": "Citizen's card",
+        "CE": "Foreigner's card",
+        "PASSPORT": "Passport"
+      },
+      "all": {
+        "title": "Are these the owners?",
+        "titleSigners": "Are these the people?",
+        "sub": "Everyone with {{share}}% or more has to verify, and so does whoever signs.",
+        "subSigners": "Whoever signs for the company has to verify.",
+        "rest": "{{free}}% has no owner yet. If someone has {{share}}% or more, add them.",
+        "yes": "Yes, that's everyone",
+        "add": "Add someone",
+        "change": "Change"
+      },
+      "links": {
+        "title": "Where do we send their links?",
+        "sub": "Each person verifies alone, on their own phone.",
+        "how": "How to reach {{name}}",
+        "failed": "It didn't arrive. Check it, or try the other way.",
+        "send": "Send the links",
+        "sending": "Sending…",
+        "later": "I'll do it later"
+      },
+      "live": {
+        "title": "{{count}} of {{total}} verified",
+        "sub": "This updates by itself.",
+        "all": "Everyone who had to verify has done it.",
+        "me": "Verify myself now",
+        "without": "Go on without waiting",
+        "change": "Change who's here",
+        "send": "Send the link",
+        "again": "Send it again",
+        "sent": "Sent just now",
+        "other": "Use another email or phone"
+      },
+      "state": {
+        "done": "Verified",
+        "failed": "Couldn't verify",
+        "invited": "Link sent",
+        "review": "Being reviewed",
+        "started": "Started",
+        "waiting": "No link yet",
+        "hasTo": "Has to verify",
+        "noNeed": "Doesn't have to verify",
+        "you": "You"
+      },
+      "error": {
+        "name": "Write the name.",
+        "number": "Write the ID number, with at least 4 characters.",
+        "share": "Write a number from 0 to {{free}}. The rest already has an owner.",
+        "email": "Write a full email, like name@company.com.",
+        "phone": "Start with + and the country code.",
+        "shareAny": "Write a number from 0 to {{free}}."
+      }
     }
   }
 }
