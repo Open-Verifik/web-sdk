@@ -338,7 +338,7 @@
 								{{ t("v4.pickIssued") }}
 								<select [ngModel]="session.country" (ngModelChange)="pickCountry($event)" name="idCountry" [attr.aria-invalid]="countryMissing ? 'true' : null">
 									<option value="" disabled>{{ t("v4.pickCountry") }}</option>
-									<option *ngFor="let option of session.countries" [value]="option.country">{{ option.country }}</option>
+									<option *ngFor="let issuer of issuers; trackBy: byCountry" [value]="issuer.country">{{ issuer.name }}</option>
 								</select>
 							</label>
 							<p class="v4-error" role="alert" *ngIf="countryMissing">{{ t("v4.pickCountryFirst") }}</p>
@@ -346,7 +346,7 @@
 								<button *ngFor="let category of session.categories" type="button" class="v4-id" [attr.data-kind]="category" (click)="pick(category)">
 									<span>
 										<strong>{{ t(categoryLabel(category)) }}</strong>
-										<small>{{ t(needsBack(category) ? "v4.pickBoth" : "v4.pickOne") }}</small>
+										<small *ngIf="saysSides(category)">{{ t(needsBack(category) ? "v4.pickBoth" : "v4.pickOne") }}</small>
 									</span>
 									<v4-art [kind]="category === 'passport' ? 'passport' : 'front'" [category]="category" [country]="session.country"></v4-art>
 								</button>
@@ -784,7 +784,7 @@
 	</ng-template>
 
 	<ng-template #sides let-side="side">
-		<div class="v4-sides" *ngIf="needsBack(session.category)">
+		<div class="v4-sides" *ngIf="needsBack(session.category) && saysSides(session.category)">
 			<span [class.is-done]="side === 'back'" [class.is-now]="side === 'front'">{{ t("v4.camFront") }}</span>
 			<span [class.is-now]="side === 'back'">{{ t("v4.camBack") }}</span>
 		</div>

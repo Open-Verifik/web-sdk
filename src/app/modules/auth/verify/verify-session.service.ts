@@ -373,6 +373,10 @@ export class VerifySessionService implements OnDestroy {
 		return (this.projectFlow.promptTemplates(this.country, this.category) || []).filter((item) => item && (item._id || item.name));
 	}
 
+	hasTemplates(category: string): boolean {
+		return Boolean(this.country && this.projectFlow?.promptTemplates(this.country, category)?.length);
+	}
+
 	get checkBarcode(): boolean {
 		return this.captureSide === "back" && Boolean(this.settings?.colombianBarcodeValidation);
 	}
@@ -2610,6 +2614,8 @@ export class VerifySessionService implements OnDestroy {
 		}
 
 		if (this.templates?.length) return this.templates[0];
+		// Another country's template can't read this person's ID.
+		if (this.isCompanyPerson) return null;
 		const all = this.projectFlow?.promptTemplates ? this.projectFlow.promptTemplates() : [];
 		if (all.length) return all[0];
 
@@ -3286,6 +3292,12 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _loadCountries(): void {
+		// The project's list says where companies are from. Their owners can have an ID from anywhere.
+		if (this.isCompanyPerson) {
+			this.countries = this._countries.countries.filter(({ code, country }) => code && country && country.toLowerCase() !== "all");
+			return;
+		}
+
 		const flowNames = (this.projectFlow?.allowedCountries() || []).filter((country) => country);
 		const projectNames = Array.isArray(this.project?.allowedCountries)
 			? this.project!.allowedCountries.filter((c: string) => c && c.toLowerCase() !== "all")
@@ -3333,7 +3345,8 @@ export class VerifySessionService implements OnDestroy {
 							: "Driver's License",
 				country: this.country,
 				documentCategory: this.category as any,
-				requiresBackSide: this.category === "government_id",
+				// Without a template the server says, once it has the front, whether it needs the back.
+				requiresBackSide: this.isCompanyPerson ? undefined : this.category === "government_id",
 				system: true,
 				active: true,
 			} as any;
