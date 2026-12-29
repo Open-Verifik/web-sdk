@@ -1459,7 +1459,8 @@ export class VerifySessionService implements OnDestroy {
 	private _checkCountry(response: { data: any }): void {
 		const allowed = response.data?.allowedCountries || this.project?.allowedCountries;
 
-		if (!allowed?.length || allowed.some((country: string) => String(country).toLowerCase() === "all")) {
+		// A KYB project's countries say where its companies are registered, not where their owners are today.
+		if (this.isCompanyPerson || !allowed?.length || allowed.some((country: string) => String(country).toLowerCase() === "all")) {
 			this._loadRegistrationOrStart();
 			return;
 		}
