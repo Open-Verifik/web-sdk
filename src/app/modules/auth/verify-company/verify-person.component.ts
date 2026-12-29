@@ -127,6 +127,9 @@ export class VerifyPersonComponent implements OnDestroy {
 		if (!v4 || this.v4) return;
 
 		this.v4 = v4;
+		// The project's own page is for its customers' sign-up, not for a person of a company.
+		// The engine starts counting down to it before it says that anything changed.
+		v4.session.hasReturnTo = true;
 		if (this.company?.language) v4.session.selectLanguage(this.company.language);
 		v4.session.changed.pipe(takeUntil(this._gone)).subscribe(() => this._follow());
 	}
@@ -271,8 +274,6 @@ export class VerifyPersonComponent implements OnDestroy {
 
 		if (!session) return;
 
-		// The project's own page is for its customers' sign-up, not for a person of a company.
-		session.hasReturnTo = true;
 		if (session.registration?.documentValidation) this._hasBegun = true;
 
 		const before = this.screen;

@@ -53,6 +53,15 @@ describe("a person's own page", () => {
 		history.replaceState(null, "");
 	});
 
+	it("stops the engine from leaving for the project's own page before anything changes", () => {
+		history.replaceState({ kybRedeemedToken: "tok" }, "");
+		page = TestBed.createComponent(VerifyPersonComponent).componentInstance;
+		session = { changed: new Subject<void>(), selectLanguage: () => undefined };
+		page.engine = { session } as any;
+
+		expect(session.hasReturnTo).toBeTrue();
+	});
+
 	it("never reaches an owner's camera before their share and their consent", () => {
 		open({});
 		expect(page.screen).toBe("start");

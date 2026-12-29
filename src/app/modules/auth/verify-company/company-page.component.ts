@@ -21,7 +21,7 @@ import {
 	TAX_NUMBER_NAMES,
 } from "./company-flow";
 import { CompanyShellComponent } from "./company-shell.component";
-import { localeOf, nameOfCountry } from "./company-words";
+import { longDate, nameOfCountry } from "./company-words";
 import { COUNTRY_JURISDICTIONS } from "../verify-business/verify-business-flow";
 import { EntityTypeOption } from "../verify-business/verify-business.types";
 
@@ -87,13 +87,7 @@ export class CompanyPageComponent implements OnChanges {
 	}
 
 	get founded(): string {
-		const [year, month, day] = this.draft.foundedOn.split("-").map(Number);
-
-		if (!year || !month || !day) return "";
-
-		return new Intl.DateTimeFormat(localeOf(this._transloco.getActiveLang()), { dateStyle: "long", timeZone: "UTC" }).format(
-			Date.UTC(year, month - 1, day),
-		);
+		return longDate(this.draft.foundedOn, this._transloco.getActiveLang());
 	}
 
 	get isFileOnTop(): boolean {

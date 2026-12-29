@@ -10,6 +10,7 @@ $wide: 960px;
 
 :host {
 	display: block;
+	width: 100%;
 }
 
 /* `:where` keeps these weaker than every rule below. */
