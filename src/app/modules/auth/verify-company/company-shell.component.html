@@ -1,45 +1,16 @@
 <div *transloco="let t" class="company" [class.is-tall]="isTall" [ngStyle]="palette">
-	<aside class="side">
-		<svg class="side__mini" viewBox="0 0 66 60" aria-hidden="true">
-			<path fill="#c9d0e4" d="M4 14a4 4 0 0 1 4-4H26l5 6H60a4 4 0 0 1 4 4V56H4Z" />
-			<rect
-				*ngFor="let sheet of miniSheets"
-				[attr.x]="sheet.x"
-				[attr.y]="sheet.y"
-				width="24"
-				height="30"
-				rx="1.5"
-				fill="#fff"
-				stroke="#8b93ad"
-			/>
-			<rect x="4" y="22" width="60" height="38" rx="4" fill="#fff" />
-			<path d="M4 26a4 4 0 0 1 4-4H60a4 4 0 0 1 4 4" fill="none" stroke="#8b93ad" />
-			<path d="M12 33h28M12 41h18" stroke="#aeb7cf" stroke-width="4" stroke-linecap="round" />
-		</svg>
-		<p class="side__project side__project--phone">{{ name || project }}</p>
-		<p class="side__project side__project--wide">{{ project }}</p>
-		<div class="side__seals" role="img" [attr.aria-label]="t('company.file.label', { count: doneCount })">
-			<svg *ngFor="let key of sealKeys" viewBox="0 0 48 48" [class.is-done]="seals[key] === 'done'" aria-hidden="true">
-				<path [attr.d]="sealShape" />
-				<path transform="translate(12 12)" [attr.d]="sealIcon(key)" />
-			</svg>
-		</div>
-		<div class="side__file">
-			<company-file
-				[project]="project"
-				[name]="name"
-				[taxNumber]="taxNumber"
-				[country]="country"
-				[representative]="representative"
-				[seals]="seals"
-				[sheets]="sheets"
-			></company-file>
-		</div>
-		<div class="side__words">
-			<p class="side__title">{{ title }}</p>
-			<p>{{ sub }}</p>
-		</div>
-	</aside>
+	<company-side
+		[country]="country"
+		[isTall]="isTall"
+		[name]="name"
+		[project]="project"
+		[representative]="representative"
+		[seals]="seals"
+		[sheets]="sheets"
+		[sub]="sub"
+		[taxNumber]="taxNumber"
+		[title]="title"
+	></company-side>
 
 	<main class="main">
 		<header class="bar">

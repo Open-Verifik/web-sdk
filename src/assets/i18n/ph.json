@@ -2116,7 +2116,9 @@
         "send": "Ipadala ang link",
         "again": "Ipadala ulit",
         "sent": "Kakapadala lang",
-        "other": "Gumamit ng ibang email o telepono"
+        "other": "Gumamit ng ibang email o telepono",
+        "otherShare": "Sabi ni {{name}}, {{said}}% ang pag-aari nila. {{share}}% ang nasa file.",
+        "noTries": "Wala nang natitirang pagsubok si {{name}}. Humingi ng tulong sa {{project}}."
       },
       "state": {
         "done": "Na-verify na",
@@ -2127,7 +2129,8 @@
         "waiting": "Wala pang link",
         "hasTo": "Kailangang mag-verify",
         "noNeed": "Hindi kailangang mag-verify",
-        "you": "Ikaw"
+        "you": "Ikaw",
+        "declined": "Tumanggi"
       },
       "error": {
         "name": "Isulat ang pangalan.",
@@ -2137,6 +2140,94 @@
         "phone": "Magsimula sa + at country code.",
         "shareAny": "Sumulat ng numero mula 0 hanggang {{free}}."
       }
+    },
+    "person": {
+      "aside": {
+        "me": "Ikaw naman",
+        "meSub": "Sa iyo ang huling selyo.",
+        "owner": "Kailangan ka ng isang kumpanya",
+        "ownerSub": "Tungkol lang sa iyo ang bahaging ito.",
+        "open": "Nag-e-expire ang mga link para protektahan ka.",
+        "told": "Wala ka nang ibang kailangang gawin.",
+        "passed": "Nakalagay na ang selyo mo",
+        "passedSub": "Salamat, {{name}}.",
+        "received": "Natanggap na ang bahagi mo",
+        "receivedSub": "Salamat, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, hinihiling ni {{by}} na magpa-verify ka",
+        "titleNoOne": "{{name}}, hinihiling ng isang kumpanya na magpa-verify ka",
+        "sub": "Nagbubukas ang {{company}} ng file sa {{project}}, at kailangang ipakita ng mga taong nasa likod nito kung sino sila.",
+        "unknown": "Hindi ko kilala ang kumpanyang ito"
+      },
+      "share": {
+        "title": "Pag-aari mo ba ang {{share}}% ng {{company}}?",
+        "yes": "Oo, tama iyan",
+        "other": "Iba ang porsyento ko",
+        "no": "Wala akong pag-aari rito"
+      },
+      "otherShare": {
+        "title": "Gaano karami ang pag-aari mo?",
+        "sub": "Sa porsyento. Makikita ito ng {{project}} at ng kumpanya.",
+        "error": "Maglagay ng numero mula 0 hanggang 100, na hindi {{share}}."
+      },
+      "stranger": {
+        "title": "Ano ang mali?",
+        "sub": "Ang {{project}} lang ang makakakita ng dahilan mo. Makikita lang ng kumpanya na tumanggi ka.",
+        "wrong": "Maling tao ang nakuha nila",
+        "wrongSub": "Hindi ko kilala ang kumpanyang ito o ang mga taong ito.",
+        "left": "Hindi ako may-ari",
+        "leftSub": "Umalis na ako, o hindi ako kailanman nagkaroon ng bahagi.",
+        "fraud": "May gumagamit ng pangalan ko",
+        "fraudSub": "Sa tingin ko, panloloko ito.",
+        "back": "Bumalik"
+      },
+      "told": {
+        "title": "Salamat sa pagsabi sa amin",
+        "sub": "Hindi ka na namin susulatan tungkol sa kumpanyang ito. Puwede mo nang isara ang page na ito."
+      },
+      "you": {
+        "sub": "Kailangang malaman ng {{project}} na ikaw talaga ito.",
+        "subBy": "Kailangang malaman ng {{project}} na ikaw talaga ito. Makikita lang ni {{by}} kung natapos ka na."
+      },
+      "passed": {
+        "title": "Ikaw nga iyan, {{name}}",
+        "sub": "Nasa {{project}} na ang kailangan nito mula sa iyo. Puwede mo nang isara ang page na ito.",
+        "subMe": "Nasa file na ng kumpanya ang selyo mo.",
+        "subBy": "Makikita ni {{by}} na natapos ka na. Puwede mo nang isara ang page na ito.",
+        "share": "Ang bahagi mo",
+        "shareSub": "Sinabi mong pag-aari mo ang {{share}}%",
+        "match": "Tugma ang mukha mo sa ID mo"
+      },
+      "received": {
+        "title": "Natanggap na namin, {{name}}",
+        "sub": "Sinusuri na ito ng {{project}}. Wala ka munang ibang kailangang gawin."
+      },
+      "failed": {
+        "title": "Hindi ka namin ma-verify",
+        "subMe": "Bumalik sa file ng kumpanya para subukan ulit.",
+        "subBy": "Hilingin kay {{by}} na padalhan ka ng bagong link. Magsisimula ito ng panibagong verification.",
+        "id": "Gamitin ang orihinal na ID, buo at nasa maliwanag na lugar.",
+        "face": "Huwag takpan ang mukha at tumingin nang diretso sa camera."
+      },
+      "expired": {
+        "title": "Nag-expire na ang link na ito",
+        "until": "Gumana ito hanggang {{date}}.",
+        "to": "Ipapadala namin ang bago sa {{to}}.",
+        "go": "Padalhan ako ng bagong link",
+        "failed": "Hindi namin ito naipadala. Subukan ulit maya-maya."
+      },
+      "renewed": {
+        "title": "Paparating na ang bago mong link",
+        "sub": "Ipinadala namin ito sa {{to}}. Hindi na gagana ang luma.",
+        "spam": "Kung hindi ito dumating sa loob ng ilang minuto, tingnan ang spam folder mo."
+      },
+      "replaced": {
+        "sub": "May mas bagong link. Hanapin ang pinakahuling mensahe tungkol sa {{project}}.",
+        "subNoOne": "Humingi ng bago sa nagpadala nito sa iyo."
+      },
+      "cannotOpen": "Hindi namin mabuksan ang page na ito",
+      "return": "Bumalik sa file ng kumpanya"
     }
   },
   "v4": {

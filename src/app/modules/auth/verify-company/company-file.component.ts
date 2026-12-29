@@ -119,7 +119,9 @@ export class CompanyFileComponent {
 	@Input() sheets: FileSheet[] = [];
 	@Input() taxNumber = "";
 
-	readonly keys = SEAL_KEYS;
+	/** Only the seals whose state is known. */
+	@Input() keys: readonly SealKey[] = SEAL_KEYS;
+
 	readonly shape = SEAL_SHAPE;
 
 	get doneCount(): number {

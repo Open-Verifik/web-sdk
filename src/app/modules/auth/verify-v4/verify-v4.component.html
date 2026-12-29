@@ -1,12 +1,13 @@
 <ng-container *transloco="let t">
-	<div class="v4" [attr.data-layout]="layout" [attr.data-view]="view" [class.has-pass]="view !== 'loading'" [ngStyle]="palette">
+	<div class="v4" [attr.data-layout]="layout" [attr.data-view]="view" [class.has-pass]="view !== 'loading'" [class.has-side]="side" [ngStyle]="palette">
 		<div *ngIf="view === 'loading'; else flow" class="v4-loading" role="status" [attr.aria-label]="t('verify.identityVerification')">
 			<span class="v4-spinner"></span>
 		</div>
 
 		<ng-template #flow>
 			<!-- The person's pass ------------------------------------------------------------------------------- -->
-			<aside class="v4-side">
+			<ng-container *ngIf="side" [ngTemplateOutlet]="side"></ng-container>
+			<aside *ngIf="!side" class="v4-side">
 				<div class="v4-brand">
 					<span class="v4-logo" *ngIf="logo" [attr.data-shape]="logoMetrics.shape">
 						<img [src]="logo" [alt]="projectName" (load)="onLogoLoad($event)" />
@@ -34,7 +35,7 @@
 			<main class="v4-main">
 				<header class="v4-bar">
 					<button
-						*ngIf="session.showHeader && (session.history.length > 0 || session.sheet || versions.length)"
+						*ngIf="page ? canLeavePage : session.showHeader && (session.history.length > 0 || session.sheet || versions.length)"
 						type="button"
 						class="v4-square"
 						[attr.aria-label]="t('verify.back')"
@@ -45,7 +46,7 @@
 					<p *ngIf="layout === 'camera'; else stepText" class="v4-step">{{ t(categoryLabel(session.category)) }}</p>
 					<ng-template #stepText>
 						<p class="v4-step">
-							<ng-container *ngIf="isStepShown">{{ t("v4.step", { step: stepNumber, total: stepCount }) }}</ng-container>
+							<ng-container *ngIf="isStepShown && !side">{{ t("v4.step", { step: stepNumber, total: stepCount }) }}</ng-container>
 						</p>
 					</ng-template>
 					<button
@@ -59,12 +60,13 @@
 					</button>
 				</header>
 
-				<div class="v4-rep" *ngIf="session.repContext as rep">
+				<div class="v4-rep" *ngIf="!side && session.repContext as rep">
 					<strong>{{ rep.fullName }}</strong>
 					<span>{{ rep.documentType }}: {{ rep.documentNumber }}<ng-container *ngIf="rep.companyName"> · {{ rep.companyName }}</ng-container></span>
 				</div>
 
-				<div class="v4-body" [ngSwitch]="view">
+				<div class="v4-body" *ngIf="page"><ng-container [ngTemplateOutlet]="page"></ng-container></div>
+				<div class="v4-body" *ngIf="!page" [ngSwitch]="view">
 					<!-- Can't start -->
 					<section *ngSwitchCase="'upgrade'" class="v4-note">
 						<ng-container *ngTemplateOutlet="alertSeal"></ng-container>

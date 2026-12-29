@@ -57,7 +57,7 @@ const AROUND = 2 * Math.PI * 28;
 					stroke-linecap="round"
 				/>
 			</g>
-			<g *ngIf="state === 'failed'" transform="translate(40 38) scale(.56)">
+			<g *ngIf="state === 'failed' || state === 'declined'" transform="translate(40 38) scale(.56)">
 				<circle cx="24" cy="24" r="22" fill="#b3261e" stroke="#fff" stroke-width="4" />
 				<path
 					transform="translate(12 12)"

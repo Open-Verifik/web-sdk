@@ -10,6 +10,7 @@ import {
 	needsLink,
 	ownersSeal,
 	personNamed,
+	saysOtherShare,
 	shareOf,
 	stateOfPerson,
 } from "./owners-flow";
@@ -94,5 +95,21 @@ describe("owners flow", () => {
 			"",
 		]);
 		expect([idTypesOf("CO")[0], idTypesOf("MX")[0], initialsOf(person(1))]).toEqual(["CC", "ID", "IC"]);
+	});
+
+	it("shows who said no and whose check failed, unless they have verified since", () => {
+		const said = { ownAnswer: { answer: "declined" } };
+
+		expect(
+			[said, { hasFailedCheck: true, kycStatus: "STARTED" as const }, { ...said, kycStatus: "COMPLETED" as const }].map((more) =>
+				stateOfPerson(person(25, more)),
+			),
+		).toEqual(["declined", "failed", "done"]);
+	});
+
+	it("tells the company about another share until it writes a new one", () => {
+		const ownAnswer = { answer: "different_share", companyShare: 25, statedShare: 0 };
+
+		expect([25, 20].map((share) => saysOtherShare(person(share, { ownAnswer })))).toEqual([0, null]);
 	});
 });

@@ -2,21 +2,32 @@ import { CommonModule } from "@angular/common";
 import { Component, ElementRef, HostListener, inject, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { ActivatedRoute } from "@angular/router";
+import { TranslocoModule } from "@ngneat/transloco";
 
 import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen } from "../company-flow";
 import { CompanyPageComponent } from "../company-page.component";
 import { CompanyRepresentative } from "../../verify-business/verify-business.types";
 import { emptyPerson, OwnersAction, OwnersScreen, PersonDraft } from "../owners-flow";
 import { OwnersPageComponent } from "../owners-page.component";
+import { PersonAction, PersonScreen } from "../person-flow";
+import { PersonPageComponent } from "../person-page.component";
+import { PERSON_BUTTONS, wordsBeside } from "../verify-person.component";
+import { CompanyShellComponent } from "../company-shell.component";
+import { CompanySideComponent } from "../company-side.component";
+import { SealKey, SealState } from "../company-flow";
+import { V4TourPageComponent } from "../../verify-v4/tour/v4-tour-page.component";
 import { Paper, PaperAction, PaperScreen, papersSeal } from "../papers-flow";
 import { PapersPageComponent } from "../papers-page.component";
 import {
 	OwnersTourStep,
 	PapersTourStep,
+	PersonTourStep,
 	TOUR_COLORS,
 	TOUR_DIFFERENCES,
 	TOUR_FACTS,
+	TOUR_EXPIRED,
 	TOUR_ME,
+	TOUR_OWNER,
 	TOUR_PAGES,
 	TOUR_PROJECT,
 	TOUR_STEPS,
@@ -38,12 +49,80 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 @Component({
 	selector: "company-tour",
 	standalone: true,
-	imports: [CommonModule, CompanyPageComponent, OwnersPageComponent, PapersPageComponent],
+	imports: [
+		CommonModule,
+		CompanyPageComponent,
+		CompanyShellComponent,
+		CompanySideComponent,
+		OwnersPageComponent,
+		PapersPageComponent,
+		PersonPageComponent,
+		TranslocoModule,
+		V4TourPageComponent,
+	],
 	styleUrls: ["./company-tour.component.scss"],
 	template: `
 		<ng-container *ngIf="isPage; else outside">
+			<ng-container *ngIf="personStep as step; else notPerson">
+				<company-shell
+					*ngIf="step.isOnlyLink; else inFile"
+					[color]="color"
+					[project]="project"
+					[sub]="(step.person === 'replaced' ? 'company.person.aside.ownerSub' : 'company.person.aside.open') | transloco"
+					[title]="'company.person.aside.owner' | transloco"
+				>
+					<ng-container *ngTemplateOutlet="onePerson"></ng-container>
+				</company-shell>
+				<ng-template #inFile>
+					<v4-tour-page
+						[canLeave]="canLeavePerson"
+						[color]="color"
+						[colors]="buttons"
+						[insert]="step.person ? onePerson : null"
+						[side]="side"
+						[step]="step.camera || 'consent'"
+						(left)="actOnPerson({ do: 'back' })"
+						(moved)="turn(at + $event)"
+					></v4-tour-page>
+				</ng-template>
+				<ng-template #side>
+					<company-side
+						country="Mexico"
+						[isOnlyWide]="step.camera === 'front' || step.camera === 'selfie'"
+						[name]="draft.name"
+						[project]="project"
+						[representative]="step.isMe ? draft.representative : ''"
+						[seals]="personSeals"
+						[sheets]="step.isMe ? ['record', 'papers', 'owners'] : []"
+						[showsSeals]="!!step.isMe"
+						[sub]="words[1] | transloco: { name: personName.split(' ')[0], project: project }"
+						[taxNumber]="draft.taxNumber"
+						[title]="words[0] | transloco: { name: personName.split(' ')[0], project: project }"
+					></company-side>
+				</ng-template>
+				<ng-template #onePerson>
+					<person-page
+						*ngIf="step.person as screen"
+						[by]="step.isMe ? '' : 'Valeria'"
+						[canReturn]="!!step.isMe"
+						[company]="draft.name"
+						[confirmedShare]="step.isMe ? null : owner.share"
+						[expiredAt]="expiredAt"
+						[isMe]="!!step.isMe"
+						[name]="personName"
+						[project]="project"
+						[screen]="screen"
+						[sentTo]="owner.sentTo"
+						[share]="owner.share"
+						(acted)="actOnPerson($event)"
+					></person-page>
+				</ng-template>
+			</ng-container>
+		</ng-container>
+		<ng-template #notPerson>
 			<owners-page
 				*ngIf="ownersStep as step; else before"
+				[canVerify]="true"
 				[color]="color"
 				[draft]="draft"
 				[inviting]="invited"
@@ -85,7 +164,7 @@ type TourMessage = { at: number; color: string; type: "company-tour-show" } | { 
 					(acted)="act($event)"
 				></company-page>
 			</ng-template>
-		</ng-container>
+		</ng-template>
 
 		<ng-template #outside>
 			<div class="tour" [class.is-phone]="isPhone" [class.is-small]="isSmall">
@@ -135,7 +214,10 @@ export class CompanyTourComponent implements OnInit {
 	src: SafeResourceUrl | null = null;
 
 	readonly colors = TOUR_COLORS;
+	readonly buttons = PERSON_BUTTONS;
 	readonly differences = TOUR_DIFFERENCES;
+	readonly expiredAt = TOUR_EXPIRED;
+	readonly owner = TOUR_OWNER;
 	readonly facts = TOUR_FACTS;
 	readonly invited = tourPeople(TOUR_STEPS.findIndex((step) => "owners" in step && step.owners === "links"))
 		.map(({ _id }) => _id || "")
@@ -164,6 +246,32 @@ export class CompanyTourComponent implements OnInit {
 
 	get papersStep(): PapersTourStep | null {
 		return "paper" in this.step ? this.step : null;
+	}
+
+	get personStep(): PersonTourStep | null {
+		return "person" in this.step ? this.step : null;
+	}
+
+	get personName(): string {
+		return this.personStep?.isMe ? this.draft.representative : this.owner.name;
+	}
+
+	get canLeavePerson(): boolean {
+		const { person } = this.personStep || {};
+
+		return ["declined", "otherShare", "share", "stranger", "you"].includes(person || "");
+	}
+
+	get personSeals(): Partial<Record<SealKey, SealState>> {
+		const { isMe, person } = this.personStep || {};
+		const mine: Partial<Record<SealKey, SealState>> =
+			person === "passed" ? { you: "done" } : person === "received" ? { you: "waiting" } : {};
+
+		return isMe ? { company: "done", owners: "waiting", papers: "done", ...mine } : mine;
+	}
+
+	get words(): [string, string] {
+		return wordsBeside(this.personStep?.person || null, !!this.personStep?.isMe);
 	}
 
 	get step(): TourStep {
@@ -206,7 +314,8 @@ export class CompanyTourComponent implements OnInit {
 		const goTo = (owners: OwnersScreen, isMe = false) =>
 			this._goTo((step) => "owners" in step && step.owners === owners && (owners !== "person" || (step.kind === "me") === isMe));
 
-		if (action.do === "iSign" || action.do === "otherSigns") goTo("person", true);
+		if (action.do === "verifyMe") this._goTo((step) => "person" in step && !!step.isMe);
+		else if (action.do === "iSign" || action.do === "otherSigns") goTo("person", true);
 		else if (action.do === "add" || action.do === "edit") goTo("person");
 		else if (action.do === "save" || action.do === "remove" || action.do === "change") goTo("owners");
 		else if (action.do === "contact") goTo("links");
@@ -215,6 +324,30 @@ export class CompanyTourComponent implements OnInit {
 		else if (from === "person") goTo(this.people.length ? "owners" : "sign");
 		else if (from === "sign" || from === "owners") this._goTo((step) => "sent" in step && step.sent === 2);
 		else goTo("owners");
+	}
+
+	actOnPerson(action: PersonAction): void {
+		const { isMe, person: from } = this.personStep || {};
+		const goTo = (person: PersonScreen) => this._goTo((step) => "person" in step && step.person === person && !step.isMe);
+
+		if (action.do === "agree") {
+			const camera = window.innerWidth < 760 ? "front" : "handoff";
+
+			isMe ? this._goTo((step) => "person" in step && step.camera === camera) : goTo("passed");
+		} else if (action.do === "next") goTo(from === "start" ? "share" : "you");
+		else if (action.do === "share") goTo("you");
+		else if (action.do === "deny") goTo("told");
+		else if (action.do === "decline") goTo("declined");
+		else if (action.do === "renew") goTo("renewed");
+		else if (action.do === "stranger" || action.do === "otherShare") goTo(action.do);
+		else if (action.do === "return") this._move(this.at + 1);
+		else if (action.do === "back" && isMe) this._goTo((step) => "owners" in step && step.owners === "live");
+		else if (action.do === "back")
+			goTo(from === "declined" ? "you" : from === "otherShare" ? "share" : from === "you" ? "share" : "start");
+	}
+
+	turn(to: number): void {
+		this._move((to + this.steps.length) % this.steps.length);
 	}
 
 	go(to: number): void {
