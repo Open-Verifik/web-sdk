@@ -39,6 +39,7 @@ export interface MagicLinkInspectResponse {
 			titleColor?: string;
 			textColor?: string;
 		};
+		signInDesign?: "classic" | "door" | null;
 		verifyStyle?: string | null;
 		expiresAt: string;
 		oidcRequestId?: string | null;

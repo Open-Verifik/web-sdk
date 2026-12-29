@@ -147,6 +147,10 @@ export interface LoginSettings {
 	combinedSignIn?: "off" | "passkey_and_humanid";
 	/** With the combined sign-in, a person with no passkey yet saves their first one after their HumanID check. */
 	combinedSignInFirstPasskey?: boolean;
+	/** How the hosted sign-in looks. Unset is the classic one. */
+	signInDesign?: "classic" | "door";
+	/** The door greets a person who signed in before on this browser. Only false turns it off. */
+	rememberLastSignIn?: boolean;
 }
 
 export interface LinkSettings {

@@ -7,7 +7,7 @@ import type { AuthSignInComponent } from "../sign-in/sign-in.component";
 import { CombinedSignInService, allowsFirstPasskey } from "./combined-sign-in.service";
 import { doorProblem } from "./door-error";
 import { DOOR_ICONS } from "./door-icons";
-import { forgetPerson, holdContact, keepHeldContact, rememberWay, rememberedWay } from "./door-memory";
+import { dropHeldContact, forgetPerson, holdContact, isGreetingOn, keepHeldContact, rememberWay, rememberedWay } from "./door-memory";
 import { DoorLayout, DoorPageComponent } from "./door-page.component";
 import { DoorBrand, doorBrand } from "./door-palette";
 import { DoorWindow } from "./door.component";
@@ -43,6 +43,7 @@ export class DoorBothComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this.brand = doorBrand(this.signIn.project);
+		if (!this._isGreetingOn) this._clearPerson();
 
 		// This browser may know the person by the contact the form is not showing.
 		if (!this.isContactValid && this.signIn.signInForm?.value[this.isEmail ? "phone" : "email"]) this.switchContact();
@@ -127,8 +128,7 @@ export class DoorBothComponent implements OnInit, OnDestroy {
 
 	/** Someone else is at this device: nothing of the last person stays on the screen. */
 	forget(): void {
-		forgetPerson(this.projectId);
-		this.signIn.signInForm.patchValue({ email: "", phone: "" });
+		this._clearPerson();
 		this.goHome();
 	}
 
@@ -174,8 +174,7 @@ export class DoorBothComponent implements OnInit, OnDestroy {
 		try {
 			const token = await this._combined.saveFirstPasskey();
 
-			keepHeldContact(this.projectId);
-			rememberWay(this.projectId, "passkey");
+			this._rememberPerson();
 			this._show("open");
 			this.signIn.successLogin(token);
 		} catch (error) {
@@ -191,6 +190,25 @@ export class DoorBothComponent implements OnInit, OnDestroy {
 	startAgain(): void {
 		if (this.screen === "down") window.location.reload();
 		else this.goHome();
+	}
+
+	private get _isGreetingOn(): boolean {
+		return isGreetingOn(this.signIn.projectFlow?.loginSettings);
+	}
+
+	private _clearPerson(): void {
+		forgetPerson(this.projectId);
+		this.signIn.signInForm?.patchValue({ email: "", phone: "" });
+	}
+
+	private _rememberPerson(): void {
+		if (!this._isGreetingOn) {
+			dropHeldContact(this.projectId);
+			return;
+		}
+
+		keepHeldContact(this.projectId);
+		rememberWay(this.projectId, "passkey");
 	}
 
 	private get _contact(): { email?: string; phone?: string } {
@@ -220,5 +238,7 @@ export const bothProblem = (error: any): "break" | "down" | "failed" | "late" =>
 	if (error?.status === 429) return "break";
 	if (error?.status === 0 || error?.status >= 500) return "down";
 
-	return doorProblem(message);
+	const problem = doorProblem(message);
+
+	return problem === "closed" ? "failed" : problem;
 };

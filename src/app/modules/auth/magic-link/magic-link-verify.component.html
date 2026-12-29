@@ -164,7 +164,7 @@
 			<ng-container *ngSwitchDefault>
 				<h1 tabindex="-1">{{ t("door." + doorScreen + "_title") }}</h1>
 				<p class="dp-sub" role="alert">{{ t("door." + doorScreen + "_sub") }}</p>
-				<button class="dp-main" type="button" (click)="askForNewLink()">{{ t(doorScreen === "down" ? "door.try_again" : "door.old_new") }}</button>
+				<button *ngIf="doorScreen !== 'closed'" class="dp-main" type="button" (click)="askForNewLink()">{{ t(doorScreen === "down" ? "door.try_again" : "door.old_new") }}</button>
 			</ng-container>
 		</div>
 	</door-page>

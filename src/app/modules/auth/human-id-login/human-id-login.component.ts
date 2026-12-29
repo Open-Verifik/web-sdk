@@ -37,7 +37,7 @@ import { bothProblem } from "../door/door-both.component";
 import { DoorFaceComponent } from "../door/door-face.component";
 import { doorProblem } from "../door/door-error";
 import { ringPath } from "../door/door-icons";
-import { DoorWay, isDoorOn, keepHeldContact, rememberWay } from "../door/door-memory";
+import { DoorWay, dropHeldContact, isDoorOn, isGreetingOn, keepHeldContact, knownDesign, rememberWay } from "../door/door-memory";
 import { DoorLayout, DoorPageComponent } from "../door/door-page.component";
 import { DoorBrand, doorBrand } from "../door/door-palette";
 import { DoorWindow } from "../door/door.component";
@@ -83,6 +83,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	private _smartLinkRuntime = inject(SmartLinkRuntimeService, { optional: true });
 	private _destroy$ = new Subject<void>();
 
+	@ViewChild(DoorFaceComponent) face?: DoorFaceComponent;
 	@ViewChild("qrVideo") qrVideoRef?: ElementRef<HTMLVideoElement>;
 	@ViewChild("fileInput") fileInputRef?: ElementRef<HTMLInputElement>;
 
@@ -141,7 +142,9 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
 	ngOnInit(): void {
-		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style")) || this._combined.isAt("face", this._route.snapshot.paramMap.get("id") || "");
+		const projectId = this._route.snapshot.paramMap.get("id") || "";
+
+		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"), knownDesign(projectId)) || this._combined.isAt("face", projectId);
 		this._smartLinkRuntime?.captureFromUrl();
 		this.smartLinkRecovery = this._smartLinkRuntime?.getHumanIdRecoveryContext() || null;
 		this._route.paramMap.pipe(takeUntil(this._destroy$)).subscribe((params) => {
@@ -300,6 +303,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			this._startCombinedFaceStep();
 			return;
 		}
+		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"), flow.loginSettings?.signInDesign);
 		if (this.sessionCode || this.humanId || this.identifier) {
 			this._skipToSelfie();
 		} else {
@@ -828,9 +832,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 					}
 
 					// Redirect to host application
-					setTimeout(() => {
-						this._authService.handleRedirect(this.projectFlow!, this.projectId, res.data?.token, "login");
-					}, 600);
+					this._authService.handleRedirect(this.projectFlow!, this.projectId, res.data?.token, "login");
 				},
 				error: (err) => {
 					if (!isTurnstileRetry && this._antiBotChallengeService?.isFallbackRequired(err)) {
@@ -933,6 +935,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 
 	get doorWindow(): DoorWindow {
 		if (this.doorScreen === "camera") return "camera-off";
+		if (this.doorScreen === "closed") return "no";
 		if (this.doorScreen === "break" || this.doorScreen === "down") return this.doorScreen;
 
 		return this.doorScreen === "selfie" || this.doorScreen === "input" ? "custom" : "glass";
@@ -954,6 +957,13 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 
 	get isCombined(): boolean {
 		return isCombinedSignIn(this.projectFlow);
+	}
+
+	/** The face step says what to do next. Only its first title changes after a passkey. */
+	get faceTitleKey(): string {
+		const title = this.face?.titleKey || "door.face_title";
+
+		return title === "door.face_title" && this.isCombined && this.checksDone ? "door.both_face_title" : title;
 	}
 
 	/** Checks passed out of two. Empty when the face is the only one. */
@@ -996,6 +1006,11 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	}
 
 	private _rememberFace(): void {
+		if (!isGreetingOn(this.projectFlow?.loginSettings)) {
+			dropHeldContact(this.projectId);
+			return;
+		}
+
 		keepHeldContact(this.projectId);
 		rememberWay(this.projectId, this.isCombined ? "passkey" : "face");
 	}

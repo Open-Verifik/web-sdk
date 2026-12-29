@@ -56,7 +56,7 @@ import { PasskeySuccessComponent } from "../passkey-success/passkey-success.comp
 import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
 import { isCombinedSignIn } from "../door/combined-sign-in.service";
 import { DoorBothComponent } from "../door/door-both.component";
-import { isDoorOn } from "../door/door-memory";
+import { isDoorOn, keepDesign } from "../door/door-memory";
 import { DoorSignInComponent } from "../door/door-sign-in.component";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
@@ -546,7 +546,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.queryStyleId = parseVerifyStyle(this._activatedRoute.snapshot.queryParamMap.get("style"));
         this._activatedRoute.queryParamMap.pipe(takeUntil(this.unsubscriber$)).subscribe((params) => {
             this.queryStyleId = parseVerifyStyle(params.get("style"));
-            this.isDoor = isDoorOn(params.get("style")) || this.isCombined;
+            this.isDoor = isDoorOn(params.get("style"), this.projectFlow?.loginSettings?.signInDesign) || this.isCombined;
             this._changeDetectorRef.markForCheck();
         });
 
@@ -659,9 +659,14 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                 this._projectStorageService.setProject(this.project);
 
                 this.projectFlow = this.project.getLoginProjectFlow();
-                if (this.isCombined) this.isDoor = true;
 
-                if (this.projectFlow) this._projectStorageService.setProjectFlow(this.projectFlow);
+                if (this.projectFlow) {
+                    const design = this.projectFlow.loginSettings?.signInDesign;
+
+                    this._projectStorageService.setProjectFlow(this.projectFlow);
+                    keepDesign(this.project._id, design);
+                    this.isDoor = isDoorOn(this._activatedRoute.snapshot.queryParamMap.get("style"), design) || this.isCombined;
+                }
 
                 this._appService.applyDynamicTheming(this.project);
 

@@ -278,7 +278,6 @@
 		[window]="doorWindow"
 	>
 		<door-face
-			#face="doorFace"
 			*ngIf="step === 'selfie'"
 			doorWindow
 			[isHumanAuthn]="true"
@@ -338,11 +337,15 @@
 			</ng-container>
 
 			<ng-container *ngSwitchCase="'selfie'">
-				<h1 tabindex="-1">{{ t(step === "submitting" ? "door.checking" : isCombined && checksDone ? "door.both_face_title" : "door.face_title") }}</h1>
+				<h1 tabindex="-1" aria-live="polite">{{ t(step === "submitting" ? "door.checking" : faceTitleKey) }}</h1>
 				<p class="dp-sub">{{ t("door.face_sub") }}</p>
 				<ng-container *ngIf="step === 'selfie'">
 					<p class="dp-sub dp-sub--strong" role="status">{{ t(face?.tipKey || "door.face_wait") }}</p>
-					<button class="dp-link" type="button" (click)="onSelfiePermissionDenied()">{{ t("door.face_no_camera") }}</button>
+					<button *ngIf="face?.isStuck" class="dp-main" type="button" (click)="face?.retry()">{{ t("door.try_again") }}</button>
+					<button *ngIf="face?.canSkipTurn; else noCamera" class="dp-link" type="button" (click)="face?.skipTurn()">{{ t("door.turn_skip") }}</button>
+					<ng-template #noCamera>
+						<button class="dp-link" type="button" (click)="onSelfiePermissionDenied()">{{ t("door.face_no_camera") }}</button>
+					</ng-template>
 				</ng-container>
 			</ng-container>
 
@@ -375,7 +378,7 @@
 			<ng-container *ngSwitchDefault>
 				<h1 tabindex="-1">{{ t("door." + doorScreen + "_title") }}</h1>
 				<p class="dp-sub" role="alert">{{ t(doorScreen === "failed" ? (isCombined ? "door.both_failed_sub" : "door.failed_sub_face") : "door." + doorScreen + "_sub") }}</p>
-				<button class="dp-main" type="button" (click)="isCombined ? startCombinedAgain() : tryAgain()">
+				<button *ngIf="doorScreen !== 'closed'" class="dp-main" type="button" (click)="isCombined ? startCombinedAgain() : tryAgain()">
 					{{ t(isCombined && doorScreen === "failed" ? "door.both_again" : "door.try_again") }}
 				</button>
 				<button *ngIf="otherWays.length" class="dp-link" type="button" (click)="useAnotherWay()">{{ t("door.other") }}</button>
