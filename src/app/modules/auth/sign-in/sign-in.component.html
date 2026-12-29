@@ -1,3 +1,5 @@
+<door-sign-in *ngIf="isDoor && (projectLoadError || signInForm)" [signIn]="this"></door-sign-in>
+<ng-container *ngIf="!isDoor">
 <ng-container *transloco="let t">
 	<div
 		*ngIf="projectLoadError && !project"
@@ -736,4 +738,5 @@
 			</div>
 		</div>
 	</div>
+</ng-container>
 </ng-container>

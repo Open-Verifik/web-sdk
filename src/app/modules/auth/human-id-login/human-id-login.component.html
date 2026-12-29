@@ -1,3 +1,4 @@
+<ng-container *ngIf="!isDoor; else door">
 <ng-container *transloco="let t">
 	<div
 		class="human-id-shell w-full min-h-[100dvh] flex flex-col items-center justify-center p-4 sm:p-6"
@@ -264,3 +265,112 @@
 		</div>
 	</div>
 </ng-container>
+</ng-container>
+
+<ng-template #door>
+	<door-page
+		*transloco="let t"
+		[brand]="brand"
+		[isOpen]="step === 'success'"
+		[layout]="doorLayout"
+		[screen]="doorScreen"
+		[window]="doorWindow"
+	>
+		<door-face
+			#face="doorFace"
+			*ngIf="step === 'selfie'"
+			doorWindow
+			[isHumanAuthn]="true"
+			(captured)="onSelfieCaptured($event)"
+			(permissionDenied)="onSelfiePermissionDenied()"
+		></door-face>
+		<div *ngIf="step === 'submitting'" class="dp-window is-mirrored" doorWindow>
+			<img alt="" [src]="'data:image/jpeg;base64,' + faceBase64" />
+			<svg viewBox="0 0 300 300" aria-hidden="true"><path stroke="var(--accent)" [attr.d]="fullRing" /></svg>
+		</div>
+		<div *ngIf="doorScreen === 'input'" class="dp-window" doorWindow>
+			<video #qrVideo autoplay muted playsinline></video>
+			<svg viewBox="0 0 300 300" aria-hidden="true"><path stroke="#ccd1df" [attr.d]="fullRing" /></svg>
+		</div>
+
+		<div class="dp-block" [ngSwitch]="doorScreen">
+			<ng-container *ngSwitchCase="'loading'">
+				<h1 tabindex="-1" role="status">{{ t("door.loading") }}</h1>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'input'">
+				<h1 tabindex="-1">{{ t("door.human_id_title") }}</h1>
+				<p *ngIf="uploadErrorKey || qrCameraPermissionDenied; else scanHelp" class="dp-sub dp-sub--strong" role="alert">
+					{{ t(uploadErrorKey ? "door.human_id_bad_picture" : "door.human_id_no_camera") }}
+				</p>
+				<ng-template #scanHelp>
+					<p class="dp-sub">{{ t("door.human_id_sub") }}</p>
+				</ng-template>
+				<input #picture accept="image/*" hidden type="file" (change)="onFileSelected($event)" />
+				<button class="dp-main" type="button" [disabled]="isDecodingUpload" (click)="picture.value = ''; picture.click()">
+					{{ t("door.human_id_picture") }}
+				</button>
+				<button class="dp-link" type="button" (click)="switchInputMode('text_paste')">{{ t("door.human_id_paste") }}</button>
+				<button *ngIf="smartLinkRecovery?.allowHumanIdRecovery" class="dp-link" type="button" (click)="startDocumentRecovery()">
+					{{ t("smartLink.humanIdRecovery.recoveryCta") }}
+				</button>
+				<button *ngIf="otherWays.length" class="dp-link" type="button" (click)="useAnotherWay()">{{ t("door.other") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'paste'">
+				<h1 tabindex="-1">{{ t("door.human_id_paste_title") }}</h1>
+				<form class="dp-form" (ngSubmit)="submitPastedText()">
+					<label for="door-human-id">{{ t("door.human_id_label") }}</label>
+					<textarea
+						data-first
+						id="door-human-id"
+						name="humanId"
+						spellcheck="false"
+						[attr.aria-invalid]="!!textValidationErrorKey"
+						[ngModel]="pastedHumanId"
+						(ngModelChange)="onTextChange($event)"
+					></textarea>
+					<p *ngIf="textValidationErrorKey" class="dp-sub--strong" role="alert">{{ t("door.human_id_bad_text") }}</p>
+					<button class="dp-main" type="submit" [disabled]="!isTextValid">{{ t("door.go") }}</button>
+				</form>
+				<button class="dp-link" type="button" (click)="switchInputMode('qr_camera')">{{ t("door.human_id_scan") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'selfie'">
+				<h1 tabindex="-1">{{ t(step === "submitting" ? "door.checking" : "door.face_title") }}</h1>
+				<p class="dp-sub">{{ t("door.face_sub") }}</p>
+				<ng-container *ngIf="step === 'selfie'">
+					<p class="dp-sub dp-sub--strong" role="status">{{ t(face?.tipKey || "door.face_wait") }}</p>
+					<button class="dp-link" type="button" (click)="onSelfiePermissionDenied()">{{ t("door.face_no_camera") }}</button>
+				</ng-container>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'success'">
+				<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
+				<p class="dp-sub" role="status">{{ t("door.open_sub", { app: brand.app }) }}</p>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'camera'">
+				<h1 tabindex="-1">{{ t("door.camera_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t(otherWays.length ? "door.camera_sub" : "door.camera_sub_only") }}</p>
+				<button
+					*ngFor="let way of otherWays; let isFirst = first"
+					type="button"
+					[class.dp-link]="!isFirst"
+					[class.dp-main]="isFirst"
+					(click)="useAnotherWay(way)"
+				>
+					{{ t("door.use_" + way) }}
+				</button>
+				<button type="button" [class.dp-link]="otherWays.length" [class.dp-main]="!otherWays.length" (click)="retry()">{{ t("door.camera_retry") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchDefault>
+				<h1 tabindex="-1">{{ t("door." + doorScreen + "_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t(doorScreen === "failed" ? "door.failed_sub_face" : "door." + doorScreen + "_sub") }}</p>
+				<button class="dp-main" type="button" (click)="tryAgain()">{{ t("door.try_again") }}</button>
+				<button *ngIf="otherWays.length" class="dp-link" type="button" (click)="useAnotherWay()">{{ t("door.other") }}</button>
+			</ng-container>
+		</div>
+	</door-page>
+</ng-template>

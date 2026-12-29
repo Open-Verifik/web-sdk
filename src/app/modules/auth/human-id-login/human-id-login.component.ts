@@ -4,6 +4,7 @@ import {
 	ChangeDetectorRef,
 	Component,
 	ElementRef,
+	HostBinding,
 	HostListener,
 	Inject,
 	OnDestroy,
@@ -30,6 +31,13 @@ import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.se
 import { LanguagesComponent } from "app/layout/common/languages/languages.component";
 import { ImageScan } from "app/modules/auth/project";
 import { VerifySelfieComponent } from "app/modules/auth/verify/verify-selfie.component";
+import { DoorFaceComponent } from "../door/door-face.component";
+import { doorProblem } from "../door/door-error";
+import { ringPath } from "../door/door-icons";
+import { DoorWay, isDoorOn, keepHeldContact, rememberWay } from "../door/door-memory";
+import { DoorLayout, DoorPageComponent } from "../door/door-page.component";
+import { DoorBrand, doorBrand } from "../door/door-palette";
+import { DoorWindow } from "../door/door.component";
 import { HumanIdLoginPayload, PasswordlessService } from "../passwordless.service";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { SmartLinkHumanIdRecoveryContext } from "../smart-link/smart-link.types";
@@ -51,6 +59,8 @@ export type HumanIdInputMode = "qr_camera" | "qr_upload" | "text_paste";
 		FuseAlertComponent,
 		LanguagesComponent,
 		VerifySelfieComponent,
+		DoorFaceComponent,
+		DoorPageComponent,
 	],
 	templateUrl: "./human-id-login.component.html",
 	styleUrls: ["./human-id-login.component.scss"],
@@ -115,9 +125,15 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	rawErrorMessage: string | null = null;
 	smartLinkRecovery: SmartLinkHumanIdRecoveryContext | null = null;
 
+	// Door design
+	brand: DoorBrand = doorBrand();
+	@HostBinding("class.door-host") isDoor = false;
+	readonly fullRing = ringPath();
+
 	constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
 
 	ngOnInit(): void {
+		this.isDoor = isDoorOn(this._route.snapshot.queryParamMap.get("style"));
 		this._smartLinkRuntime?.captureFromUrl();
 		this.smartLinkRecovery = this._smartLinkRuntime?.getHumanIdRecoveryContext() || null;
 		this._route.paramMap.pipe(takeUntil(this._destroy$)).subscribe((params) => {
@@ -271,6 +287,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	private _applyLoadedProject(project: Project, flow: ProjectFlow): void {
 		this.project = project;
 		this.projectFlow = flow;
+		this.brand = doorBrand(project);
 		if (this.sessionCode || this.humanId || this.identifier) {
 			this._skipToSelfie();
 		} else {
@@ -733,6 +750,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 			.subscribe({
 				next: (res) => {
 					this.step = "success";
+					if (this.isDoor) this._rememberFace();
 					this._cdr.markForCheck();
 
 					// PostMessage to trusted host app / opener only
@@ -832,5 +850,59 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 
 	backToSignIn(): void {
 		this._router.navigate(["/sign-in", this.projectId]);
+	}
+
+	// ------------------------------------------------------------------------
+	// Door design
+	// ------------------------------------------------------------------------
+	get doorScreen(): string {
+		if (this.step === "error") {
+			if (this.errorMessageKey === "human_id_login.camera_permission_denied") return "camera";
+
+			return this.project ? doorProblem(this.rawErrorMessage) : "down";
+		}
+		if (this.step === "input" && this.inputMode === "text_paste") return "paste";
+
+		// Sending the photo is the same screen as taking it, so nothing moves under the person's eyes.
+		return this.step === "submitting" ? "selfie" : this.step;
+	}
+
+	get doorLayout(): DoorLayout {
+		if (this.doorScreen === "paste") return "type";
+
+		return this.doorScreen === "selfie" || this.doorScreen === "input" ? "camera" : "rest";
+	}
+
+	get doorWindow(): DoorWindow {
+		if (this.doorScreen === "camera") return "camera-off";
+		if (this.doorScreen === "break" || this.doorScreen === "down") return this.doorScreen;
+
+		return this.doorScreen === "selfie" || this.doorScreen === "input" ? "custom" : "glass";
+	}
+
+	/** The other ways in that this project turned on. */
+	get otherWays(): DoorWay[] {
+		const login = this.projectFlow?.loginSettings;
+		const ways: DoorWay[] = [];
+
+		if (login?.allowPasskeys && typeof window.PublicKeyCredential === "function") ways.push("passkey");
+		if (login?.email || login?.phone) ways.push("code");
+		if (login?.magicLink) ways.push("link");
+
+		return ways;
+	}
+
+	tryAgain(): void {
+		if (this.project) this.retry();
+		else window.location.reload();
+	}
+
+	useAnotherWay(way: DoorWay | "choose" = "choose"): void {
+		this._router.navigate(["/sign-in", this.projectId], { state: { doorWay: way } });
+	}
+
+	private _rememberFace(): void {
+		keepHeldContact(this.projectId);
+		rememberWay(this.projectId, "face");
 	}
 }
