@@ -33,7 +33,7 @@ describe("papers step", () => {
 	beforeEach(() => {
 		isOnline = true;
 		left = [];
-		engine = jasmine.createSpyObj<PapersEngine>("engine", ["correct", "explain", "papers", "send"]);
+		engine = jasmine.createSpyObj<PapersEngine>("engine", ["answered", "correct", "explain", "papers", "send"]);
 		engine.papers.and.returnValue([paper("A"), paper("B")]);
 		engine.correct.and.resolveTo(true);
 		engine.explain.and.resolveTo(true);
@@ -56,6 +56,30 @@ describe("papers step", () => {
 
 	it("doesn't ask about a reading that nobody made", async () => {
 		await send();
+		expect(step.screen).toBe("papers");
+	});
+
+	it("asks for a better copy only when the reader found nothing, and lets them keep it", async () => {
+		await send({ fields: [], ocrSource: "gemini" });
+		expect([step.screen, step.problem]).toEqual(["problem", "unread"]);
+		await step.act({ do: "next" });
+		expect(step.screen).toBe("papers");
+
+		await send({ fields: [], ocrSource: "none" });
+		expect(step.screen).toBe("papers");
+	});
+
+	it("asks what was left open before anything else, and only once", async () => {
+		const open = { ...paper("B", "sent"), differences: [{ answer: "Luna", field: "name" as const, paper: "Luna Clara" }] };
+
+		engine.papers.and.returnValue([paper("A"), open]);
+		await step.act({ do: "next" });
+		expect([step.screen, step.paper?.code]).toEqual(["differs", "B"]);
+		await step.act({ do: "back" });
+		expect(step.screen).toBe("papers");
+		await step.act({ code: "B", do: "add" });
+		await step.act({ do: "answer", keeps: "answer" });
+		expect(engine.answered).toHaveBeenCalledOnceWith(open);
 		expect(step.screen).toBe("papers");
 	});
 

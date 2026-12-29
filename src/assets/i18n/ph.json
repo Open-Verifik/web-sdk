@@ -1977,6 +1977,8 @@
       "rejected": "Hindi ito magagamit. Magdagdag ng iba.",
       "done": "Nandito na ang mga papeles",
       "doneSub": "Susuriin ito ng {{project}} kapag naipadala mo na ang iyong file.",
+      "question": "May tanong kami tungkol dito.",
+      "answer": "Sagutin ang tanong",
       "first": "Idagdag ang una",
       "next": "Idagdag ang susunod",
       "go": "Pumunta sa mga may-ari",
@@ -2043,6 +2045,9 @@
         "offlineSub": "Nandito pa ang iyong papeles. Ipadala ito kapag bumalik ang koneksyon.",
         "failed": "Hindi dumating ang iyong papeles",
         "failedSub": "Nandito pa ito, hindi mo na kailangang piliin ulit.",
+        "unread": "Hindi namin mabasa ang dokumentong ito",
+        "unreadSub": "Dumating ito, pero hindi namin maintindihan ang nakasulat. Subukan ang mas malinaw na kopya. Kung ito na ang pinakamaayos mong kopya, iwan ito at may taong titingin dito.",
+        "keep": "Iwan ang kopyang ito",
         "retry": "Ipadala ulit"
       },
       "without": {

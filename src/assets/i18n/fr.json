@@ -1977,6 +1977,8 @@
       "rejected": "Celui-ci est inutilisable. Ajoutez-en un autre.",
       "done": "Les documents sont là",
       "doneSub": "{{project}} les vérifie une fois le dossier envoyé.",
+      "question": "Nous avons une question sur celui-ci.",
+      "answer": "Répondre à la question",
       "first": "Ajouter le premier",
       "next": "Ajouter le suivant",
       "go": "Passer aux propriétaires",
@@ -2043,6 +2045,9 @@
         "offlineSub": "Votre document est toujours là. Envoyez-le quand la connexion reviendra.",
         "failed": "Votre document n'est pas arrivé",
         "failedSub": "Il est toujours là, inutile de le choisir à nouveau.",
+        "unread": "Nous n'avons pas pu lire ce document",
+        "unreadSub": "Il est bien arrivé, mais nous n'arrivons pas à le déchiffrer. Essayez une copie plus nette. Si c'est la meilleure que vous avez, gardez-la et une personne l'examinera.",
+        "keep": "Garder celle-ci",
         "retry": "Envoyer à nouveau"
       },
       "without": {

@@ -1977,6 +1977,8 @@
       "rejected": "This one can't be used. Add another.",
       "done": "The papers are in",
       "doneSub": "{{project}} checks them once you send your file.",
+      "question": "We have a question about this one.",
+      "answer": "Answer the question",
       "first": "Add the first one",
       "next": "Add the next one",
       "go": "Go to the owners",
@@ -2043,6 +2045,9 @@
         "offlineSub": "Your paper is still here. Send it when the connection is back.",
         "failed": "Your paper didn't arrive",
         "failedSub": "It's still here, so you don't have to choose it again.",
+        "unread": "We couldn't read this paper",
+        "unreadSub": "It arrived, but we couldn't make out what it says. Try a clearer copy. If this is the best one you have, keep it and a person will look at it.",
+        "keep": "Keep this one",
         "retry": "Send it again"
       },
       "without": {

@@ -127,6 +127,7 @@ export const TOUR_STEPS: TourStep[] = [
 		screen: "byHand",
 	},
 	{ ...IN_PAPERS, name: "A paper that can't be opened", paper: "problem", problem: "broken" },
+	{ ...IN_PAPERS, name: "A paper that can't be read", paper: "problem", problem: "unread" },
 	{ ...IN_PAPERS, name: "The connection drops", paper: "problem", problem: "offline" },
 	{ ...IN_PAPERS, name: "A paper they don't have", paper: "without" },
 	{ ...IN_OWNERS, kyc: ["COMPLETED", "COMPLETED", "FAILED"], name: "An owner couldn't verify", owners: "live" },
