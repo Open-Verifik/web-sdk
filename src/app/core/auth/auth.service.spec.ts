@@ -1,4 +1,5 @@
 import {
+	AuthService,
 	allowBridgeUrl,
 	bridgeUrlUsesLocalDevAppHost,
 	isAllowedExternalRedirectUrl,
@@ -110,5 +111,21 @@ describe("auth local-dev .app hosts", () => {
 			expect(isAllowedExternalRedirectUrl("/sign-in")).toBeFalse();
 			expect(isAllowedExternalRedirectUrl("done")).toBeFalse();
 		});
+	});
+});
+
+describe("AuthService.handleRedirect with no address on the project", () => {
+	const flow = (redirectUrl = "") => ({ type: "login", integrations: { redirectUrl } }) as any;
+	const emit = jasmine.createSpy("emit");
+	const service = (isEmbedded = false) => new AuthService(null as any, null as any, undefined, { isEmbedded, emit } as any);
+
+	it("keeps the person here when the project cannot open the dashboard", () => {
+		expect(service().handleRedirect(flow(), "p1", "token", "login", false, { opensVerifik: false })).toBeFalse();
+		expect(service().handleRedirect(flow("  "), "p1", "token", "login", false, { opensVerifik: false })).toBeFalse();
+	});
+
+	it("still hands the session to the page that embeds the sign-in", () => {
+		expect(service(true).handleRedirect(flow(), "p1", "token", "login", false, { opensVerifik: false })).toBeTrue();
+		expect(emit).toHaveBeenCalledWith("verifik:completed", jasmine.objectContaining({ token: "token" }));
 	});
 });

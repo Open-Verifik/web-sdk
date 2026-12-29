@@ -85,7 +85,7 @@
 
 		<ng-container *ngSwitchCase="'open'">
 			<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
-			<p class="dp-sub" role="status">{{ t("door.open_sub", { app: brand.app }) }}</p>
+			<p class="dp-sub" role="status">{{ signIn.staysHere ? t("door.stay_sub") : t("door.open_sub", { app: brand.app }) }}</p>
 		</ng-container>
 
 		<ng-container *ngSwitchDefault>

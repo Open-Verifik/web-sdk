@@ -2489,6 +2489,7 @@
     "closed_sub": "접근 권한을 준 회사에 문의하세요.",
     "open_title": "들어오셨습니다",
     "open_sub": "{{app}} 여는 중",
+    "stay_sub": "이 페이지를 닫아도 됩니다.",
     "human_id_title": "HumanID 코드를 보여 주세요",
     "human_id_sub": "QR 코드를 카메라 앞에 대세요. 그다음 셀카를 찍습니다.",
     "human_id_picture": "코드 이미지 사용",

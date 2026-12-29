@@ -44,14 +44,18 @@ export class AuthService {
 		}
 	}
 
+	/**
+	 * Hands the finished session over: to the embedding page, the smart link, the project's own address
+	 * or Verifik's dashboard. Returns false when there is nowhere to send the person, so the caller keeps them here.
+	 */
 	handleRedirect(
 		projectFlow: ProjectFlow,
 		projectId: string,
 		token: string,
 		type: "login" | "onboarding" = "login",
 		demoMode: boolean = false,
-		options?: { clearPersistedSession?: boolean }
-	): void {
+		options?: { clearPersistedSession?: boolean; opensVerifik?: boolean }
+	): boolean {
 		const shouldClear = type === "onboarding" && Boolean(options?.clearPersistedSession);
 
 		if (!demoMode && this._smartLinkRuntime?.hasActiveSession()) {
@@ -65,7 +69,7 @@ export class AuthService {
 					clearSignUpFlowPersistedSession(projectId);
 				}
 			});
-			return;
+			return true;
 		}
 
 		if (this._embedBridge?.isEmbedded) {
@@ -80,7 +84,7 @@ export class AuthService {
 			if (shouldClear) {
 				clearSignUpFlowPersistedSession(projectId);
 			}
-			return;
+			return true;
 		}
 
 		const hostname = window.location.hostname.toLowerCase();
@@ -115,22 +119,25 @@ export class AuthService {
 		if (demoMode && !isMainProject) {
 			const redirectUrl = `${this.baseAppUrl}/smart-enroll-preview`;
 			redirectExternal(redirectUrl);
-			return;
+			return true;
 		}
 
 		const integrationsRedirect = redirectForCurrentHost((projectFlow.integrations?.redirectUrl ?? "").trim());
 		const smartAgentBridge = this._resolveSmartAgentBridgeUrl();
 
+		// The dashboard only takes sign-ins of Verifik's own projects. Without the flag (older API) nothing changes.
+		if (type === "login" && options?.opensVerifik === false && !isMainProject && !integrationsRedirect) return false;
+
 		if (projectId !== verifikProject) {
 			if (smartAgentBridge && this._shouldUseSmartAgentBridge(integrationsRedirect)) {
 				// Keep token until /bridge confirms project-login + session succeeded.
 				window.location.href = buildBridgeHref(smartAgentBridge);
-				return;
+				return true;
 			}
 
 			if (integrationsRedirect) {
 				redirectExternal(integrationsRedirect);
-				return;
+				return true;
 			}
 		}
 
@@ -142,12 +149,14 @@ export class AuthService {
 		if (bridgeUrl) {
 			// Keep token until /bridge confirms project-login + session succeeded.
 			window.location.href = buildBridgeHref(bridgeUrl);
-			return;
+			return true;
 		}
 
 		if (integrationsRedirect) {
 			redirectExternal(integrationsRedirect);
 		}
+
+		return true;
 	}
 
 	forgotPassword(email: string): Observable<any> {
