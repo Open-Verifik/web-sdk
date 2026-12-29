@@ -1631,7 +1631,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         if (identifier) {
             this._router.navigate(["/sign-in", this.project._id, "human-id"], {
-                queryParams: { identifier, direct: "selfie" },
+                state: { identifier, direct: "selfie" },
             });
         } else {
             this._router.navigate(["/sign-in", this.project._id, "human-id"]);
