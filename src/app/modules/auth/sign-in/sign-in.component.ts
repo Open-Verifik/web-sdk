@@ -1,5 +1,5 @@
 import { CommonModule, NgIf, isPlatformBrowser } from "@angular/common";
-import { ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, Optional, PLATFORM_ID, ViewEncapsulation } from "@angular/core";
+import { ChangeDetectorRef, Component, HostBinding, Inject, OnDestroy, OnInit, Optional, PLATFORM_ID, ViewEncapsulation } from "@angular/core";
 import { FlexLayoutModule } from "@angular/flex-layout";
 import { FormGroup, FormsModule, ReactiveFormsModule, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
@@ -54,9 +54,14 @@ import { OneTimePasswordInputComponent } from "../../../core/components/one-time
 import { PasswordlessService } from "../passwordless.service";
 import { PasskeySuccessComponent } from "../passkey-success/passkey-success.component";
 import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
+import { isDoorOn } from "../door/door-memory";
+import { DoorSignInComponent } from "../door/door-sign-in.component";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
 import { AuthUtils } from "app/core/auth/auth.utils";
+
+/** What just happened, for a page that draws its own screens. */
+export type SignInEvent = { type: "failed"; error: string } | { type: "passkeySaved" | "sent" | "signedIn" };
 
 @Component({
     animations: fuseAnimations,
@@ -69,6 +74,7 @@ import { AuthUtils } from "app/core/auth/auth.utils";
         CountryCodeSelectComponent,
         PasskeySuccessComponent,
         AuthMfaStepComponent,
+        DoorSignInComponent,
         CommonModule,
         FlexLayoutModule,
         FormsModule,
@@ -93,6 +99,9 @@ import { AuthUtils } from "app/core/auth/auth.utils";
 })
 export class AuthSignInComponent implements OnInit, OnDestroy {
     private unsubscriber$: Subject<void> = new Subject<void>();
+
+    readonly events$ = new Subject<SignInEvent>();
+    @HostBinding("class.door-host") isDoor: boolean = false;
 
     activeSendOtp: boolean;
     appLoginToken: string;
@@ -399,6 +408,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             this._handlePasskeySuccess();
         } catch (error) {
             console.error("Passkey Registration Failed", error);
+            this.events$.next({ type: "failed", error: "passkey_setup_failed" });
             this.loading = false;
             this._changeDetectorRef.markForCheck();
         }
@@ -409,6 +419,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._pendingPasskeyIdentifier = "";
         this.showPasskeySuccess = true;
         this.loading = false;
+        this.events$.next({ type: "passkeySaved" });
         this._changeDetectorRef.markForCheck();
     }
 
@@ -532,6 +543,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.queryStyleId = parseVerifyStyle(this._activatedRoute.snapshot.queryParamMap.get("style"));
         this._activatedRoute.queryParamMap.pipe(takeUntil(this.unsubscriber$)).subscribe((params) => {
             this.queryStyleId = parseVerifyStyle(params.get("style"));
+            this.isDoor = isDoorOn(params.get("style"));
             this._changeDetectorRef.markForCheck();
         });
 
@@ -1056,6 +1068,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     successLogin(token: any) {
+        this.events$.next({ type: "signedIn" });
         if (this.oidcRequestId) {
             void this._completeOidcAndRedirect(token);
             return;
@@ -1087,6 +1100,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
     errorLogin(error?: unknown) {
         const rawKey = typeof error === "string" ? error.trim() : "";
+        this.events$.next({ type: "failed", error: rawKey });
         let messageKey = "login.unexpected_error";
 
         if (rawKey) {
@@ -1130,6 +1144,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                         this.emailSent = true;
 
                         this._startTimer(this.typeLogin);
+                        this.events$.next({ type: "sent" });
 
                         this.sendingOTP = false;
                     },
@@ -1153,6 +1168,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                             this._startTimer(this.typeLogin);
                             this._startWebOtpListener();
+                            this.events$.next({ type: "sent" });
 
                             this.sendingOTP = false;
                         },
@@ -1266,6 +1282,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             this.magicLinkSent = true;
             this.magicLinkEmailMasked = res.data.emailMasked || this._maskEmail(email);
             this._startMagicLinkCooldown(res.data.cooldownSeconds || 60);
+            this.events$.next({ type: "sent" });
         } catch (err: any) {
             const raw = err?.error?.message || err?.error?.code || err?.message || "";
             const errKey = typeof raw === "string" ? raw.replace(/^\d{3}:/, "").trim() : "";
@@ -1341,6 +1358,11 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             this.errorLogin(this.lastPasskeyAttemptFound ? "passkey_login_failed" : "passkey_not_found");
             this._changeDetectorRef.markForCheck();
         }
+    }
+
+    /** Closes the device's passkey prompt when the person picks another way in. */
+    cancelPasskey(): void {
+        this._biometricSecurityService.cancelPendingCeremony();
     }
 
     /**
