@@ -103,6 +103,36 @@ describe("company lookup", () => {
 		expect(session.lookUpCompany).not.toHaveBeenCalled();
 	});
 
+	it("waits for a slow answer about the country instead of skipping the registry", () => {
+		for (const [covered, screen, lookups] of [[true, "lookup", 1], [false, "byHand", 1]] as const) {
+			const coverage = new Subject<boolean>();
+
+			session.canLookUp.and.returnValue(coverage);
+			ask();
+			expect(page.screen).toBe("lookup");
+			coverage.next(covered);
+			expect(page.screen).toBe(screen);
+			expect(session.lookUpCompany).toHaveBeenCalledTimes(lookups);
+		}
+	});
+
+	it("looks nothing up when the person went back or changed country before that answer", () => {
+		const [colombia, peru] = [new Subject<boolean>(), new Subject<boolean>()];
+
+		session.canLookUp.and.returnValues(colombia, peru);
+		ask();
+		page.act("back");
+		expect(page.screen).toBe("taxNumber");
+		page.act("back");
+		page.draft.country = "PE";
+		page.act("next");
+		colombia.next(true);
+		expect([page.screen, page.canLookUp]).toEqual(["taxNumber", false]);
+		peru.next(true);
+		expect(page.canLookUp).toBeTrue();
+		expect(session.lookUpCompany).not.toHaveBeenCalled();
+	});
+
 	it("ignores an answer that comes after the person went back, and forgets the last company", () => {
 		ask();
 		page.act("back");
