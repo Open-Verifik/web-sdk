@@ -63,9 +63,9 @@ describe("papers", () => {
 
 	it("shows only what was read", () => {
 		expect(factsFrom(sent("X", "PENDING", { ocrData: { extraction: {} } }))).toEqual([]);
-		expect(factsFrom(sent("X", "PENDING", { ocrData: { extraction: { legalName: "Luna", standingStatus: "ok", taxId: " " } } }))).toEqual([
-			{ key: "company.name", value: "Luna" },
-		]);
+		expect(
+			factsFrom(sent("X", "PENDING", { ocrData: { extraction: { legalName: "Luna", standingStatus: "ok", taxId: " " } } })),
+		).toEqual([{ key: "company.name", value: "Luna" }]);
 	});
 
 	it("doesn't call a check digit a difference", () => {

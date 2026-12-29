@@ -29,7 +29,16 @@ import {
 	MissingDocumentNote,
 	RegistryCompany,
 } from "../verify-business/verify-business.types";
-import { CompanyAction, CompanyDraft, CompanyScreen, emptyCompany, nextCompanyScreen, RegistryAnswer } from "./company-flow";
+import {
+	CompanyAction,
+	CompanyDraft,
+	CompanyScreen,
+	companySeal,
+	emptyCompany,
+	FileSheet,
+	nextCompanyScreen,
+	RegistryAnswer,
+} from "./company-flow";
 import { CompanyPageComponent } from "./company-page.component";
 import {
 	acceptedCountries,
@@ -42,9 +51,10 @@ import {
 	withoutCheckDigit,
 } from "./company-profile";
 import { base64Of } from "./paper-file";
-import { Contact, isContact, OwnersAction } from "./owners-flow";
+import { Contact, isContact, OwnersAction, ownersSeal, signerOf } from "./owners-flow";
 import { OwnersPageComponent } from "./owners-page.component";
 import { OwnersEngine, OwnersSession } from "./owners-session";
+import { CompanyBefore } from "./person-flow";
 import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom, papersSeal } from "./papers-flow";
 import { PapersPageComponent } from "./papers-page.component";
 import { PapersSession } from "./papers-session";
@@ -72,7 +82,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 			[inviting]="ownersStep.inviting"
 			[kind]="ownersStep.kind"
 			[me]="me"
-			[myLink]="myLink"
+			[canVerify]="!!mine?.kycToken"
 			[papers]="papersSeal(papers)"
 			[people]="session.representatives"
 			[person]="ownersStep.draft"
@@ -167,13 +177,8 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		else this.isInPapers = true;
 	});
 
-	/** Where whoever fills this in verifies, on today's page. */
-	get myLink(): string | null {
-		const token = this.session.representatives.find(({ _id }) => _id === this.me)?.kycToken;
-
-		return token
-			? `${window.location.origin}/verify/${this.session.projectId}?token=${encodeURIComponent(token)}&rep=1&handoff=1`
-			: null;
+	get mine(): CompanyRepresentative | null {
+		return this.session.representatives.find(({ _id }) => _id === this.me) || null;
 	}
 
 	get project(): string {
@@ -306,11 +311,45 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	async actOnOwners(action: OwnersAction): Promise<void> {
 		this.session.error = null;
 
+		if (action.do === "verifyMe") return this._verifyMe();
+
 		const acting = this.ownersStep.act(action);
 
 		this._changes.detectChanges();
 		await acting;
 		this._changes.detectChanges();
+	}
+
+	/** Opens their own ID and face, with the same file beside it. It comes back here when it ends. */
+	private async _verifyMe(): Promise<void> {
+		const person = this.mine;
+
+		// A check that didn't pass is over. Only a new link starts another one.
+		if (
+			person?.hasFailedCheck &&
+			!(await this._answerOf(this.session.dispatchRepInvite(person, person.email ? "email" : "sms", "company")))
+		)
+			return;
+		if (!person?.kycToken) return;
+
+		const company: CompanyBefore = {
+			language: this._transloco.getActiveLang(),
+			representative: signerOf(this.session.representatives) || this.draft.representative,
+			seals: {
+				company: companySeal(this.seenRegistry),
+				owners: ownersSeal(this.session.representatives, this.session.flowPolicy),
+				papers: papersSeal(this.papers),
+			},
+			sheets: ["record", "papers", "owners"].slice(this.seenRegistry === "found" ? 0 : 1) as FileSheet[],
+			token: this.session.token || "",
+		};
+
+		this.session.stopPolling();
+		await this._router.navigate(["/company/person", this.session.projectId], {
+			queryParams: { token: null },
+			queryParamsHandling: "merge",
+			state: { company, kybRedeemedToken: person.kycToken },
+		});
 	}
 
 	/** Shows what the session is doing. The company's own screens stay where the person left them. */
@@ -429,7 +468,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 	/** The page shows which link didn't leave, next to its person. */
 	private async _sendLink(person: CompanyRepresentative, by: Contact["by"]): Promise<boolean> {
-		const isSent = await this._answerOf(this.session.dispatchRepInvite(person, by === "email" ? "email" : "sms"));
+		const isSent = await this._answerOf(this.session.dispatchRepInvite(person, by === "email" ? "email" : "sms", "company"));
 
 		this.session.error = null;
 		if (isSent) person.kycStatus = "INVITED";

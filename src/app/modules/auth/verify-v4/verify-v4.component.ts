@@ -1,5 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectorRef, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import {
+	ChangeDetectorRef,
+	Component,
+	ElementRef,
+	EventEmitter,
+	inject,
+	Input,
+	OnDestroy,
+	OnInit,
+	Output,
+	TemplateRef,
+	ViewChild,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TranslocoModule } from "@ngneat/transloco";
 import { Subject, takeUntil } from "rxjs";
@@ -73,6 +85,17 @@ const FLIP_MS = 2600;
 	providers: [VerifySessionService],
 })
 export class VerifyV4Component extends VerifyShellComponent implements OnInit, OnDestroy {
+	/** Where the code for the phone leads. */
+	@Input() entryPath: VerifySessionService["entryPath"] = "v4";
+	/** Another flow's own page, in the place of this step. */
+	@Input() page: TemplateRef<unknown> | null = null;
+	@Input() canLeavePage = false;
+	/** What stands beside the step in the place of the pass. */
+	@Input() side: TemplateRef<unknown> | null = null;
+	/** Another flow's colors for the buttons. */
+	@Input() colors: Record<string, string> = {};
+	@Output() pageLeft = new EventEmitter<void>();
+
 	@ViewChild("title") titleRef?: ElementRef<HTMLElement>;
 
 	readonly icons = V4_STEP_ICONS;
@@ -94,7 +117,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	private _codeSentOnce = false;
 
 	override ngOnInit(): void {
-		this.session.entryPath = "v4";
+		this.session.entryPath = this.entryPath;
 		this.session.changed.pipe(takeUntil(this._gone$)).subscribe(() => this._onChange());
 		super.ngOnInit();
 	}
@@ -109,7 +132,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	get palette(): Record<string, string> {
 		const branding = this.session.project?.branding;
 
-		return v4Palette(branding?.buttonColor, branding?.buttonTextColor);
+		return { ...v4Palette(branding?.buttonColor, branding?.buttonTextColor), ...this.colors };
 	}
 
 	/** Both places are white, so a project with a light logo gives a second one for them. */
@@ -129,6 +152,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	}
 
 	get layout(): V4Layout {
+		if (this.page) return "plain";
 		if (this.view === "submitted" && this.session.finalDocumentError) return "plain";
 
 		return LAYOUTS[this.view] || "plain";
@@ -398,6 +422,10 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	}
 
 	goBack(): void {
+		if (this.page) {
+			this.pageLeft.emit();
+			return;
+		}
 		if (this.versions.length) {
 			this.versions = [];
 			return;

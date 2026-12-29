@@ -161,4 +161,24 @@ describe("KybShortEntryComponent", () => {
 		expect(component.errorMessage).toBe("This verification link is invalid or has expired.");
 		expect(routerSpy.navigate).not.toHaveBeenCalled();
 	});
+
+	it("opens the new flow's own page for one of its links that ran out, and leaves today's links as they are", async () => {
+		const code = "12345678AbCdEfGh";
+		const answer = async (data: unknown) => {
+			const opening = component.ngOnInit();
+
+			httpMock
+				.expectOne(`${computeExpectedApiBase()}/v2/business-registrations/short-link/redeem`)
+				.flush({ data, message: "short_link_expired" }, { status: 401, statusText: "Unauthorized" });
+			await opening;
+		};
+		const deadLink = { canRenew: true, channel: "email", experience: "company", projectId: "proj123", sentTo: "d•••@x.example" };
+
+		setupComponent(code);
+		await answer({ ...deadLink, experience: "" });
+		expect(routerSpy.navigate).not.toHaveBeenCalled();
+
+		await answer(deadLink);
+		expect(routerSpy.navigate).toHaveBeenCalledOnceWith(["/company/link", "proj123"], { replaceUrl: true, state: { code, deadLink } });
+	});
 });

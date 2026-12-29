@@ -103,6 +103,13 @@ export class KybShortEntryComponent implements OnInit {
 				replaceUrl: true,
 			});
 		} catch (err: any) {
+			const deadLink = err?.error?.data;
+
+			// A link of the new company flow explains itself, and can be asked for again.
+			if (deadLink?.experience === "company" && deadLink.projectId) {
+				await this._router.navigate(["/company/link", deadLink.projectId], { replaceUrl: true, state: { code, deadLink } });
+				return;
+			}
 			this.errorMessage = err?.error?.message || DEFAULT_ERROR_MESSAGE;
 		}
 	}

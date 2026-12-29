@@ -2116,7 +2116,9 @@
         "send": "Enviar o link",
         "again": "Enviar de novo",
         "sent": "Enviado agora",
-        "other": "Usar outro e-mail ou telefone"
+        "other": "Usar outro e-mail ou telefone",
+        "otherShare": "{{name}} diz que tem {{said}}%. O cadastro diz {{share}}%.",
+        "noTries": "{{name}} não tem mais tentativas. Peça ajuda a {{project}}."
       },
       "state": {
         "done": "Verificação pronta",
@@ -2127,7 +2129,8 @@
         "waiting": "Ainda sem link",
         "hasTo": "Precisa se verificar",
         "noNeed": "Não precisa se verificar",
-        "you": "Você"
+        "you": "Você",
+        "declined": "Disse que não"
       },
       "error": {
         "name": "Escreva o nome.",
@@ -2137,6 +2140,94 @@
         "phone": "Comece com + e o código do país.",
         "shareAny": "Escreva um número de 0 a {{free}}."
       }
+    },
+    "person": {
+      "aside": {
+        "me": "Agora, você",
+        "meSub": "O último selo é o seu.",
+        "owner": "Uma empresa precisa de você",
+        "ownerSub": "Esta parte é só sobre você.",
+        "open": "Os links vencem para proteger você.",
+        "told": "Você não precisa fazer mais nada.",
+        "passed": "Seu selo chegou",
+        "passedSub": "Agradecemos, {{name}}.",
+        "received": "Sua parte chegou",
+        "receivedSub": "Agradecemos, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, {{by}} precisa que você se verifique",
+        "titleNoOne": "{{name}}, uma empresa precisa que você se verifique",
+        "sub": "{{company}} está abrindo um cadastro com {{project}}, e as pessoas por trás precisam mostrar quem são.",
+        "unknown": "Não conheço esta empresa"
+      },
+      "share": {
+        "title": "Você tem {{share}}% de {{company}}?",
+        "yes": "Sim, está certo",
+        "other": "Tenho outra porcentagem",
+        "no": "Não tenho nenhuma parte"
+      },
+      "otherShare": {
+        "title": "Quanto você tem?",
+        "sub": "Em porcentagem. {{project}} e a empresa vão ver.",
+        "error": "Escreva um número de 0 a 100, diferente de {{share}}."
+      },
+      "stranger": {
+        "title": "O que está errado?",
+        "sub": "Só {{project}} vê o seu motivo. A empresa só vê que você disse não.",
+        "wrong": "Erraram de pessoa",
+        "wrongSub": "Não conheço esta empresa nem estas pessoas.",
+        "left": "Não tenho parte na empresa",
+        "leftSub": "Já saí, ou nunca tive nenhuma parte.",
+        "fraud": "Alguém está usando meu nome",
+        "fraudSub": "Acho que é fraude.",
+        "back": "Voltar"
+      },
+      "told": {
+        "title": "Agradecemos o aviso",
+        "sub": "Não vamos mais escrever para você sobre esta empresa. Você pode fechar esta página."
+      },
+      "you": {
+        "sub": "{{project}} precisa saber que é você mesmo.",
+        "subBy": "{{project}} precisa saber que é você mesmo. {{by}} só vê se você terminou."
+      },
+      "passed": {
+        "title": "É você, {{name}}",
+        "sub": "{{project}} já tem o que precisa de você. Você pode fechar esta página.",
+        "subMe": "Seu selo já está no cadastro da empresa.",
+        "subBy": "{{by}} pode ver que você terminou. Você pode fechar esta página.",
+        "share": "Sua parte",
+        "shareSub": "Você nos disse que tem {{share}}%",
+        "match": "Seu rosto corresponde ao documento"
+      },
+      "received": {
+        "title": "Já recebemos, {{name}}",
+        "sub": "{{project}} está analisando. Por enquanto, você não precisa fazer mais nada."
+      },
+      "failed": {
+        "title": "Não conseguimos verificar você",
+        "subMe": "Volte ao cadastro da empresa para tentar de novo.",
+        "subBy": "Peça a {{by}} que envie um novo link. Com ele começa outra verificação.",
+        "id": "Use o documento original, inteiro e com boa luz.",
+        "face": "Descubra o rosto e olhe de frente para a câmera."
+      },
+      "expired": {
+        "title": "Este link venceu",
+        "until": "Ele funcionou até {{date}}.",
+        "to": "Vamos enviar o novo para {{to}}.",
+        "go": "Me enviar um novo link",
+        "failed": "Não conseguimos enviar. Tente de novo daqui a pouco."
+      },
+      "renewed": {
+        "title": "Seu novo link está a caminho",
+        "sub": "Enviamos para {{to}}. O anterior não funciona mais.",
+        "spam": "Se não chegar em alguns minutos, procure na caixa de spam."
+      },
+      "replaced": {
+        "sub": "Há um link mais novo. Procure a última mensagem sobre {{project}}.",
+        "subNoOne": "Peça um novo a quem enviou este."
+      },
+      "cannotOpen": "Não conseguimos abrir esta página",
+      "return": "Voltar ao cadastro da empresa"
     }
   },
   "v4": {

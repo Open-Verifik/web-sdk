@@ -15,6 +15,14 @@ export default [
 		loadComponent: () => import("./tour/company-tour.component").then((module) => module.CompanyTourComponent),
 	},
 	{
+		path: "person/:projectId",
+		loadComponent: () => import("./verify-person.component").then((module) => module.VerifyPersonComponent),
+	},
+	{
+		path: "link/:projectId",
+		loadComponent: () => import("./dead-link.component").then((module) => module.DeadLinkComponent),
+	},
+	{
 		path: ":projectId",
 		component: VerifyCompanyComponent,
 	},

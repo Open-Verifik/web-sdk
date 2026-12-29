@@ -91,7 +91,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		this.session.compact = this._compactMql.matches;
 		this._compactMql.addEventListener?.("change", this._onCompactChange);
 		this.session.changed.pipe(takeUntil(this._destroy$)).subscribe(() => {
-			if (this.session.projectFlow?.target === "business" && !this.session.isRepresentativeKyc) {
+			if (this.session.projectFlow?.target === "business" && !this.session.isRepresentativeKyc && !this.session.isCompanyPerson) {
 				this._router.navigate(["/verify-business", this.session.projectId], {
 					queryParamsHandling: "preserve",
 					replaceUrl: true,

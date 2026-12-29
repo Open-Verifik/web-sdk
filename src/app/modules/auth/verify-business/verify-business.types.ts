@@ -151,6 +151,12 @@ export interface CompanyRepresentative {
 	kycAppRegistration?: string;
 	kycToken?: string;
 	inviteSentAt?: string;
+	/** What this person said from their own link. */
+	ownAnswer?: { answer: string; companyShare?: number; statedShare?: number } | null;
+	/** Their last check didn't pass. A new link starts another one. */
+	hasFailedCheck?: boolean;
+	/** It was the last one: no link starts another. */
+	isOutOfTries?: boolean;
 }
 
 export interface BusinessRegistrationDossier {

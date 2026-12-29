@@ -217,6 +217,23 @@
 				</p>
 			</div>
 			<ng-container *ngTemplateOutlet="tree; context: { canChange: false }"></ng-container>
+			<ng-container *ngFor="let person of people; trackBy: idOf">
+				<p class="note" *ngIf="saysOtherShare(person) !== null">
+					<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.alert }"></ng-container>
+					<span>
+						{{ t("company.owners.live.otherShare", { name: nameOf(person), said: saysOtherShare(person), share: person.ownershipPercentage }) }}
+						<button type="button" class="other" [attr.aria-label]="t('company.owners.all.change') + ', ' + nameOf(person)" (click)="acted.emit({ do: 'edit', id: person._id || '' })">
+							{{ t("company.owners.all.change") }}
+						</button>
+					</span>
+				</p>
+			</ng-container>
+			<ng-container *ngFor="let person of people; trackBy: idOf">
+				<p class="note" *ngIf="person.isOutOfTries">
+					<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.alert }"></ng-container>
+					<span>{{ t("company.owners.live.noTries", { name: nameOf(person), project: project }) }}</span>
+				</p>
+			</ng-container>
 			<ul class="rows" *ngIf="others.length">
 				<li *ngFor="let person of others; trackBy: idOf">
 					<div class="rows__who">
@@ -231,7 +248,7 @@
 							)
 						}}</span>
 						<button
-							*ngIf="person.email || person.phone"
+							*ngIf="(person.email || person.phone) && !person.isOutOfTries"
 							type="button"
 							class="other"
 							[attr.aria-label]="t('company.owners.live.other') + ', ' + nameOf(person)"
@@ -241,6 +258,7 @@
 						</button>
 					</div>
 					<button
+						*ngIf="stateOf(person) !== 'declined' && !person.isOutOfTries"
 						type="button"
 						class="again"
 						[attr.aria-disabled]="busy"
@@ -252,9 +270,9 @@
 				</li>
 			</ul>
 			<div class="acts">
-				<a *ngIf="isMyTurn; else goOn" class="main-button main-button--link" [href]="myLink" target="_blank" rel="noopener">
+				<button *ngIf="isMyTurn; else goOn" type="button" class="main-button" [attr.aria-disabled]="busy" (click)="acted.emit({ do: 'verifyMe' })">
 					{{ t("company.owners.live.me") }}
-				</a>
+				</button>
 				<button *ngIf="isMyTurn" type="submit" class="plain-button">{{ t("company.owners.live.without") }}</button>
 				<ng-template #goOn>
 					<button type="submit" class="main-button">
