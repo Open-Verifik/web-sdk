@@ -11,13 +11,13 @@ import { V4ArtComponent } from "../verify-v4/v4-art.component";
 import { DoorCodeComponent } from "./door-code.component";
 import { doorProblem } from "./door-error";
 import { DOOR_ICONS, DoorIcon } from "./door-icons";
-import { DoorWay, forgetPerson, holdContact, keepDoorForLink, rememberWay, rememberedWay } from "./door-memory";
+import { DoorWay, forgetPerson, holdContact, isGreetingOn, keepDoorForLink, rememberWay, rememberedWay } from "./door-memory";
 import { DoorMfaComponent } from "./door-mfa.component";
 import { DoorLayout, DoorPageComponent } from "./door-page.component";
 import { DoorBrand, doorBrand } from "./door-palette";
 import { DoorWindow } from "./door.component";
 
-type DoorStep = "back" | "break" | "code" | "contact" | "down" | "failed" | "first" | "open" | "passkey" | "passkeyFailed" | "sent";
+type DoorStep = "back" | "break" | "closed" | "code" | "contact" | "down" | "failed" | "first" | "open" | "passkey" | "passkeyFailed" | "sent";
 type DoorScreen = DoorStep | "mfa" | "offer" | "signUp";
 
 interface DoorTile {
@@ -29,6 +29,7 @@ interface DoorTile {
 
 const WINDOWS: Partial<Record<DoorScreen, DoorWindow>> = {
 	break: "break",
+	closed: "no",
 	code: "mail",
 	contact: "mail",
 	down: "down",
@@ -70,6 +71,7 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 		}
 
 		this.brand = doorBrand(this.signIn.project);
+		if (!this._isGreetingOn) this._clearPerson();
 		this._usePhoneIfOnlyPhoneIsKnown();
 		this.goHome();
 		this._comeBackFromFace();
@@ -162,8 +164,13 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 		return tiles;
 	}
 
+	/** The list is worked out again on every check. Without this its buttons would be replaced, and the keyboard would lose its place. */
+	tileWay(_index: number, tile: DoorTile): DoorWay {
+		return tile.way;
+	}
+
 	goHome(): void {
-		const known = rememberedWay(this.projectId);
+		const known = this._isGreetingOn ? rememberedWay(this.projectId) : null;
 
 		if (known && this._isOn(known)) {
 			this._fitContact(known);
@@ -249,8 +256,7 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 
 	/** Someone else is at this device: nothing of the last person stays on the screen. */
 	forget(): void {
-		forgetPerson(this.projectId);
-		this.signIn.signInForm.patchValue({ email: "", phone: "" });
+		this._clearPerson();
 		this.choose();
 	}
 
@@ -273,6 +279,10 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 		return this.signIn.canOfferPasskey && typeof window.PublicKeyCredential === "function";
 	}
 
+	private get _isGreetingOn(): boolean {
+		return isGreetingOn(this.signIn.projectFlow?.loginSettings);
+	}
+
 	private get _codeField(): string {
 		return this.isEmail ? "emailOTP" : "phoneOTP";
 	}
@@ -286,9 +296,10 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 		if (event.type === "failed") {
 			this._fail(event.error);
 		} else if (event.type === "signedIn") {
-			rememberWay(this.projectId, this.way);
+			this._keepWay();
 			this._show("open");
 		} else if (event.type === "sent") {
+			if (!this._isGreetingOn) forgetPerson(this.projectId);
 			if (this.way === "link") keepDoorForLink();
 			// The next code can be asked for later, and the page says when from the first second.
 			else this.signIn.buttonSendOtp();
@@ -320,6 +331,16 @@ export class DoorSignInComponent implements OnInit, OnDestroy {
 		} else {
 			this._show("failed");
 		}
+	}
+
+	private _clearPerson(): void {
+		forgetPerson(this.projectId);
+		this.signIn.signInForm.patchValue({ email: "", phone: "" });
+	}
+
+	private _keepWay(): void {
+		if (this._isGreetingOn) rememberWay(this.projectId, this.way);
+		else forgetPerson(this.projectId);
 	}
 
 	private _show(step: DoorStep): void {

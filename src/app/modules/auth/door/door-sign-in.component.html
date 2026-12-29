@@ -48,7 +48,7 @@
 				<h1 tabindex="-1">{{ t("door.first") }}</h1>
 				<p class="dp-sub dp-sub--small">{{ t("door.first_sub", { app: brand.app }) }}</p>
 				<ul class="dp-tiles">
-					<li *ngFor="let tile of tiles">
+					<li *ngFor="let tile of tiles; trackBy: tileWay">
 						<button type="button" (click)="pick(tile.way)">
 							<span class="dp-art" [attr.data-way]="tile.way">
 								<v4-art *ngIf="tile.way === 'face'; else icon" kind="face"></v4-art>
@@ -194,6 +194,12 @@
 			<ng-container *ngSwitchCase="'open'">
 				<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
 				<p class="dp-sub" role="status">{{ t("door.open_sub", { app: brand.app }) }}</p>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'closed'">
+				<h1 tabindex="-1">{{ t("door.closed_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t("door.closed_sub") }}</p>
+				<button class="dp-link" type="button" (click)="forget()">{{ t("door.not_you") }}</button>
 			</ng-container>
 
 			<ng-container *ngSwitchDefault>

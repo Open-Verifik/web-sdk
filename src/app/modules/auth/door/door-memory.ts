@@ -11,6 +11,7 @@ const STYLE_KEY = "verifik_sign_in_style";
 const LINK_KEY = "verifik_sign_in_link_style";
 const WAYS: DoorWay[] = ["face", "passkey", "code", "link"];
 
+const designKey = (projectId: string) => `verifik_sign_in_design_${projectId}`;
 const wayKey = (projectId: string) => `verifik_sign_in_way_${projectId}`;
 const contactKey = (projectId: string) => `verifik_sign_in_contact_${projectId}`;
 
@@ -35,14 +36,20 @@ const write = (area: () => Storage, key: string, value: string | null): void => 
 const session = () => sessionStorage;
 const local = () => localStorage;
 
-/** `?style=door` turns the door on for this tab. Any other style turns it off. */
-export const isDoorOn = (style: string | null | undefined): boolean => {
+/** The design the project saved decides, unless this tab was opened with `?style=`. */
+export const isDoorOn = (style: string | null | undefined, design?: string | null): boolean => {
 	const asked = String(style ?? "").trim().toLowerCase();
 
-	if (asked) write(session, STYLE_KEY, asked === STYLE ? STYLE : null);
+	if (asked) write(session, STYLE_KEY, asked);
 
-	return asked ? asked === STYLE : read(session, STYLE_KEY) === STYLE;
+	return (asked || read(session, STYLE_KEY) || design) === STYLE;
 };
+
+/** Kept for the pages that open before their project is loaded, so they don't start in the other design. */
+export const keepDesign = (projectId: string, design: string | null | undefined): void =>
+	write(session, designKey(projectId), design || null);
+
+export const knownDesign = (projectId: string): string | null => read(session, designKey(projectId));
 
 /** An emailed link opens in a new tab, so the style has to be kept outside this one. */
 export const keepDoorForLink = (): void => write(local, LINK_KEY, STYLE);
@@ -72,14 +79,19 @@ export const forgetPerson = (projectId: string): void => {
 	write(local, "defaultPhone", null);
 };
 
+/** For shared computers: the project doesn't want anyone to be greeted. */
+export const isGreetingOn = (login: { rememberLastSignIn?: boolean } | null | undefined): boolean => login?.rememberLastSignIn !== false;
+
 /** The face step is another page. The contact waits here and is only kept once the person is in. */
 export const holdContact = (projectId: string, contact: DoorContact): void =>
 	write(session, contactKey(projectId), JSON.stringify(contact));
 
+export const dropHeldContact = (projectId: string): void => write(session, contactKey(projectId), null);
+
 export const keepHeldContact = (projectId: string): void => {
 	const raw = read(session, contactKey(projectId));
 
-	write(session, contactKey(projectId), null);
+	dropHeldContact(projectId);
 
 	if (!raw) return;
 

@@ -64,6 +64,13 @@ describe("DoorSignInComponent", () => {
 		expect(ways(open({ email: false }, { canOfferMagicLink: false, showBiometricButton: false }))).toEqual(["passkey"]);
 	});
 
+	it("keeps the same buttons when the list is worked out again", () => {
+		const door = open();
+
+		expect(door.tiles[0]).not.toBe(door.tiles[0]);
+		expect(door.tileWay(0, door.tiles[0])).toBe(door.tileWay(0, door.tiles[0]));
+	});
+
 	it("skips the list when a code is the only way", () => {
 		expect(open({}, { canOfferMagicLink: false, canOfferPasskey: false, showBiometricButton: false }).screen).toBe("contact");
 	});
@@ -84,6 +91,35 @@ describe("DoorSignInComponent", () => {
 		rememberWay("p1", "face");
 
 		expect(open({}, { showBiometricButton: false }).screen).toBe("first");
+	});
+
+	it("greets nobody and keeps nothing when the project turned that off", () => {
+		localStorage.setItem("defaultEmail", "ana@example.com");
+		rememberWay("p1", "code");
+
+		const door = open({ rememberLastSignIn: false });
+
+		expect(door.screen).toBe("first");
+		expect(signIn.signInForm.value.email).toBe("");
+		expect(localStorage.getItem("defaultEmail")).toBeNull();
+
+		door.pick("code");
+		localStorage.setItem("defaultEmail", "ana@example.com");
+		events$.next({ type: "signedIn" });
+		expect(localStorage.getItem("defaultEmail")).toBeNull();
+		expect(rememberedWay("p1")).toBeNull();
+	});
+
+	it("closes the door after the code when signing in isn't available", () => {
+		const door = open();
+
+		door.pick("code");
+		events$.next({ type: "sent" });
+		events$.next({ error: "sign_in_not_available", type: "failed" });
+		expect(door.screen).toBe("closed");
+
+		door.forget();
+		expect(door.screen).toBe("first");
 	});
 
 	it("doesn't send anything without a valid contact", () => {

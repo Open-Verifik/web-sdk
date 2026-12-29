@@ -12,7 +12,7 @@ import { MagicLinkInspectResponse, MagicLinkV3Service, MagicLinkVerifyResponse }
 import { MfaAction, MfaV3Service } from "app/core/services/mfa-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
 import { doorProblem } from "../door/door-error";
-import { isDoorOnForLink, rememberWay } from "../door/door-memory";
+import { isDoorOn, isDoorOnForLink, rememberWay } from "../door/door-memory";
 import { DoorMfaComponent } from "../door/door-mfa.component";
 import { DoorPageComponent } from "../door/door-page.component";
 import { DoorBrand, doorBrand } from "../door/door-palette";
@@ -61,8 +61,6 @@ export class MagicLinkVerifyComponent implements OnInit {
 	) {}
 
 	async ngOnInit(): Promise<void> {
-		this._splashScreenService.hide();
-
 		const params = this._route.snapshot.queryParamMap;
 		this.token = (params.get("token") || "").trim();
 		this.projectId = (params.get("project") || "").trim();
@@ -70,6 +68,7 @@ export class MagicLinkVerifyComponent implements OnInit {
 		this.isDoor = isDoorOnForLink(params.get("style"));
 
 		if (!this.token) {
+			this._splashScreenService.hide();
 			this._setError("magic_link_invalid");
 			return;
 		}
@@ -77,6 +76,8 @@ export class MagicLinkVerifyComponent implements OnInit {
 		try {
 			const res = await this._magicLinkService.inspect(this.token);
 			this.inspectData = res.data;
+			this.isDoor = this.isDoor || isDoorOn(params.get("style"), res.data.signInDesign);
+			this._splashScreenService.hide();
 			this.brand = doorBrand({ name: res.data.projectName, branding: res.data.branding });
 			if (!this.projectId && res.data.projectId) {
 				this.projectId = res.data.projectId;
@@ -93,6 +94,7 @@ export class MagicLinkVerifyComponent implements OnInit {
 
 			await this.confirmAndSignIn(false);
 		} catch (err: any) {
+			this._splashScreenService.hide();
 			this._setError(this._extractErrorCode(err));
 		}
 	}
@@ -225,7 +227,7 @@ export class MagicLinkVerifyComponent implements OnInit {
 	}
 
 	get doorWindow(): DoorWindow {
-		const windows: Record<string, DoorWindow> = { break: "break", confirm: "link", down: "down", old: "break", refused: "no" };
+		const windows: Record<string, DoorWindow> = { break: "break", closed: "no", confirm: "link", down: "down", old: "break", refused: "no" };
 
 		return windows[this.doorScreen] || "glass";
 	}
