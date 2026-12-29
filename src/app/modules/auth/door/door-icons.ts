@@ -28,3 +28,18 @@ const tick = (index: number): string => {
 /** The ring of ticks around the window, in a box of 300 by 300, filled from 0 to 1. */
 export const ringPath = (progress = 1): string =>
 	Array.from({ length: Math.round(Math.min(1, Math.max(0, progress)) * RING_TICKS) }, (_, index) => tick(index)).join("");
+
+/**
+ * The same ring for a head turn. Each half fills on its own, from the middle of the side to the top and bottom.
+ * `left` and `right` go from 0 to 1, as seen on the screen.
+ */
+export const turnRingPath = (left: number, right: number): string =>
+	Array.from({ length: RING_TICKS }, (_, index) => index)
+		.filter((index) => {
+			const angle = (index / RING_TICKS) * Math.PI * 2;
+			const fill = Math.sin(angle) < -1e-9 ? left : right;
+
+			return fill > 0 && Math.abs(Math.cos(angle)) <= fill + 1e-9;
+		})
+		.map(tick)
+		.join("");

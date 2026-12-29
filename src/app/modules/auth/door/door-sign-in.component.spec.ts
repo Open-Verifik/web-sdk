@@ -93,6 +93,35 @@ describe("DoorSignInComponent", () => {
 		expect(open({}, { showBiometricButton: false }).screen).toBe("first");
 	});
 
+	it("greets nobody and keeps nothing when the project turned that off", () => {
+		localStorage.setItem("defaultEmail", "ana@example.com");
+		rememberWay("p1", "code");
+
+		const door = open({ rememberLastSignIn: false });
+
+		expect(door.screen).toBe("first");
+		expect(signIn.signInForm.value.email).toBe("");
+		expect(localStorage.getItem("defaultEmail")).toBeNull();
+
+		door.pick("code");
+		localStorage.setItem("defaultEmail", "ana@example.com");
+		events$.next({ type: "signedIn" });
+		expect(localStorage.getItem("defaultEmail")).toBeNull();
+		expect(rememberedWay("p1")).toBeNull();
+	});
+
+	it("closes the door after the code when signing in isn't available", () => {
+		const door = open();
+
+		door.pick("code");
+		events$.next({ type: "sent" });
+		events$.next({ error: "sign_in_not_available", type: "failed" });
+		expect(door.screen).toBe("closed");
+
+		door.forget();
+		expect(door.screen).toBe("first");
+	});
+
 	it("doesn't send anything without a valid contact", () => {
 		const door = open();
 

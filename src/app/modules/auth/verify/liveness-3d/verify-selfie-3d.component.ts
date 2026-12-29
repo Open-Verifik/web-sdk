@@ -36,8 +36,6 @@ interface FaceBox {
 const STEP_ORDER: readonly LivenessPose[] = ["left", "center", "right"];
 const RING_TICKS = 90;
 const FACE_POINTS = 468;
-/** Lets the last pose finish its animation before the photo is handed over. */
-const FINISH_MS = 900;
 const DONE: Rgb = [34, 197, 94];
 
 /**
@@ -77,10 +75,13 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	problemBody = "";
 	steps: { pose: LivenessPose; label: string; done: boolean; active: boolean }[] = [];
 
+	/** Lets the last pose finish its animation before the photo is handed over. */
+	protected _finishMs = 900;
+
 	private _tracker: Promise<FaceTracker> | null = null;
 	private _stream: MediaStream | null = null;
 	private _engine = new Liveness3dEngine();
-	private _state: LivenessState | null = null;
+	protected _state: LivenessState | null = null;
 	/** Changes on every start, so work left over from an earlier attempt can tell and stop. */
 	private _run = 0;
 	private _raf = 0;
@@ -88,15 +89,15 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	private _reduceMotion = false;
 	private _langSub?: Subscription;
 
-	private _pose: LivenessPose = "center";
-	private _hintKey: LivenessHint | null = null;
-	private _capturedPoses: readonly LivenessPose[] = [];
+	protected _pose: LivenessPose = "center";
+	protected _hintKey: LivenessHint | null = null;
+	protected _capturedPoses: readonly LivenessPose[] = [];
 	private _problemKey: Liveness3dKey = "timeout";
 	private _lastVideoTime = -1;
 	private _brightness = 255;
 	private _brightnessAt = -Infinity;
 	private _probe: CanvasRenderingContext2D | null = null;
-	private _shownProgress = 0;
+	protected _shownProgress = 0;
 	private _flashAt = -Infinity;
 	private _poseSince = 0;
 	private _finishAt = 0;
@@ -104,10 +105,10 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	private _tint: Rgb = [38, 66, 255];
 
 	constructor(
-		private _cdr: ChangeDetectorRef,
+		protected _cdr: ChangeDetectorRef,
 		private _host: ElementRef<HTMLElement>,
 		private _transloco: TranslocoService,
-		private _zone: NgZone
+		protected _zone: NgZone
 	) {
 		this._reduceMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 	}
@@ -209,7 +210,7 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	}
 
 	/** Recomputes the texts shown in the template. Called from outside Angular's zone too. */
-	private _render(): void {
+	protected _render(): void {
 		const copy = this.copy;
 		const labels: Record<LivenessPose, string> = { center: copy.stepCenter, left: copy.stepLeft, right: copy.stepRight };
 
@@ -229,7 +230,7 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 		this._zone.run(() => this._cdr.detectChanges());
 	}
 
-	private _loadTracker(): Promise<FaceTracker> {
+	protected _loadTracker(): Promise<FaceTracker> {
 		if (!this._tracker) {
 			this._tracker = FaceTracker.create().catch((error) => {
 				this._tracker = null;
@@ -366,7 +367,7 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 			if (state.justCaptured === "center" && box) this._front = this._capturePhoto(video, box);
 		}
 
-		if (state.status === "passed") this._finishAt = now + FINISH_MS;
+		if (state.status === "passed") this._finishAt = now + this._finishMs;
 
 		if (state.status === "failed" && state.failure) {
 			this._showProblem(state.failure);
@@ -493,7 +494,7 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	}
 
 	/** The preview is mirrored, so the person's left is also left on the screen. */
-	private _drawRing(now: number): void {
+	protected _drawRing(now: number): void {
 		const canvas = this.ringRef?.nativeElement;
 
 		if (!canvas) return;

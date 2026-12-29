@@ -196,6 +196,12 @@
 				<p class="dp-sub" role="status">{{ t("door.open_sub", { app: brand.app }) }}</p>
 			</ng-container>
 
+			<ng-container *ngSwitchCase="'closed'">
+				<h1 tabindex="-1">{{ t("door.closed_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t("door.closed_sub") }}</p>
+				<button class="dp-link" type="button" (click)="forget()">{{ t("door.not_you") }}</button>
+			</ng-container>
+
 			<ng-container *ngSwitchDefault>
 				<h1 tabindex="-1">{{ t("door." + screen + "_title") }}</h1>
 				<p class="dp-sub" role="alert">{{ t("door." + screen + "_sub") }}</p>
