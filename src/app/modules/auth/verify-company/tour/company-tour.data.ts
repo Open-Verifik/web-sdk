@@ -2,6 +2,8 @@ import { Paper, PaperDifference, PaperFact, PaperProblem, PaperScreen } from "..
 import { CompanyRepresentative } from "../../verify-business/verify-business.types";
 import { emptyPerson, OwnersScreen, PersonDraft, PersonKind, personNamed } from "../owners-flow";
 import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../company-flow";
+import { PersonScreen } from "../person-flow";
+import { TourStep as CameraStep } from "../../verify-v4/tour/v4-tour.data";
 
 /** An invented company, so every page can be shown without a real one. */
 const TOUR_COMPANY: CompanyDraft = {
@@ -43,13 +45,24 @@ export interface PapersTourStep extends Omit<CompanyTourStep, "screen"> {
 }
 
 export interface OwnersTourStep extends Omit<CompanyTourStep, "screen"> {
+	/** Two of them answered from their link. */
+	answers?: boolean;
 	/** How far each person has got. */
 	kyc: ("COMPLETED" | "FAILED" | "INVITED" | "NOT_INVITED" | "STARTED")[];
 	kind?: PersonKind;
 	owners: OwnersScreen;
 }
 
-export type TourStep = CompanyTourStep | OwnersTourStep | PapersTourStep;
+/** A person's own ID and face. `camera` is a page of SmartEnroll. */
+export interface PersonTourStep extends Omit<CompanyTourStep, "screen"> {
+	camera?: CameraStep;
+	/** Whoever fills the company in. Everyone else opened a link. */
+	isMe?: boolean;
+	isOnlyLink?: boolean;
+	person: PersonScreen | null;
+}
+
+export type TourStep = CompanyTourStep | OwnersTourStep | PapersTourStep | PersonTourStep;
 
 const ASKED: (keyof CompanyDraft)[] = ["country", "taxNumber"];
 const KNOWN: (keyof CompanyDraft)[] = [...ASKED, "name", "foundedOn", "address", "city", "representative"];
@@ -57,6 +70,8 @@ const KNOWN: (keyof CompanyDraft)[] = [...ASKED, "name", "foundedOn", "address",
 const ALL = Object.keys(TOUR_COMPANY) as (keyof CompanyDraft)[];
 const IN_OWNERS = { has: ALL, registry: "found" as const };
 const NEW = "NOT_INVITED" as const;
+const MINE = { has: ALL, isMe: true, registry: "found" as const };
+const THEIRS = { has: ALL, registry: "found" as const };
 const IN_PAPERS = { has: ALL, registry: "found" as const, sent: 0 };
 
 export const TOUR_STEPS: TourStep[] = [
@@ -79,7 +94,17 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...IN_OWNERS, kind: "owner", kyc: [NEW, NEW], name: "Add an owner", owners: "person" },
 	{ ...IN_OWNERS, kyc: [NEW, NEW, NEW], name: "The owners", owners: "owners" },
 	{ ...IN_OWNERS, kyc: [NEW, NEW, NEW], name: "A link for each owner", owners: "links" },
-	{ ...IN_OWNERS, kyc: ["COMPLETED", "INVITED", "STARTED"], name: "Who has verified", owners: "live" },
+	{ ...IN_OWNERS, kyc: [NEW, "INVITED", "STARTED"], name: "Who has verified", owners: "live" },
+	{ ...MINE, name: "Your own ID and face", person: "you" },
+	{ ...MINE, camera: "handoff", name: "On a computer, go on with the phone", person: null },
+	{ ...MINE, camera: "front", name: "Photo of the ID", person: null },
+	{ ...MINE, camera: "selfie", name: "The face", person: null },
+	{ ...MINE, name: "Your seal lands", person: "passed" },
+	{ ...IN_OWNERS, kyc: ["COMPLETED", "INVITED", "STARTED"], name: "One of three verified", owners: "live" },
+	{ ...THEIRS, name: "An owner opens their link", person: "start" },
+	{ ...THEIRS, name: "Their share", person: "share" },
+	{ ...THEIRS, name: "Their ID and face", person: "you" },
+	{ ...THEIRS, name: "The owner is done", person: "passed" },
 	{ has: ASKED, name: "Company not found", registry: "notFound", screen: "notFound" },
 	{ has: ASKED, name: "The registry doesn't answer", registry: "noAnswer", screen: "noAnswer" },
 	{
@@ -92,6 +117,16 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...IN_PAPERS, name: "The connection drops", paper: "problem", problem: "offline" },
 	{ ...IN_PAPERS, name: "A paper they don't have", paper: "without" },
 	{ ...IN_OWNERS, kyc: ["COMPLETED", "COMPLETED", "FAILED"], name: "An owner couldn't verify", owners: "live" },
+	{ ...IN_OWNERS, answers: true, kyc: ["COMPLETED", "INVITED", "STARTED"], name: "An owner says something else", owners: "live" },
+	{ ...THEIRS, name: "The owner has another share", person: "otherShare" },
+	{ ...THEIRS, name: "The owner doesn't know the company", person: "stranger" },
+	{ ...THEIRS, name: "The owner said no", person: "told" },
+	{ ...THEIRS, name: "They don't want to show their ID", person: "declined" },
+	{ ...THEIRS, name: "Somebody has to look at it", person: "received" },
+	{ ...THEIRS, name: "The owner couldn't verify", person: "failed" },
+	{ ...THEIRS, isOnlyLink: true, name: "The link expired", person: "expired" },
+	{ ...THEIRS, isOnlyLink: true, name: "A new link is on its way", person: "renewed" },
+	{ ...THEIRS, isOnlyLink: true, name: "An older link", person: "replaced" },
 ];
 
 const person = (firstName: string, lastName: string, share: number, email: string, phone = ""): CompanyRepresentative => ({
@@ -113,12 +148,25 @@ const TOUR_PEOPLE: CompanyRepresentative[] = [
 	person("Diego", "Salas Prieto", 25, "diego@example.com"),
 ];
 
+const TOUR_ANSWERS: CompanyRepresentative["ownAnswer"][] = [
+	null,
+	{ answer: "declined" },
+	{ answer: "different_share", companyShare: 25, statedShare: 20 },
+];
+
+/** The owner whose link the tour opens. */
+export const TOUR_OWNER = { name: "Diego Salas Prieto", sentTo: "d•••@example.com", share: 25 };
+
+export const TOUR_EXPIRED = "2026-12-20T12:00:00Z";
+
 export const TOUR_ME = "Valeria";
 
 export const tourPeople = (at: number): CompanyRepresentative[] => {
 	const step = TOUR_STEPS[at];
 
-	return "kyc" in step ? step.kyc.map((kycStatus, index) => ({ ...TOUR_PEOPLE[index], kycStatus })) : [];
+	if (!("kyc" in step)) return [];
+
+	return step.kyc.map((kycStatus, index) => ({ ...TOUR_PEOPLE[index], kycStatus, ownAnswer: step.answers ? TOUR_ANSWERS[index] : null }));
 };
 
 export const tourPerson = (at: number): PersonDraft => {
@@ -182,7 +230,7 @@ export const TOUR_PAGES = [10, 7].map((rows) => ({ bytes: new Uint8Array(), heig
 
 export const tourPapers = (at: number): Paper[] => {
 	const step = TOUR_STEPS[at];
-	const sent = "sent" in step ? step.sent : "owners" in step ? 2 : 0;
+	const sent = "sent" in step ? step.sent : "owners" in step || "person" in step ? 2 : 0;
 
 	return TOUR_PAPERS.map((paper, index) => ({ ...paper, state: index < sent ? "sent" : "missing" }));
 };

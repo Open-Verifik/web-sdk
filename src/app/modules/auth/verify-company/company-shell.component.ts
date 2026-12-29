@@ -3,16 +3,16 @@ import { Component, EventEmitter, inject, Input, OnChanges, Output } from "@angu
 import { FormsModule } from "@angular/forms";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
-import { ICONS, SEAL_SHAPE, sealIconOf } from "./company-art";
-import { CompanyFileComponent } from "./company-file.component";
-import { FileSheet, SEAL_KEYS, SealKey, SealState } from "./company-flow";
+import { ICONS } from "./company-art";
+import { FileSheet, SealKey, SealState } from "./company-flow";
 import { companyPalette } from "./company-palette";
+import { CompanySideComponent } from "./company-side.component";
 
 /** The page around every step: the file on the project's color, and the white page with the question. */
 @Component({
 	selector: "company-shell",
 	standalone: true,
-	imports: [CommonModule, CompanyFileComponent, FormsModule, TranslocoModule],
+	imports: [CommonModule, CompanySideComponent, FormsModule, TranslocoModule],
 	styleUrls: ["./company-shell.component.scss"],
 	templateUrl: "./company-shell.component.html",
 })
@@ -38,16 +38,10 @@ export class CompanyShellComponent implements OnChanges {
 	palette = companyPalette();
 
 	readonly icons = ICONS;
-	readonly sealKeys = SEAL_KEYS;
-	readonly sealShape = SEAL_SHAPE;
 
 	private readonly _transloco = inject(TranslocoService);
 
 	readonly languages = this._transloco.getAvailableLangs() as { id: string; label: string }[];
-
-	get doneCount(): number {
-		return SEAL_KEYS.filter((key) => this.seals[key] === "done").length;
-	}
 
 	get language(): string {
 		return this._transloco.getActiveLang();
@@ -57,15 +51,7 @@ export class CompanyShellComponent implements OnChanges {
 		this._transloco.setActiveLang(id);
 	}
 
-	get miniSheets(): { x: number; y: number }[] {
-		return this.sheets.map((_sheet, index) => ({ x: 34 + index * 2.5, y: 10 - index * 5 })).reverse();
-	}
-
 	ngOnChanges(): void {
 		this.palette = companyPalette(this.color, this.textColor);
-	}
-
-	sealIcon(key: SealKey): string {
-		return sealIconOf(key, this.seals[key]);
 	}
 }

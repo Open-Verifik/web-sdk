@@ -2327,7 +2327,9 @@
         "send": "Send the link",
         "again": "Send it again",
         "sent": "Sent just now",
-        "other": "Use another email or phone"
+        "other": "Use another email or phone",
+        "otherShare": "{{name}} says they own {{said}}%. The file says {{share}}%.",
+        "noTries": "{{name}} has no tries left. Ask {{project}} for help."
       },
       "state": {
         "done": "Verified",
@@ -2338,7 +2340,8 @@
         "waiting": "No link yet",
         "hasTo": "Has to verify",
         "noNeed": "Doesn't have to verify",
-        "you": "You"
+        "you": "You",
+        "declined": "Said no"
       },
       "error": {
         "name": "Write the name.",
@@ -2348,6 +2351,94 @@
         "phone": "Start with + and the country code.",
         "shareAny": "Write a number from 0 to {{free}}."
       }
+    },
+    "person": {
+      "aside": {
+        "me": "Now, you",
+        "meSub": "The last seal is yours.",
+        "owner": "A company needs you",
+        "ownerSub": "This part is only about you.",
+        "open": "Links run out to keep you safe.",
+        "told": "You don't have to do anything else.",
+        "passed": "Your seal is on",
+        "passedSub": "Thank you, {{name}}.",
+        "received": "Your part is in",
+        "receivedSub": "Thank you, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, {{by}} needs you to verify",
+        "titleNoOne": "{{name}}, a company needs you to verify",
+        "sub": "{{company}} is opening a file with {{project}}, and the people behind it have to show who they are.",
+        "unknown": "I don't know this company"
+      },
+      "share": {
+        "title": "Do you own {{share}}% of {{company}}?",
+        "yes": "Yes, that's right",
+        "other": "I own a different share",
+        "no": "I don't own any part of it"
+      },
+      "otherShare": {
+        "title": "How much do you own?",
+        "sub": "In percent. {{project}} and the company will see it.",
+        "error": "Write a number from 0 to 100, other than {{share}}."
+      },
+      "stranger": {
+        "title": "What's wrong?",
+        "sub": "Only {{project}} sees your reason. The company just sees that you said no.",
+        "wrong": "They have the wrong person",
+        "wrongSub": "I don't know this company or these people.",
+        "left": "I'm not an owner",
+        "leftSub": "I left, or I never owned any part of it.",
+        "fraud": "Someone is using my name",
+        "fraudSub": "I think this is fraud.",
+        "back": "Go back"
+      },
+      "told": {
+        "title": "Thank you for telling us",
+        "sub": "We won't write to you about this company again. You can close this page."
+      },
+      "you": {
+        "sub": "{{project}} needs to know it's really you.",
+        "subBy": "{{project}} needs to know it's really you. {{by}} only sees whether you finished."
+      },
+      "passed": {
+        "title": "That's you, {{name}}",
+        "sub": "{{project}} has what it needs from you. You can close this page.",
+        "subMe": "Your seal is on the company's file.",
+        "subBy": "{{by}} can see that you finished. You can close this page.",
+        "share": "Your share",
+        "shareSub": "You told us you own {{share}}%",
+        "match": "Your face matches your ID"
+      },
+      "received": {
+        "title": "We have it, {{name}}",
+        "sub": "{{project}} is reviewing it. You don't have to do anything else for now."
+      },
+      "failed": {
+        "title": "We couldn't verify you",
+        "subMe": "Go back to the company's file to try again.",
+        "subBy": "Ask {{by}} to send you a new link. It starts another check.",
+        "id": "Use the original ID, whole and in good light.",
+        "face": "Uncover your face and look straight at the camera."
+      },
+      "expired": {
+        "title": "This link has expired",
+        "until": "It worked until {{date}}.",
+        "to": "We'll send the new one to {{to}}.",
+        "go": "Send me a new link",
+        "failed": "We couldn't send it. Try again in a moment."
+      },
+      "renewed": {
+        "title": "Your new link is on its way",
+        "sub": "We sent it to {{to}}. The old one won't work again.",
+        "spam": "If it doesn't arrive in a few minutes, look in your spam folder."
+      },
+      "replaced": {
+        "sub": "There is a newer link. Look for the latest message about {{project}}.",
+        "subNoOne": "Ask whoever sent it to you for a new one."
+      },
+      "cannotOpen": "We couldn't open this page",
+      "return": "Back to the company's file"
     }
   }
 }

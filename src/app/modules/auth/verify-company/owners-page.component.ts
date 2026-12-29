@@ -29,6 +29,8 @@ import {
 	PersonField,
 	PersonKind,
 	shareOf,
+	saysOtherShare,
+	signerOf,
 	stateOfPerson,
 } from "./owners-flow";
 
@@ -66,8 +68,8 @@ export class OwnersPageComponent implements OnChanges {
 	@Input() kind: PersonKind = "owner";
 	/** Whoever is filling this in, among the people. */
 	@Input() me = "";
-	/** Where that person verifies. */
-	@Input() myLink: string | null = null;
+	/** That person can verify now. */
+	@Input() canVerify = false;
 	@Input() papers: SealState = "empty";
 	@Input() people: CompanyRepresentative[] = [];
 	@Input() person: PersonDraft = emptyPerson();
@@ -89,6 +91,7 @@ export class OwnersPageComponent implements OnChanges {
 	readonly isContact = isContact;
 	readonly nameOf = nameOf;
 	readonly ownerShare = OWNER_SHARE;
+	readonly saysOtherShare = saysOtherShare;
 	readonly stateOf = stateOfPerson;
 
 	private readonly _host: HTMLElement = inject(ElementRef).nativeElement;
@@ -123,7 +126,7 @@ export class OwnersPageComponent implements OnChanges {
 
 	/** Whoever fills this in still has to verify, and can do it now. */
 	get isMyTurn(): boolean {
-		return !!this.mine && !!this.myLink && hasToVerify(this.mine, this.policy) && !isChecked(this.mine);
+		return !!this.mine && this.canVerify && !this.mine.isOutOfTries && hasToVerify(this.mine, this.policy) && !isChecked(this.mine);
 	}
 
 	get needed(): CompanyRepresentative[] {
@@ -169,9 +172,7 @@ export class OwnersPageComponent implements OnChanges {
 
 	/** The registry's name for who signs, or the one the file already has. */
 	get signer(): string {
-		const person = this.people.find(({ role }) => role === "legal_representative");
-
-		return person ? nameOf(person) : this.draft.representative;
+		return signerOf(this.people) || this.draft.representative;
 	}
 
 	ngOnChanges(changes: SimpleChanges): void {

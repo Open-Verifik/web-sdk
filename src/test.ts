@@ -36,6 +36,8 @@ import "./app/modules/auth/verify-company/owners-session.spec";
 import "./app/modules/auth/verify-company/paper-file.spec";
 import "./app/modules/auth/verify-company/papers-flow.spec";
 import "./app/modules/auth/verify-company/papers-session.spec";
+import "./app/modules/auth/verify-company/person-flow.spec";
 import "./app/modules/auth/verify-company/verify-company.component.spec";
+import "./app/modules/auth/verify-company/verify-person.component.spec";
 
 getTestBed().initTestEnvironment(BrowserDynamicTestingModule, platformBrowserDynamicTesting());

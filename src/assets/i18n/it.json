@@ -2327,7 +2327,9 @@
         "send": "Invia il link",
         "again": "Invia di nuovo",
         "sent": "Inviato ora",
-        "other": "Usa un'altra email o un altro telefono"
+        "other": "Usa un'altra email o un altro telefono",
+        "otherShare": "{{name}} dice di possedere il {{said}}%. La pratica dice {{share}}%.",
+        "noTries": "{{name}} non ha più tentativi. Chiedi aiuto a {{project}}."
       },
       "state": {
         "done": "Verifica completata",
@@ -2338,7 +2340,8 @@
         "waiting": "Ancora senza link",
         "hasTo": "Deve verificarsi",
         "noNeed": "Non deve verificarsi",
-        "you": "Tu"
+        "you": "Tu",
+        "declined": "Ha detto di no"
       },
       "error": {
         "name": "Scrivi il nome.",
@@ -2348,6 +2351,94 @@
         "phone": "Inizia con + e il prefisso del paese.",
         "shareAny": "Scrivi un numero da 0 a {{free}}."
       }
+    },
+    "person": {
+      "aside": {
+        "me": "Ora tocca a te",
+        "meSub": "L'ultimo sigillo è il tuo.",
+        "owner": "Un'azienda ha bisogno di te",
+        "ownerSub": "Questa parte riguarda solo te.",
+        "open": "I link scadono per proteggerti.",
+        "told": "Non devi fare altro.",
+        "passed": "Il tuo sigillo c'è",
+        "passedSub": "Grazie, {{name}}.",
+        "received": "La tua parte è arrivata",
+        "receivedSub": "Grazie, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, {{by}} ti chiede di verificarti",
+        "titleNoOne": "{{name}}, un'azienda ti chiede di verificarti",
+        "sub": "{{company}} sta aprendo una pratica con {{project}} e le persone che ci sono dietro devono mostrare chi sono.",
+        "unknown": "Non conosco questa azienda"
+      },
+      "share": {
+        "title": "Possiedi il {{share}}% di {{company}}?",
+        "yes": "Sì, è giusto",
+        "other": "Possiedo un'altra quota",
+        "no": "Non ne possiedo nessuna parte"
+      },
+      "otherShare": {
+        "title": "Quanto possiedi?",
+        "sub": "In percentuale. La vedranno {{project}} e l'azienda.",
+        "error": "Scrivi un numero da 0 a 100, diverso da {{share}}."
+      },
+      "stranger": {
+        "title": "Che cosa non va?",
+        "sub": "Solo {{project}} vede il motivo. L'azienda vede solo che hai detto di no.",
+        "wrong": "Hanno sbagliato persona",
+        "wrongSub": "Non conosco questa azienda né queste persone.",
+        "left": "Non ho quote",
+        "leftSub": "Non ne ho più, o non ne ho mai avute.",
+        "fraud": "Qualcuno usa il mio nome",
+        "fraudSub": "Penso che sia una frode.",
+        "back": "Indietro"
+      },
+      "told": {
+        "title": "Grazie per avercelo detto",
+        "sub": "Non ti scriveremo più di questa azienda. Puoi chiudere questa pagina."
+      },
+      "you": {
+        "sub": "{{project}} deve sapere che sei davvero tu.",
+        "subBy": "{{project}} deve sapere che sei davvero tu. {{by}} vede solo se hai finito."
+      },
+      "passed": {
+        "title": "Sei proprio tu, {{name}}",
+        "sub": "{{project}} ha quello che serve da te. Puoi chiudere questa pagina.",
+        "subMe": "Il tuo sigillo è sulla pratica dell'azienda.",
+        "subBy": "{{by}} può vedere che hai finito. Puoi chiudere questa pagina.",
+        "share": "La tua quota",
+        "shareSub": "Ci hai detto che possiedi il {{share}}%",
+        "match": "Il tuo viso corrisponde al documento"
+      },
+      "received": {
+        "title": "Abbiamo ricevuto tutto, {{name}}",
+        "sub": "{{project}} sta controllando. Per ora non devi fare altro."
+      },
+      "failed": {
+        "title": "Non siamo riusciti a verificarti",
+        "subMe": "Torna alla pratica dell'azienda per riprovare.",
+        "subBy": "Chiedi a {{by}} di inviarti un nuovo link. Con quello inizia un'altra verifica.",
+        "id": "Usa il documento originale, intero e con buona luce.",
+        "face": "Scopri il viso e guarda dritto nella fotocamera."
+      },
+      "expired": {
+        "title": "Questo link è scaduto",
+        "until": "Ha funzionato fino al {{date}}.",
+        "to": "Invieremo quello nuovo a {{to}}.",
+        "go": "Inviami un nuovo link",
+        "failed": "Non siamo riusciti a inviarlo. Riprova tra poco."
+      },
+      "renewed": {
+        "title": "Il tuo nuovo link sta arrivando",
+        "sub": "L'abbiamo inviato a {{to}}. Quello vecchio non funziona più.",
+        "spam": "Se non arriva entro qualche minuto, guarda nella posta indesiderata."
+      },
+      "replaced": {
+        "sub": "C'è un link più recente. Cerca l'ultimo messaggio su {{project}}.",
+        "subNoOne": "Chiedine uno nuovo a chi te l'ha inviato."
+      },
+      "cannotOpen": "Non siamo riusciti ad aprire questa pagina",
+      "return": "Torna alla pratica dell'azienda"
     }
   }
 }

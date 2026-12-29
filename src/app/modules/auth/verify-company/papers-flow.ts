@@ -79,7 +79,8 @@ const NAME_KEYS: Record<string, string> = {
 const EVERY_COMPANY: DocumentSlotFromApi[] = [
 	{
 		category: "business_document",
-		documentType: "CERT_INC_WORLD", required: true,
+		documentType: "CERT_INC_WORLD",
+		required: true,
 	},
 	{ category: "tax_document", documentType: "TAX_CERT_WORLD", required: true },
 ];

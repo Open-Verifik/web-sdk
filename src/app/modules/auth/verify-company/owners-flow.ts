@@ -6,7 +6,7 @@ export type OwnersScreen = "sign" | "person" | "owners" | "links" | "live";
 /** `me`: whoever is filling this in. `signer`: the legal representative, when it's someone else. */
 export type PersonKind = "me" | "owner" | "signer";
 
-export type PersonState = "done" | "failed" | "invited" | "review" | "started" | "waiting";
+export type PersonState = "declined" | "done" | "failed" | "invited" | "review" | "started" | "waiting";
 
 export interface PersonDraft {
 	documentNumber: string;
@@ -24,7 +24,7 @@ export interface Contact {
 }
 
 export type OwnersAction =
-	| { do: "add" | "back" | "change" | "iSign" | "later" | "next" | "otherSigns" | "remove" }
+	| { do: "add" | "back" | "change" | "iSign" | "later" | "next" | "otherSigns" | "remove" | "verifyMe" }
 	| { do: "contact" | "edit" | "remind"; id: string }
 	| { do: "save"; person: PersonDraft }
 	| { do: "send"; contacts: Contact[] };
@@ -101,6 +101,11 @@ export const hasToVerify = (person: CompanyRepresentative, policy: Pick<Business
 
 /** The engine and today's pages name the same states differently. An unknown one is never shown as passed. */
 export const stateOfPerson = (person: CompanyRepresentative): PersonState => {
+	if (person.kycStatus !== "COMPLETED") {
+		if (person.ownAnswer?.answer === "declined") return "declined";
+		if (person.hasFailedCheck) return "failed";
+	}
+
 	switch (String(person.kycStatus || "")) {
 		case "COMPLETED":
 			return "done";
@@ -124,13 +129,27 @@ export const isChecked = (person: CompanyRepresentative): boolean => ["done", "r
 /** A link that can still be used needs no other. */
 export const needsLink = (person: CompanyRepresentative): boolean => ["failed", "waiting"].includes(stateOfPerson(person));
 
+/** They own another share than the one the company wrote, and the company hasn't changed it since. */
+export const saysOtherShare = (person: CompanyRepresentative): number | null => {
+	const { answer, companyShare, statedShare } = person.ownAnswer || {};
+
+	return answer === "different_share" && companyShare === person.ownershipPercentage ? (statedShare ?? null) : null;
+};
+
+/** The name of who signs for the company, once it's in the file. */
+export const signerOf = (people: CompanyRepresentative[]): string => {
+	const person = people.find(({ role }) => role === "legal_representative");
+
+	return person ? nameOf(person) : "";
+};
+
 /** The owners' seal lands when everyone who has to verify has done it. */
 export const ownersSeal = (people: CompanyRepresentative[], policy: Pick<BusinessFlowPolicy, "requireRepresentativeKyc">): SealState => {
 	const needed = people.filter((person) => hasToVerify(person, policy));
 
 	if (needed.length && needed.every((person) => stateOfPerson(person) === "done")) return "done";
 
-	return needed.some((person) => !["failed", "waiting"].includes(stateOfPerson(person))) ? "waiting" : "empty";
+	return needed.some((person) => !["declined", "failed", "waiting"].includes(stateOfPerson(person))) ? "waiting" : "empty";
 };
 
 /** A text message needs the country's code, or it can reach a stranger in another country. */

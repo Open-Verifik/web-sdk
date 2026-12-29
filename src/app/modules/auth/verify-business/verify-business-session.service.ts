@@ -501,6 +501,9 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					kycAppRegistration: r.kycAppRegistration,
 					kycToken: r.kycToken || r.invitationToken || "",
 					inviteSentAt: r.inviteSentAt || r.invitedAt,
+					ownAnswer: r.ownAnswer || null,
+					hasFailedCheck: r.kycDetails?.status === "FAILED",
+					isOutOfTries: Boolean(r.isOutOfTries),
 				};
 			});
 		}
@@ -732,6 +735,9 @@ export class VerifyBusinessSessionService implements OnDestroy {
 						kycAppRegistration: updatedRaw.kycAppRegistration,
 						kycToken: updatedRaw.kycToken || updatedRaw.invitationToken || "",
 						inviteSentAt: updatedRaw.inviteSentAt || updatedRaw.invitedAt,
+						ownAnswer: updatedRaw.ownAnswer || null,
+						hasFailedCheck: updatedRaw.kycDetails?.status === "FAILED",
+						isOutOfTries: Boolean(updatedRaw.isOutOfTries),
 					};
 					const idx = this.representatives.findIndex(
 						(r) => (r._id && r._id === updated._id) || r.documentNumber === updated.documentNumber,
@@ -789,6 +795,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	dispatchRepInvite(
 		rep: CompanyRepresentative,
 		channel: "email" | "sms" | "whatsapp" | "both" = "email",
+		experience?: "company",
 	): Observable<boolean> {
 		// The server says which messages really left. An older one doesn't say.
 		const isSent = (data: any) =>
@@ -800,6 +807,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			channel,
 			origin: typeof window !== "undefined" ? window.location.origin : "https://access.verifik.co",
 			language: this.activeLang,
+			...(experience ? { experience } : {}),
 		};
 
 		return this._http

@@ -2327,7 +2327,9 @@
         "send": "Envoyer le lien",
         "again": "Renvoyer",
         "sent": "Envoyé à l'instant",
-        "other": "Utiliser un autre e-mail ou téléphone"
+        "other": "Utiliser un autre e-mail ou téléphone",
+        "otherShare": "{{name}} dit posséder {{said}} %. Le dossier indique {{share}} %.",
+        "noTries": "{{name}} n'a plus d'essais. Demandez de l'aide à {{project}}."
       },
       "state": {
         "done": "Vérification faite",
@@ -2338,7 +2340,8 @@
         "waiting": "Pas encore de lien",
         "hasTo": "Doit se faire vérifier",
         "noNeed": "Vérification non requise",
-        "you": "Vous"
+        "you": "Vous",
+        "declined": "A dit non"
       },
       "error": {
         "name": "Écrivez le nom.",
@@ -2348,6 +2351,94 @@
         "phone": "Commencez par + et l'indicatif du pays.",
         "shareAny": "Écrivez un nombre de 0 à {{free}}."
       }
+    },
+    "person": {
+      "aside": {
+        "me": "À vous maintenant",
+        "meSub": "Le dernier sceau est le vôtre.",
+        "owner": "Une entreprise a besoin de vous",
+        "ownerSub": "Cette partie ne concerne que vous.",
+        "open": "Les liens expirent pour vous protéger.",
+        "told": "Vous n'avez rien d'autre à faire.",
+        "passed": "Votre sceau est posé",
+        "passedSub": "Merci, {{name}}.",
+        "received": "Votre partie est arrivée",
+        "receivedSub": "Merci, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, {{by}} vous demande une vérification",
+        "titleNoOne": "{{name}}, une entreprise vous demande une vérification",
+        "sub": "{{company}} ouvre un dossier auprès de {{project}}, et les personnes derrière doivent montrer qui elles sont.",
+        "unknown": "Je ne connais pas cette entreprise"
+      },
+      "share": {
+        "title": "Possédez-vous {{share}} % de {{company}} ?",
+        "yes": "Oui, c'est exact",
+        "other": "Je possède une autre part",
+        "no": "Je n'en possède aucune part"
+      },
+      "otherShare": {
+        "title": "Quelle part possédez-vous ?",
+        "sub": "En pourcentage. {{project}} et l'entreprise la verront.",
+        "error": "Écrivez un nombre de 0 à 100, différent de {{share}}."
+      },
+      "stranger": {
+        "title": "Qu'est-ce qui ne va pas ?",
+        "sub": "Seul {{project}} voit votre raison. L'entreprise voit seulement que vous avez dit non.",
+        "wrong": "Ce n'est pas la bonne personne",
+        "wrongSub": "Je ne connais ni cette entreprise ni ces personnes.",
+        "left": "Je n'ai pas de part",
+        "leftSub": "Je n'en ai plus, ou je n'en ai jamais eu.",
+        "fraud": "Quelqu'un utilise mon nom",
+        "fraudSub": "Je pense que c'est une fraude.",
+        "back": "Revenir"
+      },
+      "told": {
+        "title": "Merci de nous l'avoir dit",
+        "sub": "Nous ne vous écrirons plus au sujet de cette entreprise. Vous pouvez fermer cette page."
+      },
+      "you": {
+        "sub": "{{project}} doit savoir que c'est bien vous.",
+        "subBy": "{{project}} doit savoir que c'est bien vous. {{by}} voit seulement si vous avez terminé."
+      },
+      "passed": {
+        "title": "C'est bien vous, {{name}}",
+        "sub": "{{project}} a ce qu'il faut de votre part. Vous pouvez fermer cette page.",
+        "subMe": "Votre sceau est sur le dossier de l'entreprise.",
+        "subBy": "{{by}} peut voir que vous avez terminé. Vous pouvez fermer cette page.",
+        "share": "Votre part",
+        "shareSub": "Vous nous avez dit posséder {{share}} %",
+        "match": "Votre visage correspond à votre pièce d'identité"
+      },
+      "received": {
+        "title": "C'est bien reçu, {{name}}",
+        "sub": "{{project}} l'examine. Vous n'avez rien d'autre à faire pour l'instant."
+      },
+      "failed": {
+        "title": "Nous n'avons pas pu vous vérifier",
+        "subMe": "Revenez au dossier de l'entreprise pour réessayer.",
+        "subBy": "Demandez à {{by}} de vous envoyer un nouveau lien. Il lance une autre vérification.",
+        "id": "Utilisez la pièce d'identité originale, entière et bien éclairée.",
+        "face": "Découvrez votre visage et regardez la caméra bien en face."
+      },
+      "expired": {
+        "title": "Ce lien a expiré",
+        "until": "Il a fonctionné jusqu'au {{date}}.",
+        "to": "Nous enverrons le nouveau à {{to}}.",
+        "go": "M'envoyer un nouveau lien",
+        "failed": "Nous n'avons pas pu l'envoyer. Réessayez dans un instant."
+      },
+      "renewed": {
+        "title": "Votre nouveau lien arrive",
+        "sub": "Nous l'avons envoyé à {{to}}. L'ancien ne fonctionne plus.",
+        "spam": "S'il n'arrive pas d'ici quelques minutes, regardez dans vos indésirables."
+      },
+      "replaced": {
+        "sub": "Il existe un lien plus récent. Cherchez le dernier message au sujet de {{project}}.",
+        "subNoOne": "Demandez-en un nouveau à qui vous l'a envoyé."
+      },
+      "cannotOpen": "Nous n'avons pas pu ouvrir cette page",
+      "return": "Revenir au dossier de l'entreprise"
     }
   }
 }
