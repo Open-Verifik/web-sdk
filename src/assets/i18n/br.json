@@ -2466,7 +2466,7 @@
         "sent": "Você enviou o cadastro",
         "pending": "Ainda precisam se verificar",
         "decides": "{{project}} decide",
-        "decidesSub": "Volte a esta página para ver a resposta.",
+        "decidesSub": "Enviaremos a resposta por e-mail. Você também pode vê-la aqui.",
         "who": "Ver quem falta",
         "link": "Me enviar um link para esta página"
       },

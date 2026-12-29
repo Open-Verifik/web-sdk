@@ -2466,7 +2466,7 @@
         "sent": "You sent the file",
         "pending": "Still have to verify",
         "decides": "{{project}} decides",
-        "decidesSub": "Come back to this page to see the answer.",
+        "decidesSub": "We'll email you the answer. You can also see it here.",
         "who": "See who is missing",
         "link": "Email me a link to this page"
       },

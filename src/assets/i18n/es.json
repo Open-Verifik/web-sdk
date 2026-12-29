@@ -2466,7 +2466,7 @@
         "sent": "Enviaste el expediente",
         "pending": "Todavía tienen que verificarse",
         "decides": "{{project}} decide",
-        "decidesSub": "Vuelve a esta página para ver la respuesta.",
+        "decidesSub": "Te enviaremos la respuesta por correo. También puedes verla aquí.",
         "who": "Ver quién falta",
         "link": "Enviarme un enlace a esta página"
       },

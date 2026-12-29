@@ -2466,7 +2466,7 @@
         "sent": "Vous avez envoyé le dossier",
         "pending": "Doivent encore se faire vérifier",
         "decides": "{{project}} décide",
-        "decidesSub": "Revenez sur cette page pour voir la réponse.",
+        "decidesSub": "Nous vous enverrons la réponse par e-mail. Vous pourrez aussi la voir ici.",
         "who": "Voir qui manque",
         "link": "M'envoyer un lien vers cette page"
       },
