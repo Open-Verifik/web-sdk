@@ -78,6 +78,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	private _smartLinkRuntime = inject(SmartLinkRuntimeService, { optional: true });
 	private _destroy$ = new Subject<void>();
 
+	@ViewChild(DoorFaceComponent) face?: DoorFaceComponent;
 	@ViewChild("qrVideo") qrVideoRef?: ElementRef<HTMLVideoElement>;
 	@ViewChild("fileInput") fileInputRef?: ElementRef<HTMLInputElement>;
 
