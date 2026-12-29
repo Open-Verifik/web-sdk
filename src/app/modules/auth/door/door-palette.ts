@@ -1,0 +1,69 @@
+import { contrastRatio, parseHexRgb, WCAG_AA_MIN_CONTRAST } from "../verify/verify-style";
+import { V4_DEFAULT_FIELD } from "../verify-v4/v4-palette";
+
+type Rgb = [number, number, number];
+
+const INK = "#0c0a08";
+const WHITE = "#ffffff";
+
+/** Below this the white door can't be told apart from the page. */
+const MIN_FIELD_CONTRAST = 1.25;
+
+const toHex = (color: Rgb): string => `#${color.map((channel) => Math.round(channel).toString(16).padStart(2, "0")).join("")}`;
+
+const mix = (color: Rgb, target: number, amount: number): Rgb =>
+	color.map((channel) => channel + (target - channel) * amount) as Rgb;
+
+const ratio = (a: string, b: string): number => contrastRatio(a, b) ?? 0;
+
+const readableOn = (background: string): string => (ratio(WHITE, background) >= WCAG_AA_MIN_CONTRAST ? WHITE : INK);
+
+const darkenUntilReadable = (color: Rgb): string => {
+	for (let amount = 0; amount < 1; amount += 0.04) {
+		const candidate = toHex(mix(color, 0, amount));
+
+		if (ratio(candidate, WHITE) >= WCAG_AA_MIN_CONTRAST) return candidate;
+	}
+
+	return INK;
+};
+
+/** Everything the door pages need, worked out from the project's button color. */
+export const doorPalette = (buttonColor?: string | null): Record<string, string> => {
+	const saved = parseHexRgb(buttonColor);
+	const isUsable = saved && ratio(toHex(saved), WHITE) >= MIN_FIELD_CONTRAST;
+	const rgb = (isUsable ? saved : parseHexRgb(V4_DEFAULT_FIELD)) as Rgb;
+	const field = toHex(rgb);
+	const isNearBlack = ratio(field, "#000000") < 1.5;
+	// The door frame has to show on black too, so there it is lighter.
+	const deep = toHex(isNearBlack ? mix(rgb, 255, 0.24) : mix(rgb, 0, 0.26));
+	const on = readableOn(field);
+
+	return {
+		"--field": field,
+		"--on": on,
+		"--deep": deep,
+		"--on-deep": readableOn(deep),
+		"--accent": darkenUntilReadable(rgb),
+		"--btn": on,
+		"--btn-text": on === WHITE ? INK : WHITE,
+	};
+};
+
+export interface DoorBrand {
+	app: string;
+	logo: string;
+	palette: Record<string, string>;
+}
+
+interface BrandSource {
+	branding?: { buttonColor?: string; logo?: string; logoOnWhite?: string | null } | null;
+	name?: string;
+}
+
+/** What the door shows about the app. Without a project the sign stays blank. */
+export const doorBrand = (project?: BrandSource | null): DoorBrand => ({
+	app: project?.name?.trim() || "",
+	logo: project?.branding?.logoOnWhite || project?.branding?.logo || "",
+	palette: doorPalette(project?.branding?.buttonColor),
+});

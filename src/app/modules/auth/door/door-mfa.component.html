@@ -1,0 +1,102 @@
+<door-page
+	*transloco="let t"
+	[brand]="brand"
+	[layout]="isTyping ? 'type' : screen === 'save' ? 'paper' : 'rest'"
+	[screen]="screen"
+	[window]="screen === 'loading' ? 'glass' : screen === 'break' ? 'break' : screen === 'setup' && isComputer && qrDataUrl ? 'custom' : 'shield'"
+>
+	<div *ngIf="screen === 'setup' && isComputer && qrDataUrl" class="dp-window" doorWindow>
+		<img class="is-qr" [alt]="t('door.mfa_setup_sub_computer')" [src]="qrDataUrl" />
+	</div>
+
+	<ng-container *ngIf="screen === 'save'" doorPaper>
+		<h2>{{ t("door.mfa_codes") }}</h2>
+		<ul>
+			<li *ngFor="let code of recoveryCodes">{{ code }}</li>
+		</ul>
+	</ng-container>
+
+	<div class="dp-block" [ngSwitch]="screen">
+		<ng-container *ngSwitchCase="'loading'">
+			<h1 tabindex="-1" role="status">{{ t("door.loading") }}</h1>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'code'">
+			<h1 tabindex="-1">{{ t("door.mfa_code_title") }}</h1>
+			<ng-container *ngTemplateOutlet="codeForm; context: { sub: t('door.mfa_code_sub', { app: brand.app }) }"></ng-container>
+			<button class="dp-link" type="button" [disabled]="submitting" (click)="toggleRecoveryInput()">{{ t("door.mfa_use_recovery") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'recovery'">
+			<h1 tabindex="-1">{{ t("door.mfa_recovery_title") }}</h1>
+			<p *ngIf="!errorKey" class="dp-sub" id="mfa-help">{{ t("door.mfa_recovery_sub") }}</p>
+			<p *ngIf="errorKey" class="dp-sub dp-sub--strong" id="mfa-help" role="alert">{{ t("door.mfa_recovery_bad") }}</p>
+			<form class="dp-form" (ngSubmit)="send()">
+				<label for="mfa-recovery">{{ t("door.mfa_recovery_label") }}</label>
+				<input
+					aria-describedby="mfa-help"
+					autocapitalize="characters"
+					autocomplete="off"
+					data-first
+					id="mfa-recovery"
+					maxlength="12"
+					name="recovery"
+					placeholder="XXXX-XXXX"
+					spellcheck="false"
+					[(ngModel)]="codeInput"
+				/>
+				<button class="dp-main" type="submit" [disabled]="!canSubmitCode">{{ t("door.go") }}</button>
+			</form>
+			<button class="dp-link" type="button" [disabled]="submitting" (click)="toggleRecoveryInput()">{{ t("door.mfa_use_app") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'setup'">
+			<h1 tabindex="-1">{{ t("door.mfa_setup_title") }}</h1>
+			<p class="dp-sub">{{ t(isComputer ? "door.mfa_setup_sub_computer" : "door.mfa_setup_sub_phone") }}</p>
+			<ng-container *ngIf="isKeyShown; else mainAction">
+				<p class="dp-key">{{ secret }}</p>
+				<p class="dp-sub dp-sub--small" role="status">{{ t(secretCopied ? "door.mfa_key_copied" : "door.mfa_key_help") }}</p>
+				<button class="dp-main" type="button" (click)="confirm(true)">{{ t("door.go") }}</button>
+			</ng-container>
+			<ng-template #mainAction>
+				<button *ngIf="isComputer" class="dp-main" type="button" (click)="confirm(true)">{{ t("door.mfa_scanned") }}</button>
+				<a *ngIf="!isComputer" class="dp-main" [href]="otpauthUri" (click)="confirm(true)">{{ t("door.mfa_open_app") }}</a>
+				<button class="dp-link" type="button" (click)="showKey()">{{ t("door.mfa_copy_key") }}</button>
+			</ng-template>
+			<button *ngIf="mode === 'optional_enroll'" class="dp-link" type="button" (click)="skipOptionalEnrollment()">{{ t("door.offer_later") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'confirm'">
+			<h1 tabindex="-1">{{ t("door.mfa_confirm_title") }}</h1>
+			<ng-container *ngTemplateOutlet="codeForm; context: { sub: t('door.mfa_confirm_sub') }"></ng-container>
+			<button class="dp-link" type="button" [disabled]="submitting" (click)="confirm(false)">{{ t("door.mfa_back_key") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'save'">
+			<h1 tabindex="-1">{{ t("door.mfa_save_title") }}</h1>
+			<p class="dp-sub">{{ t("door.mfa_save_sub") }}</p>
+			<button class="dp-main" type="button" (click)="downloadRecoveryCodes()">{{ t("door.mfa_download") }}</button>
+			<button class="dp-link" type="button" (click)="finishAfterRecoveryCodes()">{{ t("door.mfa_saved") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchDefault>
+			<h1 tabindex="-1">{{ t(screen === "break" ? "door.break_title" : "door.failed_title") }}</h1>
+			<p class="dp-sub" role="alert">{{ t(screen === "break" ? "door.break_sub" : "door.failed_sub") }}</p>
+			<button class="dp-main" type="button" (click)="startAgain()">{{ t("door.try_again") }}</button>
+		</ng-container>
+	</div>
+
+	<ng-template #codeForm let-sub="sub">
+		<p *ngIf="!errorKey" class="dp-sub" id="mfa-help">{{ sub }}</p>
+		<p *ngIf="errorKey" class="dp-sub dp-sub--strong" id="mfa-help" role="alert">{{ t("door.mfa_code_bad") }}</p>
+		<door-code
+			describedBy="mfa-help"
+			[isBusy]="submitting"
+			[isWrong]="!!errorKey"
+			[label]="t('door.code_label')"
+			[value]="codeInput"
+			(valueChange)="onCode($event)"
+		></door-code>
+		<p *ngIf="submitting" class="dp-sub" role="status">{{ t("door.checking") }}</p>
+	</ng-template>
+</door-page>
