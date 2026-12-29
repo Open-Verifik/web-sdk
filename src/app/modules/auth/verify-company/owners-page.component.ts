@@ -65,6 +65,8 @@ export class OwnersPageComponent implements OnChanges {
 	@Input() id = "";
 	/** The people whose link is being sent. */
 	@Input() inviting: string[] = [];
+	/** The file was sent, so only who has verified can still change. */
+	@Input() isSent = false;
 	@Input() kind: PersonKind = "owner";
 	/** Whoever is filling this in, among the people. */
 	@Input() me = "";

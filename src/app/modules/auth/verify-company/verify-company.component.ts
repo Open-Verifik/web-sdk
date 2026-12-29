@@ -1,5 +1,6 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectorRef, Component, inject, OnDestroy, OnInit } from "@angular/core";
+import { HttpErrorResponse } from "@angular/common/http";
+import { ChangeDetectorRef, Component, inject, DoCheck, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute, Router } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
 import {
@@ -38,6 +39,7 @@ import {
 	FileSheet,
 	nextCompanyScreen,
 	RegistryAnswer,
+	SealKey,
 } from "./company-flow";
 import { CompanyPageComponent } from "./company-page.component";
 import {
@@ -50,50 +52,75 @@ import {
 	taxNumberParts,
 	withoutCheckDigit,
 } from "./company-profile";
+import { EndingAction, EndingScreen, FilePart, Outcome, outcomeOf, partsOf, pendingPeople } from "./ending-flow";
+import { EndingPageComponent } from "./ending-page.component";
+import { FinishLater } from "./finish-later";
 import { base64Of } from "./paper-file";
 import { Contact, isContact, OwnersAction, ownersSeal, signerOf } from "./owners-flow";
 import { OwnersPageComponent } from "./owners-page.component";
 import { OwnersEngine, OwnersSession } from "./owners-session";
 import { CompanyBefore } from "./person-flow";
-import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom, papersSeal } from "./papers-flow";
+import { nextPaper, Paper, PaperAction, PaperDifference, papersFrom, papersSeal, splitName } from "./papers-flow";
 import { PapersPageComponent } from "./papers-page.component";
 import { PapersSession } from "./papers-session";
 
-/** The steps that only today's pages have for now. */
-const ON_TODAYS_PAGES = new Set<BusinessScreen>(["submitted"]);
 /** These steps lead themselves. The session only opens them. */
-const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "review"]);
+const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "review", "submitted"]);
 
-/** The new company, papers and owners steps on today's engine: `/company/:projectId`. The next steps open on today's pages. */
+/** The new company flow on today's engine, from the first question to the result: `/company/:projectId`. */
 @Component({
 	selector: "verify-company",
 	standalone: true,
-	imports: [CommonModule, CompanyPageComponent, OwnersPageComponent, PapersPageComponent],
-	providers: [VerifyBusinessSessionService],
+	imports: [CommonModule, CompanyPageComponent, EndingPageComponent, OwnersPageComponent, PapersPageComponent],
+	providers: [FinishLater, VerifyBusinessSessionService],
 	template: `
-		<owners-page
-			*ngIf="isInOwners; else before"
-			[busy]="ownersStep.isBusy"
+		<ending-page
+			*ngIf="ending as screen; else steps"
+			[asked]="asked"
+			[busy]="isWorking"
+			[canLeave]="session.canLeave"
 			[color]="session.rawBranding['buttonColor']"
+			[decidedAt]="session.decidedAt"
 			[draft]="draft"
-			[error]="session.error || ''"
-			[failed]="ownersStep.failed"
-			[id]="ownersStep.id"
-			[inviting]="ownersStep.inviting"
-			[kind]="ownersStep.kind"
-			[me]="me"
-			[canVerify]="!!mine?.kycToken"
-			[papers]="papersSeal(papers)"
-			[people]="session.representatives"
-			[person]="ownersStep.draft"
-			[policy]="session.flowPolicy"
+			[error]="endingError"
+			[openUntil]="openUntil"
+			[parts]="parts"
+			[pending]="pending"
 			[project]="project"
-			[registry]="seenRegistry"
-			[reminded]="ownersStep.reminded"
-			[screen]="ownersStep.screen"
+			[representative]="signer"
+			[screen]="screen"
+			[sentAt]="session.sentAt"
+			[sentTo]="sentTo"
+			[sheets]="sheets"
 			[textColor]="session.rawBranding['buttonTextColor']"
-			(acted)="actOnOwners($event)"
-		></owners-page>
+			(acted)="actOnEnding($event)"
+		></ending-page>
+		<ng-template #steps>
+			<owners-page
+				*ngIf="isInOwners; else before"
+				[busy]="ownersStep.isBusy"
+				[color]="session.rawBranding['buttonColor']"
+				[draft]="draft"
+				[error]="session.error || ''"
+				[failed]="ownersStep.failed"
+				[id]="ownersStep.id"
+				[inviting]="ownersStep.inviting"
+				[isSent]="isClosed"
+				[kind]="ownersStep.kind"
+				[me]="me"
+				[canVerify]="!!mine?.kycToken"
+				[papers]="papersSeal(papers)"
+				[people]="session.representatives"
+				[person]="ownersStep.draft"
+				[policy]="session.flowPolicy"
+				[project]="project"
+				[registry]="seenRegistry"
+				[reminded]="ownersStep.reminded"
+				[screen]="ownersStep.screen"
+				[textColor]="session.rawBranding['buttonTextColor']"
+				(acted)="actOnOwners($event)"
+			></owners-page>
+		</ng-template>
 		<ng-template #before>
 			<papers-page
 				*ngIf="isInPapers; else company"
@@ -107,6 +134,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 				[paper]="papersStep.paper"
 				[papers]="papers"
 				[problem]="papersStep.problem"
+				[isReviewing]="isReviewing"
 				[registry]="seenRegistry"
 				[project]="project"
 				[screen]="papersStep.screen"
@@ -131,27 +159,43 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 		</ng-template>
 	`,
 })
-export class VerifyCompanyComponent implements OnInit, OnDestroy {
+export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 	/** Whether the chosen country has a registry this project can ask. */
 	canLookUp = false;
 	countries: string[] = [];
 	draft: CompanyDraft = emptyCompany();
+	/** What closes the file, over the step it was in. */
+	ending: EndingScreen | null = null;
+	endingError = "";
 	isInOwners = false;
 	isInPapers = false;
+	isWorking = false;
 	/** Whoever is filling this in, among the people. */
 	me = "";
+	openUntil = "";
 	papers: Paper[] = [];
+	parts: FilePart[] = [];
+	sentTo = "";
 	screen: CompanyScreen = "opening";
 
+	readonly later = inject(FinishLater);
 	readonly papersSeal = papersSeal;
 	readonly session = inject(VerifyBusinessSessionService);
 
+	/** Where to go back to from the page about leaving. */
+	private _before: EndingScreen | null = null;
 	private _asking: Subscription | null = null;
 	private readonly _changes = inject(ChangeDetectorRef);
 	private readonly _destroyed = new Subject<void>();
 	private _found: RegistryCompany | null = null;
-	private _isLeaving = false;
+	private _hasSlots = false;
 	private _isOpeningPapers = false;
+	/** One part is open to change it, and it leads back to the last look. */
+	isReviewing = false;
+	/** The company's page that opened from the last look. */
+	private _reviewed: CompanyScreen | null = null;
+	/** Coming back from a link or on another day, not from a page of this same flow. */
+	private _isReturning = false;
 	private _registry: RegistryAnswer = null;
 	private readonly _route = inject(ActivatedRoute);
 	private readonly _router = inject(Router);
@@ -171,11 +215,43 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	);
 
 	readonly ownersStep = new OwnersSession(this._ownersEngine(), (to) => {
-		this.isInOwners = false;
-
-		if (to === "next") this._goOn();
-		else this.isInPapers = true;
+		if (this.isClosed) this._showResult();
+		else if (to === "next" || this.isReviewing) this._openReview();
+		else {
+			this.isInOwners = false;
+			this.isInPapers = true;
+		}
 	});
+
+	/** What the reviewer wants: another paper, or one again. */
+	get asked(): Paper[] {
+		return this.papers.filter(({ state }) => state === "asked" || state === "rejected");
+	}
+
+	/** Sent, and nobody asked for changes. */
+	get isClosed(): boolean {
+		return !["changes", "open"].includes(this.outcome);
+	}
+
+	get outcome(): Outcome {
+		return outcomeOf(this.session.dossierStatus || "", !!this.session.sentAt);
+	}
+
+	get pending(): string[] {
+		return pendingPeople(this.session.representatives, this.session.flowPolicy);
+	}
+
+	get signer(): string {
+		return signerOf(this.session.representatives) || this.draft.representative;
+	}
+
+	get sheets(): FileSheet[] {
+		return [
+			...(this.seenRegistry === "found" ? (["record"] as const) : []),
+			...(papersSeal(this.papers) !== "empty" ? (["papers"] as const) : []),
+			...(this.session.representatives.length ? (["owners"] as const) : []),
+		];
+	}
 
 	get mine(): CompanyRepresentative | null {
 		return this.session.representatives.find(({ _id }) => _id === this.me) || null;
@@ -187,13 +263,17 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 	/** A company with another name, or one that the registry says is closed, waits for the reviewer. */
 	get seenRegistry(): RegistryAnswer {
+		// On another day only the server remembers what the registry said.
+		if (!this._registry && this.session.registryStatus === "VERIFIED") return "found";
 		if (this._registry !== "found") return this._registry;
 
 		return this._found?.isActive === false || this._found?.name !== this.draft.name.trim() ? "noAnswer" : "found";
 	}
 
 	ngOnInit(): void {
+		this.session.isCompanyFlow = true;
 		this.session.changed.pipe(takeUntil(this._destroyed)).subscribe(() => this._follow());
+		this.later.asked.pipe(takeUntil(this._destroyed)).subscribe(() => this._offerLater());
 
 		combineLatest([this._route.paramMap, this._route.queryParamMap])
 			.pipe(takeUntil(this._destroyed))
@@ -221,8 +301,15 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 					this._smartLink?.captureFromUrl(`?${link}`);
 				}
 
+				this._isReturning = !history.state?.kybRedeemedToken || !!history.state?.kybExplicitSession;
 				this.session.open(projectId, parseOptionalSdkField(sdkTokenSchema, history.state?.kybRedeemedToken) || token || undefined);
 			});
+	}
+
+	ngDoCheck(): void {
+		const isInStep = !this.ending && (this.isInPapers || this.isInOwners);
+
+		this.later.isOffered = !!this.session.company?.email && !this.isClosed && (isInStep || this.ending === "review");
 	}
 
 	ngOnDestroy(): void {
@@ -246,6 +333,13 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 		this.session.error = null;
 		this._asking?.unsubscribe();
+
+		if (this.isReviewing && action === "back" && this.screen === this._reviewed) {
+			// Going back drops the changes.
+			this.draft = { ...draftFrom(this.session.company), representative: this.draft.representative };
+			this._openReview();
+			return;
+		}
 
 		if (this.screen === "country" && action === "next") this._readCoverage();
 
@@ -313,6 +407,9 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 		if (action.do === "verifyMe") return this._verifyMe();
 
+		if (this.isClosed && action.do === "back" && this.ownersStep.screen === "links") action = { do: "later" };
+		else if (this.isClosed && action.do === "back") action = { do: "next" };
+
 		const acting = this.ownersStep.act(action);
 
 		this._changes.detectChanges();
@@ -334,7 +431,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 		const company: CompanyBefore = {
 			language: this._transloco.getActiveLang(),
-			representative: signerOf(this.session.representatives) || this.draft.representative,
+			representative: this.signer,
 			seals: {
 				company: companySeal(this.seenRegistry),
 				owners: ownersSeal(this.session.representatives, this.session.flowPolicy),
@@ -358,15 +455,21 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 		this._refreshPapers();
 
+		if (this.session.expiredToken) {
+			this._askNewLink();
+			return;
+		}
+		if (this.ending) {
+			this._refreshParts();
+			this._changes.detectChanges();
+			return;
+		}
 		if (this.isInOwners || this.isInPapers || (this.screen !== "opening" && LED_HERE.has(screen))) {
 			this._changes.detectChanges();
 			return;
 		}
 
-		// A request for changes stays on today's pages until the results have their own.
-		if (this.session.dossierStatus?.toUpperCase() === "CHANGES_REQUESTED" && LED_HERE.has(screen)) this._goOn();
-		else if (LED_HERE.has(screen)) void this._openPapers(screen !== "documents");
-		else if (ON_TODAYS_PAGES.has(screen)) this._goOn();
+		if (LED_HERE.has(screen)) void this._openPapers(screen !== "documents");
 		else if (screen === "loading") this.screen = "opening";
 		else if (screen === "upgrade") this._show("unavailable");
 		else if (screen === "error") this._show(this.session.canRetry ? "cannotOpen" : "linkOver");
@@ -377,7 +480,7 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 
 	/** The engine calls the papers done after the first one, so what is missing decides. */
 	private async _openPapers(isPast = false): Promise<void> {
-		if (this._isOpeningPapers || this._isLeaving) return;
+		if (this._isOpeningPapers) return;
 
 		this._isOpeningPapers = true;
 		this.screen = "opening";
@@ -394,21 +497,59 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 		);
 
 		this._slots = slots || this.session.apiDocumentSlots;
+		this._hasSlots = true;
 		this._isOpeningPapers = false;
 		this.isInPapers = true;
+		this.me = this._rememberedMe();
 		this._refreshPapers();
+		this.papersStep.screen = "papers";
 
-		if (isPast && !nextPaper(this.papers)) this._openOwners();
-		else this.papersStep.screen = "papers";
+		if (this.outcome !== "open") this._showResult();
+		else if (this.isReviewing) this._openReview();
+		else if (this._isReturning) this._end("welcome");
+		else this._land(isPast);
 
+		this._isReturning = false;
 		this._changes.detectChanges();
 	}
 
+	/** Opens the first step that still needs the person. */
+	private _land(isPast = true): void {
+		if (nextPaper(this.papers) || !isPast) return;
+
+		this._openOwners();
+	}
+
 	private _refreshPapers(): void {
-		if (this.isInPapers) this.papers = papersFrom(this._slots, this.session.documents, this.session.missingDocumentNotes);
+		if (!this._hasSlots) return;
+
+		const { documents, missingDocumentNotes, requestedDocuments } = this.session;
+
+		this.papers = papersFrom(this._slots, documents, missingDocumentNotes, requestedDocuments);
+	}
+
+	private _refreshParts(): void {
+		this.parts = partsOf({
+			company: { name: this.draft.name.trim(), state: companySeal(this.seenRegistry) },
+			me: this.me,
+			nameOfPaper: (paper) => splitName(paper.nameKey ? this._transloco.translate(paper.nameKey) : paper.name).title,
+			needsPeople: !this.session.canProceedFromStep("representatives"),
+			papers: this.papers,
+			people: this.session.representatives,
+			policy: this.session.flowPolicy,
+			project: this.project,
+		});
 	}
 
 	private _leavePapers(to: "back" | "next"): void {
+		if (this.isClosed) {
+			this._showResult();
+			return;
+		}
+		if (this.isReviewing) {
+			this._openReview();
+			return;
+		}
 		if (to === "next") {
 			this._openOwners();
 			return;
@@ -419,7 +560,6 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 	}
 
 	private _openOwners(): void {
-		this.me = this._rememberedMe();
 		this.isInPapers = false;
 		this.isInOwners = true;
 		this.ownersStep.open();
@@ -572,17 +712,147 @@ export class VerifyCompanyComponent implements OnInit, OnDestroy {
 			});
 	}
 
-	private _goOn(): void {
-		if (this._isLeaving) return;
+	async actOnEnding(action: EndingAction): Promise<void> {
+		if (this.isWorking) return;
 
-		this._isLeaving = true;
-		this.isInPapers = false;
+		this.endingError = "";
+		this.session.error = null;
+
+		if (action.do === "another") this._startOver();
+		else if (action.do === "fix") await this._fix();
+		else if (action.do === "goOn") this._goOn();
+		else if (action.do === "later") this._offerLater();
+		else if (action.do === "leave") this.session.redirectNow();
+		else if (action.do === "link") await this._work(() => this._sendMyLink());
+		else if (action.do === "open") this._open(action.part);
+		else if (action.do === "send") await this._work(() => this._send());
+		else if (action.do === "stay") this._stay();
+		else if (action.do === "who") this._showWho();
+
+		this._changes.detectChanges();
+	}
+
+	private _end(screen: EndingScreen): void {
+		this.ending = screen;
+		this._refreshParts();
+	}
+
+	private _showResult(): void {
+		const isAnswered = !this.asked.length && this.session.requestedDocuments.length > 0;
+
+		this.isReviewing = this.isInOwners = this.isInPapers = false;
+
+		if (this.outcome === "approved" || this.outcome === "declined") this._end(this.outcome);
+		else if (this.outcome === "changes") isAnswered ? this._openReview() : this._end("changes");
+		else this._end(this.asked.length ? "changes" : "inReview");
+	}
+
+	/** The last look before sending it. */
+	private _openReview(): void {
+		this.isReviewing = false;
+		this._end("review");
+	}
+
+	private _open(part: SealKey): void {
+		this.isReviewing = true;
+		this.ending = null;
+		this.isInOwners = this.isInPapers = false;
+
+		if (part === "owners") this._openOwners();
+		else if (part === "papers") {
+			this.isInPapers = true;
+			this.papersStep.screen = "papers";
+		} else this.screen = this._reviewed = this._found ? "fix" : "byHand";
+	}
+
+	/** Goes on with whatever is missing, or to the last look when nothing is. */
+	private _goOn(): void {
+		if (!this.parts.some(({ isMissing }) => isMissing)) {
+			this._openReview();
+			return;
+		}
+
+		this.ending = null;
+		this._land();
+	}
+
+	private async _fix(): Promise<void> {
+		const { asked } = this;
+
+		if (!asked.length) {
+			this._openReview();
+			return;
+		}
+
+		this._open("papers");
+		if (asked.length === 1) await this.papersStep.act({ code: asked[0].code, do: "add" });
+	}
+
+	private _showWho(): void {
+		this.ending = null;
+		this._openOwners();
+		this.ownersStep.screen = "live";
+		this.session.startPollingRepKyc();
+	}
+
+	private _offerLater(): void {
+		this._before = this.ending;
+		this.endingError = "";
+		this._end("later");
+		this._changes.detectChanges();
+	}
+
+	private _stay(): void {
+		if (this.ending === "review") {
+			this.ending = null;
+			this._openOwners();
+		} else this.ending = this._before;
+	}
+
+	private async _sendMyLink(): Promise<void> {
+		try {
+			const { openUntil, sentTo } = await firstValueFrom(this.session.sendLink().pipe(takeUntil(this._destroyed)));
+
+			this.openUntil = openUntil;
+			this.sentTo = sentTo;
+			this._end("saved");
+		} catch (error) {
+			const { status } = error as HttpErrorResponse;
+
+			this.endingError = this._transloco.translate(status === 429 ? "company.end.later.tooSoon" : "company.person.expired.failed");
+		}
+	}
+
+	private async _send(): Promise<void> {
+		if (await this._answerOf(this.session.submitRegistration())) this._showResult();
+		else this.endingError = this.session.error || "";
+	}
+
+	private async _work(work: () => Promise<void>): Promise<void> {
+		this.isWorking = true;
+		this._changes.detectChanges();
+
+		try {
+			await work();
+		} finally {
+			this.isWorking = false;
+		}
+	}
+
+	private _startOver(): void {
+		this.ending = this._found = this._registry = null;
+		this._hasSlots = this.isReviewing = this.isInOwners = this.isInPapers = false;
+		this.me = "";
+		this.papers = this.parts = [];
 		this.screen = "opening";
-		void this._router.navigate(["/verify-business", this.session.projectId], {
-			queryParams: { token: null },
-			queryParamsHandling: "merge",
-			replaceUrl: true,
-			state: { kybRedeemedToken: this.session.token },
-		});
+		this.session.startOver();
+	}
+
+	/** The session ran out. The page of the links that no longer work sends another one. */
+	private _askNewLink(): void {
+		const { expiredToken, projectId } = this.session;
+
+		this.session.expiredToken = "";
+		void this._router.navigate(["/company/link", projectId], { replaceUrl: true, state: { token: expiredToken } });
 	}
 }

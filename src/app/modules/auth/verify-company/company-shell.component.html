@@ -36,6 +36,7 @@
 		<footer class="foot">
 			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.lock }"></ng-container>
 			{{ t("company.secured") }}
+			<button *ngIf="later?.isOffered" type="button" (click)="later?.asked?.next()">{{ t("company.end.later.ask") }}</button>
 		</footer>
 	</main>
 

@@ -1,0 +1,164 @@
+$ink: #0c0a08;
+$muted: #5c5b5a;
+$line: #dfdcd8;
+$tint: #eceef8;
+$bad: #b3261e;
+$good: #297a3a;
+
+form.body {
+	margin: 0;
+}
+
+.parts li {
+	border-top: 1px solid $line;
+}
+
+.parts button,
+.parts__still {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	width: 100%;
+	min-height: 64px;
+	padding: 12px 0;
+	text-align: left;
+}
+
+.parts button:hover strong {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.parts__words {
+	flex: 1;
+	min-width: 0;
+
+	strong,
+	span {
+		display: block;
+		line-height: 1.3;
+	}
+
+	strong {
+		font-size: 1.0625rem;
+		font-weight: 700;
+		letter-spacing: -0.015em;
+	}
+
+	span {
+		margin-top: 2px;
+		color: $muted;
+		font-size: 0.9375rem;
+		overflow-wrap: anywhere;
+	}
+
+	&.is-missing span {
+		color: $bad;
+		font-weight: 600;
+	}
+}
+
+.dot--done {
+	border: 0;
+	background: $good;
+	color: #fff;
+
+	.icon {
+		width: 18px;
+		height: 18px;
+		stroke-width: 3;
+	}
+}
+
+.dot--clock .icon {
+	width: 18px;
+	height: 18px;
+}
+
+.swear {
+	display: grid;
+	gap: 8px;
+
+	label {
+		display: flex;
+		gap: 14px;
+		padding: 16px;
+		border-radius: 18px;
+		background: $tint;
+		font-size: 0.9375rem;
+		line-height: 1.4;
+		cursor: pointer;
+	}
+
+	input {
+		flex: none;
+		width: 26px;
+		height: 26px;
+		accent-color: $ink;
+		cursor: pointer;
+
+		&[aria-invalid="true"] {
+			outline: 2px solid $bad;
+			outline-offset: 2px;
+		}
+	}
+}
+
+.asked {
+	display: grid;
+	gap: 12px;
+
+	li {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		padding: 16px 18px;
+		border-radius: 18px;
+		background: $tint;
+	}
+
+	paper-art {
+		flex: none;
+		width: 72px;
+	}
+
+	li > div {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
+
+	strong {
+		font-size: 1.0625rem;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+	}
+
+	p {
+		margin-top: 4px;
+		color: #45443f;
+		font-size: 0.9375rem;
+	}
+}
+
+.address {
+	overflow-wrap: anywhere;
+}
+
+/* On a phone the whole file shows its seals. On a computer it already stands beside the answer. */
+.whole {
+	padding: 26px 0 22px;
+	border-radius: 18px;
+	background: $tint;
+
+	company-file {
+		display: block;
+		width: 210px;
+		margin: 0 auto;
+	}
+}
+
+@media (min-width: 960px) {
+	.whole {
+		display: none;
+	}
+}

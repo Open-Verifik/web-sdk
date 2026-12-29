@@ -2047,7 +2047,8 @@
       "without": {
         "title": "为什么没有这份文件？",
         "sub": "{{project}} 会看到您的回答，之后可能会要求您提供该文件。"
-      }
+      },
+      "asked": "{{project}} 需要这份文件。"
     },
     "owners": {
       "aside": "接下来是公司背后的人",
@@ -2228,6 +2229,90 @@
       },
       "cannotOpen": "我们无法打开此页面",
       "return": "返回公司档案"
+    },
+    "end": {
+      "review": {
+        "aside": "最后一步",
+        "asideSub": "您提交后，{{project}} 会进行审核。",
+        "title": "检查并提交",
+        "sub": "点按任意部分即可修改。",
+        "swear": "本人声明，以上信息和文件真实且有效，本人有权代表公司行事，如有虚假愿承担法律责任。",
+        "swearFirst": "请勾选后再提交档案。",
+        "send": "提交给 {{project}}",
+        "missing": "补全缺少的内容"
+      },
+      "part": {
+        "missing": "还缺少：{{names}}",
+        "nobody": "还没有人",
+        "first": "{{total}} 人中已有 {{count}} 人通过验证。提交前，{{project}} 要求至少 {{needed}} 人通过。",
+        "later": "{{total}} 人中已有 {{count}} 人通过验证。其他人可以稍后完成。"
+      },
+      "inReview": {
+        "aside": "档案已交给 {{project}}",
+        "asideSub": "您可以在这里查看进度。",
+        "title": "已提交，正在审核",
+        "sub": "您可以关闭此页面。",
+        "sent": "您已提交档案",
+        "pending": "仍需验证的人",
+        "decides": "由 {{project}} 决定",
+        "decidesSub": "回到此页面即可查看结果。",
+        "who": "查看还差谁",
+        "link": "把此页面的链接发给我"
+      },
+      "approved": {
+        "aside": "档案已完成",
+        "asideSub": "{{project}} 已接受。",
+        "title": "{{company}} 已获批准",
+        "sub": "批准日期：{{date}}。"
+      },
+      "declined": {
+        "aside": "{{project}} 已作出决定",
+        "asideSub": "档案已关闭。",
+        "title": "{{project}} 未批准",
+        "sub": "决定日期：{{date}}。",
+        "note": "该决定由对方作出，而非 Verifik。如果您认为有误，请联系对方。"
+      },
+      "leave": "前往 {{project}}",
+      "another": "验证另一家公司",
+      "changes": {
+        "aside": "就快完成了",
+        "asideSub": "档案的其余内容已保存。",
+        "title": "缺少一份文件",
+        "titleMany": "缺少 {{count}} 份文件",
+        "titleAny": "{{project}} 请您再检查一次",
+        "sub": "{{project}} 查看了您的档案，需要以下内容。",
+        "subAny": "请检查您的回答和文件，然后重新提交档案。",
+        "go": "现在添加",
+        "goMany": "现在添加这些文件",
+        "goAny": "打开我的档案"
+      },
+      "later": {
+        "ask": "稍后完成",
+        "aside": "您的档案在等您",
+        "asideSub": "可在任何设备上继续。",
+        "title": "下次再继续？",
+        "sub": "您已完成的内容已保存。我们会通过邮件发送返回链接，有效期为一周。",
+        "note": "任何拥有该链接的人都能查看和修改档案。",
+        "go": "把链接发给我",
+        "tooSoon": "我们刚刚发送过。请查找邮件，或一分钟后重试。"
+      },
+      "saved": {
+        "aside": "您的档案在等您",
+        "asideSub": "可在任何设备上继续。",
+        "title": "已保存，随时回来",
+        "sub": "链接已发送至 {{to}}，有效期至 {{date}}。"
+      },
+      "welcome": {
+        "aside": "从上次停下的地方继续",
+        "asideSub": "您的回答已保存。",
+        "title": "欢迎回来",
+        "sub": "这是您档案中的内容。"
+      },
+      "expired": {
+        "aside": "档案仍在这里",
+        "asideSub": "只是链接已过期。",
+        "to": "我们会把新链接发送到公司的邮箱。"
+      }
     }
   },
   "v4": {
