@@ -136,6 +136,31 @@ span {
 	}
 }
 
+.door__checks {
+	position: absolute;
+	top: 103cqw;
+	left: 8cqw;
+	display: flex;
+	gap: 3cqw;
+
+	span {
+		width: 19cqw;
+		height: 19cqw;
+	}
+
+	span:empty {
+		border: 0.7cqw dashed #8b93ad;
+		border-radius: 50%;
+		background: #f4f5fb;
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+}
+
 .door__handle {
 	position: absolute;
 	top: 106cqw;

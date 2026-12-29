@@ -1,4 +1,5 @@
-<door-sign-in *ngIf="isDoor && (projectLoadError || signInForm)" [signIn]="this"></door-sign-in>
+<door-both *ngIf="isCombined && signInForm" [signIn]="this"></door-both>
+<door-sign-in *ngIf="isDoor && !isCombined && (projectLoadError || signInForm)" [signIn]="this"></door-sign-in>
 <ng-container *ngIf="!isDoor">
 <ng-container *transloco="let t">
 	<div
