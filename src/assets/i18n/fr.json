@@ -2510,6 +2510,22 @@
     "mfa_save_title": "Gardez ces codes",
     "mfa_save_sub": "Si vous perdez votre téléphone, l’un d’eux vous laisse entrer. Nous ne les montrons que maintenant.",
     "mfa_download": "Les télécharger",
-    "mfa_saved": "Je les ai gardés"
+    "mfa_saved": "Je les ai gardés",
+    "both_title": "Entrez dans {{app}}",
+    "both_open": "Ouvrir la porte",
+    "both_note": "Deux étapes rapides : cet appareil, puis un selfie envoyé à Verifik.",
+    "both_no_passkey": "Je n’ai pas encore de clé d’accès",
+    "both_first_sub": "Il sert à trouver votre HumanID. Ensuite, un selfie, puis vous enregistrez une clé d’accès.",
+    "both_not_working": "Ça ne marche pas",
+    "both_face_title": "Maintenant, regardez la caméra",
+    "both_save_title": "Enregistrez une clé d’accès pour terminer",
+    "both_save_sub": "Désormais, vous entrez avec cet appareil et un selfie.",
+    "both_save_failed": "La clé d’accès n’a pas été enregistrée. Réessayez.",
+    "both_cancel": "Annuler",
+    "both_failed_sub": "Utilisez l’appareil où vous avez enregistré votre clé d’accès, avec une bonne lumière. Puis recommencez.",
+    "both_again": "Recommencer",
+    "both_late_title": "C’était un peu long",
+    "both_late_sub": "Les deux étapes se font en 5 minutes. Recommencez, c’est rapide.",
+    "both_done": "{{done}} étape(s) sur 2 terminée(s)"
   }
 }

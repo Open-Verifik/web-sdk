@@ -55,7 +55,7 @@ const LANGUAGE_CODES: Record<string, string> = { br: "pt", cn: "zh", in: "hi", k
 					<div><ng-content select="[doorPaper]"></ng-content></div>
 				</div>
 				<ng-template #door>
-					<app-door [app]="brand.app" [isOpen]="isOpen" [logo]="brand.logo" [window]="window">
+					<app-door [app]="brand.app" [checksDone]="checksDone" [isOpen]="isOpen" [logo]="brand.logo" [window]="window">
 						<ng-content select="[doorWindow]"></ng-content>
 					</app-door>
 				</ng-template>
@@ -69,6 +69,8 @@ const LANGUAGE_CODES: Record<string, string> = { br: "pt", cn: "zh", in: "hi", k
 })
 export class DoorPageComponent implements OnChanges {
 	@Input() brand: DoorBrand = doorBrand();
+	/** Checks passed out of two, when the sign-in has two. */
+	@Input() checksDone: number | null = null;
 	@Input() isOpen = false;
 	@Input() layout: DoorLayout = "rest";
 	/** Names the screen. When it changes, the keyboard and the screen reader follow. */

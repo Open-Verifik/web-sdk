@@ -54,6 +54,8 @@ import { OneTimePasswordInputComponent } from "../../../core/components/one-time
 import { PasswordlessService } from "../passwordless.service";
 import { PasskeySuccessComponent } from "../passkey-success/passkey-success.component";
 import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
+import { isCombinedSignIn } from "../door/combined-sign-in.service";
+import { DoorBothComponent } from "../door/door-both.component";
 import { isDoorOn } from "../door/door-memory";
 import { DoorSignInComponent } from "../door/door-sign-in.component";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
@@ -74,6 +76,7 @@ export type SignInEvent = { type: "failed"; error: string } | { type: "passkeySa
         CountryCodeSelectComponent,
         PasskeySuccessComponent,
         AuthMfaStepComponent,
+        DoorBothComponent,
         DoorSignInComponent,
         CommonModule,
         FlexLayoutModule,
@@ -543,7 +546,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.queryStyleId = parseVerifyStyle(this._activatedRoute.snapshot.queryParamMap.get("style"));
         this._activatedRoute.queryParamMap.pipe(takeUntil(this.unsubscriber$)).subscribe((params) => {
             this.queryStyleId = parseVerifyStyle(params.get("style"));
-            this.isDoor = isDoorOn(params.get("style"));
+            this.isDoor = isDoorOn(params.get("style")) || this.isCombined;
             this._changeDetectorRef.markForCheck();
         });
 
@@ -656,6 +659,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                 this._projectStorageService.setProject(this.project);
 
                 this.projectFlow = this.project.getLoginProjectFlow();
+                if (this.isCombined) this.isDoor = true;
 
                 if (this.projectFlow) this._projectStorageService.setProjectFlow(this.projectFlow);
 
@@ -747,7 +751,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     private async _initPasskeyUi(): Promise<void> {
-        if (!isPlatformBrowser(this.platformId) || !this.canOfferPasskey) return;
+        if (!isPlatformBrowser(this.platformId) || !this.canOfferPasskey || this.isCombined) return;
         this.passkeySupported = await this._biometricSecurityService.isPasskeySupported();
         this._changeDetectorRef.markForCheck();
         if (this.passkeySupported && (await this._biometricSecurityService.isConditionalUiSupported())) {
@@ -1321,6 +1325,11 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             clearInterval(this._magicLinkCooldownTimer);
             this._magicLinkCooldownTimer = null;
         }
+    }
+
+    /** Passkey and live HumanID together. It only exists in the door design, whatever style the address asks for. */
+    get isCombined(): boolean {
+        return isCombinedSignIn(this.projectFlow);
     }
 
     /**

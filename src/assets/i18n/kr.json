@@ -2510,6 +2510,22 @@
     "mfa_save_title": "이 코드를 저장하세요",
     "mfa_save_sub": "휴대폰을 잃어버려도 이 중 하나로 들어올 수 있습니다. 지금만 보여 드립니다.",
     "mfa_download": "다운로드",
-    "mfa_saved": "저장했습니다"
+    "mfa_saved": "저장했습니다",
+    "both_title": "{{app}} 로그인",
+    "both_open": "문 열기",
+    "both_note": "간단한 두 단계입니다. 이 기기로 확인한 다음 셀카를 찍으면 Verifik로 전송됩니다.",
+    "both_no_passkey": "아직 패스키가 없어요",
+    "both_first_sub": "HumanID를 찾는 데 사용합니다. 다음으로 셀카를 찍고 패스키를 저장합니다.",
+    "both_not_working": "작동하지 않아요",
+    "both_face_title": "이제 카메라를 보세요",
+    "both_save_title": "패스키를 저장하면 끝납니다",
+    "both_save_sub": "이제부터 이 기기와 셀카로 로그인합니다.",
+    "both_save_failed": "패스키가 저장되지 않았습니다. 다시 시도해 주세요.",
+    "both_cancel": "취소",
+    "both_failed_sub": "패스키를 저장한 기기를 밝은 곳에서 사용한 다음 다시 시작해 주세요.",
+    "both_again": "다시 시작",
+    "both_late_title": "시간이 조금 오래 걸렸습니다",
+    "both_late_sub": "두 단계는 5분 안에 함께 끝내야 합니다. 다시 시작해 주세요. 금방 끝납니다.",
+    "both_done": "2단계 중 {{done}}단계 완료"
   }
 }

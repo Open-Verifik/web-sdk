@@ -16,6 +16,10 @@ export interface HumanIdLoginPayload {
 	qrImageBase64?: string;
 	sessionCode?: string;
 	location?: any;
+	/** Combined sign-in: what ties this check to the other one. */
+	binding?: string;
+	bindingHash?: string;
+	passkeyToken?: string;
 }
 
 export interface HumanIdLoginResponse {

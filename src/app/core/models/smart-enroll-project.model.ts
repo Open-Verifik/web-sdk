@@ -143,6 +143,10 @@ export interface LoginSettings {
 	magicLinkSameBrowser?: boolean;
 	mfaPolicy?: "off" | "optional" | "required";
 	mfaIssuer?: string;
+	/** Passkey and live HumanID together in one sign-in. While it is on, there is no other way in. */
+	combinedSignIn?: "off" | "passkey_and_humanid";
+	/** With the combined sign-in, a person with no passkey yet saves their first one after their HumanID check. */
+	combinedSignInFirstPasskey?: boolean;
 }
 
 export interface LinkSettings {
