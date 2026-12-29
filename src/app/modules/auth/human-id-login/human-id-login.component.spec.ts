@@ -162,7 +162,7 @@ describe("HumanIdLoginComponent - AntiBot Header Forwarding", () => {
 		]);
 		mockAntiBotService.isFallbackRequired.and.returnValue(false);
 		mockAuthService = {
-			handleRedirect: jasmine.createSpy("handleRedirect"),
+			handleRedirect: jasmine.createSpy("handleRedirect").and.returnValue(true),
 		};
 
 		component = Object.create(HumanIdLoginComponent.prototype);
@@ -209,6 +209,17 @@ describe("HumanIdLoginComponent - AntiBot Header Forwarding", () => {
 			storedHeaders
 		);
 		expect(component.step).toBe("success");
+	});
+
+	it("says the person can close the page when there is no app to open", async () => {
+		mockAuthService.handleRedirect.and.returnValue(false);
+		component.project = { opensVerifik: false } as any;
+
+		await (component as any)._submitLogin();
+
+		expect(mockAuthService.handleRedirect.calls.mostRecent().args[5]).toEqual({ opensVerifik: false });
+		expect(component.step).toBe("success");
+		expect(component.staysHere).toBeTrue();
 	});
 
 	it("requests fresh anti-bot headers via AntiBotChallengeService when missing in sessionStorage", async () => {

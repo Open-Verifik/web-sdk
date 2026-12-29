@@ -243,7 +243,8 @@
 				<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
 					<mat-icon class="text-3xl">check_circle</mat-icon>
 				</div>
-				<h3 class="text-lg font-semibold text-slate-900">{{ t("verify.agree") }}</h3>
+				<h3 class="text-lg font-semibold text-slate-900">{{ staysHere ? t("door.open_title") : t("verify.agree") }}</h3>
+				<p *ngIf="staysHere" class="mt-1 text-sm text-slate-500" role="status">{{ t("door.stay_sub") }}</p>
 			</div>
 
 			<!-- STEP 5: ERROR -->
@@ -350,7 +351,7 @@
 
 			<ng-container *ngSwitchCase="'success'">
 				<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
-				<p class="dp-sub" role="status">{{ t("door.open_sub", { app: brand.app }) }}</p>
+				<p class="dp-sub" role="status">{{ staysHere ? t("door.stay_sub") : t("door.open_sub", { app: brand.app }) }}</p>
 			</ng-container>
 
 			<ng-container *ngSwitchCase="'camera'">

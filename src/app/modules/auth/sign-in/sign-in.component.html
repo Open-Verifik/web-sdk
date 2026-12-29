@@ -68,6 +68,18 @@
 						/>
 					</ng-template>
 
+					<!-- Signed in, with no app to open -->
+					<div *ngIf="staysHere; else signInSteps" class="flex flex-col items-center py-6 text-center" role="status">
+						<div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+							<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+						</div>
+						<h1 class="signin-card__title text-2xl font-semibold" [style.color]="project.branding.titleColor || '#0f172a'">
+							{{ t("door.open_title") }}
+						</h1>
+						<p class="mt-2 text-base" [style.color]="project.branding.textColor || '#64748b'">{{ t("door.stay_sub") }}</p>
+					</div>
+
+					<ng-template #signInSteps>
 					<!-- TOTP MFA Enroll / Challenge Step -->
 					<ng-container *ngIf="showMfaStep; else passkeyOrSignIn">
 						<auth-mfa-step
@@ -711,6 +723,7 @@
 								<span class="text-xs font-medium">{{ t("login.secured_by") }}</span>
 							</div>
 						</form>
+					</ng-template>
 					</ng-template>
 					</ng-template>
 				</div>
