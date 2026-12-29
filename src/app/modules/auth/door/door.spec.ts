@@ -1,5 +1,6 @@
 import { contrastRatio } from "../verify/verify-style";
 import { doorProblem } from "./door-error";
+import { ringPath, turnRingPath } from "./door-icons";
 import { forgetPerson, holdContact, isDoorOn, isDoorOnForLink, isGreetingOn, keepDesign, keepDoorForLink, keepHeldContact, knownDesign, rememberWay, rememberedWay } from "./door-memory";
 import { doorBrand, doorPalette } from "./door-palette";
 
@@ -131,5 +132,21 @@ describe("door", () => {
 				expect(values(texts(lang)[name])).withContext(`${lang} ${name}`).toEqual(values(texts("en")[name]));
 			}
 		}
+	});
+});
+
+describe("the ring of a head turn", () => {
+	const ticks = (path: string): number => path.split("M").length - 1;
+
+	it("fills each side on its own and is whole at the end", () => {
+		expect(turnRingPath(0, 0)).toBe("");
+		expect(ticks(turnRingPath(1, 0)) + ticks(turnRingPath(0, 1))).toBe(ticks(ringPath()));
+		expect(turnRingPath(1, 1)).toBe(ringPath());
+	});
+
+	it("starts at the middle of the side the person turns to", () => {
+		const [x] = turnRingPath(0.1, 0).slice(1).split(" ").map(Number);
+
+		expect(x).toBeLessThan(30);
 	});
 });
