@@ -35,6 +35,7 @@ export class AuthMfaStepComponent implements OnInit {
 	qrDataUrl: string = "";
 	secret: string = "";
 	issuer: string = "";
+	otpauthUri: string = "";
 	secretCopied: boolean = false;
 
 	// Recovery codes shown once after enrollment confirmation
@@ -88,6 +89,7 @@ export class AuthMfaStepComponent implements OnInit {
 			const res = await this._mfaService.enrollTotp(this.token);
 			this.secret = res.data.secret;
 			this.issuer = res.data.issuer;
+			this.otpauthUri = res.data.otpauthUri;
 			if (typeof (QRCode as any).toDataURL === "function") {
 				this.qrDataUrl = await (QRCode as any).toDataURL(res.data.otpauthUri, {
 					width: 200,
