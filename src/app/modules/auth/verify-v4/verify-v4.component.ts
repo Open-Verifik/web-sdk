@@ -19,6 +19,7 @@ import { Subject, takeUntil } from "rxjs";
 import { CountryService } from "app/core/services/country.service";
 import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { ImageScan } from "app/modules/auth/project";
+import { localeOf, nameOfCountry } from "../verify-company/company-words";
 import { VerifySelfie3dComponent } from "../verify/liveness-3d/verify-selfie-3d.component";
 import { VerifyCameraComponent } from "../verify/verify-camera.component";
 import { documentNeedsBack, needsEmailCode, needsPhoneCode, VerifyScreen } from "../verify/verify-flow";
@@ -43,6 +44,11 @@ export interface V4Result {
 	status: "later" | "received" | "verified";
 	value: string;
 	valueKey?: string;
+}
+
+interface Issuer {
+	country: string;
+	name: string;
 }
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;
@@ -101,6 +107,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	readonly icons = V4_STEP_ICONS;
 	/** Chosen by the person when a country has more than one version of the same ID. */
 	versions: PromptTemplate[] = [];
+	private _issuers: { from: unknown; language: string; list: Issuer[] } = { from: null, language: "", list: [] };
 	countryMissing = false;
 	/** The camera took the front again when the back was due. */
 	isSameSideTwice = false;
@@ -365,6 +372,29 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	needsBack(category: string): boolean {
 		return documentNeedsBack(category);
 	}
+
+	/** Not said for a company's owner whose ID has no template: only the server knows if it needs the back. */
+	saysSides(category: string): boolean {
+		return !this.session.isCompanyPerson || category === "passport" || this.session.hasTemplates(category);
+	}
+
+	/** An owner picks from every country, so the names are in their language and in its order. */
+	get issuers(): Issuer[] {
+		const { activeLang, countries, isCompanyPerson } = this.session;
+
+		if (!isCompanyPerson) return countries.map(({ country }) => ({ country, name: country }));
+		if (this._issuers.language === activeLang && this._issuers.from === countries) return this._issuers.list;
+
+		const list = countries
+			.map(({ code, country }) => ({ country, name: nameOfCountry(code.toUpperCase(), activeLang) }))
+			.sort((a, b) => a.name.localeCompare(b.name, localeOf(activeLang)));
+
+		this._issuers = { from: countries, language: activeLang, list };
+
+		return list;
+	}
+
+	readonly byCountry = (_index: number, issuer: Issuer): string => issuer.country;
 
 	pickCountry(country: string): void {
 		this.countryMissing = false;
