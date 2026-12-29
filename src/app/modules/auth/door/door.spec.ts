@@ -1,6 +1,6 @@
 import { contrastRatio } from "../verify/verify-style";
 import { doorProblem } from "./door-error";
-import { forgetPerson, holdContact, isDoorOn, isDoorOnForLink, keepDoorForLink, keepHeldContact, rememberWay, rememberedWay } from "./door-memory";
+import { forgetPerson, holdContact, isDoorOn, isDoorOnForLink, isGreetingOn, keepDesign, keepDoorForLink, keepHeldContact, knownDesign, rememberWay, rememberedWay } from "./door-memory";
 import { doorBrand, doorPalette } from "./door-palette";
 
 declare const require: (path: string) => { door: Record<string, string> };
@@ -30,6 +30,23 @@ describe("door", () => {
 			expect(isDoorOn(null)).toBeFalse();
 		});
 
+		it("follows the project, and the address wins over it", () => {
+			expect(isDoorOn(null, "door")).toBeTrue();
+			expect(isDoorOn(null, "classic")).toBeFalse();
+			expect(isDoorOn("a", "door")).toBeFalse();
+			expect(isDoorOn(null, "door")).toBeFalse();
+			expect(isDoorOn("door", "classic")).toBeTrue();
+		});
+
+		it("keeps the design of each project for the next page", () => {
+			keepDesign("one", "door");
+			expect(knownDesign("one")).toBe("door");
+			expect(knownDesign("two")).toBeNull();
+
+			keepDesign("one", undefined);
+			expect(knownDesign("one")).toBeNull();
+		});
+
 		it("reaches the tab of an emailed link once", () => {
 			keepDoorForLink();
 			expect(isDoorOnForLink(null)).toBeTrue();
@@ -51,6 +68,12 @@ describe("door", () => {
 			expect(localStorage.getItem("defaultEmail")).toBeNull();
 		});
 
+		it("greets people unless the project says no", () => {
+			expect(isGreetingOn(undefined)).toBeTrue();
+			expect(isGreetingOn({})).toBeTrue();
+			expect(isGreetingOn({ rememberLastSignIn: false })).toBeFalse();
+		});
+
 		it("keeps a contact only after the person is in", () => {
 			holdContact("one", { email: "ana@example.com" });
 			expect(localStorage.getItem("defaultEmail")).toBeNull();
@@ -63,6 +86,10 @@ describe("door", () => {
 	describe("problems", () => {
 		it("gives one answer for everything that isn't a pause or an outage", () => {
 			for (const code of ["user_not_found", "otp_does_not_match", "403:anything", "", undefined]) expect(doorProblem(code)).toBe("failed");
+		});
+
+		it("sends the person to the company when signing in isn't available", () => {
+			expect(doorProblem("403:sign_in_not_available")).toBe("closed");
 		});
 
 		it("tells a pause and an outage apart", () => {
