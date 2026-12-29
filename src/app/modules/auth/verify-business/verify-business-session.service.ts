@@ -317,7 +317,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 		const payload = {
 			projectId: this.projectId,
 			projectFlowId: this.projectFlow?._id,
-			...(this.isCompanyFlow ? { experience: "company" } : {}),
+			...(this.isCompanyFlow ? { experience: "company", language: this.activeLang } : {}),
 			forceNew,
 		};
 
@@ -931,6 +931,7 @@ export class VerifyBusinessSessionService implements OnDestroy {
 			signatureDate: new Date().toISOString(),
 			missingDocumentNotes: this.missingDocumentNotes,
 			submissionNotes: this.submissionNotes,
+			...(this.isCompanyFlow ? { language: this.activeLang } : {}),
 		};
 
 		if (!this.registrationId) return this._notSaved("verifyBusiness.errSubmitFailed");
