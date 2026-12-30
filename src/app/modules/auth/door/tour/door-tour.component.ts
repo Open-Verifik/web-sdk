@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, ElementRef, HostListener, inject, OnDestroy, OnInit } from "@angular/core";
+import { AfterViewChecked, Component, ElementRef, HostListener, inject, OnDestroy, OnInit } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { TranslocoService } from "@ngneat/transloco";
 
@@ -53,7 +53,7 @@ const asJpeg = async (address: string): Promise<string> => {
 		<ng-template #outside><tour-frame path="/sign-in/tour" title="SmartAccess" [chapters]="chapters" [stops]="stops"></tour-frame></ng-template>
 	`,
 })
-export class DoorTourComponent implements OnDestroy, OnInit {
+export class DoorTourComponent implements AfterViewChecked, OnDestroy, OnInit {
 	isPage = false;
 	qr = "";
 	scenes: Scene[] = [];
@@ -62,6 +62,7 @@ export class DoorTourComponent implements OnDestroy, OnInit {
 	readonly stops = DOOR_STOPS;
 
 	private _color = TOUR_COLORS[0].color;
+	private _drawing = "";
 	private _photo = "";
 	private _stop = DOOR_STOPS[0];
 
@@ -87,13 +88,22 @@ export class DoorTourComponent implements OnDestroy, OnInit {
 		this._computer.removeEventListener("change", this._draw);
 	}
 
-	@HostListener("window:message", ["$event"])
-	onMessage({ data, origin }: MessageEvent<TourMessage>): void {
-		if (!this.isPage || origin !== window.location.origin || data?.type !== "tour-show") return;
+	/** Only once the stop is really drawn. */
+	ngAfterViewChecked(): void {
+		if (!this._drawing) return;
+
+		postTour(window.parent, { at: this._drawing, type: "tour-shown" });
+		this._drawing = "";
+	}
+
+	@HostListener("window:verifik-tour", ["$event.detail"])
+	onMessage(data: TourMessage): void {
+		if (!this.isPage || data.type !== "tour-show") return;
 
 		this._color = data.color;
 		this._stop = DOOR_STOPS.find(({ id }) => id === data.at) || DOOR_STOPS[0];
 		this._draw();
+		this._drawing = data.at;
 	}
 
 	private readonly _draw = (): void => {
