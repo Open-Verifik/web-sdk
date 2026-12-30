@@ -2302,7 +2302,8 @@
         "ID": "Documento nacional",
         "CC": "Cédula de cidadania",
         "CE": "Cédula de estrangeiro",
-        "PASSPORT": "Passaporte"
+        "PASSPORT": "Passaporte",
+        "ABROAD": "Documento de outro país"
       },
       "all": {
         "title": "Estes são os donos?",

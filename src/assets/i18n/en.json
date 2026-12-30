@@ -2302,7 +2302,8 @@
         "ID": "National ID",
         "CC": "Citizen's card",
         "CE": "Foreigner's card",
-        "PASSPORT": "Passport"
+        "PASSPORT": "Passport",
+        "ABROAD": "ID from another country"
       },
       "all": {
         "title": "Are these the owners?",

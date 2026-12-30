@@ -16,6 +16,7 @@ import {
 	freeShare,
 	hasToVerify,
 	idTypesOf,
+	idWordOf,
 	initialsOf,
 	isChecked,
 	isContact,
@@ -28,6 +29,7 @@ import {
 	PersonDraft,
 	PersonField,
 	PersonKind,
+	readShare,
 	shareOf,
 	saysOtherShare,
 	signerOf,
@@ -89,6 +91,7 @@ export class OwnersPageComponent implements OnChanges {
 	isTried = false;
 
 	readonly icons = ICONS;
+	readonly idWordOf = idWordOf;
 	readonly initialsOf = initialsOf;
 	readonly isContact = isContact;
 	readonly nameOf = nameOf;
@@ -222,6 +225,10 @@ export class OwnersPageComponent implements OnChanges {
 
 	isWrong(contact: Contact): boolean {
 		return this.failed.includes(contact.id) || (this.isTried && !isContact(contact));
+	}
+
+	writeShare(event: Event): void {
+		this.answers.share = readShare(event.target as HTMLInputElement);
 	}
 
 	submit(): void {

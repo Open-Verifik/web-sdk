@@ -47,7 +47,8 @@
 				name="share"
 				inputmode="decimal"
 				autocomplete="off"
-				[(ngModel)]="written"
+				[value]="written"
+				(input)="writeShare($event)"
 				[attr.aria-invalid]="isShareWrong"
 				[attr.aria-describedby]="isShareWrong ? 'person-share-error' : null"
 			/>

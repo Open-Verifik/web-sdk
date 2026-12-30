@@ -2302,7 +2302,8 @@
         "ID": "Carta d'identità",
         "CC": "Carta di cittadinanza",
         "CE": "Carta per stranieri",
-        "PASSPORT": "Passaporto"
+        "PASSPORT": "Passaporto",
+        "ABROAD": "Documento di un altro Paese"
       },
       "all": {
         "title": "Sono questi i proprietari?",

@@ -10,6 +10,7 @@ import {
 	needsLink,
 	ownersSeal,
 	personNamed,
+	readShare,
 	saysOtherShare,
 	shareOf,
 	stateOfPerson,
@@ -40,6 +41,24 @@ describe("owners flow", () => {
 	it("reads a share as people write it, and nothing else", () => {
 		expect(["25", "33,3 %", "0", "100"].map(shareOf)).toEqual([25, 33.3, 0, 100]);
 		expect(["", "101", "-5", "a third"].map(shareOf)).toEqual([null, null, null, null]);
+	});
+
+	it("only lets a number into the share box", () => {
+		const typed = (text: string, cursor = text.length) => {
+			const box = document.createElement("input");
+
+			box.value = text;
+			box.setSelectionRange(cursor, cursor);
+
+			return [readShare(box), box.value, box.selectionStart];
+		};
+
+		expect(typed("dijidj")).toEqual(["", "", 0]);
+		expect(typed("33,3 %")).toEqual(["33,3", "33,3", 4]);
+		expect(typed("2x5", 2)).toEqual(["25", "25", 1]);
+		expect(typed("1.2.5")).toEqual(["1.25", "1.25", 4]);
+		expect(typed("２５")).toEqual(["25", "25", 2]);
+		expect(typed(".5")[0]).toBe(".5");
 	});
 
 	it("knows how much is still free, without the person being edited", () => {

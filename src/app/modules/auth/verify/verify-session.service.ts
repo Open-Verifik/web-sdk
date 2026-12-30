@@ -1533,7 +1533,10 @@ export class VerifySessionService implements OnDestroy {
 										c.country.toLowerCase() === companyCountry.toLowerCase() ||
 										c.code?.toLowerCase() === companyCountry.toLowerCase()
 								);
-								this.country = matchedCountry?.country || this.countries[0]?.country || "Colombia";
+								// In a Colombian company, "ID" is one from another country, so the person says which.
+								const isFromAbroad =
+									this.isCompanyPerson && matchedCountry?.code === "co" && String(data.member.documentType).toUpperCase() === "ID";
+								this.country = isFromAbroad ? "" : matchedCountry?.country || this.countries[0]?.country || "Colombia";
 							}
 							if (!this.category) {
 								const docTypeUpper = String(data.member.documentType || "").toUpperCase();
