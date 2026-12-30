@@ -27,6 +27,7 @@ import "./app/modules/auth/verify/verify-flow.spec";
 import "./app/modules/auth/verify/verify-otp.spec";
 import "./app/modules/auth/verify/verify-scan.spec";
 import "./app/modules/auth/verify/verify-style.spec";
+import "./app/modules/auth/tour/tour.spec";
 import "./app/modules/auth/verify-business/kyb-short-entry.spec";
 import "./app/modules/auth/verify-business/verify-business-flow.spec";
 import "./app/modules/auth/verify-business/verify-business-session.spec";
