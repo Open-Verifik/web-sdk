@@ -29,6 +29,22 @@ const darkenUntilReadable = (color: Rgb): string => {
 	return INK;
 };
 
+/** On a phone the text is on a sheet in front of the door. It is a shade of the page that the text can be read on. */
+const solidSheet = (field: Rgb, on: string): string => {
+	if (on !== WHITE) return toHex(mix(field, 255, 0.5));
+
+	const lighter = toHex(mix(field, 255, 0.12));
+
+	return ratio(WHITE, lighter) >= WCAG_AA_MIN_CONTRAST ? lighter : toHex(mix(field, 0, 0.14));
+};
+
+/** Over a backdrop the same sheet is glass. */
+const glassSheet = (backdrop: Backdrop, on: string): string => {
+	if (on !== WHITE) return "rgb(255 255 255 / 0.5)";
+
+	return backdrop === "night" ? "rgb(255 255 255 / 0.12)" : "rgb(0 0 0 / 0.24)";
+};
+
 /** Everything the door pages need, worked out from the project's button color. */
 export const doorPalette = (buttonColor?: string | null): Record<string, string> => {
 	const saved = parseHexRgb(buttonColor);
@@ -48,6 +64,7 @@ export const doorPalette = (buttonColor?: string | null): Record<string, string>
 		"--accent": darkenUntilReadable(rgb),
 		"--btn": on,
 		"--btn-text": on === WHITE ? INK : WHITE,
+		"--sheet": solidSheet(rgb, on),
 	};
 };
 
@@ -67,11 +84,14 @@ interface BrandSource {
 export const doorBrand = (project?: BrandSource | null): DoorBrand => {
 	const backdrop = backdropOf(project?.branding?.backgroundStyle);
 	const palette = doorPalette(project?.branding?.buttonColor);
+	const glass = backdropPalette(backdrop, palette);
+
+	if (backdrop !== "solid") glass["--sheet"] = glassSheet(backdrop, glass["--on"]);
 
 	return {
 		app: project?.name?.trim() || "",
 		backdrop,
 		logo: project?.branding?.logoOnWhite || project?.branding?.logo || "",
-		palette: { ...palette, ...backdropPalette(backdrop, palette) },
+		palette: { ...palette, ...glass },
 	};
 };
