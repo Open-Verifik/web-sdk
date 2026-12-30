@@ -1,12 +1,11 @@
 import { inject } from "@angular/core";
 import { Router, Routes } from "@angular/router";
 
+import { isLiveSite } from "../tour/tour";
 import { VerifyV4Component } from "./verify-v4.component";
 
-const LIVE_HOSTS = new Set(["access.verifik.co", "auth.verifik.co"]);
-
 /** The design tour shows invented people, so it never opens on the live site. */
-const isNotLive = () => !LIVE_HOSTS.has(window.location.hostname) || inject(Router).parseUrl("/");
+const isNotLive = () => !isLiveSite() || inject(Router).parseUrl("/");
 
 export default [
 	{
