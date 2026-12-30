@@ -1,5 +1,5 @@
 import { CommonModule } from "@angular/common";
-import { Component, HostListener, inject, OnInit } from "@angular/core";
+import { AfterViewChecked, Component, HostListener, inject, OnInit } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
@@ -210,7 +210,7 @@ import {
 		</ng-template>
 	`,
 })
-export class CompanyTourComponent implements OnInit {
+export class CompanyTourComponent implements AfterViewChecked, OnInit {
 	at = 0;
 	color = TOUR_COLORS[0].color;
 	draft: CompanyDraft = emptyCompany();
@@ -241,6 +241,7 @@ export class CompanyTourComponent implements OnInit {
 	readonly steps = TOUR_STEPS;
 	readonly stops = COMPANY_STOPS;
 
+	private _drawing = "";
 	private readonly _route = inject(ActivatedRoute);
 	private readonly _later = inject(FinishLater);
 	private readonly _transloco = inject(TranslocoService);
@@ -392,17 +393,26 @@ export class CompanyTourComponent implements OnInit {
 			goTo(from === "declined" ? "you" : from === "otherShare" ? "share" : from === "you" ? "share" : "start");
 	}
 
+	/** Only once the stop is really drawn. */
+	ngAfterViewChecked(): void {
+		if (!this._drawing) return;
+
+		postTour(window.parent, { at: this._drawing, type: "tour-shown" });
+		this._drawing = "";
+	}
+
 	/** To the page that many places from here. */
 	turn(by: number): void {
 		postTour(window.parent, { to: by, type: "tour-moved" });
 	}
 
-	@HostListener("window:message", ["$event"])
-	onMessage({ data, origin }: MessageEvent<TourMessage>): void {
-		if (!this.isPage || origin !== window.location.origin || data?.type !== "tour-show") return;
+	@HostListener("window:verifik-tour", ["$event.detail"])
+	onMessage(data: TourMessage): void {
+		if (!this.isPage || data.type !== "tour-show") return;
 
 		this.at = Math.max(0, this.steps.findIndex(({ name }) => name === data.at));
 		this.color = data.color;
+		this._drawing = data.at;
 		this.draft = tourDraft(this.at);
 		this.papers = tourPapers(this.at);
 		this.people = tourPeople(this.at);

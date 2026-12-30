@@ -1,8 +1,13 @@
 import { CommonModule } from "@angular/common";
-import { Component, ElementRef, HostListener, inject, Input, OnInit, ViewChild } from "@angular/core";
+import { Component, ElementRef, HostListener, inject, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 
 import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_COLORS, TourChapter, TourMessage, TourStop } from "./tour";
+
+/** How long the page may take to draw a stop, and to start. After that it is stuck, and is loaded again. */
+const DRAWS_IN = 2500;
+const STARTS_IN = 8000;
+const RELOADS = 2;
 
 /**
  * A tour: its pages, and a bar below where one flow can be picked. The page is drawn in a frame (`?page=1`), so a computer can also show
@@ -16,7 +21,7 @@ import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_COLORS, TourChapt
 	template: `
 		<div class="tour" [class.is-phone]="isPhone" [class.is-small]="isSmall">
 			<div class="tour__stage">
-				<iframe #frame [title]="title" [src]="src"></iframe>
+				<iframe #frame [title]="title" [src]="src" (load)="onLoad()"></iframe>
 			</div>
 			<nav class="tour__bar" aria-label="Tour">
 				<div #picker class="tour__picker" (keydown)="onKey($event)">
@@ -72,7 +77,7 @@ import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_COLORS, TourChapt
 		</div>
 	`,
 })
-export class TourFrameComponent implements OnInit {
+export class TourFrameComponent implements OnDestroy, OnInit {
 	@Input({ required: true }) chapters: TourChapter[] = [];
 	/** The address of the tour. The page inside is the same address with `?page=1`. */
 	@Input({ required: true }) path = "";
@@ -97,6 +102,11 @@ export class TourFrameComponent implements OnInit {
 	readonly colors = TOUR_COLORS;
 
 	private readonly _sanitizer = inject(DomSanitizer);
+	private _isDrawn = false;
+	private _isLoaded = false;
+	private _isReady = false;
+	private _reloads = 0;
+	private _wait?: ReturnType<typeof setTimeout>;
 
 	private get _options(): HTMLElement[] {
 		return Array.from(this.picker?.nativeElement.querySelectorAll<HTMLElement>("[role=menuitemradio]") || []);
@@ -112,6 +122,16 @@ export class TourFrameComponent implements OnInit {
 		this.isSmall = window.innerWidth < 760;
 		this.src = this._sanitizer.bypassSecurityTrustResourceUrl(`${this.path}?page=1`);
 		this.setPhone(true);
+	}
+
+	ngOnDestroy(): void {
+		clearTimeout(this._wait);
+	}
+
+	onLoad(): void {
+		this._isLoaded = true;
+		// The page can start, and draw, before its last picture has loaded.
+		if (!this._isDrawn) this._watch();
 	}
 
 	setPhone(isPhone: boolean): void {
@@ -172,7 +192,9 @@ export class TourFrameComponent implements OnInit {
 	}
 
 	send(): void {
+		this._isDrawn = false;
 		postTour(this.frame?.nativeElement.contentWindow, { at: this.at, color: this.color, type: "tour-show" });
+		this._watch();
 	}
 
 	/** A click elsewhere, or on the page inside, which only shows as this window losing the focus. */
@@ -182,12 +204,34 @@ export class TourFrameComponent implements OnInit {
 		if (!event || !this.picker?.nativeElement.contains(event.target as Node)) this.isOpen = false;
 	}
 
-	@HostListener("window:message", ["$event"])
-	onMessage({ data, origin, source }: MessageEvent<TourMessage>): void {
-		if (origin !== window.location.origin || source !== this.frame?.nativeElement.contentWindow) return;
+	@HostListener("window:verifik-tour", ["$event.detail"])
+	onMessage(data: TourMessage): void {
+		if (data.type === "tour-ready") {
+			this._isReady = true;
+			this.send();
+		}
+		if (data.type === "tour-shown" && data.at === this.at) {
+			this._isDrawn = true;
+			this._reloads = 0;
+			clearTimeout(this._wait);
+		}
+		if (data.type === "tour-moved") this.move(data.to);
+	}
 
-		if (data?.type === "tour-ready") this.send();
-		if (data?.type === "tour-moved") this.move(data.to);
+	/** The bar never goes on alone: a page that doesn't say it drew the stop is loaded again, at that stop. */
+	private _watch(): void {
+		clearTimeout(this._wait);
+		if (this._isLoaded) this._wait = setTimeout(() => this._reload(), this._isReady ? DRAWS_IN : STARTS_IN);
+	}
+
+	private _reload(): void {
+		if (this._reloads >= RELOADS) return;
+
+		this._reloads++;
+		this._isLoaded = false;
+		this._isReady = false;
+		// A new address, so an old copy of the page isn't used again.
+		this.frame?.nativeElement.contentWindow?.location.replace(`${this.path}?page=1&again=${Date.now()}`);
 	}
 
 	private _goTo(id: string): void {
