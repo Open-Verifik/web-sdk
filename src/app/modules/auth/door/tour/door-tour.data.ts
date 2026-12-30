@@ -209,29 +209,26 @@ export const DOOR_STOPS: DoorStop[] = [
 const FACE = ["face", "turnLeft", "turnRight", "checkingFace", "open"];
 
 export const DOOR_CHAPTERS: TourChapter[] = [
-	{ id: "face", name: "Face", stops: ["first", "faceContact", ...FACE, "backFace"], sub: "A selfie and a turn of the head" },
-	{ id: "passkey", name: "Passkey", stops: ["first", "passkey", "open"], sub: "The fingerprint, face or PIN of the device" },
+	{ id: "face", name: "Face", stops: ["first", "faceContact", ...FACE, "backFace"] },
+	{ id: "passkey", name: "Passkey", stops: ["first", "passkey", "open"] },
 	{
 		id: "code",
 		name: "Code",
 		stops: ["first", "codeContact", "codePhone", "code", "offer", "offerFace", "open"],
-		sub: "By email, SMS or WhatsApp",
 	},
-	{ id: "link", name: "Link", stops: ["first", "linkContact", "linkSent", "linkConfirm", "open"], sub: "One tap in the email" },
-	{ id: "humanId", name: "HumanID", stops: ["humanIdScan", "humanIdPaste", ...FACE], sub: "Their own QR code, and then the face" },
+	{ id: "link", name: "Link", stops: ["first", "linkContact", "linkSent", "linkConfirm", "open"] },
+	{ id: "humanId", name: "HumanID", stops: ["humanIdScan", "humanIdPaste", ...FACE] },
 	{
 		id: "both",
 		name: "Passkey and face together",
 		stops: ["both", "bothPasskey", "bothFace", "bothOpen", "bothFirst", "bothSave"],
-		sub: "Two checks for the places that need more",
 	},
 	{
 		id: "secondLock",
 		name: "A second lock",
 		stops: ["mfaSetup", "mfaKey", "mfaConfirm", "mfaSave", "mfaCode", "mfaRecovery"],
-		sub: "Codes from an authenticator app",
 	},
-	{ id: "register", name: "Someone new", stops: ["register"], sub: "Where to create an account" },
+	{ id: "register", name: "Someone new", stops: ["register"] },
 	{
 		id: "wrong",
 		name: "When something goes wrong",
@@ -249,7 +246,6 @@ export const DOOR_CHAPTERS: TourChapter[] = [
 			"closed",
 			"down",
 		],
-		sub: "No camera, a wrong code, too many tries",
 	},
 ];
 

@@ -23,11 +23,11 @@ describe("Product tours", () => {
 			expect(new Set(ids).size).toBe(ids.length);
 		});
 
-		it(`${name}: every page is in a part of the menu, and every part has only real pages`, () => {
-			const inParts = chapters[name].flatMap((chapter) => chapter.stops);
+		it(`${name}: every page is in a flow, and every flow has only real pages`, () => {
+			const inFlows = chapters[name].flatMap((chapter) => chapter.stops);
 
-			expect(ids.filter((id) => !inParts.includes(id))).toEqual([]);
-			expect(inParts.filter((id) => !ids.includes(id))).toEqual([]);
+			expect(ids.filter((id) => !inFlows.includes(id))).toEqual([]);
+			expect(inFlows.filter((id) => !ids.includes(id))).toEqual([]);
 			chapters[name].forEach((chapter) => expect(new Set(chapter.stops).size).toBe(chapter.stops.length));
 		});
 
@@ -59,24 +59,26 @@ describe("Product tours", () => {
 		expect(placeOf(button, stop, translate)).toBe("a");
 	});
 
-	it("goes through a part with the bar, and to another part with the page's own buttons", () => {
+	it("goes through a flow with the bar, and to another flow with the page's own buttons", () => {
 		const tour = TestBed.configureTestingModule({ imports: [TourFrameComponent] }).createComponent(TourFrameComponent).componentInstance;
 
 		Object.assign(tour, { chapters: DOOR_CHAPTERS, path: "about:blank", stops: DOOR_STOPS, title: "SmartAccess" });
 		tour.ngOnInit();
-		expect(tour.chapter).toBeNull();
+		expect(tour.chapter.id).toBe("all");
+		expect(tour.shown.length).toBe(DOOR_STOPS.length);
 
-		tour.open(DOOR_CHAPTERS[1]);
+		tour.pick(DOOR_CHAPTERS[1]);
 		tour.step(1);
 		expect(tour.at).toBe("passkey");
 
 		tour.move("codeContact");
-		expect(tour.chapter?.id).toBe("code");
+		expect(tour.chapter.id).toBe("code");
 
 		tour.move("open");
-		expect(tour.chapter?.id).toBe("code");
+		expect(tour.chapter.id).toBe("code");
 
 		tour.step(1);
-		expect(tour.chapter).toBeNull();
+		expect(tour.chapter.id).toBe("code");
+		expect(tour.at).toBe("first");
 	});
 });

@@ -82,7 +82,7 @@ export interface V4Stop extends TourStop {
 
 export const V4_STOPS: V4Stop[] = STOPS.map((stop) => ({ ...stop }) as V4Stop);
 
-/** The pages of a part. A name that isn't a page doesn't compile. */
+/** The pages of a flow. A name that isn't a page doesn't compile. */
 const pages = (...ids: TourStep[]): TourStep[] => ids;
 
 export const V4_CHAPTERS: TourChapter[] = [
@@ -90,25 +90,21 @@ export const V4_CHAPTERS: TourChapter[] = [
 		id: "whole",
 		name: "The whole sign-up",
 		stops: STOPS.slice(0, STOPS.findIndex(({ id }) => id === "submitted") + 1).map(({ id }) => id),
-		sub: "From the first page to the last seal",
 	},
 	{
 		id: "contact",
 		name: "Email and phone",
 		stops: pages("signup", "languages", "emailCode", "editEmail", "wrongCode", "phoneCode"),
-		sub: "The codes, the languages and a wrong address",
 	},
 	{
 		id: "document",
 		name: "The ID",
 		stops: pages("consent", "acceptedIds", "pick", "front", "flip", "back", "checking", "ocrReview", "fixData", "passport", "upload", "byHand"),
-		sub: "With the camera or a file, and what was read",
 	},
 	{
 		id: "choices",
 		name: "What the company can choose",
 		stops: pages("nowOrLater", "later", "humanId"),
-		sub: "Leave the ID for later, or give a HumanID",
 	},
 	{
 		id: "wrong",
@@ -129,7 +125,6 @@ export const V4_CHAPTERS: TourChapter[] = [
 			"otherCountry",
 			"offline"
 		),
-		sub: "A blocked camera, a bad photo, no tries left",
 	},
 ];
 
