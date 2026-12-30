@@ -6,7 +6,7 @@ import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 import { ICONS, SEAL_ICONS } from "./company-art";
 import { localeOf } from "./company-words";
 import { OwnerRingComponent } from "./owner-ring.component";
-import { shareOf } from "./owners-flow";
+import { readShare, shareOf } from "./owners-flow";
 import { Denial, PersonAction, PersonScreen } from "./person-flow";
 
 /** The pages around a person's ID and face. It draws and asks; the parent decides. */
@@ -89,6 +89,10 @@ export class PersonPageComponent implements OnChanges {
 
 		this.isTried = false;
 		if (!changes.screen.firstChange) this._focus("h1");
+	}
+
+	writeShare(event: Event): void {
+		this.written = readShare(event.target as HTMLInputElement);
 	}
 
 	sendShare(): void {
