@@ -103,7 +103,7 @@ describe("door", () => {
 		it("keeps the text readable on any brand color", () => {
 			for (const color of ["#2642ff", "#ffd23f", "#000000", "#0d6b62", "#808080", "#ff0000", "#ffffff", "nonsense", null]) {
 				const palette = doorPalette(color);
-				const pairs = [["--on", "--field"], ["--on-deep", "--deep"], ["--btn-text", "--btn"]];
+				const pairs = [["--on", "--field"], ["--on", "--sheet"], ["--on-deep", "--deep"], ["--btn-text", "--btn"]];
 
 				for (const [text, background] of pairs) {
 					expect(contrastRatio(palette[text], palette[background])).withContext(`${color} ${text}`).toBeGreaterThanOrEqual(4.5);

@@ -134,7 +134,6 @@ door-page {
 	min-width: 0;
 	min-height: 200px;
 	margin: -34px -20px 0;
-	border-bottom: 10px solid var(--deep);
 
 	app-door,
 	.dp-paper {
@@ -463,6 +462,37 @@ door-page {
 
 /* Phone */
 
+/* The text is on a sheet that goes down to the end of the page, and the door stands behind it. */
+@media (max-width: #{$computer - 1px}) {
+	.door-page:not([data-layout="type"]) {
+		.dp-text,
+		.dp-foot {
+			position: relative;
+			z-index: 1;
+		}
+
+		.dp-text {
+			margin-top: -16px;
+			padding-top: 24px;
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0 -20px -100vh;
+				z-index: -1;
+				border-radius: 30px 30px 0 0;
+				background: var(--sheet);
+				box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.45), 0 -8px 28px rgb(0 0 0 / 0.1);
+			}
+		}
+	}
+
+	/* The paper has things to read down to its last line. */
+	.door-page[data-layout="paper"] .dp-text {
+		margin-top: 0;
+	}
+}
+
 [data-layout="choose"] {
 	.dp-stage {
 		min-height: 120px;
@@ -544,6 +574,15 @@ door-page {
 
 	.dp-text {
 		padding: 14px 0 12px;
+	}
+
+	.door-page:not([data-layout="type"]) .dp-text {
+		padding-top: 18px;
+
+		&::before {
+			right: -16px;
+			left: -16px;
+		}
 	}
 
 	.dp-block {
@@ -629,7 +668,6 @@ door-page {
 		max-height: none;
 		margin: 0;
 		padding: 0 0 88px;
-		border: 0;
 
 		app-door,
 		.dp-paper {
