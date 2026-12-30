@@ -14,6 +14,7 @@ import "./app/modules/auth/door/door.spec";
 import "./app/modules/auth/door/combined-sign-in.spec";
 import "./app/modules/auth/door/door-sign-in.component.spec";
 import "./app/modules/auth/human-id-login/human-id-login.component.spec";
+import "./app/modules/auth/passkey-offer.spec";
 import "./app/modules/auth/passwordless.service.spec";
 import "./app/modules/auth/project.spec";
 import "./app/modules/auth/sign-in/passwordless-login.resolver.spec";

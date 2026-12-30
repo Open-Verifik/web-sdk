@@ -238,6 +238,33 @@
 				<p class="text-sm font-medium text-slate-600 mt-4">{{ t("human_id_login.verifying") }}</p>
 			</div>
 
+			<!-- Signed in: offer a passkey for the next time -->
+			<div *ngIf="step === 'offer'" class="flex flex-col items-center py-8 text-center">
+				<h2 class="text-lg font-semibold text-slate-900">{{ t("login.passkey_enroll_title") }}</h2>
+				<p class="mt-2 mb-6 text-sm text-slate-600" role="status">{{ t(hasPasskeyFailed ? "door.offer_failed" : "login.passkey_enroll_description") }}</p>
+				<button
+					type="button"
+					[disabled]="isSavingPasskey"
+					(click)="savePasskey()"
+					class="w-full py-3 px-4 rounded-xl text-white font-semibold text-sm transition-opacity disabled:opacity-50 shadow-sm"
+					[style.backgroundColor]="project?.branding?.buttonColor || '#6366f1'"
+					[style.color]="project?.branding?.buttonTextColor || '#ffffff'"
+				>
+					{{ t("login.passkey_enroll_confirm") }}
+				</button>
+				<button type="button" [disabled]="isSavingPasskey" (click)="skipPasskey()" class="w-full mt-3 py-3 font-semibold text-sm text-slate-600">
+					{{ t("login.passkey_enroll_skip") }}
+				</button>
+			</div>
+			<button
+				*ngIf="isAlreadyIn && step !== 'loading' && step !== 'submitting'"
+				type="button"
+				(click)="enterWithoutPasskey()"
+				class="w-full mt-4 py-3 font-semibold text-sm text-slate-600"
+			>
+				{{ t("login.passkey_enroll_skip") }}
+			</button>
+
 			<!-- STEP 4: SUCCESS -->
 			<div *ngIf="step === 'success'" class="flex flex-col items-center justify-center py-12">
 				<div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4">
@@ -316,6 +343,7 @@
 					{{ t("smartLink.humanIdRecovery.recoveryCta") }}
 				</button>
 				<button *ngIf="otherWays.length" class="dp-link" type="button" (click)="useAnotherWay()">{{ t("door.other") }}</button>
+				<ng-container *ngTemplateOutlet="notNow"></ng-container>
 			</ng-container>
 
 			<ng-container *ngSwitchCase="'paste'">
@@ -347,7 +375,18 @@
 					<ng-template #noCamera>
 						<button class="dp-link" type="button" (click)="onSelfiePermissionDenied()">{{ t("door.face_no_camera") }}</button>
 					</ng-template>
+					<ng-container *ngTemplateOutlet="notNow"></ng-container>
 				</ng-container>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'offer'">
+				<h1 tabindex="-1">{{ t("door.offer_title") }}</h1>
+				<p *ngIf="!hasPasskeyFailed" class="dp-sub">{{ t("door.offer_sub") }}</p>
+				<p *ngIf="hasPasskeyFailed" class="dp-sub dp-sub--strong" role="alert">{{ t("door.offer_failed") }}</p>
+				<button class="dp-main" type="button" [disabled]="isSavingPasskey" (click)="savePasskey()">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="keyIcon" /></svg>{{ t("door.offer_save") }}
+				</button>
+				<button class="dp-link" type="button" [disabled]="isSavingPasskey" (click)="skipPasskey()">{{ t("door.offer_later") }}</button>
 			</ng-container>
 
 			<ng-container *ngSwitchCase="'success'">
@@ -368,6 +407,7 @@
 					{{ t("door.use_" + way) }}
 				</button>
 				<button type="button" [class.dp-link]="otherWays.length" [class.dp-main]="!otherWays.length" (click)="retry()">{{ t("door.camera_retry") }}</button>
+				<ng-container *ngTemplateOutlet="notNow"></ng-container>
 			</ng-container>
 
 			<ng-container *ngSwitchCase="'late'">
@@ -378,12 +418,17 @@
 
 			<ng-container *ngSwitchDefault>
 				<h1 tabindex="-1">{{ t("door." + doorScreen + "_title") }}</h1>
-				<p class="dp-sub" role="alert">{{ t(doorScreen === "failed" ? (isCombined ? "door.both_failed_sub" : "door.failed_sub_face") : "door." + doorScreen + "_sub") }}</p>
+				<p class="dp-sub" role="alert">{{ t(doorScreen === "failed" ? (isCombined ? "door.both_failed_sub" : isAlreadyIn ? "door.turn_failed_sub" : "door.failed_sub_face") : "door." + doorScreen + "_sub") }}</p>
 				<button *ngIf="doorScreen !== 'closed'" class="dp-main" type="button" (click)="isCombined ? startCombinedAgain() : tryAgain()">
 					{{ t(isCombined && doorScreen === "failed" ? "door.both_again" : "door.try_again") }}
 				</button>
 				<button *ngIf="otherWays.length" class="dp-link" type="button" (click)="useAnotherWay()">{{ t("door.other") }}</button>
+				<ng-container *ngTemplateOutlet="notNow"></ng-container>
 			</ng-container>
 		</div>
+
+		<ng-template #notNow>
+			<button *ngIf="isAlreadyIn" class="dp-link" type="button" (click)="enterWithoutPasskey()">{{ t("door.offer_later") }}</button>
+		</ng-template>
 	</door-page>
 </ng-template>

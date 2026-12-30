@@ -36,16 +36,18 @@ import { CombinedSignInService, isCombinedSignIn } from "../door/combined-sign-i
 import { bothProblem } from "../door/door-both.component";
 import { DoorFaceComponent } from "../door/door-face.component";
 import { doorProblem } from "../door/door-error";
-import { ringPath } from "../door/door-icons";
+import { DOOR_ICONS, ringPath } from "../door/door-icons";
 import { DoorWay, dropHeldContact, isDoorOn, isGreetingOn, keepHeldContact, knownDesign, rememberWay } from "../door/door-memory";
 import { DoorLayout, DoorPageComponent } from "../door/door-page.component";
 import { DoorBrand, doorBrand } from "../door/door-palette";
 import { DoorWindow } from "../door/door.component";
+import { PasskeyOfferService } from "../passkey-offer.service";
 import { HumanIdLoginPayload, PasswordlessService } from "../passwordless.service";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { SmartLinkHumanIdRecoveryContext } from "../smart-link/smart-link.types";
 
-export type HumanIdStep = "loading" | "input" | "selfie" | "submitting" | "success" | "error";
+export type HumanIdStep = "loading" | "input" | "selfie" | "submitting" | "offer" | "success" | "error";
+type SignedIn = { appLogin?: unknown; token?: any };
 export type HumanIdInputMode = "qr_camera" | "qr_upload" | "text_paste";
 
 @Component({
@@ -79,6 +81,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	private _antiBotChallengeService = inject(AntiBotChallengeService);
 	private _combined = inject(CombinedSignInService);
 	private _oidc = inject(OidcV3Service);
+	private _passkeyOffer = inject(PasskeyOfferService);
 	private _embedBridge = inject(VerifikEmbedBridgeService, { optional: true });
 	private _smartLinkRuntime = inject(SmartLinkRuntimeService, { optional: true });
 	private _destroy$ = new Subject<void>();
@@ -137,6 +140,12 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	brand: DoorBrand = doorBrand();
 	@HostBinding("class.door-host") isDoor = false;
 	readonly fullRing = ringPath();
+	readonly keyIcon = DOOR_ICONS.key;
+
+	// Saving a passkey once the person is in
+	hasPasskeyFailed = false;
+	isSavingPasskey = false;
+	private _signedIn?: SignedIn;
 
 	// Combined sign-in
 	combinedProblem: ReturnType<typeof bothProblem> = "failed";
@@ -820,51 +829,12 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 						return;
 					}
 
-					this.step = "success";
-					if (this.isDoor) this._rememberFace();
-					this._cdr.markForCheck();
-
-					// PostMessage to trusted host app / opener only
-					const targetOrigin = this._resolveTrustedTargetOrigin();
-					if (targetOrigin) {
-						const successEvent = {
-							type: "VERIFIK_HUMAN_ID_SUCCESS",
-							token: res.data?.token,
-							appLogin: res.data?.appLogin,
-						};
-						if (window.opener) {
-							window.opener.postMessage(successEvent, targetOrigin);
-						} else if (window.parent && window.parent !== window) {
-							window.parent.postMessage(successEvent, targetOrigin);
-						}
-					}
-					this._embedBridge?.emit("verifik:completed", {
-						flowType: "human_authn",
-						status: "Approved",
-						projectId: this.projectId,
-						projectFlowId: (this.projectFlow as any)?._id || null,
-						token: res.data?.token,
-						appLogin: res.data?.appLogin,
-					});
-
-					if (this._smartLinkRuntime?.hasActiveSession()) {
-						void this._smartLinkRuntime.finalizeAndHandoff({
-							outcomeType: "access",
-							token: res.data?.token,
-						});
+					if (this._canOfferPasskey) {
+						void this._offerPasskey(res.data);
 						return;
 					}
 
-					if (this.isCombined && this._route.snapshot.queryParamMap.get("oidc_request")) {
-						void this._returnToOpenIdApp(res.data?.token);
-						return;
-					}
-
-					// Redirect to host application
-					this.staysHere = !this._authService.handleRedirect(this.projectFlow!, this.projectId, res.data?.token, "login", false, {
-						opensVerifik: this.project?.opensVerifik,
-					});
-					this._cdr.markForCheck();
+					this._finish(res.data);
 				},
 				error: (err) => {
 					if (!isTurnstileRetry && this._antiBotChallengeService?.isFallbackRequired(err)) {
@@ -880,6 +850,123 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 					this._cdr.markForCheck();
 				},
 			});
+	}
+
+	/** Signed in: tells the page that opened this one, and goes to the app. */
+	private _finish(data: SignedIn | undefined): void {
+		this.step = "success";
+		if (this.isDoor) this._rememberFace();
+		this._cdr.markForCheck();
+
+		// PostMessage to trusted host app / opener only
+		const targetOrigin = this._resolveTrustedTargetOrigin();
+		if (targetOrigin) {
+			const successEvent = {
+				type: "VERIFIK_HUMAN_ID_SUCCESS",
+				token: data?.token,
+				appLogin: data?.appLogin,
+			};
+			if (window.opener) {
+				window.opener.postMessage(successEvent, targetOrigin);
+			} else if (window.parent && window.parent !== window) {
+				window.parent.postMessage(successEvent, targetOrigin);
+			}
+		}
+		this._embedBridge?.emit("verifik:completed", {
+			flowType: "human_authn",
+			status: "Approved",
+			projectId: this.projectId,
+			projectFlowId: (this.projectFlow as any)?._id || null,
+			token: data?.token,
+			appLogin: data?.appLogin,
+		});
+
+		if (this._smartLinkRuntime?.hasActiveSession()) {
+			void this._smartLinkRuntime.finalizeAndHandoff({
+				outcomeType: "access",
+				token: data?.token,
+			});
+			return;
+		}
+
+		if (this.isCombined && this._route.snapshot.queryParamMap.get("oidc_request")) {
+			void this._returnToOpenIdApp(data?.token);
+			return;
+		}
+
+		this._goToApp(data?.token);
+	}
+
+	/** Not when another page is waiting for the answer: it gets it right away. */
+	private get _canOfferPasskey(): boolean {
+		return (
+			this.projectFlow?.loginSettings?.allowPasskeys === true &&
+			!this.isCombined &&
+			!window.opener &&
+			window.parent === window &&
+			!this._smartLinkRuntime?.hasActiveSession()
+		);
+	}
+
+	private async _offerPasskey(data: SignedIn | undefined): Promise<void> {
+		// From here on this sign-in counts, not the one before it.
+		this._passkeyOffer.takeSignedIn(this.projectId);
+
+		if ((await this._passkeyOffer.find(this.projectFlow, data?.token || "")) !== "save") {
+			this._finish(data);
+			return;
+		}
+
+		this._signedIn = data;
+		this.step = "offer";
+		this._cdr.markForCheck();
+	}
+
+	async savePasskey(): Promise<void> {
+		if (this.isSavingPasskey) return;
+
+		this.isSavingPasskey = true;
+		this.hasPasskeyFailed = false;
+
+		try {
+			await this._passkeyOffer.save(this._signedIn?.token || "");
+
+			this._finish(this._signedIn);
+			if (this.isDoor && isGreetingOn(this.projectFlow?.loginSettings)) rememberWay(this.projectId, "passkey");
+		} catch {
+			this.hasPasskeyFailed = true;
+		} finally {
+			this.isSavingPasskey = false;
+			this._cdr.markForCheck();
+		}
+	}
+
+	skipPasskey(): void {
+		this._finish(this._signedIn);
+	}
+
+	/** The person got in with a code and came here to save a passkey. */
+	get isAlreadyIn(): boolean {
+		return this._passkeyOffer.isKept(this.projectId);
+	}
+
+	/** Leaves the passkey for another day and goes in with that code. */
+	enterWithoutPasskey(): void {
+		const token = this._passkeyOffer.takeSignedIn(this.projectId);
+
+		if (!token) return;
+
+		this._stopQrCamera();
+		this.step = "success";
+		if (this.isDoor && isGreetingOn(this.projectFlow?.loginSettings)) rememberWay(this.projectId, "code");
+		this._goToApp(token);
+	}
+
+	private _goToApp(token: string): void {
+		this.staysHere = !this._authService.handleRedirect(this.projectFlow!, this.projectId, token, "login", false, {
+			opensVerifik: this.project?.opensVerifik,
+		});
+		this._cdr.markForCheck();
 	}
 
 	private async _returnToOpenIdApp(token: string): Promise<void> {
@@ -968,6 +1055,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 	get doorWindow(): DoorWindow {
 		if (this.doorScreen === "camera") return "camera-off";
 		if (this.doorScreen === "closed") return "no";
+		if (this.doorScreen === "offer") return "key";
 		if (this.doorScreen === "break" || this.doorScreen === "down") return this.doorScreen;
 
 		return this.doorScreen === "selfie" || this.doorScreen === "input" ? "custom" : "glass";
@@ -978,7 +1066,7 @@ export class HumanIdLoginComponent implements OnInit, OnDestroy {
 		const login = this.projectFlow?.loginSettings;
 		const ways: DoorWay[] = [];
 
-		if (this.isCombined) return ways;
+		if (this.isCombined || this.isAlreadyIn) return ways;
 
 		if (login?.allowPasskeys && typeof window.PublicKeyCredential === "function") ways.push("passkey");
 		if (login?.email || login?.phone) ways.push("code");
