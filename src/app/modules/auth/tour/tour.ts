@@ -16,6 +16,13 @@ export interface TourStop {
 	only?: "computer" | "phone";
 }
 
+/** One flow of a tour, to show just that. A page can be in several. */
+export interface TourChapter {
+	id: string;
+	name: string;
+	stops: string[];
+}
+
 /** To the framed page: what to show. */
 export interface TourShow {
 	at: string;
@@ -50,6 +57,20 @@ export const stopNear = (stops: TourStop[], id: string, isPhone: boolean): strin
 	const from = stops.findIndex((stop) => stop.id === id);
 
 	return stops.slice(Math.max(0, from)).find((stop) => isShown.has(stop.id))?.id || stops[0].id;
+};
+
+/** Every page that this screen size has, one by one. */
+export const allPages = (stops: TourStop[]): TourChapter => ({
+	id: "all",
+	name: "All flows",
+	stops: stops.map(({ id }) => id),
+});
+
+/** The pages of a flow, in its own order. */
+export const stopsOf = (chapter: TourChapter, stops: TourStop[], isPhone: boolean): TourStop[] => {
+	const shown = new Map(stopsFor(stops, isPhone).map((stop) => [stop.id, stop]));
+
+	return chapter.stops.flatMap((id) => shown.get(id) || []);
 };
 
 const wordsOf = (button: Element): string => ((button.querySelector("b, strong") || button).textContent || "").trim();

@@ -8,7 +8,7 @@ import { placeOf, postTour, sampleQr, TOUR_COLORS, TourMessage } from "../../tou
 import { TourFrameComponent } from "../../tour/tour-frame.component";
 import { DoorBrand, doorBrand } from "../door-palette";
 import { TourBothComponent, TourFaceComponent, TourLinkComponent, TourMfaComponent, TourSignInComponent } from "./door-tour-pages";
-import { DOOR_STOPS, DoorStop, FACE_ART, TOUR_APP, tourSignIn } from "./door-tour.data";
+import { DOOR_CHAPTERS, DOOR_STOPS, DoorStop, FACE_ART, TOUR_APP, tourSignIn } from "./door-tour.data";
 
 interface Scene {
 	set: object;
@@ -50,7 +50,7 @@ const asJpeg = async (address: string): Promise<string> => {
 				<tour-face *ngSwitchCase="'face'" [pose]="scene.stop.pose || 'center'" [qr]="qr" [set]="scene.set"></tour-face>
 			</ng-container>
 		</ng-container>
-		<ng-template #outside><tour-frame path="/sign-in/tour" title="SmartAccess" [stops]="stops"></tour-frame></ng-template>
+		<ng-template #outside><tour-frame path="/sign-in/tour" title="SmartAccess" [chapters]="chapters" [stops]="stops"></tour-frame></ng-template>
 	`,
 })
 export class DoorTourComponent implements OnDestroy, OnInit {
@@ -58,6 +58,7 @@ export class DoorTourComponent implements OnDestroy, OnInit {
 	qr = "";
 	scenes: Scene[] = [];
 
+	readonly chapters = DOOR_CHAPTERS;
 	readonly stops = DOOR_STOPS;
 
 	private _color = TOUR_COLORS[0].color;
