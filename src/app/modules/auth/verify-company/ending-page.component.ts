@@ -26,6 +26,7 @@ export class EndingPageComponent implements OnChanges {
 	@Input() busy = false;
 	/** There is somewhere to go when this is over. */
 	@Input() canLeave = false;
+	@Input() backgroundStyle: string | null = null;
 	@Input() color: string | null = null;
 	@Input() decidedAt = "";
 	@Input() draft: CompanyDraft = emptyCompany();

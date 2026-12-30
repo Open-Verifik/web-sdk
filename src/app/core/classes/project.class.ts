@@ -168,6 +168,7 @@ export class Project {
 
             return {
                 backgroundColor: branding.backgroundColor || defaultBranding.backgroundColor,
+                backgroundStyle: branding.backgroundStyle || null,
                 buttonColor,
                 buttonTextColor,
                 image: branding.image || defaultBranding.image,

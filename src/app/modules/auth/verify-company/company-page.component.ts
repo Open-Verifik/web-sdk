@@ -40,6 +40,7 @@ export class CompanyPageComponent implements OnChanges {
 	@Input() busy = false;
 	/** Without a registry to ask, the person fills the company in and no text promises otherwise. */
 	@Input() canLookUp = true;
+	@Input() backgroundStyle: string | null = null;
 	@Input() color: string | null = null;
 	/** The countries this project accepts. Empty: all of them. */
 	@Input() countries: string[] = [];

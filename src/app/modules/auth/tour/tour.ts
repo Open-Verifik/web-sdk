@@ -1,5 +1,7 @@
 import QRCode from "qrcode";
 
+import { Backdrop } from "../backdrop/backdrop";
+
 /** What the product tours share. Each one draws the real pages of its product with invented people. */
 
 export interface TourStop {
@@ -26,6 +28,7 @@ export interface TourChapter {
 /** To the framed page: what to show. */
 export interface TourShow {
 	at: string;
+	backdrop: string;
 	color: string;
 	type: "tour-show";
 }
@@ -38,6 +41,15 @@ export const TOUR_COLORS = [
 	{ color: "#0b6e4f", name: "Green" },
 	{ color: "#ffb52e", name: "Amber" },
 	{ color: "#16141a", name: "Black" },
+];
+
+export const TOUR_BACKDROPS: { id: Backdrop; name: string }[] = [
+	{ id: "solid", name: "Solid" },
+	{ id: "frost", name: "Frost" },
+	{ id: "night", name: "Night glass" },
+	{ id: "crystal", name: "Crystal" },
+	{ id: "aurora", name: "Aurora" },
+	{ id: "silk", name: "Silk" },
 ];
 
 /** The listeners name it as `window:verifik-tour`. */

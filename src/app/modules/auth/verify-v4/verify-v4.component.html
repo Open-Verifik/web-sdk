@@ -1,5 +1,6 @@
 <ng-container *transloco="let t">
-	<div class="v4" [attr.data-layout]="layout" [attr.data-view]="view" [class.has-pass]="view !== 'loading'" [class.has-side]="side" [ngStyle]="palette">
+	<div class="v4" [attr.data-backdrop]="backdrop === 'solid' ? null : backdrop" [attr.data-layout]="layout" [attr.data-view]="view" [class.has-pass]="view !== 'loading'" [class.has-side]="side" [ngStyle]="palette">
+		<page-backdrop *ngIf="backdrop !== 'solid'" [backdrop]="backdrop" [color]="palette['--field']" [isDark]="palette['--on-field'] === '#ffffff'"></page-backdrop>
 		<div *ngIf="view === 'loading'; else flow" class="v4-loading" role="status" [attr.aria-label]="t('verify.identityVerification')">
 			<span class="v4-spinner"></span>
 		</div>
