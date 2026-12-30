@@ -153,6 +153,12 @@ export class VerifySessionService implements OnDestroy {
 		companyName?: string;
 		country?: string;
 		businessRegistrationId?: string;
+		firstName?: string;
+		invitedBy?: string;
+		isPrimary?: boolean;
+		ownAnswer?: { answer: string; companyShare?: number; statedShare?: number } | null;
+		share?: number;
+		taxNumber?: string;
 	} | null = null;
 	manualVerificationRequested = false;
 	mode: "auto" | "manual" = "auto";
@@ -192,7 +198,9 @@ export class VerifySessionService implements OnDestroy {
 	requireDocument = false;
 	reverifyMode = false;
 	/** The page that shows this session, so the phone opens the same one as the computer. */
-	entryPath: "verify" | "v4" = "verify";
+	entryPath: "verify" | "v4" | "company/person" = "verify";
+	/** Why that link could not be opened. */
+	personProblem: "connection" | "link" | null = null;
 	template: PromptTemplate | null = null;
 	readonly changed = new Subject<void>();
 	readonly selfieDone$ = new Subject<void>();
@@ -310,6 +318,15 @@ export class VerifySessionService implements OnDestroy {
 		);
 	}
 
+	/** A person of the new company flow stays on its pages, whatever goes wrong. */
+	get isCompanyPerson(): boolean {
+		return this.entryPath === "company/person";
+	}
+
+	get token(): string {
+		return this._token;
+	}
+
 	get sessionUrl(): string {
 		const params = new URLSearchParams();
 
@@ -354,6 +371,10 @@ export class VerifySessionService implements OnDestroy {
 		if (!this.projectFlow || !this.country || !this.category) return [];
 
 		return (this.projectFlow.promptTemplates(this.country, this.category) || []).filter((item) => item && (item._id || item.name));
+	}
+
+	hasTemplates(category: string): boolean {
+		return Boolean(this.country && this.projectFlow?.promptTemplates(this.country, category)?.length);
 	}
 
 	get checkBarcode(): boolean {
@@ -670,7 +691,10 @@ export class VerifySessionService implements OnDestroy {
 			.pipe(takeUntil(this._destroy$))
 			.subscribe({
 				next: (response) => this._applyProject(response),
-				error: () => this._fail("verify.errorBody"),
+				error: () => {
+					if (this.isCompanyPerson) this.personProblem = "connection";
+					this._fail("verify.errorBody");
+				},
 			});
 	}
 
@@ -1439,7 +1463,8 @@ export class VerifySessionService implements OnDestroy {
 	private _checkCountry(response: { data: any }): void {
 		const allowed = response.data?.allowedCountries || this.project?.allowedCountries;
 
-		if (!allowed?.length || allowed.some((country: string) => String(country).toLowerCase() === "all")) {
+		// A KYB project's countries say where its companies are registered, not where their owners are today.
+		if (this.isCompanyPerson || !allowed?.length || allowed.some((country: string) => String(country).toLowerCase() === "all")) {
 			this._loadRegistrationOrStart();
 			return;
 		}
@@ -1464,7 +1489,7 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _loadRegistrationOrStart(): void {
-		if (this._rawToken && (this.projectFlow?.target === "business" || !this._token)) {
+		if (this._rawToken && (this.isCompanyPerson || this.projectFlow?.target === "business" || !this._token)) {
 			this._http
 				.get<{ success: boolean; data: any }>(
 					`${environment.apiUrl}/v2/business-registrations/rep-kyc/${encodeURIComponent(this._rawToken)}`
@@ -1493,6 +1518,12 @@ export class VerifySessionService implements OnDestroy {
 									data.companyInfo?.legalName || data.companyInfo?.commercialName || "",
 								country: data.companyInfo?.country || "",
 								businessRegistrationId: data.businessRegistrationId,
+								firstName: data.member.firstName || "",
+								invitedBy: data.invitedBy || "",
+								isPrimary: Boolean(data.member.isPrimaryRepresentative),
+								ownAnswer: data.member.ownAnswer || null,
+								share: Number(data.member.ownershipPercentage) || 0,
+								taxNumber: data.companyInfo?.taxId || "",
 							};
 
 							if (!this.country) {
@@ -1502,7 +1533,10 @@ export class VerifySessionService implements OnDestroy {
 										c.country.toLowerCase() === companyCountry.toLowerCase() ||
 										c.code?.toLowerCase() === companyCountry.toLowerCase()
 								);
-								this.country = matchedCountry?.country || this.countries[0]?.country || "Colombia";
+								// In a Colombian company, "ID" is one from another country, so the person says which.
+								const isFromAbroad =
+									this.isCompanyPerson && matchedCountry?.code === "co" && String(data.member.documentType).toUpperCase() === "ID";
+								this.country = isFromAbroad ? "" : matchedCountry?.country || this.countries[0]?.country || "Colombia";
 							}
 							if (!this.category) {
 								const docTypeUpper = String(data.member.documentType || "").toUpperCase();
@@ -1549,6 +1583,11 @@ export class VerifySessionService implements OnDestroy {
 						this._startFresh();
 					},
 					error: (err) => {
+						if (this.isCompanyPerson) {
+							this.personProblem = [400, 401, 403, 404].includes(err?.status) ? "link" : "connection";
+							this._fail("verify.errorBody");
+							return;
+						}
 						if (this._token) {
 							this.isRepresentativeKyc = false;
 							this._fetchRegistrationByToken();
@@ -2578,6 +2617,8 @@ export class VerifySessionService implements OnDestroy {
 		}
 
 		if (this.templates?.length) return this.templates[0];
+		// Another country's template can't read this person's ID.
+		if (this.isCompanyPerson) return null;
 		const all = this.projectFlow?.promptTemplates ? this.projectFlow.promptTemplates() : [];
 		if (all.length) return all[0];
 
@@ -3254,6 +3295,12 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _loadCountries(): void {
+		// The project's list says where companies are from. Their owners can have an ID from anywhere.
+		if (this.isCompanyPerson) {
+			this.countries = this._countries.countries.filter(({ code, country }) => code && country && country.toLowerCase() !== "all");
+			return;
+		}
+
 		const flowNames = (this.projectFlow?.allowedCountries() || []).filter((country) => country);
 		const projectNames = Array.isArray(this.project?.allowedCountries)
 			? this.project!.allowedCountries.filter((c: string) => c && c.toLowerCase() !== "all")
@@ -3301,7 +3348,8 @@ export class VerifySessionService implements OnDestroy {
 							: "Driver's License",
 				country: this.country,
 				documentCategory: this.category as any,
-				requiresBackSide: this.category === "government_id",
+				// Without a template the server says, once it has the front, whether it needs the back.
+				requiresBackSide: this.isCompanyPerson ? undefined : this.category === "government_id",
 				system: true,
 				active: true,
 			} as any;

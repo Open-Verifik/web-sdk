@@ -1623,7 +1623,21 @@
     "errRepresentativeKycRequired": "Hindi bababa sa isang legal na kinatawan ang dapat makakumpleto ng identity verification (KYC) bago magsumite.",
     "errAttestationRequired": "Pakitanggap ang sinumpaang deklarasyon bago magsumite.",
     "submittedPartialTitle": "Naisumite ang Bahagyang Pagpaparehistro (Tier 1)",
-    "submittedPartialDesc": "Natanggap na ang iyong paunang corporate dossier at mga tala para sa Tier 1 review. Maaari mong i-upload ang natitirang mga dokumento kapag handa na."
+    "submittedPartialDesc": "Natanggap na ang iyong paunang corporate dossier at mga tala para sa Tier 1 review. Maaari mong i-upload ang natitirang mga dokumento kapag handa na.",
+    "retry": "Subukan muli",
+    "errStartFailed": "Hindi namin mabuksan ang iyong aplikasyon. Suriin ang iyong koneksyon at subukan muli.",
+    "errNotSaved": "Hindi namin ito ma-save. Suriin ang iyong koneksyon at subukan muli.",
+    "errSubmitFailed": "Hindi namin naisumite ang iyong aplikasyon, kaya walang naipadala. Subukan muli.",
+    "errAlreadyReviewed": "Nasuri na ang aplikasyong ito kaya hindi na ito maisusumite muli. Makipag-ugnayan sa kumpanyang humiling nito.",
+    "inviteFailed": "Hindi namin naipadala ang link. Subukan muli mamaya.",
+    "repLinkUnavailable": "Hindi pa handa ang link. Ipadala ito sa email o SMS.",
+    "submittedReviewDesc": "Natanggap namin ang impormasyon ng iyong kumpanya. Susuriin ito ng isang tagasuri bago magpasya.",
+    "submittedPendingRepsDesc": "Natanggap namin ang impormasyon ng iyong kumpanya. May isa o higit pang kinatawan na kailangan pang magberipika ng pagkakakilanlan.",
+    "submittedApprovedDesc": "Tapos na ang pagsusuri at naaprubahan ang iyong kumpanya.",
+    "submittedRejectedDesc": "Tapos na ang pagsusuri at hindi naaprubahan ang iyong kumpanya. Makipag-ugnayan sa kumpanyang humiling ng beripikasyong ito.",
+    "statusInReview": "Sinusuri",
+    "statusApproved": "Naaprubahan",
+    "statusRejected": "Hindi naaprubahan"
   },
   "human_id_login": {
     "title": "Pag-verify ng HumanID",
@@ -2009,5 +2023,513 @@
     "mfa_save_sub": "Kung mawala ang telepono mo, isa sa mga ito ang magpapapasok sa iyo. Ngayon lang namin ito ipapakita.",
     "mfa_download": "I-download",
     "mfa_saved": "Naitabi ko na"
+  },
+  "company": {
+    "step": "Hakbang {{step}} ng {{total}}",
+    "back": "Bumalik",
+    "language": "Wika",
+    "secured": "Protektado ng Verifik",
+    "continue": "Magpatuloy",
+    "name": "Legal na pangalan",
+    "address": "Address",
+    "country": "Bansa",
+    "taxNumber": "Numero sa buwis",
+    "registered": "Narehistro noong",
+    "representedBy": "Kinakatawan ni",
+    "file": {
+      "label": "Ang file ng kompanya. {{count}} sa 4 na selyo ang nakalagay.",
+      "for": "Para sa {{project}}",
+      "record": "Tala ng rehistro",
+      "papers": "Mga dokumento",
+      "owners": "Mga may-ari"
+    },
+    "seal": {
+      "company": "Kompanya",
+      "papers": "Papeles",
+      "owners": "May-ari",
+      "you": "Ikaw"
+    },
+    "aside": {
+      "start": "Buksan ang file ng iyong kompanya",
+      "startSub": "Napupuno ito sa bawat beripikasyon.",
+      "which": "Sabihin kung aling kompanya ito",
+      "whichSub": "Ang rehistro ang pupuno sa iba pa.",
+      "open": "Bukas na ang iyong file",
+      "openSub": "May dagdag na selyo sa bawat beripikasyon.",
+      "wait": "Kailangang maghintay ang selyong ito",
+      "waitSub": "Puwede mong ituloy ang iba pa.",
+      "missing": "Gagawin natin sa ibang paraan",
+      "missingSub": "Patutunayan ito ng iyong mga dokumento."
+    },
+    "start": {
+      "title": "I-verify natin ang iyong kompanya",
+      "sub": "Hinihingi ito ng {{project}} bago buksan ang iyong account.",
+      "number": "Ang numero nito sa buwis",
+      "numberSub": "Ang rehistro ang pupuno sa iba pa",
+      "papers": "Ang mga dokumento nito",
+      "papersSub": "PDF o litrato ng bawat isa",
+      "owners": "Ang mga may-ari nito",
+      "ownersSub": "Ang kanilang email o telepono",
+      "you": "Ang iyong ID at mukha",
+      "youSub": "Isang litrato at sandaling pagtingin sa camera",
+      "go": "Magsimula",
+      "numberHandSub": "Pati ang pangalan at address nito"
+    },
+    "where": {
+      "title": "Saan nakarehistro ang iyong kompanya?",
+      "other": "Ibang bansa",
+      "choose": "Pumili ng bansa",
+      "any": "Wala sa listahang ito"
+    },
+    "number": {
+      "title": "Ano ang numero nito sa buwis?",
+      "sub": "Sa {{country}}, {{name}} ang tawag dito.",
+      "where": "Saan ito makikita",
+      "whereSub": "Nasa sertipiko sa buwis ng iyong kompanya.",
+      "go": "Hanapin ang kompanya ko"
+    },
+    "lookup": {
+      "title": "Hinahanap ang iyong kompanya",
+      "sub": "Ilang segundo lang ito.",
+      "asking": "Nagtatanong sa opisyal na rehistro",
+      "askingSub": "Pangalan, address at legal na kinatawan",
+      "opening": "Binubuksan ang file ng iyong kompanya"
+    },
+    "found": {
+      "title": "Ito ba ang iyong kompanya?",
+      "sub": "Ito ang nakasaad sa opisyal na rehistro.",
+      "yes": "Oo, ito nga",
+      "wrong": "May mali",
+      "notMine": "Hindi ko ito kompanya"
+    },
+    "fix": {
+      "title": "Ano ang kailangang baguhin?",
+      "sub": "Makikita ng tagasuri ang pagbabago mo katabi ng nasa rehistro.",
+      "go": "I-save at magpatuloy"
+    },
+    "notFound": {
+      "title": "Walang kompanyang may ganyang numero sa rehistro",
+      "sub": "Sumagot ito, pero hindi nito kilala ang numerong ito.",
+      "wrote": "Isinulat mo",
+      "note": "Kung bago ang kompanya, baka wala pa ito roon. Ilagay mo mismo ang mga detalye at patutunayan ito ng iyong mga dokumento.",
+      "correct": "Itama ang numero",
+      "byHand": "Ako ang maglalagay"
+    },
+    "noAnswer": {
+      "title": "Hindi sumasagot ang rehistro",
+      "sub": "Sistema nila ang problema, hindi ang iyong kompanya.",
+      "check": "Beripikasyon ng kompanya",
+      "checkSub": "Wala pang sagot",
+      "rest": "Mga dokumento, may-ari at ikaw",
+      "restSub": "Magagawa mo na ang mga ito ngayon",
+      "note": "Kung hindi pa rin ito sumagot, makikita ng {{project}} na nakabinbin ang beripikasyong ito. Hindi ito laban sa iyo.",
+      "go": "Ako ang maglalagay",
+      "retry": "Subukan ulit"
+    },
+    "byHand": {
+      "title": "Sabihin sa amin ang tungkol sa kompanya",
+      "sub": "Isulat ito ayon sa nasa mga dokumento.",
+      "founded": "Petsa ng pagkakatatag",
+      "type": "Uri ng kompanya",
+      "choose": "Pumili ng isa",
+      "city": "Lungsod"
+    },
+    "contact": {
+      "title": "Paano namin makokontak ang kompanya?",
+      "sub": "Dito kami susulat kapag may balita.",
+      "email": "Email",
+      "phone": "Telepono",
+      "website": "Website, kung mayroon",
+      "saving": "Sine-save…"
+    },
+    "error": {
+      "taxNumber": "Isulat ang numero sa buwis, hindi bababa sa 4 na karakter.",
+      "name": "Isulat ang legal na pangalan ng kompanya.",
+      "foundedOn": "Piliin ang petsa ng pagkakatatag.",
+      "address": "Isulat ang address ng kompanya.",
+      "representative": "Isulat ang pangalan ng legal na kinatawan.",
+      "email": "Isulat ang buong email, gaya ng name@company.com.",
+      "phone": "Isulat ang telepono kasama ang code ng bansa at lugar.",
+      "entityType": "Piliin ang uri ng kompanya.",
+      "city": "Isulat ang lungsod."
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "Hindi namin mabuksan ang iyong file",
+      "sub": "Tingnan ang iyong koneksyon at subukan ulit. Walang nawala sa mga na-save mo."
+    },
+    "linkOver": {
+      "title": "Hindi na gumagana ang link na ito",
+      "sub": "Humingi ng bago sa {{project}}."
+    },
+    "unavailable": {
+      "title": "Hindi makatanggap ng aplikasyon ang {{project}} ngayon",
+      "sub": "Walang kinalaman dito ang iyong kompanya. Subukan ulit mamaya o sumulat sa kanila."
+    },
+    "papers": {
+      "title": "Idagdag ang mga papeles ng kumpanya",
+      "sub": "PDF o mga litrato, alinman ang mayroon ka.",
+      "optional": "Kung mayroon ka",
+      "sent": "Natanggap",
+      "approved": "Aprubado",
+      "explained": "Sinabi mo kung bakit wala ito",
+      "rejected": "Hindi ito magagamit. Magdagdag ng iba.",
+      "done": "Nandito na ang mga papeles",
+      "doneSub": "Susuriin ito ng {{project}} kapag naipadala mo na ang iyong file.",
+      "first": "Idagdag ang una",
+      "next": "Idagdag ang susunod",
+      "go": "Pumunta sa mga may-ari",
+      "why": {
+        "deed": "Ipinapakita nito na umiiral ang kumpanya at kung sino ang puwedeng pumirma para dito.",
+        "tax": "Ipinapakita nito ang tax number ng kumpanya.",
+        "address": "Ipinapakita nito kung saan nagtatrabaho ang kumpanya ngayon.",
+        "bank": "Ipinapakita nito na nakapangalan sa kumpanya ang account.",
+        "other": "Hinihingi ito ng {{project}}."
+      },
+      "looks": {
+        "title": "Hinahanap namin",
+        "name": "Ang pangalan ng kumpanya",
+        "date": "Ang petsa",
+        "stamp": "Ang selyo o pirma",
+        "number": "Ang tax number",
+        "address": "Ang address",
+        "bank": "Ang pangalan ng bangko",
+        "account": "Ang account number"
+      },
+      "add": {
+        "sub": "Idagdag ang lahat ng pahina: isang PDF, o mga litratong JPG o PNG. Hanggang {{size}} MB.",
+        "file": "Pumili ng file",
+        "photos": "Kumuha ng litrato",
+        "opening": "Binubuksan…",
+        "without": "Hindi ko ito dala ngayon"
+      },
+      "pages": {
+        "title": "Nababasa ba ang bawat pahina?",
+        "sub": "Tiyaking walang malabo, madilim o putol.",
+        "page": "Pahina {{number}}",
+        "remove": "Alisin ang pahina {{number}}",
+        "send": "Oo, ipadala",
+        "more": "Magdagdag ng pahina"
+      },
+      "sending": {
+        "title": "Ipinapadala ang iyong papeles",
+        "sub": "Panatilihing bukas ang pahinang ito. Maaaring umabot ng isang minuto.",
+        "now": "Ligtas na ipinapadala"
+      },
+      "says": {
+        "title": "Ito ba ang nakasulat?",
+        "sub": "Nabasa namin ito sa iyong papeles.",
+        "yes": "Oo, tama iyan",
+        "other": "Pumili ng ibang file",
+        "number": "Numero ng rehistro",
+        "issued": "Petsa ng pagkakaloob"
+      },
+      "differs": {
+        "name": "Aling pangalan ang tama?",
+        "taxNumber": "Aling tax number ang tama?",
+        "sub": "Magkaiba ang sagot mo at ang nasa papeles.",
+        "answer": "Isinulat mo",
+        "paper": "Ayon sa papeles"
+      },
+      "problem": {
+        "big": "Masyadong malaki ang file na ito",
+        "bigSub": "Hanggang {{size}} MB lang. Gumamit ng mas magaan na kopya o mas kaunting litrato.",
+        "kind": "Hindi namin magagamit ang mga file na ito",
+        "kindSub": "Magpadala ng isang PDF, o mga litratong JPG o PNG lang.",
+        "broken": "Hindi namin mabuksan ang file na ito",
+        "brokenSub": "Maaaring sira ito. Subukan ang ibang kopya o kunan ng litrato ang mga pahina.",
+        "offline": "Offline ka",
+        "offlineSub": "Nandito pa ang iyong papeles. Ipadala ito kapag bumalik ang koneksyon.",
+        "failed": "Hindi dumating ang iyong papeles",
+        "failedSub": "Nandito pa ito, hindi mo na kailangang piliin ulit.",
+        "retry": "Ipadala ulit",
+        "unread": "Hindi namin mabasa ang dokumentong ito",
+        "unreadSub": "Dumating ito, pero hindi namin maintindihan ang nakasulat. Subukan ang mas malinaw na kopya. Kung ito na ang pinakamaayos mong kopya, iwan ito at may taong titingin dito.",
+        "keep": "Iwan ang kopyang ito"
+      },
+      "without": {
+        "title": "Bakit wala ito sa iyo?",
+        "sub": "Makikita ng {{project}} ang sagot mo at maaaring hingin ang papeles sa ibang araw."
+      },
+      "asked": "Hinihingi ng {{project}} ang dokumentong ito.",
+      "question": "May tanong kami tungkol dito.",
+      "answer": "Sagutin ang tanong"
+    },
+    "owners": {
+      "aside": "Ngayon, ang mga taong nasa likod nito",
+      "asideSub": "Sino ang pumipirma at sino ang may-ari.",
+      "asideLive": "Malapit nang makumpleto",
+      "asideLiveSub": "Lalabas ang selyo ng mga may-ari kapag na-verify na ang lahat.",
+      "sign": {
+        "title": "Maaari ka bang pumirma para sa kumpanya?",
+        "sub": "Si {{name}} ang nasa rehistro.",
+        "me": "Oo, ako iyon",
+        "meSub": "Ako ang legal na kinatawan nito",
+        "other": "Ibang tao ang pumipirma",
+        "otherSub": "Pinupunan ko ito para sa kanya"
+      },
+      "person": {
+        "me": "Ngayon, tungkol sa iyo",
+        "signer": "Sino ang pumipirma para sa kumpanya?",
+        "owner": "Sino ang kulang?",
+        "edit": "Ano ang kailangang baguhin?",
+        "sub": "Eksakto kung paano nakasulat sa ID.",
+        "locked": "Na-verify na ang taong ito, kaya hindi na mababago ang pangalan at ID.",
+        "first": "Pangalan",
+        "last": "Apelyido",
+        "id": "Aling ID?",
+        "number": "Numero ng ID",
+        "share": "Bahagi sa kumpanya, sa porsiyento",
+        "none": "Isulat ang 0 kung wala siyang bahagi.",
+        "verifies": "Kapag {{share}}% o higit pa, magve-verify din ang taong ito.",
+        "add": "Idagdag sa kumpanya",
+        "save": "I-save ang pagbabago",
+        "remove": "Alisin ang taong ito",
+        "removeYes": "Oo, alisin"
+      },
+      "id": {
+        "ID": "Pambansang ID",
+        "CC": "Citizen card",
+        "CE": "Foreigner card",
+        "PASSPORT": "Pasaporte",
+        "ABROAD": "ID mula sa ibang bansa"
+      },
+      "all": {
+        "title": "Sila ba ang mga may-ari?",
+        "titleSigners": "Sila ba ang mga tao?",
+        "sub": "Kailangang mag-verify ang may {{share}}% o higit pa, pati ang pumipirma.",
+        "subSigners": "Kailangang mag-verify ang pumipirma para sa kumpanya.",
+        "rest": "Wala pang may-ari ang {{free}}%. Kung may taong may {{share}}% o higit pa, idagdag siya.",
+        "yes": "Oo, kumpleto na",
+        "add": "Magdagdag ng tao",
+        "change": "Baguhin"
+      },
+      "links": {
+        "title": "Saan namin ipapadala ang mga link?",
+        "sub": "Mag-isang nagve-verify ang bawat tao, sa sarili niyang telepono.",
+        "how": "Paano makontak si {{name}}",
+        "failed": "Hindi ito dumating. Suriin, o subukan ang isa pang paraan.",
+        "send": "Ipadala ang mga link",
+        "sending": "Ipinapadala…",
+        "later": "Gagawin ko mamaya"
+      },
+      "live": {
+        "title": "{{count}} sa {{total}} ang na-verify",
+        "sub": "Kusa itong nag-a-update.",
+        "all": "Na-verify na ang lahat ng kailangan.",
+        "me": "I-verify ang sarili ko ngayon",
+        "without": "Magpatuloy nang hindi naghihintay",
+        "change": "Baguhin ang mga tao",
+        "send": "Ipadala ang link",
+        "again": "Ipadala ulit",
+        "sent": "Kakapadala lang",
+        "other": "Gumamit ng ibang email o telepono",
+        "otherShare": "Sabi ni {{name}}, {{said}}% ang pag-aari nila. {{share}}% ang nasa file.",
+        "noTries": "Wala nang natitirang pagsubok si {{name}}. Humingi ng tulong sa {{project}}."
+      },
+      "state": {
+        "done": "Na-verify na",
+        "failed": "Hindi na-verify",
+        "invited": "Naipadala ang link",
+        "review": "Sinusuri",
+        "started": "Nagsimula na",
+        "waiting": "Wala pang link",
+        "hasTo": "Kailangang mag-verify",
+        "noNeed": "Hindi kailangang mag-verify",
+        "you": "Ikaw",
+        "declined": "Tumanggi"
+      },
+      "error": {
+        "name": "Isulat ang pangalan.",
+        "number": "Isulat ang numero ng ID, hindi bababa sa 4 na karakter.",
+        "share": "Sumulat ng numero mula 0 hanggang {{free}}. May may-ari na ang natitira.",
+        "email": "Isulat ang buong email, tulad ng name@company.com.",
+        "phone": "Magsimula sa + at country code.",
+        "shareAny": "Sumulat ng numero mula 0 hanggang {{free}}."
+      }
+    },
+    "person": {
+      "aside": {
+        "me": "Ikaw naman",
+        "meSub": "Sa iyo ang huling selyo.",
+        "owner": "Kailangan ka ng isang kumpanya",
+        "ownerSub": "Tungkol lang sa iyo ang bahaging ito.",
+        "open": "Nag-e-expire ang mga link para protektahan ka.",
+        "told": "Wala ka nang ibang kailangang gawin.",
+        "passed": "Nakalagay na ang selyo mo",
+        "passedSub": "Salamat, {{name}}.",
+        "received": "Natanggap na ang bahagi mo",
+        "receivedSub": "Salamat, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, hinihiling ni {{by}} na magpa-verify ka",
+        "titleNoOne": "{{name}}, hinihiling ng isang kumpanya na magpa-verify ka",
+        "sub": "Nagbubukas ang {{company}} ng file sa {{project}}, at kailangang ipakita ng mga taong nasa likod nito kung sino sila.",
+        "unknown": "Hindi ko kilala ang kumpanyang ito"
+      },
+      "share": {
+        "title": "Pag-aari mo ba ang {{share}}% ng {{company}}?",
+        "yes": "Oo, tama iyan",
+        "other": "Iba ang porsyento ko",
+        "no": "Wala akong pag-aari rito"
+      },
+      "otherShare": {
+        "title": "Gaano karami ang pag-aari mo?",
+        "sub": "Sa porsyento. Makikita ito ng {{project}} at ng kumpanya.",
+        "error": "Maglagay ng numero mula 0 hanggang 100, na hindi {{share}}."
+      },
+      "stranger": {
+        "title": "Ano ang mali?",
+        "sub": "Ang {{project}} lang ang makakakita ng dahilan mo. Makikita lang ng kumpanya na tumanggi ka.",
+        "wrong": "Maling tao ang nakuha nila",
+        "wrongSub": "Hindi ko kilala ang kumpanyang ito o ang mga taong ito.",
+        "left": "Hindi ako may-ari",
+        "leftSub": "Umalis na ako, o hindi ako kailanman nagkaroon ng bahagi.",
+        "fraud": "May gumagamit ng pangalan ko",
+        "fraudSub": "Sa tingin ko, panloloko ito.",
+        "back": "Bumalik"
+      },
+      "told": {
+        "title": "Salamat sa pagsabi sa amin",
+        "sub": "Hindi ka na namin susulatan tungkol sa kumpanyang ito. Puwede mo nang isara ang page na ito."
+      },
+      "you": {
+        "sub": "Kailangang malaman ng {{project}} na ikaw talaga ito.",
+        "subBy": "Kailangang malaman ng {{project}} na ikaw talaga ito. Makikita lang ni {{by}} kung natapos ka na."
+      },
+      "passed": {
+        "title": "Ikaw nga iyan, {{name}}",
+        "sub": "Nasa {{project}} na ang kailangan nito mula sa iyo. Puwede mo nang isara ang page na ito.",
+        "subMe": "Nasa file na ng kumpanya ang selyo mo.",
+        "subBy": "Makikita ni {{by}} na natapos ka na. Puwede mo nang isara ang page na ito.",
+        "share": "Ang bahagi mo",
+        "shareSub": "Sinabi mong pag-aari mo ang {{share}}%",
+        "match": "Tugma ang mukha mo sa ID mo"
+      },
+      "received": {
+        "title": "Natanggap na namin, {{name}}",
+        "sub": "Sinusuri na ito ng {{project}}. Wala ka munang ibang kailangang gawin."
+      },
+      "failed": {
+        "title": "Hindi ka namin ma-verify",
+        "subMe": "Bumalik sa file ng kumpanya para subukan ulit.",
+        "subBy": "Hilingin kay {{by}} na padalhan ka ng bagong link. Magsisimula ito ng panibagong verification.",
+        "id": "Gamitin ang orihinal na ID, buo at nasa maliwanag na lugar.",
+        "face": "Huwag takpan ang mukha at tumingin nang diretso sa camera."
+      },
+      "expired": {
+        "title": "Nag-expire na ang link na ito",
+        "until": "Gumana ito hanggang {{date}}.",
+        "to": "Ipapadala namin ang bago sa {{to}}.",
+        "go": "Padalhan ako ng bagong link",
+        "failed": "Hindi namin ito naipadala. Subukan ulit maya-maya."
+      },
+      "renewed": {
+        "title": "Paparating na ang bago mong link",
+        "sub": "Ipinadala namin ito sa {{to}}. Hindi na gagana ang luma.",
+        "spam": "Kung hindi ito dumating sa loob ng ilang minuto, tingnan ang spam folder mo."
+      },
+      "replaced": {
+        "sub": "May mas bagong link. Hanapin ang pinakahuling mensahe tungkol sa {{project}}.",
+        "subNoOne": "Humingi ng bago sa nagpadala nito sa iyo."
+      },
+      "cannotOpen": "Hindi namin mabuksan ang page na ito",
+      "return": "Bumalik sa file ng kumpanya"
+    },
+    "end": {
+      "review": {
+        "aside": "Huling hakbang",
+        "asideSub": "Kapag ipinadala mo ito, susuriin ito ng {{project}}.",
+        "title": "Tingnan at ipadala",
+        "sub": "I-tap ang anumang bahagi para baguhin ito.",
+        "swear": "Ipinapahayag ko, sa ilalim ng parusa ng batas, na totoo at kasalukuyan ang impormasyon at mga dokumentong ito, at na maaari akong kumilos para sa kumpanya.",
+        "swearFirst": "Lagyan ng tsek ang kahon para maipadala ang file.",
+        "send": "Ipadala sa {{project}}",
+        "missing": "Kumpletuhin ang kulang"
+      },
+      "part": {
+        "missing": "Kulang pa: {{names}}",
+        "nobody": "Wala pa",
+        "first": "{{count}} sa {{total}} ang na-verify. Kailangan ng {{project}} ng hindi bababa sa {{needed}} bago mo ito ipadala.",
+        "later": "{{count}} sa {{total}} ang na-verify. Puwedeng tapusin ng iba sa ibang pagkakataon."
+      },
+      "inReview": {
+        "aside": "Nasa {{project}} na ito",
+        "asideSub": "Masusubaybayan mo ito rito.",
+        "title": "Naipadala na. Sinusuri na ito",
+        "sub": "Puwede mo nang isara ang page na ito.",
+        "sent": "Ipinadala mo ang file",
+        "pending": "Kailangan pang mag-verify",
+        "decides": "Magpapasya ang {{project}}",
+        "decidesSub": "Ipapadala namin ang sagot sa email. Makikita mo rin ito rito.",
+        "who": "Tingnan kung sino ang kulang",
+        "link": "I-email sa akin ang link sa page na ito"
+      },
+      "approved": {
+        "aside": "Kumpleto na ang file",
+        "asideSub": "Tinanggap ito ng {{project}}.",
+        "title": "Aprobado na ang {{company}}",
+        "sub": "Mula noong {{date}}."
+      },
+      "declined": {
+        "aside": "Nagpasya na ang {{project}}",
+        "asideSub": "Sarado na ang file.",
+        "title": "Hindi ito inaprobahan ng {{project}}",
+        "sub": "Nagpasya sila noong {{date}}.",
+        "note": "Sa kanila ang desisyon, hindi sa Verifik. Kung sa tingin mo ay may mali, sumulat sa kanila."
+      },
+      "leave": "Pumunta sa {{project}}",
+      "another": "Mag-verify ng ibang kumpanya",
+      "changes": {
+        "aside": "Malapit na",
+        "asideSub": "Naka-save ang iba pang bahagi ng file mo.",
+        "title": "May kulang na isang dokumento",
+        "titleMany": "May kulang na {{count}} dokumento",
+        "titleAny": "Gusto ng {{project}} na tingnan mo ulit ito",
+        "sub": "Tiningnan ng {{project}} ang file mo at hinihingi ito.",
+        "subAny": "Tingnan ang mga sagot at dokumento mo, at ipadala ulit ang file.",
+        "go": "Idagdag ngayon",
+        "goMany": "Idagdag ang mga ito ngayon",
+        "goAny": "Buksan ang file ko"
+      },
+      "later": {
+        "ask": "Tapusin mamaya",
+        "aside": "Naghihintay ang file mo",
+        "asideSub": "Ituloy ito sa kahit anong device.",
+        "title": "Itutuloy mo ba sa ibang pagkakataon?",
+        "sub": "Naka-save ang mga nagawa mo. Mag-e-email kami ng link para makabalik ka, at gagana ito nang isang linggo.",
+        "note": "Makikita at mababago ng sinumang may link ang file.",
+        "go": "Ipadala sa akin ang link",
+        "tooSoon": "Kakapadala lang namin ng isa. Hanapin ito, o subukan ulit pagkalipas ng isang minuto."
+      },
+      "saved": {
+        "aside": "Naghihintay ang file mo",
+        "asideSub": "Ituloy ito sa kahit anong device.",
+        "title": "Naka-save na. Bumalik kahit kailan",
+        "sub": "Ipinadala namin ang link sa {{to}}. Gagana ito hanggang {{date}}."
+      },
+      "welcome": {
+        "aside": "Kung saan ka huminto",
+        "asideSub": "Naka-save ang mga sagot mo.",
+        "title": "Maligayang pagbabalik",
+        "sub": "Ito ang laman ng file mo."
+      },
+      "expired": {
+        "aside": "Narito pa rin ang file",
+        "asideSub": "Ang link lang ang nag-expire.",
+        "to": "Ipapadala namin ang bago sa email ng kumpanya."
+      }
+    }
   }
 }

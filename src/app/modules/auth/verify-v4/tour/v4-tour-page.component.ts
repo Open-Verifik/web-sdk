@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, EventEmitter, inject, Input, OnChanges, OnDestroy, Output, ViewChild } from "@angular/core";
+import { AfterViewInit, Component, ElementRef, EventEmitter, inject, Input, OnChanges, OnDestroy, Output, TemplateRef, ViewChild } from "@angular/core";
 
 import { VerifyScreen } from "../../verify/verify-flow";
 import { VerifyV4Component } from "../verify-v4.component";
@@ -16,11 +16,19 @@ const GOES_ON = ".v4-button, .v4-id, .v4-shutter, .v4-turn";
 	selector: "v4-tour-page",
 	standalone: true,
 	imports: [VerifyV4Component],
-	template: `<verify-v4></verify-v4>`,
+	template: `<verify-v4 [canLeavePage]="canLeave" [colors]="colors" [page]="insert" [side]="side" (pageLeft)="left.emit()"></verify-v4>`,
 })
 export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy {
+	/** Where the document on the page comes from. */
+	@Input() country = "Mexico";
+	@Input() canLeave = false;
 	@Input() color = "";
+	@Input() colors: VerifyV4Component["colors"] = {};
+	/** Another flow's own page in place of this one's. Its buttons are its own. */
+	@Input() insert: TemplateRef<unknown> | null = null;
+	@Input() side: TemplateRef<unknown> | null = null;
 	@Input() step: TourStep = "signup";
+	@Output() left = new EventEmitter<void>();
 	@Output() moved = new EventEmitter<number>();
 	@ViewChild(VerifyV4Component) page!: VerifyV4Component;
 
@@ -54,6 +62,8 @@ export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy 
 	private readonly _onUse = (event: Event): void => {
 		const target = event.target as HTMLElement;
 
+		if (this.insert) return;
+
 		if (event.type === "click" && (target.closest(ON_THE_PAGE) || !target.closest("a, button, .v4-drop"))) return;
 
 		event.preventDefault();
@@ -76,7 +86,7 @@ export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy 
 		session.sheet = null;
 		session.redirectSeconds = 0;
 		session.history = step === "signup" || step === "submitted" ? [] : ["signup"];
-		session.country = "Mexico";
+		session.country = this.country;
 		session.category = "license";
 		session.draft.otp = step === "emailCode" ? "4821" : "";
 		session.captureSide = step === "back" ? "back" : "front";

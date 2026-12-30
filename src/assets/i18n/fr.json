@@ -1623,7 +1623,21 @@
     "errRepresentativeKycRequired": "Au moins un représentant légal doit terminer la vérification d'identité (KYC) avant l'envoi.",
     "errAttestationRequired": "Veuillez accepter la déclaration sur l'honneur avant d'envoyer.",
     "submittedPartialTitle": "Inscription partielle soumise (Niveau 1)",
-    "submittedPartialDesc": "Votre dossier d'entreprise initial et vos notes ont été reçus pour examen Niveau 1. Vous pourrez téléverser les documents restants dès qu'ils seront prêts."
+    "submittedPartialDesc": "Votre dossier d'entreprise initial et vos notes ont été reçus pour examen Niveau 1. Vous pourrez téléverser les documents restants dès qu'ils seront prêts.",
+    "retry": "Réessayer",
+    "errStartFailed": "Impossible d'ouvrir votre dossier. Vérifiez votre connexion et réessayez.",
+    "errNotSaved": "Impossible d'enregistrer les données. Vérifiez votre connexion et réessayez.",
+    "errSubmitFailed": "Impossible d'envoyer votre dossier : rien n'a été transmis. Réessayez.",
+    "errAlreadyReviewed": "Ce dossier a déjà été examiné et ne peut pas être envoyé à nouveau. Contactez l'entreprise qui vous l'a demandé.",
+    "inviteFailed": "Impossible d'envoyer le lien. Réessayez dans un instant.",
+    "repLinkUnavailable": "Le lien n'est pas encore prêt. Envoyez-le par e-mail ou SMS.",
+    "submittedReviewDesc": "Nous avons reçu les informations de votre entreprise. Un examinateur les vérifiera avant de prendre une décision.",
+    "submittedPendingRepsDesc": "Nous avons reçu les informations de votre entreprise. Un ou plusieurs représentants doivent encore vérifier leur identité.",
+    "submittedApprovedDesc": "L'examen est terminé et votre entreprise a été approuvée.",
+    "submittedRejectedDesc": "L'examen est terminé et votre entreprise n'a pas été approuvée. Contactez l'entreprise qui a demandé cette vérification.",
+    "statusInReview": "En cours d'examen",
+    "statusApproved": "Approuvée",
+    "statusRejected": "Non approuvée"
   },
   "human_id_login": {
     "title": "Vérification HumanID",
@@ -2009,5 +2023,513 @@
     "mfa_save_sub": "Si vous perdez votre téléphone, l’un d’eux vous laisse entrer. Nous ne les montrons que maintenant.",
     "mfa_download": "Les télécharger",
     "mfa_saved": "Je les ai gardés"
+  },
+  "company": {
+    "step": "Étape {{step}} sur {{total}}",
+    "back": "Retour",
+    "language": "Langue",
+    "secured": "Sécurisé par Verifik",
+    "continue": "Continuer",
+    "name": "Raison sociale",
+    "address": "Adresse",
+    "country": "Pays",
+    "taxNumber": "Numéro fiscal",
+    "registered": "Immatriculée",
+    "representedBy": "Représentée par",
+    "file": {
+      "label": "Le dossier de l'entreprise. {{count}} sceaux sur 4 en place.",
+      "for": "Pour {{project}}",
+      "record": "Extrait du registre",
+      "papers": "Documents",
+      "owners": "Associés"
+    },
+    "seal": {
+      "company": "Entreprise",
+      "papers": "Papiers",
+      "owners": "Associés",
+      "you": "Vous"
+    },
+    "aside": {
+      "start": "Ouvrez le dossier de votre entreprise",
+      "startSub": "Il se remplit à chaque vérification.",
+      "which": "Dites-nous de quelle entreprise il s'agit",
+      "whichSub": "Le registre complète le reste.",
+      "open": "Votre dossier est ouvert",
+      "openSub": "Chaque vérification ajoute un sceau.",
+      "wait": "Ce sceau devra attendre",
+      "waitSub": "Vous pouvez continuer le reste.",
+      "missing": "Nous ferons autrement",
+      "missingSub": "Vos documents le confirmeront."
+    },
+    "start": {
+      "title": "Vérifions votre entreprise",
+      "sub": "{{project}} le demande avant d'ouvrir votre compte.",
+      "number": "Son numéro fiscal",
+      "numberSub": "Le registre complète le reste",
+      "papers": "Ses documents",
+      "papersSub": "Un PDF ou une photo de chacun",
+      "owners": "Ses associés",
+      "ownersSub": "Leur e-mail ou leur téléphone",
+      "you": "Votre pièce d'identité et votre visage",
+      "youSub": "Une photo et un court regard vers la caméra",
+      "go": "Commencer",
+      "numberHandSub": "Ainsi que son nom et son adresse"
+    },
+    "where": {
+      "title": "Où votre entreprise est-elle immatriculée ?",
+      "other": "Un autre pays",
+      "choose": "Choisissez un pays",
+      "any": "Il n'est pas dans cette liste"
+    },
+    "number": {
+      "title": "Quel est son numéro fiscal ?",
+      "sub": "Pour ce pays ({{country}}), il s'appelle {{name}}.",
+      "where": "Où le trouver",
+      "whereSub": "Il figure sur l'attestation fiscale de votre entreprise.",
+      "go": "Trouver mon entreprise"
+    },
+    "lookup": {
+      "title": "Nous cherchons votre entreprise",
+      "sub": "Cela prend quelques secondes.",
+      "asking": "Consultation du registre officiel",
+      "askingSub": "Nom, adresse et représentant légal",
+      "opening": "Ouverture du dossier de votre entreprise"
+    },
+    "found": {
+      "title": "Est-ce votre entreprise ?",
+      "sub": "Voici ce qu'indique le registre officiel.",
+      "yes": "Oui, c'est elle",
+      "wrong": "Il y a une erreur",
+      "notMine": "Ce n'est pas mon entreprise"
+    },
+    "fix": {
+      "title": "Que faut-il modifier ?",
+      "sub": "La personne qui examine le dossier verra votre modification à côté des données du registre.",
+      "go": "Enregistrer et continuer"
+    },
+    "notFound": {
+      "title": "Le registre n'a aucune entreprise avec ce numéro",
+      "sub": "Il a répondu, mais ne connaît pas ce numéro.",
+      "wrote": "Vous avez écrit",
+      "note": "Si l'entreprise est récente, elle n'y figure peut-être pas encore. Saisissez les données à la main, vos documents les confirmeront.",
+      "correct": "Corriger le numéro",
+      "byHand": "Saisir à la main"
+    },
+    "noAnswer": {
+      "title": "Le registre ne répond pas",
+      "sub": "C'est leur système, pas votre entreprise.",
+      "check": "Vérification de l'entreprise",
+      "checkSub": "Pas encore de réponse",
+      "rest": "Documents, associés et vous",
+      "restSub": "Vous pouvez le faire maintenant",
+      "note": "S'il ne répond toujours pas, {{project}} verra que cette vérification est en attente. Cela ne joue pas contre vous.",
+      "go": "Saisir à la main",
+      "retry": "Réessayer"
+    },
+    "byHand": {
+      "title": "Parlez-nous de l'entreprise",
+      "sub": "Écrivez-le comme sur ses documents.",
+      "founded": "Date de création",
+      "type": "Type d'entreprise",
+      "choose": "Choisissez",
+      "city": "Ville"
+    },
+    "contact": {
+      "title": "Comment joindre l'entreprise ?",
+      "sub": "Nous écrirons ici dès qu'il y aura du nouveau.",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "website": "Site web, s'il existe",
+      "saving": "Enregistrement…"
+    },
+    "error": {
+      "taxNumber": "Écrivez le numéro fiscal, avec au moins 4 caractères.",
+      "name": "Écrivez la raison sociale de l'entreprise.",
+      "foundedOn": "Choisissez la date de création.",
+      "address": "Écrivez l'adresse de l'entreprise.",
+      "representative": "Écrivez le nom de son représentant légal.",
+      "email": "Écrivez un e-mail complet, comme nom@entreprise.com.",
+      "phone": "Écrivez le téléphone avec l'indicatif du pays.",
+      "entityType": "Choisissez le type d'entreprise.",
+      "city": "Écrivez la ville."
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "Nous n'avons pas pu ouvrir votre dossier",
+      "sub": "Vérifiez votre connexion et réessayez. Rien de ce que vous avez enregistré n'est perdu."
+    },
+    "linkOver": {
+      "title": "Ce lien ne fonctionne plus",
+      "sub": "Demandez-en un nouveau à {{project}}."
+    },
+    "unavailable": {
+      "title": "{{project}} ne peut pas recevoir de demandes pour le moment",
+      "sub": "Cela ne concerne pas votre entreprise. Réessayez plus tard ou écrivez-leur."
+    },
+    "papers": {
+      "title": "Ajoutez les documents de l'entreprise",
+      "sub": "En PDF ou en photos, comme vous les avez.",
+      "optional": "Si vous les avez",
+      "sent": "Reçu",
+      "approved": "Approuvé",
+      "explained": "Vous nous avez dit pourquoi il manque",
+      "rejected": "Celui-ci est inutilisable. Ajoutez-en un autre.",
+      "done": "Les documents sont là",
+      "doneSub": "{{project}} les vérifie une fois le dossier envoyé.",
+      "first": "Ajouter le premier",
+      "next": "Ajouter le suivant",
+      "go": "Passer aux propriétaires",
+      "why": {
+        "deed": "Il montre que l'entreprise existe et qui peut signer pour elle.",
+        "tax": "Il montre le numéro fiscal de l'entreprise.",
+        "address": "Il montre où l'entreprise travaille aujourd'hui.",
+        "bank": "Il montre que le compte est au nom de l'entreprise.",
+        "other": "{{project}} le demande."
+      },
+      "looks": {
+        "title": "Nous cherchons",
+        "name": "Le nom de l'entreprise",
+        "date": "La date",
+        "stamp": "Le cachet ou la signature",
+        "number": "Le numéro fiscal",
+        "address": "L'adresse",
+        "bank": "Le nom de la banque",
+        "account": "Le numéro de compte"
+      },
+      "add": {
+        "sub": "Ajoutez toutes ses pages : un PDF, ou des photos en JPG ou PNG. Jusqu'à {{size}} Mo.",
+        "file": "Choisir un fichier",
+        "photos": "Prendre des photos",
+        "opening": "Ouverture…",
+        "without": "Je ne l'ai pas avec moi"
+      },
+      "pages": {
+        "title": "Chaque page est-elle lisible ?",
+        "sub": "Vérifiez que rien n'est flou, sombre ou coupé.",
+        "page": "Page {{number}}",
+        "remove": "Retirer la page {{number}}",
+        "send": "Oui, envoyer",
+        "more": "Ajouter une page"
+      },
+      "sending": {
+        "title": "Envoi de votre document",
+        "sub": "Gardez cette page ouverte. Cela peut prendre une minute.",
+        "now": "Envoi sécurisé en cours"
+      },
+      "says": {
+        "title": "Est-ce bien ce qu'il dit ?",
+        "sub": "Nous l'avons lu dans votre document.",
+        "yes": "Oui, c'est exact",
+        "other": "Choisir un autre fichier",
+        "number": "Numéro d'immatriculation",
+        "issued": "Date de délivrance"
+      },
+      "differs": {
+        "name": "Quel nom est le bon ?",
+        "taxNumber": "Quel numéro fiscal est le bon ?",
+        "sub": "Votre réponse et le document ne disent pas la même chose.",
+        "answer": "Vous avez écrit",
+        "paper": "Le document dit"
+      },
+      "problem": {
+        "big": "Ce fichier est trop lourd",
+        "bigSub": "La limite est de {{size}} Mo. Essayez une copie plus légère ou moins de photos.",
+        "kind": "Nous ne pouvons pas utiliser ces fichiers",
+        "kindSub": "Envoyez un seul PDF, ou seulement des photos en JPG ou PNG.",
+        "broken": "Nous ne pouvons pas ouvrir ce fichier",
+        "brokenSub": "Il est peut-être endommagé. Essayez une autre copie ou photographiez ses pages.",
+        "offline": "Vous êtes hors ligne",
+        "offlineSub": "Votre document est toujours là. Envoyez-le quand la connexion reviendra.",
+        "failed": "Votre document n'est pas arrivé",
+        "failedSub": "Il est toujours là, inutile de le choisir à nouveau.",
+        "retry": "Envoyer à nouveau",
+        "unread": "Nous n'avons pas pu lire ce document",
+        "unreadSub": "Il est bien arrivé, mais nous n'arrivons pas à le déchiffrer. Essayez une copie plus nette. Si c'est la meilleure que vous avez, gardez-la et une personne l'examinera.",
+        "keep": "Garder celle-ci"
+      },
+      "without": {
+        "title": "Pourquoi ne l'avez-vous pas ?",
+        "sub": "{{project}} verra votre réponse et pourra vous demander le document plus tard."
+      },
+      "asked": "{{project}} demande ce document.",
+      "question": "Nous avons une question sur celui-ci.",
+      "answer": "Répondre à la question"
+    },
+    "owners": {
+      "aside": "Maintenant, les personnes derrière",
+      "asideSub": "Qui signe, et à qui elle appartient.",
+      "asideLive": "Presque complet",
+      "asideLiveSub": "Le sceau des propriétaires arrive quand tous sont vérifiés.",
+      "sign": {
+        "title": "Pouvez-vous signer pour l'entreprise ?",
+        "sub": "Le registre indique {{name}}.",
+        "me": "Oui, c'est moi",
+        "meSub": "Je la représente légalement",
+        "other": "Quelqu'un d'autre signe",
+        "otherSub": "Je remplis le dossier pour cette personne"
+      },
+      "person": {
+        "me": "Maintenant, vous",
+        "signer": "Qui signe pour l'entreprise ?",
+        "owner": "Qui manque-t-il ?",
+        "edit": "Que faut-il changer ?",
+        "sub": "Exactement comme sur la pièce d'identité.",
+        "locked": "Cette personne est déjà vérifiée : son nom et sa pièce d'identité ne changent plus.",
+        "first": "Prénom",
+        "last": "Nom",
+        "id": "Quelle pièce d'identité ?",
+        "number": "Numéro de la pièce",
+        "share": "Part de l'entreprise, en pourcentage",
+        "none": "Écrivez 0 si elle n'en possède aucune part.",
+        "verifies": "Avec {{share}} % ou plus, cette personne se fait aussi vérifier.",
+        "add": "Ajouter à l'entreprise",
+        "save": "Enregistrer le changement",
+        "remove": "Retirer cette personne",
+        "removeYes": "Oui, la retirer"
+      },
+      "id": {
+        "ID": "Carte d'identité",
+        "CC": "Carte de citoyenneté",
+        "CE": "Carte d'étranger",
+        "PASSPORT": "Passeport",
+        "ABROAD": "Pièce d'un autre pays"
+      },
+      "all": {
+        "title": "Est-ce que ce sont les propriétaires ?",
+        "titleSigners": "Est-ce que ce sont les bonnes personnes ?",
+        "sub": "Chaque personne qui a {{share}} % ou plus doit se faire vérifier, tout comme celle qui signe.",
+        "subSigners": "La personne qui signe pour l'entreprise doit se faire vérifier.",
+        "rest": "{{free}} % n'ont pas encore de propriétaire. Si quelqu'un a {{share}} % ou plus, ajoutez-le.",
+        "yes": "Oui, tout le monde est là",
+        "add": "Ajouter quelqu'un",
+        "change": "Modifier"
+      },
+      "links": {
+        "title": "Où envoyer leurs liens ?",
+        "sub": "Chaque personne se fait vérifier seule, sur son propre téléphone.",
+        "how": "Comment joindre {{name}}",
+        "failed": "Le lien n'est pas arrivé. Vérifiez, ou essayez l'autre moyen.",
+        "send": "Envoyer les liens",
+        "sending": "Envoi…",
+        "later": "Je le ferai plus tard"
+      },
+      "live": {
+        "title": "{{count}} sur {{total}} vérifiés",
+        "sub": "La page se met à jour toute seule.",
+        "all": "Toutes les personnes concernées sont vérifiées.",
+        "me": "Me faire vérifier maintenant",
+        "without": "Continuer sans attendre",
+        "change": "Changer les personnes",
+        "send": "Envoyer le lien",
+        "again": "Renvoyer",
+        "sent": "Envoyé à l'instant",
+        "other": "Utiliser un autre e-mail ou téléphone",
+        "otherShare": "{{name}} dit posséder {{said}} %. Le dossier indique {{share}} %.",
+        "noTries": "{{name}} n'a plus d'essais. Demandez de l'aide à {{project}}."
+      },
+      "state": {
+        "done": "Vérification faite",
+        "failed": "Vérification impossible",
+        "invited": "Lien envoyé",
+        "review": "En cours d'examen",
+        "started": "A commencé",
+        "waiting": "Pas encore de lien",
+        "hasTo": "Doit se faire vérifier",
+        "noNeed": "Vérification non requise",
+        "you": "Vous",
+        "declined": "A dit non"
+      },
+      "error": {
+        "name": "Écrivez le nom.",
+        "number": "Écrivez le numéro de la pièce, avec au moins 4 caractères.",
+        "share": "Écrivez un nombre de 0 à {{free}}. Le reste a déjà un propriétaire.",
+        "email": "Écrivez un e-mail complet, comme nom@entreprise.com.",
+        "phone": "Commencez par + et l'indicatif du pays.",
+        "shareAny": "Écrivez un nombre de 0 à {{free}}."
+      }
+    },
+    "person": {
+      "aside": {
+        "me": "À vous maintenant",
+        "meSub": "Le dernier sceau est le vôtre.",
+        "owner": "Une entreprise a besoin de vous",
+        "ownerSub": "Cette partie ne concerne que vous.",
+        "open": "Les liens expirent pour vous protéger.",
+        "told": "Vous n'avez rien d'autre à faire.",
+        "passed": "Votre sceau est posé",
+        "passedSub": "Merci, {{name}}.",
+        "received": "Votre partie est arrivée",
+        "receivedSub": "Merci, {{name}}."
+      },
+      "start": {
+        "title": "{{name}}, {{by}} vous demande une vérification",
+        "titleNoOne": "{{name}}, une entreprise vous demande une vérification",
+        "sub": "{{company}} ouvre un dossier auprès de {{project}}, et les personnes derrière doivent montrer qui elles sont.",
+        "unknown": "Je ne connais pas cette entreprise"
+      },
+      "share": {
+        "title": "Possédez-vous {{share}} % de {{company}} ?",
+        "yes": "Oui, c'est exact",
+        "other": "Je possède une autre part",
+        "no": "Je n'en possède aucune part"
+      },
+      "otherShare": {
+        "title": "Quelle part possédez-vous ?",
+        "sub": "En pourcentage. {{project}} et l'entreprise la verront.",
+        "error": "Écrivez un nombre de 0 à 100, différent de {{share}}."
+      },
+      "stranger": {
+        "title": "Qu'est-ce qui ne va pas ?",
+        "sub": "Seul {{project}} voit votre raison. L'entreprise voit seulement que vous avez dit non.",
+        "wrong": "Ce n'est pas la bonne personne",
+        "wrongSub": "Je ne connais ni cette entreprise ni ces personnes.",
+        "left": "Je n'ai pas de part",
+        "leftSub": "Je n'en ai plus, ou je n'en ai jamais eu.",
+        "fraud": "Quelqu'un utilise mon nom",
+        "fraudSub": "Je pense que c'est une fraude.",
+        "back": "Revenir"
+      },
+      "told": {
+        "title": "Merci de nous l'avoir dit",
+        "sub": "Nous ne vous écrirons plus au sujet de cette entreprise. Vous pouvez fermer cette page."
+      },
+      "you": {
+        "sub": "{{project}} doit savoir que c'est bien vous.",
+        "subBy": "{{project}} doit savoir que c'est bien vous. {{by}} voit seulement si vous avez terminé."
+      },
+      "passed": {
+        "title": "C'est bien vous, {{name}}",
+        "sub": "{{project}} a ce qu'il faut de votre part. Vous pouvez fermer cette page.",
+        "subMe": "Votre sceau est sur le dossier de l'entreprise.",
+        "subBy": "{{by}} peut voir que vous avez terminé. Vous pouvez fermer cette page.",
+        "share": "Votre part",
+        "shareSub": "Vous nous avez dit posséder {{share}} %",
+        "match": "Votre visage correspond à votre pièce d'identité"
+      },
+      "received": {
+        "title": "C'est bien reçu, {{name}}",
+        "sub": "{{project}} l'examine. Vous n'avez rien d'autre à faire pour l'instant."
+      },
+      "failed": {
+        "title": "Nous n'avons pas pu vous vérifier",
+        "subMe": "Revenez au dossier de l'entreprise pour réessayer.",
+        "subBy": "Demandez à {{by}} de vous envoyer un nouveau lien. Il lance une autre vérification.",
+        "id": "Utilisez la pièce d'identité originale, entière et bien éclairée.",
+        "face": "Découvrez votre visage et regardez la caméra bien en face."
+      },
+      "expired": {
+        "title": "Ce lien a expiré",
+        "until": "Il a fonctionné jusqu'au {{date}}.",
+        "to": "Nous enverrons le nouveau à {{to}}.",
+        "go": "M'envoyer un nouveau lien",
+        "failed": "Nous n'avons pas pu l'envoyer. Réessayez dans un instant."
+      },
+      "renewed": {
+        "title": "Votre nouveau lien arrive",
+        "sub": "Nous l'avons envoyé à {{to}}. L'ancien ne fonctionne plus.",
+        "spam": "S'il n'arrive pas d'ici quelques minutes, regardez dans vos indésirables."
+      },
+      "replaced": {
+        "sub": "Il existe un lien plus récent. Cherchez le dernier message au sujet de {{project}}.",
+        "subNoOne": "Demandez-en un nouveau à qui vous l'a envoyé."
+      },
+      "cannotOpen": "Nous n'avons pas pu ouvrir cette page",
+      "return": "Revenir au dossier de l'entreprise"
+    },
+    "end": {
+      "review": {
+        "aside": "Dernière étape",
+        "asideSub": "Une fois envoyé, {{project}} l'examine.",
+        "title": "Vérifiez et envoyez",
+        "sub": "Touchez une partie pour la modifier.",
+        "swear": "Je déclare sur l'honneur que ces informations et ces documents sont exacts et à jour, et que je peux agir au nom de l'entreprise.",
+        "swearFirst": "Cochez la case pour envoyer le dossier.",
+        "send": "Envoyer à {{project}}",
+        "missing": "Compléter ce qui manque"
+      },
+      "part": {
+        "missing": "Il manque encore : {{names}}",
+        "nobody": "Personne pour l'instant",
+        "first": "{{count}} sur {{total}} vérifiés. {{project}} en demande au moins {{needed}} avant l'envoi.",
+        "later": "{{count}} sur {{total}} vérifiés. Les autres peuvent finir plus tard."
+      },
+      "inReview": {
+        "aside": "{{project}} a votre dossier",
+        "asideSub": "Vous pouvez le suivre ici.",
+        "title": "Envoyé. Il est en cours d'examen",
+        "sub": "Vous pouvez fermer cette page.",
+        "sent": "Vous avez envoyé le dossier",
+        "pending": "Doivent encore se faire vérifier",
+        "decides": "{{project}} décide",
+        "decidesSub": "Nous vous enverrons la réponse par e-mail. Vous pourrez aussi la voir ici.",
+        "who": "Voir qui manque",
+        "link": "M'envoyer un lien vers cette page"
+      },
+      "approved": {
+        "aside": "Le dossier est complet",
+        "asideSub": "{{project}} l'a accepté.",
+        "title": "{{company}} est approuvée",
+        "sub": "Depuis le {{date}}."
+      },
+      "declined": {
+        "aside": "{{project}} a décidé",
+        "asideSub": "Le dossier est clos.",
+        "title": "{{project}} ne l'a pas approuvé",
+        "sub": "Décision prise le {{date}}.",
+        "note": "La décision vient d'eux, pas de Verifik. Si vous pensez que c'est une erreur, écrivez-leur."
+      },
+      "leave": "Aller chez {{project}}",
+      "another": "Vérifier une autre entreprise",
+      "changes": {
+        "aside": "Presque fini",
+        "asideSub": "Le reste de votre dossier est enregistré.",
+        "title": "Il manque un document",
+        "titleMany": "Il manque {{count}} documents",
+        "titleAny": "{{project}} vous demande de le revoir",
+        "sub": "{{project}} a regardé votre dossier et demande ceci.",
+        "subAny": "Vérifiez vos réponses et vos documents, puis renvoyez le dossier.",
+        "go": "L'ajouter maintenant",
+        "goMany": "Les ajouter maintenant",
+        "goAny": "Ouvrir mon dossier"
+      },
+      "later": {
+        "ask": "Finir plus tard",
+        "aside": "Votre dossier vous attend",
+        "asideSub": "Reprenez-le sur n'importe quel appareil.",
+        "title": "Continuer une autre fois ?",
+        "sub": "Ce que vous avez fait est enregistré. Nous vous enverrons par e-mail un lien pour revenir, valable une semaine.",
+        "note": "Toute personne qui a le lien peut voir et modifier le dossier.",
+        "go": "M'envoyer le lien",
+        "tooSoon": "Nous venons de vous en envoyer un. Cherchez-le, ou réessayez dans une minute."
+      },
+      "saved": {
+        "aside": "Votre dossier vous attend",
+        "asideSub": "Reprenez-le sur n'importe quel appareil.",
+        "title": "Enregistré. Revenez quand vous voulez",
+        "sub": "Nous avons envoyé le lien à {{to}}. Il fonctionne jusqu'au {{date}}."
+      },
+      "welcome": {
+        "aside": "Là où vous l'avez laissé",
+        "asideSub": "Vos réponses sont enregistrées.",
+        "title": "Vous revoilà",
+        "sub": "Voici ce que contient votre dossier."
+      },
+      "expired": {
+        "aside": "Le dossier est toujours là",
+        "asideSub": "Seul le lien a expiré.",
+        "to": "Nous enverrons le nouveau à l'e-mail de l'entreprise."
+      }
+    }
   }
 }

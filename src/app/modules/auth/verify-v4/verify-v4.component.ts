@@ -1,5 +1,17 @@
 import { CommonModule } from "@angular/common";
-import { ChangeDetectorRef, Component, ElementRef, inject, OnDestroy, OnInit, ViewChild } from "@angular/core";
+import {
+	ChangeDetectorRef,
+	Component,
+	ElementRef,
+	EventEmitter,
+	inject,
+	Input,
+	OnDestroy,
+	OnInit,
+	Output,
+	TemplateRef,
+	ViewChild,
+} from "@angular/core";
 import { FormsModule } from "@angular/forms";
 import { TranslocoModule } from "@ngneat/transloco";
 import { Subject, takeUntil } from "rxjs";
@@ -7,6 +19,7 @@ import { Subject, takeUntil } from "rxjs";
 import { CountryService } from "app/core/services/country.service";
 import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { ImageScan } from "app/modules/auth/project";
+import { localeOf, nameOfCountry } from "../verify-company/company-words";
 import { VerifySelfie3dComponent } from "../verify/liveness-3d/verify-selfie-3d.component";
 import { VerifyCameraComponent } from "../verify/verify-camera.component";
 import { documentNeedsBack, needsEmailCode, needsPhoneCode, VerifyScreen } from "../verify/verify-flow";
@@ -31,6 +44,11 @@ export interface V4Result {
 	status: "later" | "received" | "verified";
 	value: string;
 	valueKey?: string;
+}
+
+interface Issuer {
+	country: string;
+	name: string;
 }
 
 type Translate = (key: string, params?: Record<string, unknown>) => string;
@@ -73,11 +91,23 @@ const FLIP_MS = 2600;
 	providers: [VerifySessionService],
 })
 export class VerifyV4Component extends VerifyShellComponent implements OnInit, OnDestroy {
+	/** Where the code for the phone leads. */
+	@Input() entryPath: VerifySessionService["entryPath"] = "v4";
+	/** Another flow's own page, in the place of this step. */
+	@Input() page: TemplateRef<unknown> | null = null;
+	@Input() canLeavePage = false;
+	/** What stands beside the step in the place of the pass. */
+	@Input() side: TemplateRef<unknown> | null = null;
+	/** Another flow's colors for the buttons. */
+	@Input() colors: Record<string, string> = {};
+	@Output() pageLeft = new EventEmitter<void>();
+
 	@ViewChild("title") titleRef?: ElementRef<HTMLElement>;
 
 	readonly icons = V4_STEP_ICONS;
 	/** Chosen by the person when a country has more than one version of the same ID. */
 	versions: PromptTemplate[] = [];
+	private _issuers: { from: unknown; language: string; list: Issuer[] } = { from: null, language: "", list: [] };
 	countryMissing = false;
 	/** The camera took the front again when the back was due. */
 	isSameSideTwice = false;
@@ -94,7 +124,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	private _codeSentOnce = false;
 
 	override ngOnInit(): void {
-		this.session.entryPath = "v4";
+		this.session.entryPath = this.entryPath;
 		this.session.changed.pipe(takeUntil(this._gone$)).subscribe(() => this._onChange());
 		super.ngOnInit();
 	}
@@ -109,7 +139,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	get palette(): Record<string, string> {
 		const branding = this.session.project?.branding;
 
-		return v4Palette(branding?.buttonColor, branding?.buttonTextColor);
+		return { ...v4Palette(branding?.buttonColor, branding?.buttonTextColor), ...this.colors };
 	}
 
 	/** Both places are white, so a project with a light logo gives a second one for them. */
@@ -129,6 +159,7 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	}
 
 	get layout(): V4Layout {
+		if (this.page) return "plain";
 		if (this.view === "submitted" && this.session.finalDocumentError) return "plain";
 
 		return LAYOUTS[this.view] || "plain";
@@ -342,6 +373,29 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 		return documentNeedsBack(category);
 	}
 
+	/** Not said for a company's owner whose ID has no template: only the server knows if it needs the back. */
+	saysSides(category: string): boolean {
+		return !this.session.isCompanyPerson || category === "passport" || this.session.hasTemplates(category);
+	}
+
+	/** An owner picks from every country, so the names are in their language and in its order. */
+	get issuers(): Issuer[] {
+		const { activeLang, countries, isCompanyPerson } = this.session;
+
+		if (!isCompanyPerson) return countries.map(({ country }) => ({ country, name: country }));
+		if (this._issuers.language === activeLang && this._issuers.from === countries) return this._issuers.list;
+
+		const list = countries
+			.map(({ code, country }) => ({ country, name: nameOfCountry(code.toUpperCase(), activeLang) }))
+			.sort((a, b) => a.name.localeCompare(b.name, localeOf(activeLang)));
+
+		this._issuers = { from: countries, language: activeLang, list };
+
+		return list;
+	}
+
+	readonly byCountry = (_index: number, issuer: Issuer): string => issuer.country;
+
 	pickCountry(country: string): void {
 		this.countryMissing = false;
 		this.versions = [];
@@ -398,6 +452,10 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 	}
 
 	goBack(): void {
+		if (this.page) {
+			this.pageLeft.emit();
+			return;
+		}
 		if (this.versions.length) {
 			this.versions = [];
 			return;

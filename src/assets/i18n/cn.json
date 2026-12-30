@@ -1623,7 +1623,21 @@
     "errRepresentativeKycRequired": "提交前至少需要一名法定代表人完成身份验证（KYC）。",
     "errAttestationRequired": "提交前请接受宣誓声明。",
     "submittedPartialTitle": "已提交部分注册（第 1 级）",
-    "submittedPartialDesc": "我们已收到您的初始企业资料及待补文件备注，用于第 1 级审核。准备好后可随时上传剩余文件。"
+    "submittedPartialDesc": "我们已收到您的初始企业资料及待补文件备注，用于第 1 级审核。准备好后可随时上传剩余文件。",
+    "retry": "重试",
+    "errStartFailed": "无法打开您的申请。请检查网络连接后重试。",
+    "errNotSaved": "无法保存。请检查网络连接后重试。",
+    "errSubmitFailed": "无法提交您的申请，尚未发送任何内容。请重试。",
+    "errAlreadyReviewed": "此申请已完成审核，无法再次提交。请联系要求您提交申请的公司。",
+    "inviteFailed": "无法发送链接。请稍后重试。",
+    "repLinkUnavailable": "链接尚未准备好。请改用电子邮件或短信发送。",
+    "submittedReviewDesc": "我们已收到贵公司的信息。审核人员将在核查后作出决定。",
+    "submittedPendingRepsDesc": "我们已收到贵公司的信息。仍有一位或多位代表需要验证身份。",
+    "submittedApprovedDesc": "审核已完成，贵公司已获批准。",
+    "submittedRejectedDesc": "审核已完成，贵公司未获批准。请联系要求进行此验证的公司。",
+    "statusInReview": "审核中",
+    "statusApproved": "已批准",
+    "statusRejected": "未获批准"
   },
   "human_id_login": {
     "title": "HumanID验证",
@@ -2009,5 +2023,513 @@
     "mfa_save_sub": "如果您丢失手机，其中一个代码可以让您登录。我们只在此时显示。",
     "mfa_download": "下载",
     "mfa_saved": "我已保存"
+  },
+  "company": {
+    "step": "第 {{step}} 步，共 {{total}} 步",
+    "back": "返回",
+    "language": "语言",
+    "secured": "由 Verifik 保护",
+    "continue": "继续",
+    "name": "法定名称",
+    "address": "地址",
+    "country": "国家",
+    "taxNumber": "税号",
+    "registered": "注册日期",
+    "representedBy": "法定代表人",
+    "file": {
+      "label": "企业档案。4 枚印章中已盖 {{count}} 枚。",
+      "for": "致 {{project}}",
+      "record": "登记信息",
+      "papers": "文件",
+      "owners": "所有人"
+    },
+    "seal": {
+      "company": "企业",
+      "papers": "文件",
+      "owners": "所有人",
+      "you": "您"
+    },
+    "aside": {
+      "start": "打开您的企业档案",
+      "startSub": "每通过一项核验，档案就更完整。",
+      "which": "告诉我们是哪家企业",
+      "whichSub": "其余信息由登记机构补全。",
+      "open": "您的档案已打开",
+      "openSub": "每项核验都会增加一枚印章。",
+      "wait": "这枚印章需要等一等",
+      "waitSub": "您可以先完成其他部分。",
+      "missing": "我们换一种方式",
+      "missingSub": "您的文件可以证明。"
+    },
+    "start": {
+      "title": "来核验您的企业",
+      "sub": "{{project}} 需要先完成核验，再为您开户。",
+      "number": "企业税号",
+      "numberSub": "其余信息由登记机构补全",
+      "papers": "企业文件",
+      "papersSub": "每份提供 PDF 或照片",
+      "owners": "企业所有人",
+      "ownersSub": "他们的邮箱或电话",
+      "you": "您的证件和面部",
+      "youSub": "拍一张照片，再看一下镜头",
+      "go": "开始",
+      "numberHandSub": "还有名称和地址"
+    },
+    "where": {
+      "title": "您的企业在哪里注册？",
+      "other": "其他国家",
+      "choose": "选择国家",
+      "any": "不在此列表中"
+    },
+    "number": {
+      "title": "企业税号是多少？",
+      "sub": "在{{country}}，它叫 {{name}}。",
+      "where": "在哪里找到",
+      "whereSub": "在您企业的税务登记证明上。",
+      "go": "查找我的企业"
+    },
+    "lookup": {
+      "title": "正在查找您的企业",
+      "sub": "需要几秒钟。",
+      "asking": "正在查询官方登记机构",
+      "askingSub": "名称、地址和法定代表人",
+      "opening": "正在打开您的企业档案"
+    },
+    "found": {
+      "title": "这是您的企业吗？",
+      "sub": "这是官方登记机构的信息。",
+      "yes": "是的，就是它",
+      "wrong": "信息有误",
+      "notMine": "不是我的企业"
+    },
+    "fix": {
+      "title": "需要修改什么？",
+      "sub": "审核人员会同时看到您的修改和登记信息。",
+      "go": "保存并继续"
+    },
+    "notFound": {
+      "title": "登记机构没有使用该税号的企业",
+      "sub": "它已答复，但没有这个税号的记录。",
+      "wrote": "您输入的是",
+      "note": "如果企业刚成立，可能还未收录。请手动填写，您的文件可以证明。",
+      "correct": "更正税号",
+      "byHand": "手动填写"
+    },
+    "noAnswer": {
+      "title": "登记机构没有响应",
+      "sub": "是对方系统的问题，与您的企业无关。",
+      "check": "企业核验",
+      "checkSub": "尚无答复",
+      "rest": "文件、所有人和您",
+      "restSub": "现在就可以完成",
+      "note": "如果仍无答复，{{project}} 会看到此项核验待完成。这不会对您不利。",
+      "go": "手动填写",
+      "retry": "立即重试"
+    },
+    "byHand": {
+      "title": "介绍一下这家企业",
+      "sub": "请按文件上的内容填写。",
+      "founded": "成立日期",
+      "type": "企业类型",
+      "choose": "请选择",
+      "city": "城市"
+    },
+    "contact": {
+      "title": "如何联系企业？",
+      "sub": "有新消息时，我们会发到这里。",
+      "email": "邮箱",
+      "phone": "电话",
+      "website": "网站（如有）",
+      "saving": "正在保存…"
+    },
+    "error": {
+      "taxNumber": "请输入税号，至少 4 个字符。",
+      "name": "请输入企业的法定名称。",
+      "foundedOn": "请选择成立日期。",
+      "address": "请输入企业地址。",
+      "representative": "请输入法定代表人的姓名。",
+      "email": "请输入完整的邮箱，例如 name@company.com。",
+      "phone": "请输入电话，包括国家和地区代码。",
+      "entityType": "请选择企业类型。",
+      "city": "请输入城市。"
+    },
+    "languages": {
+      "en": "English",
+      "es": "Español",
+      "br": "Português",
+      "kr": "한국어",
+      "fr": "Français",
+      "cn": "中文",
+      "it": "Italiano",
+      "ru": "Русский",
+      "in": "हिन्दी",
+      "ph": "Filipino"
+    },
+    "cannotOpen": {
+      "title": "无法打开您的档案",
+      "sub": "请检查网络后重试。已保存的内容不会丢失。"
+    },
+    "linkOver": {
+      "title": "此链接已失效",
+      "sub": "请向 {{project}} 索取新链接。"
+    },
+    "unavailable": {
+      "title": "{{project}} 目前无法接收申请",
+      "sub": "这与您的企业无关。请稍后再试或联系他们。"
+    },
+    "papers": {
+      "title": "添加公司的文件",
+      "sub": "PDF 或照片都可以。",
+      "optional": "如果您有",
+      "sent": "已收到",
+      "approved": "已批准",
+      "explained": "您已说明缺少的原因",
+      "rejected": "此文件无法使用，请另外添加。",
+      "done": "文件已收齐",
+      "doneSub": "您提交档案后，{{project}} 会进行核对。",
+      "first": "添加第一份",
+      "next": "添加下一份",
+      "go": "前往所有者",
+      "why": {
+        "deed": "证明公司存在，以及谁可以代表公司签字。",
+        "tax": "显示公司的税号。",
+        "address": "显示公司目前的经营地址。",
+        "bank": "证明账户以公司名义开立。",
+        "other": "{{project}} 要求提供。"
+      },
+      "looks": {
+        "title": "我们会查看",
+        "name": "公司名称",
+        "date": "日期",
+        "stamp": "印章或签名",
+        "number": "税号",
+        "address": "地址",
+        "bank": "银行名称",
+        "account": "账号"
+      },
+      "add": {
+        "sub": "请添加所有页面：一个 PDF，或 JPG、PNG 照片。最大 {{size}} MB。",
+        "file": "选择文件",
+        "photos": "拍照",
+        "opening": "正在打开…",
+        "without": "我现在没有这份文件"
+      },
+      "pages": {
+        "title": "每一页都清楚吗？",
+        "sub": "请检查有没有模糊、过暗或被裁切的地方。",
+        "page": "第 {{number}} 页",
+        "remove": "移除第 {{number}} 页",
+        "send": "清楚，发送",
+        "more": "再加一页"
+      },
+      "sending": {
+        "title": "正在发送文件",
+        "sub": "请不要关闭此页面，最多可能需要一分钟。",
+        "now": "正在安全发送"
+      },
+      "says": {
+        "title": "文件上是这样写的吗？",
+        "sub": "这是我们从您的文件中读取的内容。",
+        "yes": "是的，正确",
+        "other": "选择其他文件",
+        "number": "注册号",
+        "issued": "签发日期"
+      },
+      "differs": {
+        "name": "哪个名称是正确的？",
+        "taxNumber": "哪个税号是正确的？",
+        "sub": "您的填写内容与文件不一致。",
+        "answer": "您填写的是",
+        "paper": "文件上写的是"
+      },
+      "problem": {
+        "big": "文件太大",
+        "bigSub": "最大 {{size}} MB。请使用较小的副本或减少照片。",
+        "kind": "无法使用这些文件",
+        "kindSub": "请发送一个 PDF，或只发送 JPG 或 PNG 照片。",
+        "broken": "无法打开此文件",
+        "brokenSub": "文件可能已损坏。请换一份副本，或拍摄各页照片。",
+        "offline": "您已离线",
+        "offlineSub": "文件仍在这里。恢复连接后再发送。",
+        "failed": "文件没有送达",
+        "failedSub": "文件仍在这里，无需重新选择。",
+        "retry": "重新发送",
+        "unread": "我们无法读取这份文件",
+        "unreadSub": "文件已收到，但我们看不清内容。请换一份更清晰的副本。如果这已是最清晰的，可以保留，由工作人员查看。",
+        "keep": "保留这份"
+      },
+      "without": {
+        "title": "为什么没有这份文件？",
+        "sub": "{{project}} 会看到您的回答，之后可能会要求您提供该文件。"
+      },
+      "asked": "{{project}} 需要这份文件。",
+      "question": "我们对这份文件有一个疑问。",
+      "answer": "回答问题"
+    },
+    "owners": {
+      "aside": "接下来是公司背后的人",
+      "asideSub": "谁签字，谁拥有。",
+      "asideLive": "即将完成",
+      "asideLiveSub": "所有人完成验证后，股东印章就会盖上。",
+      "sign": {
+        "title": "您可以代表公司签字吗？",
+        "sub": "登记机构显示的是 {{name}}。",
+        "me": "是的，就是我",
+        "meSub": "我是法定代表人",
+        "other": "由其他人签字",
+        "otherSub": "我代为填写"
+      },
+      "person": {
+        "me": "现在填写您的信息",
+        "signer": "谁代表公司签字？",
+        "owner": "还缺谁？",
+        "edit": "需要修改什么？",
+        "sub": "请与证件上完全一致。",
+        "locked": "此人已完成验证，姓名和证件不能再修改。",
+        "first": "名",
+        "last": "姓",
+        "id": "哪种证件？",
+        "number": "证件号码",
+        "share": "持股比例（%）",
+        "none": "如果没有股份，请填 0。",
+        "verifies": "持股 {{share}}% 或以上的人也需要验证。",
+        "add": "添加到公司",
+        "save": "保存修改",
+        "remove": "移除此人",
+        "removeYes": "是的，移除"
+      },
+      "id": {
+        "ID": "身份证",
+        "CC": "公民身份证",
+        "CE": "外国人身份证",
+        "PASSPORT": "护照",
+        "ABROAD": "其他国家的证件"
+      },
+      "all": {
+        "title": "这些是全部股东吗？",
+        "titleSigners": "是这些人吗？",
+        "sub": "持股 {{share}}% 或以上的人需要验证，签字人也需要验证。",
+        "subSigners": "代表公司签字的人需要验证。",
+        "rest": "还有 {{free}}% 没有填写股东。如果有人持股 {{share}}% 或以上，请添加。",
+        "yes": "是的，都在这里",
+        "add": "添加人员",
+        "change": "修改"
+      },
+      "links": {
+        "title": "把链接发到哪里？",
+        "sub": "每个人在自己的手机上单独验证。",
+        "how": "如何联系 {{name}}",
+        "failed": "没有送达。请检查，或换另一种方式。",
+        "send": "发送链接",
+        "sending": "正在发送…",
+        "later": "稍后再做"
+      },
+      "live": {
+        "title": "{{total}} 人中已有 {{count}} 人完成验证",
+        "sub": "此页面会自动更新。",
+        "all": "需要验证的人都已完成。",
+        "me": "现在验证我自己",
+        "without": "不等待，继续",
+        "change": "修改人员",
+        "send": "发送链接",
+        "again": "重新发送",
+        "sent": "刚刚发送",
+        "other": "使用其他邮箱或电话",
+        "otherShare": "{{name}}表示持有{{said}}%，而档案中是{{share}}%。",
+        "noTries": "{{name}}的验证次数已用完。请向{{project}}寻求帮助。"
+      },
+      "state": {
+        "done": "已验证",
+        "failed": "未能验证",
+        "invited": "链接已发送",
+        "review": "审核中",
+        "started": "已开始",
+        "waiting": "尚未发送链接",
+        "hasTo": "需要验证",
+        "noNeed": "无需验证",
+        "you": "您",
+        "declined": "已拒绝"
+      },
+      "error": {
+        "name": "请填写姓名。",
+        "number": "请填写证件号码，至少 4 个字符。",
+        "share": "请填写 0 到 {{free}} 之间的数字，其余部分已有股东。",
+        "email": "请填写完整邮箱，例如 name@company.com。",
+        "phone": "请以 + 和国家代码开头。",
+        "shareAny": "请填写 0 到 {{free}} 之间的数字。"
+      }
+    },
+    "person": {
+      "aside": {
+        "me": "现在轮到您",
+        "meSub": "最后一枚印章属于您。",
+        "owner": "有一家公司需要您",
+        "ownerSub": "这一部分只与您有关。",
+        "open": "链接会过期，以保护您的安全。",
+        "told": "您无需再做任何事。",
+        "passed": "您的印章已盖上",
+        "passedSub": "谢谢，{{name}}。",
+        "received": "您的部分已收到",
+        "receivedSub": "谢谢，{{name}}。"
+      },
+      "start": {
+        "title": "{{name}}，{{by}}请您完成验证",
+        "titleNoOne": "{{name}}，有一家公司请您完成验证",
+        "sub": "{{company}}正在向{{project}}提交档案，公司背后的人需要证明自己的身份。",
+        "unknown": "我不认识这家公司"
+      },
+      "share": {
+        "title": "您是否持有{{company}} {{share}}%的股份？",
+        "yes": "是的，没错",
+        "other": "我持有的比例不同",
+        "no": "我没有任何股份"
+      },
+      "otherShare": {
+        "title": "您持有多少？",
+        "sub": "以百分比填写。{{project}}和该公司会看到。",
+        "error": "请填写0到100之间的数字，且不同于{{share}}。"
+      },
+      "stranger": {
+        "title": "哪里不对？",
+        "sub": "只有{{project}}能看到您的原因。公司只会看到您选择了“否”。",
+        "wrong": "他们找错人了",
+        "wrongSub": "我不认识这家公司，也不认识这些人。",
+        "left": "我不是股东",
+        "leftSub": "我已退出，或从未持有股份。",
+        "fraud": "有人冒用我的名字",
+        "fraudSub": "我认为这是欺诈。",
+        "back": "返回"
+      },
+      "told": {
+        "title": "感谢您告诉我们",
+        "sub": "我们不会再就这家公司联系您。您可以关闭此页面。"
+      },
+      "you": {
+        "sub": "{{project}}需要确认是您本人。",
+        "subBy": "{{project}}需要确认是您本人。{{by}}只能看到您是否已完成。"
+      },
+      "passed": {
+        "title": "确认是您，{{name}}",
+        "sub": "{{project}}已获得所需信息。您可以关闭此页面。",
+        "subMe": "您的印章已盖在公司档案上。",
+        "subBy": "{{by}}可以看到您已完成。您可以关闭此页面。",
+        "share": "您的股份",
+        "shareSub": "您告诉我们您持有{{share}}%",
+        "match": "您的面部与证件一致"
+      },
+      "received": {
+        "title": "我们已收到，{{name}}",
+        "sub": "{{project}}正在审核。目前您无需再做任何事。"
+      },
+      "failed": {
+        "title": "我们无法验证您的身份",
+        "subMe": "请返回公司档案重试。",
+        "subBy": "请让{{by}}给您发送新链接，用它可以重新验证。",
+        "id": "请使用证件原件，完整且光线充足。",
+        "face": "请露出面部并正视摄像头。"
+      },
+      "expired": {
+        "title": "此链接已过期",
+        "until": "它的有效期至{{date}}。",
+        "to": "我们会把新链接发送到{{to}}。",
+        "go": "给我发送新链接",
+        "failed": "发送失败。请稍后重试。"
+      },
+      "renewed": {
+        "title": "新链接已发出",
+        "sub": "我们已发送到{{to}}。旧链接不再有效。",
+        "spam": "如果几分钟内没有收到，请查看垃圾邮件。"
+      },
+      "replaced": {
+        "sub": "已有更新的链接。请查找关于{{project}}的最新消息。",
+        "subNoOne": "请向发送者索取新链接。"
+      },
+      "cannotOpen": "我们无法打开此页面",
+      "return": "返回公司档案"
+    },
+    "end": {
+      "review": {
+        "aside": "最后一步",
+        "asideSub": "您提交后，{{project}} 会进行审核。",
+        "title": "检查并提交",
+        "sub": "点按任意部分即可修改。",
+        "swear": "本人声明，以上信息和文件真实且有效，本人有权代表公司行事，如有虚假愿承担法律责任。",
+        "swearFirst": "请勾选后再提交档案。",
+        "send": "提交给 {{project}}",
+        "missing": "补全缺少的内容"
+      },
+      "part": {
+        "missing": "还缺少：{{names}}",
+        "nobody": "还没有人",
+        "first": "{{total}} 人中已有 {{count}} 人通过验证。提交前，{{project}} 要求至少 {{needed}} 人通过。",
+        "later": "{{total}} 人中已有 {{count}} 人通过验证。其他人可以稍后完成。"
+      },
+      "inReview": {
+        "aside": "档案已交给 {{project}}",
+        "asideSub": "您可以在这里查看进度。",
+        "title": "已提交，正在审核",
+        "sub": "您可以关闭此页面。",
+        "sent": "您已提交档案",
+        "pending": "仍需验证的人",
+        "decides": "由 {{project}} 决定",
+        "decidesSub": "我们会通过电子邮件告诉您结果。您也可以在这里查看。",
+        "who": "查看还差谁",
+        "link": "把此页面的链接发给我"
+      },
+      "approved": {
+        "aside": "档案已完成",
+        "asideSub": "{{project}} 已接受。",
+        "title": "{{company}} 已获批准",
+        "sub": "批准日期：{{date}}。"
+      },
+      "declined": {
+        "aside": "{{project}} 已作出决定",
+        "asideSub": "档案已关闭。",
+        "title": "{{project}} 未批准",
+        "sub": "决定日期：{{date}}。",
+        "note": "该决定由对方作出，而非 Verifik。如果您认为有误，请联系对方。"
+      },
+      "leave": "前往 {{project}}",
+      "another": "验证另一家公司",
+      "changes": {
+        "aside": "就快完成了",
+        "asideSub": "档案的其余内容已保存。",
+        "title": "缺少一份文件",
+        "titleMany": "缺少 {{count}} 份文件",
+        "titleAny": "{{project}} 请您再检查一次",
+        "sub": "{{project}} 查看了您的档案，需要以下内容。",
+        "subAny": "请检查您的回答和文件，然后重新提交档案。",
+        "go": "现在添加",
+        "goMany": "现在添加这些文件",
+        "goAny": "打开我的档案"
+      },
+      "later": {
+        "ask": "稍后完成",
+        "aside": "您的档案在等您",
+        "asideSub": "可在任何设备上继续。",
+        "title": "下次再继续？",
+        "sub": "您已完成的内容已保存。我们会通过邮件发送返回链接，有效期为一周。",
+        "note": "任何拥有该链接的人都能查看和修改档案。",
+        "go": "把链接发给我",
+        "tooSoon": "我们刚刚发送过。请查找邮件，或一分钟后重试。"
+      },
+      "saved": {
+        "aside": "您的档案在等您",
+        "asideSub": "可在任何设备上继续。",
+        "title": "已保存，随时回来",
+        "sub": "链接已发送至 {{to}}，有效期至 {{date}}。"
+      },
+      "welcome": {
+        "aside": "从上次停下的地方继续",
+        "asideSub": "您的回答已保存。",
+        "title": "欢迎回来",
+        "sub": "这是您档案中的内容。"
+      },
+      "expired": {
+        "aside": "档案仍在这里",
+        "asideSub": "只是链接已过期。",
+        "to": "我们会把新链接发送到公司的邮箱。"
+      }
+    }
   }
 }

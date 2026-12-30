@@ -1,0 +1,116 @@
+$ink: #0c0a08;
+$muted: #5c5b5a;
+$tint: #eceef8;
+$bone: #f4f2f0;
+$good: #297a3a;
+
+.share {
+	display: grid;
+	place-items: center;
+	gap: 14px;
+	padding: 28px;
+	border-radius: 18px;
+	background: $tint;
+	font-weight: 600;
+	text-align: center;
+
+	owner-ring {
+		width: 150px;
+	}
+
+	b {
+		display: block;
+		font-size: 2.5rem;
+		font-weight: 800;
+		line-height: 1.1;
+		letter-spacing: -0.05em;
+	}
+}
+
+.denials {
+	display: grid;
+	gap: 12px;
+
+	button {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		padding: 16px;
+		border: 2.5px solid transparent;
+		border-radius: 18px;
+		background: $tint;
+		text-align: left;
+
+		&:hover {
+			border-color: $ink;
+		}
+	}
+
+	.box {
+		background: #fff;
+	}
+
+	span:last-child {
+		min-width: 0;
+		color: #45443f;
+		font-size: 0.9375rem;
+		line-height: 1.38;
+	}
+
+	strong {
+		display: block;
+		margin-bottom: 2px;
+		color: $ink;
+		font-size: 1.0625rem;
+		line-height: 1.25;
+		letter-spacing: -0.015em;
+	}
+}
+
+.legal {
+	color: $muted;
+	font-size: 0.875rem;
+
+	a {
+		color: $ink;
+		font-weight: 600;
+		text-underline-offset: 3px;
+	}
+}
+
+.dot--done {
+	border: 0;
+	background: $good;
+	color: #fff;
+
+	.icon {
+		width: 18px;
+		height: 18px;
+		stroke-width: 3;
+	}
+}
+
+.tips {
+	padding-left: 20px;
+	list-style: disc;
+
+	li + li {
+		margin-top: 8px;
+	}
+}
+
+.computer {
+	padding: 18px 20px;
+	border-radius: 18px;
+	background: $bone;
+
+	p {
+		margin-top: 4px;
+		color: #45443f;
+		font-size: 0.9375rem;
+	}
+}
+
+form.body {
+	margin: 0;
+}
