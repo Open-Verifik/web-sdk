@@ -1143,6 +1143,12 @@
   },
   "search": "Cerca",
   "verify": {
+    "rail": {
+      "contact": "Contatti",
+      "document": "Documento",
+      "selfie": "Il tuo volto",
+      "done": "Fatto"
+    },
     "acceptedBody": "Accettiamo questi documenti con foto per questo progetto.",
     "acceptedTitle": "Documenti accettati",
     "agreementsTitle": "Rivedi e accetta",

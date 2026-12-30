@@ -227,3 +227,13 @@ video.hidden {
 	cursor: pointer;
 }
 
+/* On a computer the new /verify has a stage beside the step, and the camera stands on it. */
+@media (min-width: 1024px) {
+	:host-context(.has-stage) .selfie-well {
+		position: fixed;
+		top: 50%;
+		left: calc(var(--stage) / 2);
+		translate: -50% -50%;
+		width: min(calc(var(--stage) - 96px), 62dvh, 560px);
+	}
+}

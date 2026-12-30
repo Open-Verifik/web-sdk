@@ -53,6 +53,7 @@
 }
 
 .l3d-ring {
+	color: var(--style-cta, #2642ff);
 	position: absolute;
 	inset: 0;
 	width: 100%;
@@ -335,5 +336,36 @@
 	.l3d * {
 		animation: none !important;
 		transition: none !important;
+	}
+}
+
+/* On a computer the new /verify has a stage beside the step, and the camera stands on it. */
+@media (min-width: 1024px) {
+	:host-context(.has-stage) .l3d-scanner {
+		position: fixed;
+		top: 50%;
+		left: calc(var(--stage) / 2);
+		translate: -50% -50%;
+		width: min(calc(var(--stage) - 140px), 62dvh, 520px);
+		margin: 0;
+	}
+
+	:host-context(.has-stage) .l3d-ring {
+		color: var(--stage-hot);
+	}
+
+	:host-context(.has-stage) .l3d-photo {
+		position: fixed;
+		top: 50%;
+		left: calc(var(--stage) / 2);
+		width: min(calc(var(--stage) - 200px), 50dvh, 420px);
+		margin: 0;
+		translate: -50% -50%;
+	}
+
+	:host-context(.has-stage) .l3d,
+	:host-context(.has-stage) .l3d-heading {
+		align-items: flex-start;
+		text-align: left;
 	}
 }

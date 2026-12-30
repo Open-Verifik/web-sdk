@@ -103,6 +103,7 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 	private _finishAt = 0;
 	private _front: { dataUrl: string; preview: string } | null = null;
 	private _tint: Rgb = [38, 66, 255];
+	private _ringTint: Rgb = [38, 66, 255];
 
 	constructor(
 		protected _cdr: ChangeDetectorRef,
@@ -518,7 +519,7 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 			const spread = Math.abs(Math.atan2(y, Math.abs(x))) / (Math.PI / 2);
 
 			let lit = 0;
-			let color = this._tint;
+			let color = this._ringTint;
 
 			if (passed || this._capturedPoses.includes(side)) {
 				lit = 1;
@@ -567,13 +568,18 @@ export class VerifySelfie3dComponent implements OnInit, OnDestroy {
 		drawFaceMesh(canvas, GUIDE_FACE, yaw, 0.02, passed ? DONE : this._tint);
 	}
 
-	/** The ring takes the project's button colour, which the shell sets as this element's text colour. */
+	/** The project's button color. The ring can stand on a color of its own, where it takes another that shows. */
 	private _readColors(): void {
-		const match = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(getComputedStyle(this._host.nativeElement).color);
-
-		if (match) this._tint = [Number(match[1]), Number(match[2]), Number(match[3])];
+		this._tint = rgbOf(this._host.nativeElement) || this._tint;
+		this._ringTint = (this.ringRef && rgbOf(this.ringRef.nativeElement)) || this._tint;
 	}
 }
+
+const rgbOf = (element: Element): Rgb | null => {
+	const match = /rgba?\((\d+)[,\s]+(\d+)[,\s]+(\d+)/.exec(getComputedStyle(element).color);
+
+	return match && [Number(match[1]), Number(match[2]), Number(match[3])];
+};
 
 /** The face's bounding box in camera pixels. */
 function faceBox(landmarks: TrackedFace["landmarks"], width: number, height: number): FaceBox | null {

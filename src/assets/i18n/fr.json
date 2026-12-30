@@ -1143,6 +1143,12 @@
   },
   "search": "Rechercher",
   "verify": {
+    "rail": {
+      "contact": "Contact",
+      "document": "Pièce d’identité",
+      "selfie": "Visage",
+      "done": "Terminé"
+    },
     "acceptedBody": "Nous acceptons ces pièces d’identité avec photo pour ce projet.",
     "acceptedTitle": "Pièces acceptées",
     "agreementsTitle": "Lisez et acceptez",
