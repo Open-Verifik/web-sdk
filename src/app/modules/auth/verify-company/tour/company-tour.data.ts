@@ -4,6 +4,7 @@ import { emptyPerson, OwnersScreen, PersonDraft, PersonKind, personNamed } from 
 import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../company-flow";
 import { EndingScreen } from "../ending-flow";
 import { PersonScreen } from "../person-flow";
+import { TourChapter, TourStop } from "../../tour/tour";
 import { TourStep as CameraStep } from "../../verify-v4/tour/v4-tour.data";
 
 /** An invented company, so every page can be shown without a real one. */
@@ -22,13 +23,6 @@ const TOUR_COMPANY: CompanyDraft = {
 };
 
 export const TOUR_PROJECT = "Aurora Workspaces";
-
-export const TOUR_COLORS = [
-	{ color: "#2642ff", name: "Blue" },
-	{ color: "#0d6b62", name: "Green" },
-	{ color: "#ffb800", name: "Yellow" },
-	{ color: "#1a1919", name: "Black" },
-];
 
 export interface CompanyTourStep {
 	/** What the person has filled in by then. */
@@ -147,6 +141,52 @@ export const TOUR_STEPS: TourStep[] = [
 	{ ...ENDING, ending: "saved", kyc: ["COMPLETED", "INVITED", "STARTED"], name: "The company's link is on its way" },
 	{ ...ENDING, ending: "welcome", kyc: ["COMPLETED", "INVITED", "STARTED"], name: "Back on another day" },
 	{ ...THEIRS, isCompanys: true, isOnlyLink: true, name: "The company's link expired", person: "expired" },
+];
+
+/** Each page goes by its name. */
+export const COMPANY_STOPS: TourStop[] = TOUR_STEPS.map((step) => ({
+	id: step.name,
+	name: step.name,
+	only: "camera" in step && step.camera === "handoff" ? "computer" : undefined,
+}));
+
+/** From one page to another, both included. */
+const between = (first: string, last: string): string[] => {
+	const names = TOUR_STEPS.map(({ name }) => name);
+
+	return names.slice(names.indexOf(first), names.indexOf(last) + 1);
+};
+
+export const COMPANY_CHAPTERS: TourChapter[] = [
+	{ id: "whole", name: "The whole check", stops: between("Start", "Approved"), sub: "From the first page to the answer" },
+	{
+		id: "company",
+		name: "The company",
+		stops: [...between("Start", "How to reach it"), "Fill it in by hand"],
+		sub: "Its tax number brings the rest",
+	},
+	{ id: "papers", name: "Its papers", stops: between("Its papers", "The papers are in"), sub: "A file or photos, and what they say" },
+	{ id: "owners", name: "The owners", stops: between("Who signs", "Who has verified"), sub: "Who signs, who owns, and a link for each" },
+	{ id: "me", name: "Your own ID and face", stops: between("Your own ID and face", "One of three verified"), sub: "Whoever fills it in verifies there" },
+	{ id: "owner", name: "What an owner sees", stops: between("An owner opens their link", "The owner is done"), sub: "Four pages from their own link" },
+	{
+		id: "answer",
+		name: "The review",
+		stops: [...between("Check it and send it", "Approved"), "One paper is missing", "Not approved"],
+		sub: "Sending it, and every answer",
+	},
+	{ id: "later", name: "Leave and come back", stops: between("Leave it for later", "Back on another day"), sub: "A link keeps their place" },
+	{
+		id: "wrong",
+		name: "When something goes wrong",
+		stops: [
+			"Company not found",
+			"The registry doesn't answer",
+			...between("A paper that can't be opened", "An older link"),
+			"The company's link expired",
+		],
+		sub: "Unreadable papers, a wrong share, an old link",
+	},
 ];
 
 const person = (firstName: string, lastName: string, share: number, email: string, phone = ""): CompanyRepresentative => ({
