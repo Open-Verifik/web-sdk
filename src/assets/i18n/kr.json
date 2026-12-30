@@ -1143,6 +1143,12 @@
   },
   "search": "검색",
   "verify": {
+    "rail": {
+      "contact": "연락처",
+      "document": "신분증",
+      "selfie": "얼굴",
+      "done": "완료"
+    },
     "acceptedBody": "이 프로젝트에서 허용되는 사진이 부착된 신분증입니다.",
     "acceptedTitle": "허용되는 신분증",
     "agreementsTitle": "확인 및 동의",

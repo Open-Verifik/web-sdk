@@ -8,19 +8,24 @@ import { Subject, combineLatest, takeUntil } from "rxjs";
 
 import { CountryService } from "app/core/services/country.service";
 import { isUsableAppRegistrationSessionToken } from "app/core/services/app-registration-session.storage";
+import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { ImageScan } from "app/modules/auth/project";
 import { SmartLivenessComponent } from "app/modules/auth/smart-enroll/smart-liveness/smart-liveness.component";
 import { VerifyCameraComponent } from "./verify-camera.component";
 import { VerifyHumanIdComponent } from "./verify-human-id.component";
 import { VerifySelfie3dComponent } from "./liveness-3d/verify-selfie-3d.component";
 import { VerifySelfieComponent } from "./verify-selfie.component";
-import { VerifySelectComponent, VerifySelectOption } from "./verify-select.component";
 import { PhoneLengthIssue } from "./verify-phone";
 import { VerifySessionService } from "./verify-session.service";
-import { hasContactBlock, progressIndex, progressSegments } from "./verify-flow";
+import { documentNeedsBack, hasContactBlock, progressIndex, progressSegments, VerifyScreen } from "./verify-flow";
 import { flowOrderFromQuery } from "app/core/classes/project-flow.class";
 import { parseOptionalSdkField, parseVerifyEntry, sdkTokenSchema } from "app/core/validation";
+import { V4ArtComponent } from "../verify-v4/v4-art.component";
+import { isSameSide } from "../verify-v4/v4-same-side";
+import { localeOf, nameOfCountry } from "../verify-company/company-words";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
+import { heroOf, scenePalette, VerifyBackground, verifyBackgroundOf, VerifyHero } from "./verify-scene";
+import { VerifySceneComponent } from "./verify-scene.component";
 import {
 	DEFAULT_VERIFY_LOGO_METRICS,
 	parseVerifyStyle,
@@ -35,6 +40,25 @@ import {
 	VerifyStyleId,
 } from "./verify-style";
 
+/** The session's screens, plus the two that only the page has: choosing the ID, and waiting while it is read. */
+export type VerifyView = VerifyScreen | "pick" | "checking";
+
+const STEPS = ["contact", "document", "selfie", "done"] as const;
+
+type VerifyStep = (typeof STEPS)[number];
+
+interface Issuer {
+	country: string;
+	name: string;
+}
+
+export type Translate = (key: string, params?: Record<string, unknown>) => string;
+
+export const BEFORE_CONTACT = new Set<VerifyScreen>(["loading", "signup", "upgrade", "countryBlocked", "error"]);
+
+/** Long enough to read "turn it over" and do it. The camera then opens by itself. */
+const FLIP_MS = 2600;
+
 @Component({
 	selector: "verify-shell",
 	standalone: true,
@@ -46,7 +70,8 @@ import {
 		VerifySelfie3dComponent,
 		VerifySelfieComponent,
 		VerifyHumanIdComponent,
-		VerifySelectComponent,
+		VerifySceneComponent,
+		V4ArtComponent,
 		SmartLivenessComponent,
 	],
 	templateUrl: "./verify-shell.component.html",
@@ -58,6 +83,8 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 	@ViewChild("file") file?: ElementRef<HTMLInputElement>;
 	@ViewChild(VerifyCameraComponent) camera?: VerifyCameraComponent;
 
+	@ViewChild("title") titleRef?: ElementRef<HTMLElement>;
+
 	boxes = [0, 1, 2, 3, 4, 5];
 	phoneTouched = false;
 	editPhoneTouched = false;
@@ -65,9 +92,23 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 	styleId: VerifyStyleId = "a";
 	logoMetrics: VerifyLogoMetrics = { ...DEFAULT_VERIFY_LOGO_METRICS };
 	returnTo: string | null = null;
+	/** Chosen by the person when a country has more than one version of the same ID. */
+	versions: PromptTemplate[] = [];
+	countryMissing = false;
+	/** The camera took the front again when the back was due. */
+	isSameSideTwice = false;
+	/** The design tour draws an ID where the camera would be. */
+	isTour = false;
 
 	private _destroy$ = new Subject<void>();
 	private _preview: string | null = null;
+	private _issuers: { from: unknown; language: string; list: Issuer[] } = { from: null, language: "", list: [] };
+	private _flipTimer: ReturnType<typeof setTimeout> | null = null;
+	private _lastView: VerifyView = "loading";
+	private _sendsItself = false;
+	private _tappedShutter = false;
+	private _codeSentOnce = false;
+	private _stage: { colors: Record<string, string>; key: string } = { colors: {}, key: "" };
 	private _qrUrl = "";
 	private _qrCanvasEl: HTMLCanvasElement | null = null;
 	private _compactMql?: MediaQueryList;
@@ -91,6 +132,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		this.session.compact = this._compactMql.matches;
 		this._compactMql.addEventListener?.("change", this._onCompactChange);
 		this.session.changed.pipe(takeUntil(this._destroy$)).subscribe(() => {
+			this._onChange();
 			if (this.session.projectFlow?.target === "business" && !this.session.isRepresentativeKyc && !this.session.isCompanyPerson) {
 				this._router.navigate(["/verify-business", this.session.projectId], {
 					queryParamsHandling: "preserve",
@@ -196,9 +238,96 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 	}
 
 	ngOnDestroy(): void {
+		this._stopFlip();
 		this._compactMql?.removeEventListener?.("change", this._onCompactChange);
 		this._destroy$.next();
 		this._destroy$.complete();
+	}
+
+	get view(): VerifyView {
+		const { busy, screen, sheet } = this.session;
+
+		if ((screen === "reviewFront" || screen === "reviewBack") && (busy || this._sendsItself)) return "checking";
+		if (screen === "ready" || sheet === "document") return "pick";
+
+		return screen;
+	}
+
+	/** The steps in words. Codes belong to the contact, and what the person agrees to belongs to the ID. */
+	get rail(): VerifyStep[] {
+		const { segments } = this;
+
+		return STEPS.filter((step) => segments.includes(step));
+	}
+
+	get railAt(): number {
+		const { rail, segments } = this;
+		const { retryTarget, screen } = this.session;
+		const at = screen === "retry" && retryTarget === "front" ? "document" : segments[this.progressAt];
+		const step = at === "verify" ? "contact" : at === "consent" ? (rail.includes("document") ? "document" : "selfie") : at;
+
+		return Math.max(0, rail.indexOf(step as VerifyStep));
+	}
+
+	/** A step that was skipped or left for later gets no check. */
+	isStepDone(step: VerifyStep, index: number): boolean {
+		const { finalDocumentError, isContactOnly, registration } = this.session;
+		const isOver = this.view === "submitted" || this.view === "humanId";
+
+		if (!isOver && index >= this.railAt) return false;
+		if (step === "document") return Boolean(registration?.documentValidation) && !finalDocumentError;
+		if (step === "selfie") return this.view === "humanId" || Boolean(registration?.biometricValidation);
+
+		return step === "contact" || isContactOnly || !finalDocumentError;
+	}
+
+	// The stage -----------------------------------------------------------------------------------------------------
+
+	get background(): VerifyBackground {
+		return verifyBackgroundOf(this.session.project?.branding?.backgroundStyle, this.hasBanner);
+	}
+
+	get stageColors(): Record<string, string> {
+		const { buttonColor, buttonTextColor } = this.session.project?.branding || {};
+		const key = [this.background, this.styleId, buttonColor, buttonTextColor].join();
+
+		if (this._stage.key !== key) {
+			this._stage = { colors: scenePalette(this.background, this.styleId, buttonColor, buttonTextColor), key };
+		}
+
+		return this._stage.colors;
+	}
+
+	/** What is drawn on the stage. The camera, the selfie and the code for the phone take that place themselves. */
+	get hero(): VerifyHero | null {
+		const { effectiveDocumentMethod, finalDocumentError, handoffPhase, retryTarget, screen, showQrOverride } = this.session;
+
+		if (screen === "retry") return retryTarget === "front" ? "blurred" : "face";
+		if (screen === "submitted" && finalDocumentError) return "blurred";
+		if (screen === "handoff" && (handoffPhase === "qr" || showQrOverride)) return null;
+		if (!this.isTour && (screen === "selfie" || ((screen === "front" || screen === "back") && effectiveDocumentMethod === "scan"))) return null;
+
+		return heroOf(this.view);
+	}
+
+	get stagePhoto(): string | null {
+		const { view } = this;
+
+		if (view === "reviewFront" || view === "reviewBack" || view === "checking") return this.session.pending?.rawImage || null;
+
+		return view === "ocrReview" || view === "submitted" ? this.session.submittedDocument : null;
+	}
+
+	get hasDocumentStep(): boolean {
+		const { registration, settings } = this.session;
+
+		return this.view === "submitted" ? Boolean(registration?.documentValidation) : settings?.document !== "skip";
+	}
+
+	get hasFaceStep(): boolean {
+		const { registration, settings } = this.session;
+
+		return this.view === "submitted" ? Boolean(registration?.biometricValidation) : settings?.liveness !== "skip";
 	}
 
 	get segments(): string[] {
@@ -350,6 +479,39 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		return b?.imageBackgroundColor || b?.rightBackgroundColor || "#f9fafb";
 	}
 
+	get passName(): string {
+		const { draft, repContext, ocrDraft } = this.session;
+		const typed = draft.fullName || [draft.firstName, draft.lastName].filter(Boolean).join(" ");
+		const read = ocrDraft["fullName"] || [ocrDraft["firstName"], ocrDraft["lastName"]].filter(Boolean).join(" ");
+
+		return (typed || repContext?.fullName || read || "").trim();
+	}
+
+	get firstName(): string {
+		return BEFORE_CONTACT.has(this.session.screen) ? "" : this.passName.split(/\s+/)[0] || "";
+	}
+
+	/** The project's checks all passed. Anything else is "received", never "verified". */
+	get isCompleted(): boolean {
+		return this.session.screen === "submitted" && this.session.registration?.status === "COMPLETED";
+	}
+
+	endTitle(t: Translate): string {
+		if (!this.isCompleted || this.session.finalDocumentError) return t(this.submittedTitleKey);
+
+		return this.firstName ? t("v4.doneTitle", { name: this.firstName }) : t("v4.doneTitleNoName");
+	}
+
+	endBody(t: Translate): string {
+		if (!this.isCompleted || this.session.finalDocumentError) return t(this.submittedSubtitleKey);
+
+		return t("v4.doneBody", { project: this.projectName });
+	}
+
+	get codeTarget(): string {
+		return this.session.screen === "emailCode" ? this.session.activeEmailTarget : this.session.activePhoneTarget;
+	}
+
 	get projectName(): string {
 		const name = this.session.project?.name;
 		return typeof name === "string" && name.trim() ? name.trim() : "Verifik";
@@ -364,18 +526,6 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 
 	get dialCodes(): Array<{ code: string; name: string }> {
 		return this._countries.countryCodes;
-	}
-
-	get countryOptions(): VerifySelectOption[] {
-		return this.session.countries.map((country) => ({ label: country.country, value: country.country }));
-	}
-
-	categoryOptions(translate: (key: string) => string): VerifySelectOption[] {
-		return this.session.categories.map((category) => ({ label: translate(this.categoryLabel(category)), value: category }));
-	}
-
-	get templateOptions(): VerifySelectOption[] {
-		return this.session.templates.map((template) => ({ label: template.name || template.documentCategory, value: template }));
 	}
 
 	categoryLabel(category: string): string {
@@ -460,6 +610,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		if (cleaned.length > 1) {
 			this.session.draft.otp = cleaned.slice(0, 6);
 			input.value = this.session.draft.otp[index] || "";
+			this._sendFullCode();
 			return;
 		}
 		const digit = cleaned.slice(-1);
@@ -472,6 +623,7 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		const next = input.nextElementSibling as HTMLInputElement | null;
 
 		if (digit && next) next.focus();
+		this._sendFullCode();
 	}
 
 	onOtpKeydown(event: KeyboardEvent, index: number): void {
@@ -498,10 +650,159 @@ export class VerifyShellComponent implements OnInit, AfterViewChecked, OnDestroy
 		event.preventDefault();
 		this.session.clearOtpMessages();
 		this.session.draft.otp = text;
+		this._sendFullCode();
+	}
+
+	/** The first full code goes by itself. After a mistake the person presses the button, so no attempt is lost. */
+	private _sendFullCode(): void {
+		if (this._codeSentOnce || this.isTour || this.session.busy || this.session.resendingCode || !this.canContinue()) return;
+
+		this._codeSentOnce = true;
+		this.session.submitCode();
 	}
 
 	shutter(): void {
+		this._tappedShutter = true;
 		this.camera?.shutter();
+	}
+
+	needsBack(category: string): boolean {
+		return documentNeedsBack(category);
+	}
+
+	/** Not said for a company's owner whose ID has no template: only the server knows if it needs the back. */
+	saysSides(category: string): boolean {
+		return !this.session.isCompanyPerson || category === "passport" || this.session.hasTemplates(category);
+	}
+
+	/** An owner picks from every country, so the names are in their language and in its order. */
+	get issuers(): Issuer[] {
+		const { activeLang, countries, isCompanyPerson } = this.session;
+
+		if (!isCompanyPerson) return countries.map(({ country }) => ({ country, name: country }));
+		if (this._issuers.language === activeLang && this._issuers.from === countries) return this._issuers.list;
+
+		const list = countries
+			.map(({ code, country }) => ({ country, name: nameOfCountry(code.toUpperCase(), activeLang) }))
+			.sort((a, b) => a.name.localeCompare(b.name, localeOf(activeLang)));
+
+		this._issuers = { from: countries, language: activeLang, list };
+
+		return list;
+	}
+
+	readonly byCountry = (_index: number, issuer: Issuer): string => issuer.country;
+
+	pickCountry(country: string): void {
+		this.countryMissing = false;
+		this.versions = [];
+		this.session.selectCountry(country);
+	}
+
+	pick(category: string): void {
+		if (!this.session.country) {
+			this.countryMissing = true;
+			return;
+		}
+
+		this.session.selectCategory(category);
+
+		if (this.session.templates.length > 1) {
+			this.versions = this.session.templates;
+			return;
+		}
+
+		this.session.confirmDocument();
+	}
+
+	pickVersion(template: PromptTemplate): void {
+		this.session.selectTemplate(template);
+		this.versions = [];
+		this.session.confirmDocument();
+	}
+
+	/** A photo the camera took by itself already passed its checks, so it goes on without a question. */
+	async onPhoto(scan: ImageScan): Promise<void> {
+		const isTapped = this._tappedShutter;
+		const isBack = this.session.captureSide === "back";
+
+		this._tappedShutter = false;
+		this._sendsItself = !isTapped;
+		this.session.onCaptured(scan);
+
+		if (isTapped) return;
+
+		// A second photo of the front is left on the review page, where the person can take it again.
+		if (isBack && (await isSameSide(this.session.frontDocumentImage, scan.rawImage || null))) {
+			this._sendsItself = false;
+			this.isSameSideTwice = true;
+			this.session.changed.next();
+			return;
+		}
+
+		if (this.session.pending === scan) this.session.submitPhoto();
+	}
+
+	goBack(): void {
+		if (this.versions.length) {
+			this.versions = [];
+			return;
+		}
+
+		this.session.back();
+	}
+
+	private _onChange(): void {
+		const { screen } = this.session;
+
+		if (screen !== "reviewFront" && screen !== "reviewBack") this._sendsItself = false;
+
+		const view = this.view;
+
+		if (view === this._lastView) return;
+
+		const isFirst = this._lastView === "loading";
+		this._lastView = view;
+		this._stopFlip();
+		this.versions = [];
+		this._codeSentOnce = false;
+
+		if (view === "pick") this._suggestCountry();
+		if (view === "front" || view === "back") {
+			this._tappedShutter = false;
+			this.isSameSideTwice = false;
+		}
+		if (view === "flip" && !this.isTour && this.session.effectiveDocumentMethod === "scan") {
+			this._flipTimer = setTimeout(() => this.session.readyForBack(), FLIP_MS);
+		}
+		if (!isFirst) {
+			setTimeout(() => {
+				window.scrollTo({ top: 0 });
+				this.titleRef?.nativeElement.focus({ preventScroll: true });
+			});
+		}
+	}
+
+	/** Most people hold an ID from the country of their phone number. They can still change it. */
+	private _suggestCountry(): void {
+		const { countries, country, draft } = this.session;
+
+		if (country) return;
+
+		const matches =
+			countries.length === 1
+				? countries
+				: countries.filter((option) => this._countries.findCountryCodeByName(option.country) === draft.countryCode);
+
+		if (matches.length === 1) {
+			this.session.country = matches[0].country;
+			this._cdr.markForCheck();
+		}
+	}
+
+	private _stopFlip(): void {
+		if (this._flipTimer) clearTimeout(this._flipTimer);
+		this._flipTimer = null;
 	}
 
 	private _applyStyle(): void {

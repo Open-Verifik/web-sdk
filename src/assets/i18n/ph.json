@@ -1143,6 +1143,12 @@
   },
   "search": "Maghanap",
   "verify": {
+    "rail": {
+      "contact": "Contact",
+      "document": "ID mo",
+      "selfie": "Mukha mo",
+      "done": "Tapos na"
+    },
     "acceptedBody": "Tinatanggap namin ang mga photo ID na ito para sa proyektong ito.",
     "acceptedTitle": "Mga tinatanggap na ID",
     "agreementsTitle": "Suriin at sumang-ayon",

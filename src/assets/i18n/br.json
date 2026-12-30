@@ -1143,6 +1143,12 @@
     "hong_kong": "Hong Kong"
   },
   "verify": {
+    "rail": {
+      "contact": "Contato",
+      "document": "Documento",
+      "selfie": "Seu rosto",
+      "done": "Pronto"
+    },
     "acceptedBody": "Aceitamos estes documentos com foto para este projeto.",
     "acceptedTitle": "Documentos aceitos",
     "agreementsTitle": "Revise e concorde",

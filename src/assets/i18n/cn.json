@@ -1143,6 +1143,12 @@
     "hong_kong": "香港"
   },
   "verify": {
+    "rail": {
+      "contact": "联系方式",
+      "document": "证件",
+      "selfie": "人脸",
+      "done": "完成"
+    },
     "acceptedBody": "本项目接受以下带照片的身份证明文件。",
     "acceptedTitle": "接受的身份证件",
     "agreementsTitle": "查看并同意",
