@@ -158,24 +158,22 @@ const between = (first: string, last: string): string[] => {
 };
 
 export const COMPANY_CHAPTERS: TourChapter[] = [
-	{ id: "whole", name: "The whole check", stops: between("Start", "Approved"), sub: "From the first page to the answer" },
+	{ id: "whole", name: "The whole check", stops: between("Start", "Approved") },
 	{
 		id: "company",
 		name: "The company",
 		stops: [...between("Start", "How to reach it"), "Fill it in by hand"],
-		sub: "Its tax number brings the rest",
 	},
-	{ id: "papers", name: "Its papers", stops: between("Its papers", "The papers are in"), sub: "A file or photos, and what they say" },
-	{ id: "owners", name: "The owners", stops: between("Who signs", "Who has verified"), sub: "Who signs, who owns, and a link for each" },
-	{ id: "me", name: "Your own ID and face", stops: between("Your own ID and face", "One of three verified"), sub: "Whoever fills it in verifies there" },
-	{ id: "owner", name: "What an owner sees", stops: between("An owner opens their link", "The owner is done"), sub: "Four pages from their own link" },
+	{ id: "papers", name: "Its papers", stops: between("Its papers", "The papers are in") },
+	{ id: "owners", name: "The owners", stops: between("Who signs", "Who has verified") },
+	{ id: "me", name: "Your own ID and face", stops: between("Your own ID and face", "One of three verified") },
+	{ id: "owner", name: "What an owner sees", stops: between("An owner opens their link", "The owner is done") },
 	{
 		id: "answer",
 		name: "The review",
 		stops: [...between("Check it and send it", "Approved"), "One paper is missing", "Not approved"],
-		sub: "Sending it, and every answer",
 	},
-	{ id: "later", name: "Leave and come back", stops: between("Leave it for later", "Back on another day"), sub: "A link keeps their place" },
+	{ id: "later", name: "Leave and come back", stops: between("Leave it for later", "Back on another day") },
 	{
 		id: "wrong",
 		name: "When something goes wrong",
@@ -185,7 +183,6 @@ export const COMPANY_CHAPTERS: TourChapter[] = [
 			...between("A paper that can't be opened", "An older link"),
 			"The company's link expired",
 		],
-		sub: "Unreadable papers, a wrong share, an old link",
 	},
 ];
 

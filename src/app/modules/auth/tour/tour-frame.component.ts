@@ -5,7 +5,7 @@ import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_COLORS, TourChapter, TourMessage, TourStop } from "./tour";
 
 /**
- * A tour: a menu of its parts, and then the pages of one part with a bar below. The page is drawn in a frame (`?page=1`), so a computer can also show
+ * A tour: its pages, and a bar below where one flow can be picked. The page is drawn in a frame (`?page=1`), so a computer can also show
  * the phone size.
  */
 @Component({
@@ -14,33 +14,46 @@ import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_COLORS, TourChapt
 	imports: [CommonModule],
 	styleUrls: ["./tour-frame.component.scss"],
 	template: `
-		<div class="tour" [class.is-menu]="!chapter" [class.is-phone]="isPhone" [class.is-small]="isSmall">
+		<div class="tour" [class.is-phone]="isPhone" [class.is-small]="isSmall">
 			<div class="tour__stage">
-				<iframe #frame [title]="title" [src]="src" [attr.inert]="chapter ? null : ''"></iframe>
-				<main *ngIf="!chapter" class="tour__menu">
-					<h1 #menu tabindex="-1">{{ title }}</h1>
-					<p>What do you want to see?</p>
-					<div class="tour__parts">
-						<button *ngFor="let part of parts" type="button" [class.is-all]="part.chapter.id === 'all'" (click)="open(part.chapter)">
-							<strong>{{ part.chapter.name }}</strong>
-							<span>{{ part.chapter.sub }}</span>
-							<small>{{ part.pages }} {{ part.pages === 1 ? "page" : "pages" }}</small>
-						</button>
-					</div>
-				</main>
+				<iframe #frame [title]="title" [src]="src"></iframe>
 			</div>
 			<nav class="tour__bar" aria-label="Tour">
-				<ng-container *ngIf="chapter">
-					<button type="button" class="tour__to-menu" aria-label="Menu" (click)="toMenu()">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg><span>Menu</span>
+				<div #picker class="tour__picker" (keydown)="onKey($event)">
+					<button
+						#toggle
+						type="button"
+						class="tour__pick"
+						aria-haspopup="menu"
+						[attr.aria-expanded]="isOpen"
+						[attr.aria-label]="'Flow: ' + chapter.name"
+						(click)="isOpen ? close() : open()"
+					>
+						<strong>{{ chapter.name }}</strong>
+						<small class="tour__count">{{ shown.length }}</small>
+						<small class="tour__where">{{ index + 1 }} of {{ shown.length }}</small>
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
 					</button>
-					<button type="button" [disabled]="index === 0" (click)="step(-1)">Back</button>
-					<p aria-live="polite">
-						<strong><b>{{ chapter.name }}, </b>{{ index + 1 }} of {{ shown.length }}</strong>
-						<span>{{ shown[index].name }}</span>
-					</p>
-					<button #next type="button" class="is-main" (click)="step(1)">{{ index === shown.length - 1 ? "Finish" : "Next" }}</button>
-				</ng-container>
+					<div *ngIf="isOpen" class="tour__flows" role="menu" aria-label="Flows">
+						<button
+							*ngFor="let flow of flows"
+							type="button"
+							role="menuitemradio"
+							tabindex="-1"
+							[attr.aria-checked]="flow.chapter.id === chapter.id"
+							(click)="pick(flow.chapter)"
+						>
+							<strong>{{ flow.chapter.name }}</strong>
+							<small>{{ flow.pages }}</small>
+						</button>
+					</div>
+				</div>
+				<button type="button" [disabled]="index === 0" (click)="step(-1)">Back</button>
+				<p aria-live="polite">
+					<strong>{{ index + 1 }} of {{ shown.length }}</strong>
+					<span>{{ shown[index].name }}</span>
+				</p>
+				<button type="button" class="is-main" (click)="step(1)">{{ index === shown.length - 1 ? "Start over" : "Next" }}</button>
 				<div class="tour__colors" role="group" aria-label="Brand color">
 					<button
 						*ngFor="let option of colors"
@@ -67,16 +80,17 @@ export class TourFrameComponent implements OnInit {
 	@Input({ required: true }) title = "";
 
 	@ViewChild("frame") frame?: ElementRef<HTMLIFrameElement>;
-	@ViewChild("menu") menu?: ElementRef<HTMLElement>;
-	@ViewChild("next") next?: ElementRef<HTMLElement>;
+	@ViewChild("picker") picker?: ElementRef<HTMLElement>;
+	@ViewChild("toggle") toggle?: ElementRef<HTMLElement>;
 
 	at = "";
-	/** The part being shown. Without one, the menu is. */
-	chapter: TourChapter | null = null;
+	/** The flow being shown. */
+	chapter: TourChapter = allPages([]);
 	color = TOUR_COLORS[0].color;
+	flows: { chapter: TourChapter; pages: number }[] = [];
+	isOpen = false;
 	isPhone = true;
 	isSmall = false;
-	parts: { chapter: TourChapter; pages: number }[] = [];
 	shown: TourStop[] = [];
 	src: SafeResourceUrl | null = null;
 
@@ -84,12 +98,17 @@ export class TourFrameComponent implements OnInit {
 
 	private readonly _sanitizer = inject(DomSanitizer);
 
+	private get _options(): HTMLElement[] {
+		return Array.from(this.picker?.nativeElement.querySelectorAll<HTMLElement>("[role=menuitemradio]") || []);
+	}
+
 	get index(): number {
 		return Math.max(0, this.shown.findIndex(({ id }) => id === this.at));
 	}
 
 	ngOnInit(): void {
 		this.at = this.stops[0].id;
+		this.chapter = allPages(this.stops);
 		this.isSmall = window.innerWidth < 760;
 		this.src = this._sanitizer.bypassSecurityTrustResourceUrl(`${this.path}?page=1`);
 		this.setPhone(true);
@@ -97,37 +116,55 @@ export class TourFrameComponent implements OnInit {
 
 	setPhone(isPhone: boolean): void {
 		this.isPhone = isPhone;
-		this.parts = [...this.chapters, allPages(this.stops)]
+		this.flows = [allPages(this.stops), ...this.chapters]
 			.map((chapter) => ({ chapter, pages: stopsOf(chapter, this.stops, isPhone).length }))
 			.filter(({ pages }) => pages);
 		this._goTo(this.at);
 	}
 
-	open(chapter: TourChapter): void {
+	open(): void {
+		this.isOpen = true;
+		setTimeout(() => (this._options.find((option) => option.matches("[aria-checked=true]")) || this._options[0])?.focus());
+	}
+
+	close(): void {
+		if (this.isOpen) this.toggle?.nativeElement.focus();
+		this.isOpen = false;
+	}
+
+	pick(chapter: TourChapter): void {
+		this.close();
 		this.chapter = chapter;
-		this.shown = stopsOf(chapter, this.stops, this.isPhone);
-		this.at = this.shown[0].id;
-		this.send();
-		setTimeout(() => this.next?.nativeElement.focus());
+		this._goTo(stopsOf(chapter, this.stops, this.isPhone)[0].id);
 	}
 
-	toMenu(): void {
-		this.chapter = null;
-		setTimeout(() => this.menu?.nativeElement.focus());
+	onKey(event: KeyboardEvent): void {
+		if (!this.isOpen) return;
+		if (event.key === "Escape") return this.close();
+		if (event.key === "Tab") {
+			this.isOpen = false;
+			return;
+		}
+
+		const last = this._options.length - 1;
+		const now = this._options.indexOf(document.activeElement as HTMLElement);
+		const to = { ArrowDown: now === last ? 0 : now + 1, ArrowUp: now > 0 ? now - 1 : last, End: last, Home: 0 }[event.key];
+
+		if (to === undefined) return;
+
+		event.preventDefault();
+		this._options[to].focus();
 	}
 
-	/** The buttons of the bar stay in the part. */
+	/** The buttons of the bar stay in the flow. */
 	step(by: number): void {
-		const stop = this.shown[this.index + by];
-
-		if (stop) this._goTo(stop.id);
-		else this.toMenu();
+		this._goTo((this.shown[this.index + by] || this.shown[0]).id);
 	}
 
-	/** The buttons of the page lead where they do for real, also to another part. */
+	/** The buttons of the page lead where they do for real, also to another flow. */
 	move(to: number | string): void {
 		if (typeof to === "string") return this._goTo(to);
-		if (to > 0 && this.index === this.shown.length - 1) return this.toMenu();
+		if (to > 0 && this.index === this.shown.length - 1) return this.step(1);
 
 		const all = stopsFor(this.stops, this.isPhone);
 
@@ -138,12 +175,19 @@ export class TourFrameComponent implements OnInit {
 		postTour(this.frame?.nativeElement.contentWindow, { at: this.at, color: this.color, type: "tour-show" });
 	}
 
+	/** A click elsewhere, or on the page inside, which only shows as this window losing the focus. */
+	@HostListener("document:click", ["$event"])
+	@HostListener("window:blur")
+	onOutside(event?: Event): void {
+		if (!event || !this.picker?.nativeElement.contains(event.target as Node)) this.isOpen = false;
+	}
+
 	@HostListener("window:message", ["$event"])
 	onMessage({ data, origin, source }: MessageEvent<TourMessage>): void {
 		if (origin !== window.location.origin || source !== this.frame?.nativeElement.contentWindow) return;
 
 		if (data?.type === "tour-ready") this.send();
-		if (data?.type === "tour-moved" && this.chapter) this.move(data.to);
+		if (data?.type === "tour-moved") this.move(data.to);
 	}
 
 	private _goTo(id: string): void {
@@ -151,8 +195,8 @@ export class TourFrameComponent implements OnInit {
 
 		const isIn = ({ stops }: TourChapter) => stops.includes(this.at);
 
-		if (this.chapter && !isIn(this.chapter)) this.chapter = this.chapters.find(isIn) || allPages(this.stops);
-		if (this.chapter) this.shown = stopsOf(this.chapter, this.stops, this.isPhone);
+		if (!isIn(this.chapter)) this.chapter = this.chapters.find(isIn) || allPages(this.stops);
+		this.shown = stopsOf(this.chapter, this.stops, this.isPhone);
 
 		this.send();
 	}

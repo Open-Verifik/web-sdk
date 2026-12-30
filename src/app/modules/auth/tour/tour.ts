@@ -16,12 +16,11 @@ export interface TourStop {
 	only?: "computer" | "phone";
 }
 
-/** A short part of a tour, to show just that. A page can be in several. */
+/** One flow of a tour, to show just that. A page can be in several. */
 export interface TourChapter {
 	id: string;
 	name: string;
 	stops: string[];
-	sub: string;
 }
 
 /** To the framed page: what to show. */
@@ -63,12 +62,11 @@ export const stopNear = (stops: TourStop[], id: string, isPhone: boolean): strin
 /** Every page that this screen size has, one by one. */
 export const allPages = (stops: TourStop[]): TourChapter => ({
 	id: "all",
-	name: "Everything",
+	name: "All flows",
 	stops: stops.map(({ id }) => id),
-	sub: "Every page, one by one",
 });
 
-/** The pages of a part, in its own order. */
+/** The pages of a flow, in its own order. */
 export const stopsOf = (chapter: TourChapter, stops: TourStop[], isPhone: boolean): TourStop[] => {
 	const shown = new Map(stopsFor(stops, isPhone).map((stop) => [stop.id, stop]));
 

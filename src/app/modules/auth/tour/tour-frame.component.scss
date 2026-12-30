@@ -47,90 +47,6 @@
 	}
 }
 
-.is-menu .tour__stage {
-	display: block;
-	padding: 0;
-	overflow-y: auto;
-
-	/* Kept ready below the menu. */
-	iframe {
-		position: absolute;
-		visibility: hidden;
-	}
-}
-
-.tour__menu {
-	display: grid;
-	align-content: center;
-	width: min(1040px, 100%);
-	min-height: 100%;
-	margin: 0 auto;
-	padding: 40px 24px;
-
-	h1 {
-		margin: 0;
-		font-size: clamp(2rem, 5vw, 3.25rem);
-		font-weight: 800;
-		letter-spacing: -0.035em;
-		line-height: 1.05;
-		outline: none;
-	}
-
-	p {
-		margin: 10px 0 28px;
-		color: #55514c;
-		font-size: 1.125rem;
-	}
-}
-
-.tour__parts {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-	gap: 12px;
-
-	button {
-		display: grid;
-		grid-template-rows: auto 1fr auto;
-		gap: 4px;
-		padding: 18px 20px;
-		border: 2px solid transparent;
-		border-radius: 18px;
-		background: #fff;
-		text-align: left;
-
-		&:hover {
-			border-color: #0c0a08;
-		}
-
-		&:focus-visible {
-			outline: 3px solid #2642ff;
-			outline-offset: 2px;
-		}
-	}
-
-	strong {
-		font-size: 1.125rem;
-		font-weight: 700;
-		letter-spacing: -0.01em;
-	}
-
-	span {
-		color: #55514c;
-		line-height: 1.4;
-	}
-
-	small {
-		margin-top: 10px;
-		font-size: 0.875rem;
-		font-weight: 600;
-	}
-
-	.is-all {
-		background: none;
-		border-color: #b9b5af;
-	}
-}
-
 .tour__bar {
 	display: flex;
 	flex-wrap: wrap;
@@ -143,7 +59,7 @@
 	font-size: 0.9375rem;
 
 	p {
-		width: 310px;
+		width: 250px;
 		margin: 0;
 		line-height: 1.3;
 		text-align: center;
@@ -152,10 +68,6 @@
 	strong,
 	span {
 		display: block;
-	}
-
-	b {
-		font-weight: inherit;
 	}
 
 	span {
@@ -187,10 +99,15 @@
 	}
 }
 
-.tour__to-menu {
+.tour__picker {
+	position: relative;
+}
+
+.tour__bar .tour__pick {
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: 10px;
+	padding-inline: 16px 12px;
 
 	svg {
 		width: 20px;
@@ -198,11 +115,68 @@
 		fill: none;
 		stroke: currentColor;
 		stroke-linecap: round;
-		stroke-width: 2.2;
+		stroke-linejoin: round;
+		stroke-width: 2.4;
+		transition: transform 0.15s;
 	}
 
-	.tour__bar & span {
-		color: inherit;
+	&[aria-expanded="true"] svg {
+		transform: rotate(180deg);
+	}
+}
+
+.tour__count,
+.tour__flows small {
+	color: #c9c7c4;
+	font-size: 0.875rem;
+	font-variant-numeric: tabular-nums;
+	font-weight: 500;
+}
+
+.tour__where {
+	display: none;
+}
+
+.tour__flows {
+	position: absolute;
+	bottom: calc(100% + 20px);
+	left: 0;
+	z-index: 2;
+	display: grid;
+	width: 310px;
+	max-height: calc(100vh - 110px);
+	padding: 6px;
+	border-radius: 18px;
+	background: #0c0a08;
+	box-shadow: 0 18px 44px rgb(12 10 8 / 0.35);
+	overflow-y: auto;
+
+	button {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 16px;
+		padding: 8px 14px;
+		background: none;
+		text-align: left;
+
+		&:hover,
+		&:focus {
+			background: #2a2b33;
+		}
+
+		&:focus-visible {
+			outline-offset: -3px;
+		}
+
+		&[aria-checked="true"] {
+			background: #fff;
+			color: #0c0a08;
+
+			small {
+				color: #55514c;
+			}
+		}
 	}
 }
 
@@ -224,33 +198,67 @@
 	}
 }
 
+@media (max-width: 1099px) {
+	.tour__bar p {
+		width: 180px;
+	}
+}
+
+/* On a phone the flow and the place in it share one button, between Back and Next. */
 @media (max-width: 759px) {
-	.tour__colors {
+	.tour__colors,
+	.tour__bar p,
+	.tour__count {
 		display: none;
-	}
-
-	.is-menu .tour__bar,
-	.tour__bar b,
-	.tour__to-menu span {
-		display: none;
-	}
-
-	.tour__menu {
-		align-content: start;
 	}
 
 	.tour__bar {
 		flex-wrap: nowrap;
 		gap: 8px;
+		position: relative;
+	}
 
-		p {
-			flex: 1;
-			width: auto;
-			min-width: 0;
+	.tour__picker {
+		position: static;
+		flex: 1;
+		order: 1;
+		min-width: 0;
+	}
+
+	.tour__bar .is-main {
+		order: 2;
+	}
+
+	.tour__bar .tour__pick {
+		position: relative;
+		display: block;
+		width: 100%;
+		padding: 5px 34px 5px 12px;
+		line-height: 1.25;
+
+		strong {
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
 		}
 
-		button {
-			padding-inline: 14px;
+		svg {
+			position: absolute;
+			top: calc(50% - 10px);
+			right: 8px;
 		}
+	}
+
+	.tour__where {
+		display: block;
+		color: #c9c7c4;
+		font-weight: 500;
+	}
+
+	.tour__flows {
+		right: 8px;
+		bottom: calc(100% + 8px);
+		left: 8px;
+		width: auto;
 	}
 }
