@@ -177,16 +177,16 @@
 			<ng-container *ngSwitchCase="'passkeyFailed'">
 				<h1 tabindex="-1">{{ t("door.passkey_fail_title") }}</h1>
 				<p class="dp-sub" role="alert">{{ t("door.passkey_fail_sub") }}</p>
-				<button class="dp-main" type="button" (click)="openWithPasskey()">{{ t("door.try_again") }}</button>
-				<ng-container *ngTemplateOutlet="otherWay"></ng-container>
+				<button *ngIf="hasOtherWays" class="dp-main" type="button" (click)="choose()">{{ t("door.other") }}</button>
+				<button type="button" [class.dp-link]="hasOtherWays" [class.dp-main]="!hasOtherWays" (click)="openWithPasskey()">{{ t("door.try_again") }}</button>
 			</ng-container>
 
 			<ng-container *ngSwitchCase="'offer'">
 				<h1 tabindex="-1">{{ t("door.offer_title") }}</h1>
-				<p *ngIf="!hasFailed" class="dp-sub">{{ t("door.offer_sub") }}</p>
+				<p *ngIf="!hasFailed" class="dp-sub">{{ t(signIn.passkeyNeedsFace ? "door.offer_face_sub" : "door.offer_sub") }}</p>
 				<p *ngIf="hasFailed" class="dp-sub dp-sub--strong" role="alert">{{ t("door.offer_failed") }}</p>
 				<button class="dp-main" type="button" [disabled]="!!signIn.loading" (click)="signIn.setupPasskey()">
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.key" /></svg>{{ t("door.offer_save") }}
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="signIn.passkeyNeedsFace ? icons.face : icons.key" /></svg>{{ t(signIn.passkeyNeedsFace ? "door.offer_face_go" : "door.offer_save") }}
 				</button>
 				<button class="dp-link" type="button" [disabled]="!!signIn.loading" (click)="signIn.skipPasskey()">{{ t("door.offer_later") }}</button>
 			</ng-container>
