@@ -3,6 +3,8 @@ import { Component, EventEmitter, inject, Input, OnChanges, Output } from "@angu
 import { FormsModule } from "@angular/forms";
 import { TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
+import { Backdrop, backdropOf, backdropPalette } from "../backdrop/backdrop";
+import { PageBackdropComponent } from "../backdrop/page-backdrop.component";
 import { ICONS } from "./company-art";
 import { FileSheet, SealKey, SealState } from "./company-flow";
 import { companyPalette } from "./company-palette";
@@ -13,11 +15,13 @@ import { FinishLater } from "./finish-later";
 @Component({
 	selector: "company-shell",
 	standalone: true,
-	imports: [CommonModule, CompanySideComponent, FormsModule, TranslocoModule],
+	imports: [CommonModule, CompanySideComponent, FormsModule, PageBackdropComponent, TranslocoModule],
 	styleUrls: ["./company-shell.component.scss"],
 	templateUrl: "./company-shell.component.html",
 })
 export class CompanyShellComponent implements OnChanges {
+	/** What the project has behind its pages. */
+	@Input() backgroundStyle: string | null = null;
 	@Input() canGoBack = false;
 	@Input() color: string | null = null;
 	@Input() country = "";
@@ -36,6 +40,7 @@ export class CompanyShellComponent implements OnChanges {
 	@Input() title = "";
 	@Output() back = new EventEmitter<void>();
 
+	look: Backdrop = "solid";
 	palette = companyPalette();
 
 	readonly icons = ICONS;
@@ -54,6 +59,9 @@ export class CompanyShellComponent implements OnChanges {
 	}
 
 	ngOnChanges(): void {
-		this.palette = companyPalette(this.color, this.textColor);
+		const palette = companyPalette(this.color, this.textColor);
+
+		this.look = backdropOf(this.backgroundStyle);
+		this.palette = { ...palette, ...backdropPalette(this.look, palette) };
 	}
 }

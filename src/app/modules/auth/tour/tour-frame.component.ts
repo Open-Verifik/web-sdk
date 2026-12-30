@@ -2,7 +2,7 @@ import { CommonModule } from "@angular/common";
 import { Component, ElementRef, HostListener, inject, Input, OnDestroy, OnInit, ViewChild } from "@angular/core";
 import { DomSanitizer, SafeResourceUrl } from "@angular/platform-browser";
 
-import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_COLORS, TourChapter, TourMessage, TourStop } from "./tour";
+import { allPages, postTour, stopNear, stopsFor, stopsOf, TOUR_BACKDROPS, TOUR_COLORS, TourChapter, TourMessage, TourStop } from "./tour";
 
 /** How long the page may take to draw a stop, and to start. After that it is stuck, and is loaded again. */
 const DRAWS_IN = 2500;
@@ -59,6 +59,12 @@ const RELOADS = 2;
 					<span>{{ shown[index].name }}</span>
 				</p>
 				<button type="button" class="is-main" (click)="step(1)">{{ index === shown.length - 1 ? "Start over" : "Next" }}</button>
+				<label class="tour__backdrop">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+					<select #look aria-label="Background" (change)="backdrop = look.value; send()">
+						<option *ngFor="let option of backdrops" [value]="option.id">{{ option.name }}</option>
+					</select>
+				</label>
 				<div class="tour__colors" role="group" aria-label="Brand color">
 					<button
 						*ngFor="let option of colors"
@@ -91,6 +97,7 @@ export class TourFrameComponent implements OnDestroy, OnInit {
 	at = "";
 	/** The flow being shown. */
 	chapter: TourChapter = allPages([]);
+	backdrop: string = TOUR_BACKDROPS[0].id;
 	color = TOUR_COLORS[0].color;
 	flows: { chapter: TourChapter; pages: number }[] = [];
 	isOpen = false;
@@ -99,6 +106,7 @@ export class TourFrameComponent implements OnDestroy, OnInit {
 	shown: TourStop[] = [];
 	src: SafeResourceUrl | null = null;
 
+	readonly backdrops = TOUR_BACKDROPS;
 	readonly colors = TOUR_COLORS;
 
 	private readonly _sanitizer = inject(DomSanitizer);
@@ -193,7 +201,7 @@ export class TourFrameComponent implements OnDestroy, OnInit {
 
 	send(): void {
 		this._isDrawn = false;
-		postTour(this.frame?.nativeElement.contentWindow, { at: this.at, color: this.color, type: "tour-show" });
+		postTour(this.frame?.nativeElement.contentWindow, { at: this.at, backdrop: this.backdrop, color: this.color, type: "tour-show" });
 		this._watch();
 	}
 

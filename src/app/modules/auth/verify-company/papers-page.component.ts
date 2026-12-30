@@ -39,6 +39,7 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 	@Input() busy = false;
 	/** The client lets the company go on without a paper, if it says why. */
 	@Input() canExplain = false;
+	@Input() backgroundStyle: string | null = null;
 	@Input() color: string | null = null;
 	/** The paper on the screen. */
 	@Input() paper: Paper | null = null;

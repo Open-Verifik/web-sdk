@@ -1,4 +1,5 @@
-<div *transloco="let t" class="company" [class.is-tall]="isTall" [ngStyle]="palette">
+<div *transloco="let t" class="company" [attr.data-backdrop]="look === 'solid' ? null : look" [class.is-tall]="isTall" [ngStyle]="palette">
+	<page-backdrop *ngIf="look !== 'solid'" [backdrop]="look" [color]="palette['--field']" [isDark]="palette['--on-field'] === '#ffffff'"></page-backdrop>
 	<company-side
 		[country]="country"
 		[isTall]="isTall"

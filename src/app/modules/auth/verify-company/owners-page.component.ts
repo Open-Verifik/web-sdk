@@ -59,6 +59,7 @@ const PHONE_EXAMPLES: Record<string, string> = {
 })
 export class OwnersPageComponent implements OnChanges {
 	@Input() busy = false;
+	@Input() backgroundStyle: string | null = null;
 	@Input() color: string | null = null;
 	@Input() draft: CompanyDraft = emptyCompany();
 	@Input() error = "";

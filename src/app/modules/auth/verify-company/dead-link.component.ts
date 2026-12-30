@@ -22,6 +22,7 @@ import { PersonPageComponent } from "./person-page.component";
 	template: `
 		<company-shell
 			*ngIf="isReady"
+			[backgroundStyle]="project?.branding?.backgroundStyle || null"
 			[color]="project?.branding?.buttonColor || null"
 			[project]="project?.name || ''"
 			[sub]="
