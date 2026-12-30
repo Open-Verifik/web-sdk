@@ -52,6 +52,7 @@ import { environment } from "environments/environment";
 import { OneTimePasswordInputComponent } from "../../../core/components/one-time-password-input/one-time-password-input.component";
 
 import { PasswordlessService } from "../passwordless.service";
+import { PasskeyOfferService } from "../passkey-offer.service";
 import { PasskeySuccessComponent } from "../passkey-success/passkey-success.component";
 import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
 import { isCombinedSignIn } from "../door/combined-sign-in.service";
@@ -135,8 +136,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     isPasskeyLoading: boolean = false;
     passkeySupported: boolean = false;
     passkeyAvailable: boolean = false;
-    passkeyExistsForContact: boolean = false;
-    lastPasskeyAttemptFound: boolean = false;
+    passkeyNeedsFace: boolean = false;
     showPasskeyEnrollStep: boolean = false;
     showPasskeySuccess: boolean = false;
     oidcRequestId: string | null = null;
@@ -355,29 +355,16 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     /**
-     * After OTP success, offer an inline Faster Login enroll step when passkeys are enabled.
-     * Skips the offer when this contact already has a passkey (e.g. user chose OTP instead of Passkey).
-     * Returns true when enrollment UI took over (caller should not redirect yet).
+     * After a code, offer to save a passkey when this person can have one and has none.
+     * Returns true when the offer took over (caller should not redirect yet).
      */
     private async _offerPasskeyRegistration(token: string, contact: string): Promise<boolean> {
-        if (!this.projectFlow?.loginSettings?.allowPasskeys) return false;
+        const offer = await this._passkeyOffer.find(this.projectFlow, token);
 
-        const isSupported = await this._biometricSecurityService.isPasskeySupported();
-
-        if (!isSupported) return false;
-
-        try {
-            const existing = await this._passkeyV3Service.listMyPasskeys(token);
-
-            if ((existing?.data || []).length > 0) {
-                this.passkeyExistsForContact = true;
-                return false;
-            }
-        } catch (e) {
-            console.warn("[Passkeys] Could not check existing passkeys before enroll offer", e);
-        }
+        if (!offer || (offer === "face" && !this._canGoToFacePage)) return false;
 
         this.appLoginToken = token;
+        this.passkeyNeedsFace = offer === "face";
         this._pendingPasskeyIdentifier = contact;
         this.showPasskeyEnrollStep = true;
         this.loading = false;
@@ -386,10 +373,21 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         return true;
     }
 
+    /** The face page can't yet go back to an app that uses OpenID, or to the page that embeds this one. */
+    private get _canGoToFacePage(): boolean {
+        return this.showBiometricButton && !this.oidcRequestId && window.parent === window && !this._smartLinkRuntime?.hasActiveSession();
+    }
+
     async setupPasskey(): Promise<void> {
         if (this.loading || !this.appLoginToken || !this._pendingPasskeyIdentifier) return;
 
-        await this._registerPasskey(this.appLoginToken, this._pendingPasskeyIdentifier);
+        if (this.passkeyNeedsFace) {
+            this._passkeyOffer.keepSignedIn(this.project._id, this.appLoginToken);
+            this.onBiometricActionClick();
+            return;
+        }
+
+        await this._registerPasskey(this.appLoginToken);
     }
 
     skipPasskey(): void {
@@ -398,18 +396,13 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.successLogin(this.appLoginToken);
     }
 
-    private async _registerPasskey(token: string, contact: string) {
+    private async _registerPasskey(token: string) {
         this.loading = true;
         this._changeDetectorRef.markForCheck();
 
         try {
-            this._biometricSecurityService.cancelPendingCeremony();
-            const optsRes = await this._passkeyV3Service.getRegistrationOptions(token);
-            const { challengeId, options } = optsRes.data;
-            const credential = await this._biometricSecurityService.startRegistration(options);
-            await this._passkeyV3Service.verifyRegistration(token, { challengeId, credential });
+            await this._passkeyOffer.save(token);
 
-            this.passkeyExistsForContact = true;
             this._handlePasskeySuccess();
         } catch (error) {
             console.error("Passkey Registration Failed", error);
@@ -431,8 +424,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     private async _checkAndLoginWithPasskey(contact?: string): Promise<boolean> {
         if (!this.projectFlow?.loginSettings?.allowPasskeys || !this.project?._id) return false;
 
-        this.lastPasskeyAttemptFound = false;
-
         try {
             this.passkeyAvailable = true;
             this.loading = true;
@@ -450,8 +441,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             });
 
             const { challengeId, options } = optsRes.data;
-            this.lastPasskeyAttemptFound = Boolean(options.allowCredentials?.length);
-
             const credential = await this._biometricSecurityService.startAuthentication(options, false);
             const verifyRes = await this._passkeyV3Service.verifyAuthentication({
                 challengeId,
@@ -514,6 +503,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         private _splashScreenService: FuseSplashScreenService,
         private _translocoService: TranslocoService,
         private _passkeyV3Service: PasskeyV3Service,
+        private _passkeyOffer: PasskeyOfferService,
         private _oidcV3Service: OidcV3Service,
         private _biometricSecurityService: BiometricSecurityService,
         private _magicLinkV3Service: MagicLinkV3Service,
@@ -543,6 +533,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
+        // Back at the start: the next person on this page must not get in with an earlier sign-in.
+        this._passkeyOffer.forgetSignedIn();
         this._loadStyleFonts();
         this._smartLinkRuntime?.captureFromUrl();
         this.queryStyleId = parseVerifyStyle(this._activatedRoute.snapshot.queryParamMap.get("style"));
@@ -882,7 +874,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.groupFields = {};
         this.typeLogin = event.index ? "phone" : "email";
 
-        this.passkeyExistsForContact = false;
 
         this.setFieldRequiredInForm();
         this.buttonSendOtp();
@@ -1380,7 +1371,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         if (!loggedIn) {
             this.loading = false;
-            this.errorLogin(this.lastPasskeyAttemptFound ? "passkey_login_failed" : "passkey_not_found");
+            // The device doesn't say why, so the person hears about the usual reason: no passkey here yet.
+            this.errorLogin("passkey_not_found");
             this._changeDetectorRef.markForCheck();
         }
     }
@@ -1427,7 +1419,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._resetV2OtpDigits();
         this.stopTimer();
 
-        this.passkeyExistsForContact = false;
 
         if (this.typeLogin === "email") {
             this.emailValidation = null;

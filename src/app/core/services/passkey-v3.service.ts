@@ -56,6 +56,16 @@ export interface PasskeyCredentialSummary {
 	createdAt?: string;
 }
 
+export interface PasskeyListResponse {
+	data: PasskeyCredentialSummary[];
+	total: number;
+	rpId?: string;
+	userId?: string;
+	credentials?: PasskeyCredentialSummary[];
+	/** Whether this person can save a passkey now, after a live face, or only with another proof. */
+	registration?: "face" | "open" | "step_up" | null;
+}
+
 export interface PasskeyCredentialsListPayload {
 	rpId: string;
 	userId: string;
@@ -171,15 +181,9 @@ export class PasskeyV3Service {
 
 	listMyPasskeys(
 		token: string
-	): Promise<{ data: PasskeyCredentialSummary[]; total: number; rpId?: string; userId?: string; credentials?: PasskeyCredentialSummary[] }> {
+	): Promise<PasskeyListResponse> {
 		return firstValueFrom(
-			this._http.get<{
-				data: PasskeyCredentialSummary[];
-				total: number;
-				rpId?: string;
-				userId?: string;
-				credentials?: PasskeyCredentialSummary[];
-			}>(`${this._baseUrl}`, { headers: this._authHeaders(token) })
+			this._http.get<PasskeyListResponse>(`${this._baseUrl}`, { headers: this._authHeaders(token) })
 		);
 	}
 
