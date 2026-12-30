@@ -2,7 +2,7 @@ import { FormControl, FormGroup, Validators } from "@angular/forms";
 import { Subject } from "rxjs";
 
 import type { AuthSignInComponent } from "../../sign-in/sign-in.component";
-import { TourStop } from "../../tour/tour";
+import { TourChapter, TourStop } from "../../tour/tour";
 import { PORTRAIT } from "../../verify-v4/v4-art.data";
 import type { FacePose } from "./door-tour-face.component";
 
@@ -60,7 +60,7 @@ export const DOOR_STOPS: DoorStop[] = [
 		page: "signIn",
 		set: { step: "back", way: "face" },
 	},
-	{ goes: OTHER, id: "passkey", name: "With a passkey", page: "signIn", set: { step: "passkey", way: "passkey" } },
+	{ goes: OTHER, id: "passkey", name: "With a passkey", next: "open", page: "signIn", set: { step: "passkey", way: "passkey" } },
 	{ goes: { ...OTHER, "door.try_again": "passkey" }, id: "passkeyFailed", name: "The passkey didn't work", page: "signIn", set: { step: "passkeyFailed", way: "passkey" } },
 	{
 		goes: { ...OTHER, "door.use_phone": "codePhone" },
@@ -204,6 +204,53 @@ export const DOOR_STOPS: DoorStop[] = [
 	{ goes: OTHER, id: "tooMany", name: "Too many tries", next: "first", page: "signIn", set: { step: "break" } },
 	{ goes: { "door.not_you": "first" }, id: "closed", name: "They can't come in", page: "signIn", set: { step: "closed" } },
 	{ id: "down", name: "The sign-in is down", next: "first", page: "signIn", set: { step: "down" } },
+];
+
+const FACE = ["face", "turnLeft", "turnRight", "checkingFace", "open"];
+
+export const DOOR_CHAPTERS: TourChapter[] = [
+	{ id: "face", name: "Face", stops: ["first", "faceContact", ...FACE, "backFace"], sub: "A selfie and a turn of the head" },
+	{ id: "passkey", name: "Passkey", stops: ["first", "passkey", "open"], sub: "The fingerprint, face or PIN of the device" },
+	{
+		id: "code",
+		name: "Code",
+		stops: ["first", "codeContact", "codePhone", "code", "offer", "offerFace", "open"],
+		sub: "By email, SMS or WhatsApp",
+	},
+	{ id: "link", name: "Link", stops: ["first", "linkContact", "linkSent", "linkConfirm", "open"], sub: "One tap in the email" },
+	{ id: "humanId", name: "HumanID", stops: ["humanIdScan", "humanIdPaste", ...FACE], sub: "Their own QR code, and then the face" },
+	{
+		id: "both",
+		name: "Passkey and face together",
+		stops: ["both", "bothPasskey", "bothFace", "bothOpen", "bothFirst", "bothSave"],
+		sub: "Two checks for the places that need more",
+	},
+	{
+		id: "secondLock",
+		name: "A second lock",
+		stops: ["mfaSetup", "mfaKey", "mfaConfirm", "mfaSave", "mfaCode", "mfaRecovery"],
+		sub: "Codes from an authenticator app",
+	},
+	{ id: "register", name: "Someone new", stops: ["register"], sub: "Where to create an account" },
+	{
+		id: "wrong",
+		name: "When something goes wrong",
+		stops: [
+			"passkeyFailed",
+			"wrongCode",
+			"linkRefused",
+			"linkOld",
+			"turnStuck",
+			"noCamera",
+			"faceFailed",
+			"bothLate",
+			"bothFailed",
+			"tooMany",
+			"closed",
+			"down",
+		],
+		sub: "No camera, a wrong code, too many tries",
+	},
 ];
 
 const nothing = (): void => undefined;
