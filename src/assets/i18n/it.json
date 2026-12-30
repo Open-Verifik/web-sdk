@@ -409,8 +409,7 @@
     "otp_sent_to": "Codice inviato a {{target}}",
     "passkey_cta": "Accedi con una passkey",
     "passkey_helper": "Usa Face ID / Touch ID — nessun codice da digitare",
-    "passkey_not_found": "Nessuna passkey trovata per questo account",
-    "passkey_login_failed": "Non siamo riusciti a completare l'accesso con passkey. Riprova o usa un codice.",
+    "passkey_not_found": "Nessuna passkey è stata usata. Forse questo dispositivo non ne ha ancora una: accedi in un altro modo.",
     "passkey_what": "Le passkey ti permettono di accedere con la tua impronta o il tuo volto invece di una password.",
     "secured_by": "Protetto da Verifik",
     "user_not_found": "Utente non trovato",
@@ -1948,7 +1947,7 @@
     "passkey_title": "Conferma su questo dispositivo",
     "passkey_sub": "Usa l’impronta, il volto o il PIN quando il dispositivo lo chiede.",
     "passkey_fail_title": "Qui non ha funzionato",
-    "passkey_fail_sub": "Questo dispositivo non ha confermato che sei tu. Riprova o entra in un altro modo.",
+    "passkey_fail_sub": "Forse su questo dispositivo non c’è ancora una passkey per questa app. Entra in un altro modo o riprova.",
     "offer_title": "Entrare più in fretta la prossima volta?",
     "offer_sub": "Salva una passkey su questo dispositivo. La prossima volta impronta, volto o PIN aprono la porta.",
     "offer_failed": "La passkey non è stata salvata. Riprova o lascia per un altro giorno.",
@@ -2038,7 +2037,9 @@
     "both_again": "Ricomincia",
     "both_late_title": "È passato troppo tempo",
     "both_late_sub": "I due passaggi vanno fatti insieme entro 5 minuti. Ricomincia, è veloce.",
-    "both_done": "{{done}} passaggi su 2 completati"
+    "both_done": "{{done}} passaggi su 2 completati",
+    "offer_face_sub": "Prima scatta un selfie veloce. Viene inviato a Verifik per controllare che sei tu. Poi salva una passkey su questo dispositivo.",
+    "offer_face_go": "Scatta il selfie"
   },
   "company": {
     "step": "Passaggio {{step}} di {{total}}",

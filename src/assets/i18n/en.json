@@ -672,8 +672,7 @@
     "otp_sent_to": "Code sent to {{target}}",
     "passkey_cta": "Sign in with a passkey",
     "passkey_helper": "Use Face ID / Touch ID — no codes to type",
-    "passkey_not_found": "No passkey found for this account",
-    "passkey_login_failed": "We couldn't complete passkey sign-in. Please try again or use a code.",
+    "passkey_not_found": "No passkey was used. There may be none on this device yet, so sign in another way.",
     "passkey_what": "Passkeys let you sign in with your fingerprint or face instead of a password.",
     "passkey_enroll_title": "Faster login",
     "passkey_enroll_description": "Set up a passkey to sign in next time with Face ID, Touch ID, or your device fingerprint — no codes to wait for.",
@@ -1948,7 +1947,7 @@
     "passkey_title": "Confirm on this device",
     "passkey_sub": "Use your fingerprint, your face or your PIN when the device asks.",
     "passkey_fail_title": "That didn’t work here",
-    "passkey_fail_sub": "This device didn’t confirm it was you. Try once more, or get in another way.",
+    "passkey_fail_sub": "There may be no passkey for this app on this device yet. Get in another way, or try again.",
     "offer_title": "Get in faster next time?",
     "offer_sub": "Save a passkey on this device. Next time, your fingerprint, face or PIN opens the door.",
     "offer_failed": "The passkey wasn’t saved. Try once more, or leave it for another day.",
@@ -2038,7 +2037,9 @@
     "both_again": "Start again",
     "both_late_title": "That took a little long",
     "both_late_sub": "Both checks go together within 5 minutes. Start again, it’s quick.",
-    "both_done": "{{done}} of 2 checks done"
+    "both_done": "{{done}} of 2 checks done",
+    "offer_face_sub": "Take a quick selfie first. It is sent to Verifik to check it is you. Then save a passkey on this device.",
+    "offer_face_go": "Take the selfie"
   },
   "company": {
     "step": "Step {{step}} of {{total}}",

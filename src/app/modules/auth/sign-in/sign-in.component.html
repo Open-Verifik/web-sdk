@@ -117,7 +117,7 @@
 								class="mb-8 px-2 text-center text-base font-medium leading-relaxed"
 								[style.color]="project.branding.textColor || '#64748b'"
 							>
-								{{ t("login.passkey_enroll_description") }}
+								{{ t(passkeyNeedsFace ? "door.offer_face_sub" : "login.passkey_enroll_description") }}
 							</div>
 
 							<button
@@ -127,8 +127,8 @@
 								class="signin-passkey-button w-full h-12 min-h-12 rounded-xl font-semibold text-base transition-all duration-200 mb-3"
 							>
 								<span class="signin-passkey-button__content" *ngIf="!loading">
-									<mat-icon class="signin-passkey-button__icon" svgIcon="fingerprint"></mat-icon>
-									<span>{{ t("login.passkey_enroll_confirm") }}</span>
+									<mat-icon *ngIf="!passkeyNeedsFace" class="signin-passkey-button__icon" svgIcon="fingerprint"></mat-icon>
+									<span>{{ t(passkeyNeedsFace ? "door.offer_face_go" : "login.passkey_enroll_confirm") }}</span>
 								</span>
 								<mat-spinner *ngIf="loading" [diameter]="24"></mat-spinner>
 							</button>
