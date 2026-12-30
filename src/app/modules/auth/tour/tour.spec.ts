@@ -1,12 +1,17 @@
+import { TestBed } from "@angular/core/testing";
+
 import * as en from "../../../../assets/i18n/en.json";
-import { DOOR_STOPS } from "../door/tour/door-tour.data";
-import { V4_STOPS } from "../verify-v4/tour/v4-tour.data";
-import { placeOf, stopNear, stopsFor, TourStop } from "./tour";
+import { DOOR_CHAPTERS, DOOR_STOPS } from "../door/tour/door-tour.data";
+import { COMPANY_CHAPTERS, COMPANY_STOPS } from "../verify-company/tour/company-tour.data";
+import { V4_CHAPTERS, V4_STOPS } from "../verify-v4/tour/v4-tour.data";
+import { TourFrameComponent } from "./tour-frame.component";
+import { placeOf, stopNear, stopsFor, TourChapter, TourStop } from "./tour";
 
 const textOf = (key: string): unknown => key.split(".").reduce((node: any, part) => node?.[part], en);
 
 describe("Product tours", () => {
-	const tours: Record<string, TourStop[]> = { SmartAccess: DOOR_STOPS, SmartEnroll: V4_STOPS };
+	const tours: Record<string, TourStop[]> = { SmartAccess: DOOR_STOPS, SmartBusiness: COMPANY_STOPS, SmartEnroll: V4_STOPS };
+	const chapters: Record<string, TourChapter[]> = { SmartAccess: DOOR_CHAPTERS, SmartBusiness: COMPANY_CHAPTERS, SmartEnroll: V4_CHAPTERS };
 
 	Object.entries(tours).forEach(([name, stops]) => {
 		const ids = stops.map(({ id }) => id);
@@ -16,6 +21,14 @@ describe("Product tours", () => {
 
 			expect(places.filter((id) => !ids.includes(id))).toEqual([]);
 			expect(new Set(ids).size).toBe(ids.length);
+		});
+
+		it(`${name}: every page is in a flow, and every flow has only real pages`, () => {
+			const inFlows = chapters[name].flatMap((chapter) => chapter.stops);
+
+			expect(ids.filter((id) => !inFlows.includes(id))).toEqual([]);
+			expect(inFlows.filter((id) => !ids.includes(id))).toEqual([]);
+			chapters[name].forEach((chapter) => expect(new Set(chapter.stops).size).toBe(chapter.stops.length));
 		});
 
 		it(`${name}: every button is named by a text that exists`, () => {
@@ -44,5 +57,28 @@ describe("Product tours", () => {
 
 		button.className = "special";
 		expect(placeOf(button, stop, translate)).toBe("a");
+	});
+
+	it("goes through a flow with the bar, and to another flow with the page's own buttons", () => {
+		const tour = TestBed.configureTestingModule({ imports: [TourFrameComponent] }).createComponent(TourFrameComponent).componentInstance;
+
+		Object.assign(tour, { chapters: DOOR_CHAPTERS, path: "about:blank", stops: DOOR_STOPS, title: "SmartAccess" });
+		tour.ngOnInit();
+		expect(tour.chapter.id).toBe("all");
+		expect(tour.shown.length).toBe(DOOR_STOPS.length);
+
+		tour.pick(DOOR_CHAPTERS[1]);
+		tour.step(1);
+		expect(tour.at).toBe("passkey");
+
+		tour.move("codeContact");
+		expect(tour.chapter.id).toBe("code");
+
+		tour.move("open");
+		expect(tour.chapter.id).toBe("code");
+
+		tour.step(1);
+		expect(tour.chapter.id).toBe("code");
+		expect(tour.at).toBe("first");
 	});
 });

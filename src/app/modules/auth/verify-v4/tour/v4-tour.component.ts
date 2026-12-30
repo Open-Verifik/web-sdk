@@ -5,7 +5,7 @@ import { ActivatedRoute } from "@angular/router";
 import { postTour, TOUR_COLORS, TourMessage } from "../../tour/tour";
 import { TourFrameComponent } from "../../tour/tour-frame.component";
 import { V4TourPageComponent } from "./v4-tour-page.component";
-import { TourStep, V4_STOPS } from "./v4-tour.data";
+import { TourStep, V4_CHAPTERS, V4_STOPS } from "./v4-tour.data";
 
 /** A walk through every v4 page with an invented person: `/v4/tour`. */
 @Component({
@@ -15,7 +15,7 @@ import { TourStep, V4_STOPS } from "./v4-tour.data";
 	styles: [":host { display: block; }"],
 	template: `
 		<v4-tour-page *ngIf="isPage; else outside" [color]="color" [step]="step" (moved)="move($event)" (went)="move($event)"></v4-tour-page>
-		<ng-template #outside><tour-frame path="/v4/tour" title="SmartEnroll" [stops]="stops"></tour-frame></ng-template>
+		<ng-template #outside><tour-frame path="/v4/tour" title="SmartEnroll" [chapters]="chapters" [stops]="stops"></tour-frame></ng-template>
 	`,
 })
 export class V4TourComponent implements OnInit {
@@ -23,6 +23,7 @@ export class V4TourComponent implements OnInit {
 	isPage = false;
 	step: TourStep = "signup";
 
+	readonly chapters = V4_CHAPTERS;
 	readonly stops = V4_STOPS;
 
 	private readonly _route = inject(ActivatedRoute);
