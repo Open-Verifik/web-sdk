@@ -14,11 +14,12 @@ import { TourStep, V4_CHAPTERS, V4_STOPS } from "./v4-tour.data";
 	imports: [CommonModule, TourFrameComponent, V4TourPageComponent],
 	styles: [":host { display: block; }"],
 	template: `
-		<v4-tour-page *ngIf="isPage; else outside" [color]="color" [step]="step" (moved)="move($event)" (went)="move($event)"></v4-tour-page>
+		<v4-tour-page *ngIf="isPage; else outside" [backgroundStyle]="backdrop" [color]="color" [step]="step" (moved)="move($event)" (went)="move($event)"></v4-tour-page>
 		<ng-template #outside><tour-frame path="/v4/tour" title="SmartEnroll" [chapters]="chapters" [stops]="stops"></tour-frame></ng-template>
 	`,
 })
 export class V4TourComponent implements AfterViewChecked, OnInit {
+	backdrop = "solid";
 	color = TOUR_COLORS[0].color;
 	isPage = false;
 	step: TourStep = "signup";
@@ -50,6 +51,7 @@ export class V4TourComponent implements AfterViewChecked, OnInit {
 	onMessage(data: TourMessage): void {
 		if (!this.isPage || data.type !== "tour-show") return;
 
+		this.backdrop = data.backdrop;
 		this.color = data.color;
 		this.step = data.at as TourStep;
 		this._drawing = data.at;

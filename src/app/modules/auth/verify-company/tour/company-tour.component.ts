@@ -77,6 +77,7 @@ import {
 			<ng-container *ngIf="personStep as step; else notPerson">
 				<company-shell
 					*ngIf="step.isOnlyLink; else inFile"
+					[backgroundStyle]="backdrop"
 					[color]="color"
 					[project]="project"
 					[sub]="
@@ -94,6 +95,7 @@ import {
 				<ng-template #inFile>
 					<v4-tour-page
 						[canLeave]="canLeavePerson"
+						[backgroundStyle]="backdrop"
 						[color]="color"
 						[colors]="buttons"
 						country="Colombia"
@@ -143,6 +145,7 @@ import {
 				*ngIf="endingStep as step; else notEnding"
 				[asked]="asked"
 				[canLeave]="true"
+				[backgroundStyle]="backdrop"
 				[color]="color"
 				[decidedAt]="decidedAt"
 				[draft]="draft"
@@ -162,6 +165,7 @@ import {
 			<owners-page
 				*ngIf="ownersStep as step; else before"
 				[canVerify]="true"
+				[backgroundStyle]="backdrop"
 				[color]="color"
 				[draft]="draft"
 				[inviting]="invited"
@@ -179,6 +183,7 @@ import {
 				<papers-page
 					*ngIf="papersStep as step; else company"
 					[canExplain]="true"
+					[backgroundStyle]="backdrop"
 					[color]="color"
 					[differences]="differences"
 					[draft]="draft"
@@ -195,6 +200,7 @@ import {
 			</ng-template>
 			<ng-template #company>
 				<company-page
+					[backgroundStyle]="backdrop"
 					[color]="color"
 					[draft]="draft"
 					[project]="project"
@@ -212,6 +218,7 @@ import {
 })
 export class CompanyTourComponent implements AfterViewChecked, OnInit {
 	at = 0;
+	backdrop = "solid";
 	color = TOUR_COLORS[0].color;
 	draft: CompanyDraft = emptyCompany();
 	papers: Paper[] = tourPapers(0);
@@ -411,6 +418,7 @@ export class CompanyTourComponent implements AfterViewChecked, OnInit {
 		if (!this.isPage || data.type !== "tour-show") return;
 
 		this.at = Math.max(0, this.steps.findIndex(({ name }) => name === data.at));
+		this.backdrop = data.backdrop;
 		this.color = data.color;
 		this._drawing = data.at;
 		this.draft = tourDraft(this.at);

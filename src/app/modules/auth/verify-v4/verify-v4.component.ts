@@ -29,6 +29,8 @@ import { VerifySessionService } from "../verify/verify-session.service";
 import { VerifyShellComponent } from "../verify/verify-shell.component";
 import { isSameSide } from "./v4-same-side";
 import { V4ArtComponent } from "./v4-art.component";
+import { Backdrop, backdropOf, backdropPalette } from "../backdrop/backdrop";
+import { PageBackdropComponent } from "../backdrop/page-backdrop.component";
 import { v4Palette } from "./v4-palette";
 import { V4_STEP_ICONS, V4PassComponent, V4Seal, V4SealKey } from "./v4-pass.component";
 
@@ -78,6 +80,7 @@ const FLIP_MS = 2600;
 	imports: [
 		CommonModule,
 		FormsModule,
+		PageBackdropComponent,
 		TranslocoModule,
 		V4ArtComponent,
 		V4PassComponent,
@@ -136,10 +139,16 @@ export class VerifyV4Component extends VerifyShellComponent implements OnInit, O
 		super.ngOnDestroy();
 	}
 
+	get backdrop(): Backdrop {
+		return backdropOf(this.session.project?.branding?.backgroundStyle);
+	}
+
 	get palette(): Record<string, string> {
 		const branding = this.session.project?.branding;
 
-		return { ...v4Palette(branding?.buttonColor, branding?.buttonTextColor), ...this.colors };
+		const palette = v4Palette(branding?.buttonColor, branding?.buttonTextColor);
+
+		return { ...palette, ...backdropPalette(this.backdrop, palette), ...this.colors };
 	}
 
 	/** Both places are white, so a project with a light logo gives a second one for them. */
