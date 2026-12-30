@@ -180,6 +180,42 @@
 	}
 }
 
+.tour__backdrop {
+	position: relative;
+
+	select {
+		min-height: 44px;
+		padding: 8px 40px 8px 16px;
+		border: 0;
+		border-radius: 12px;
+		background: #2a2b33;
+		color: #fff;
+		font: inherit;
+		font-weight: 600;
+		appearance: none;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 3px solid #ffd23f;
+			outline-offset: 2px;
+		}
+	}
+
+	svg {
+		position: absolute;
+		top: 12px;
+		right: 12px;
+		width: 20px;
+		height: 20px;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 2.4;
+		pointer-events: none;
+	}
+}
+
 .tour__colors,
 .tour__sizes {
 	display: flex;
@@ -206,6 +242,7 @@
 
 /* On a phone the flow and the place in it share one button, between Back and Next. */
 @media (max-width: 759px) {
+	.tour__backdrop,
 	.tour__colors,
 	.tour__bar p,
 	.tour__count {

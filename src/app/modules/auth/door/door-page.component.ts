@@ -2,6 +2,7 @@ import { CommonModule } from "@angular/common";
 import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, Output, SimpleChanges, ViewEncapsulation } from "@angular/core";
 import { AvailableLangs, TranslocoModule, TranslocoService } from "@ngneat/transloco";
 
+import { PageBackdropComponent } from "../backdrop/page-backdrop.component";
 import { DOOR_ICONS } from "./door-icons";
 import { DoorBrand, doorBrand } from "./door-palette";
 import { DoorComponent, DoorWindow } from "./door.component";
@@ -33,13 +34,14 @@ const LANGUAGE_CODES: Record<string, string> = { br: "pt", cn: "zh", in: "hi", k
 @Component({
 	selector: "door-page",
 	standalone: true,
-	imports: [CommonModule, DoorComponent, TranslocoModule],
+	imports: [CommonModule, DoorComponent, PageBackdropComponent, TranslocoModule],
 	changeDetection: ChangeDetectionStrategy.OnPush,
 	// The text and buttons come from the pages that use this one, and they share these styles.
 	encapsulation: ViewEncapsulation.None,
 	styleUrls: ["./door-page.component.scss"],
 	template: `
-		<main *transloco="let t" class="door-page" [attr.data-layout]="layout" [ngStyle]="brand.palette">
+		<main *transloco="let t" class="door-page" [attr.data-backdrop]="brand.backdrop === 'solid' ? null : brand.backdrop" [attr.data-layout]="layout" [ngStyle]="brand.palette">
+			<page-backdrop *ngIf="brand.backdrop !== 'solid'" [backdrop]="brand.backdrop" [color]="brand.palette['--field']" [isDark]="brand.palette['--on'] === '#ffffff'"></page-backdrop>
 			<header class="dp-bar">
 				<label class="dp-language">
 					<span class="dp-hidden">{{ t("door.language") }}</span>

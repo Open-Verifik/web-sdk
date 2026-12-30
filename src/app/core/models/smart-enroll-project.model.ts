@@ -75,6 +75,8 @@ export interface DataProtection {
 
 export interface Branding {
 	backgroundColor: string;
+	/** What is behind the pages: `solid`, or one of the gradients and glasses worked out from `buttonColor`. */
+	backgroundStyle?: string | null;
 	buttonColor?: string;
 	buttonTextColor?: string;
 	image?: string | null;

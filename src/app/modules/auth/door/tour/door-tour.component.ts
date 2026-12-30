@@ -61,6 +61,7 @@ export class DoorTourComponent implements AfterViewChecked, OnDestroy, OnInit {
 	readonly chapters = DOOR_CHAPTERS;
 	readonly stops = DOOR_STOPS;
 
+	private _backdrop = "solid";
 	private _color = TOUR_COLORS[0].color;
 	private _drawing = "";
 	private _photo = "";
@@ -100,6 +101,7 @@ export class DoorTourComponent implements AfterViewChecked, OnDestroy, OnInit {
 	onMessage(data: TourMessage): void {
 		if (!this.isPage || data.type !== "tour-show") return;
 
+		this._backdrop = data.backdrop;
 		this._color = data.color;
 		this._stop = DOOR_STOPS.find(({ id }) => id === data.at) || DOOR_STOPS[0];
 		this._draw();
@@ -108,7 +110,7 @@ export class DoorTourComponent implements AfterViewChecked, OnDestroy, OnInit {
 
 	private readonly _draw = (): void => {
 		const stop = this._stop;
-		const brand: DoorBrand = doorBrand({ branding: { buttonColor: this._color }, name: TOUR_APP });
+		const brand: DoorBrand = doorBrand({ branding: { backgroundStyle: this._backdrop, buttonColor: this._color }, name: TOUR_APP });
 
 		this.scenes = [{ set: { brand, faceBase64: this._photo, qrDataUrl: this.qr, ...stop.set }, signIn: tourSignIn(stop), stop }];
 	};

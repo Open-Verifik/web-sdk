@@ -45,6 +45,7 @@ class TourDemoService extends DemoService {
 	template: `<verify-v4 [canLeavePage]="canLeave" [colors]="colors" [page]="insert" [side]="side" (pageLeft)="left.emit()"></verify-v4>`,
 })
 export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy {
+	@Input() backgroundStyle = "solid";
 	/** Where the document on the page comes from. */
 	@Input() country = "Mexico";
 	@Input() canLeave = false;
@@ -127,7 +128,7 @@ export class V4TourPageComponent implements AfterViewInit, OnChanges, OnDestroy 
 		const done = { status: "validated" };
 		const hasId = step === "ocrReview" || step === "selfieIntro" || step === "selfie" || step === "submitted";
 
-		session.project = { ...TOUR_PROJECT, branding: { buttonColor: this.color } } as unknown as typeof session.project;
+		session.project = { ...TOUR_PROJECT, branding: { backgroundStyle: this.backgroundStyle, buttonColor: this.color } } as unknown as typeof session.project;
 		session.screen = SCREENS[step] || (step as VerifyScreen);
 		session.busy = step === "checking";
 		session.sheet = null;

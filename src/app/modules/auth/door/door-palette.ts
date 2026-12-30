@@ -1,4 +1,5 @@
 import { contrastRatio, parseHexRgb, WCAG_AA_MIN_CONTRAST } from "../verify/verify-style";
+import { Backdrop, backdropOf, backdropPalette } from "../backdrop/backdrop";
 import { V4_DEFAULT_FIELD } from "../verify-v4/v4-palette";
 
 type Rgb = [number, number, number];
@@ -52,18 +53,25 @@ export const doorPalette = (buttonColor?: string | null): Record<string, string>
 
 export interface DoorBrand {
 	app: string;
+	backdrop: Backdrop;
 	logo: string;
 	palette: Record<string, string>;
 }
 
 interface BrandSource {
-	branding?: { buttonColor?: string; logo?: string; logoOnWhite?: string | null } | null;
+	branding?: { backgroundStyle?: string | null; buttonColor?: string; logo?: string; logoOnWhite?: string | null } | null;
 	name?: string;
 }
 
 /** What the door shows about the app. Without a project the sign stays blank. */
-export const doorBrand = (project?: BrandSource | null): DoorBrand => ({
-	app: project?.name?.trim() || "",
-	logo: project?.branding?.logoOnWhite || project?.branding?.logo || "",
-	palette: doorPalette(project?.branding?.buttonColor),
-});
+export const doorBrand = (project?: BrandSource | null): DoorBrand => {
+	const backdrop = backdropOf(project?.branding?.backgroundStyle);
+	const palette = doorPalette(project?.branding?.buttonColor);
+
+	return {
+		app: project?.name?.trim() || "",
+		backdrop,
+		logo: project?.branding?.logoOnWhite || project?.branding?.logo || "",
+		palette: { ...palette, ...backdropPalette(backdrop, palette) },
+	};
+};
