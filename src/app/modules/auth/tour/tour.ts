@@ -1,0 +1,72 @@
+import QRCode from "qrcode";
+
+/** What the product tours share. Each one draws the real pages of its product with invented people. */
+
+export interface TourStop {
+	/**
+	 * Where the page's buttons lead. A key is the text of the button in the language files, or a selector if it starts
+	 * with a dot. An empty stop leaves the button to the page itself.
+	 */
+	goes?: Record<string, string>;
+	id: string;
+	name: string;
+	/** Where the main button leads, when it is not the next stop. */
+	next?: string;
+	/** Pages that only exist on one screen size. */
+	only?: "computer" | "phone";
+}
+
+/** To the framed page: what to show. */
+export interface TourShow {
+	at: string;
+	color: string;
+	type: "tour-show";
+}
+
+/** From the framed page: a stop, or how many stops from here. */
+export type TourMessage = TourShow | { to: number | string; type: "tour-moved" } | { type: "tour-ready" };
+
+export const TOUR_COLORS = [
+	{ color: "#2642ff", name: "Blue" },
+	{ color: "#0b6e4f", name: "Green" },
+	{ color: "#ffb52e", name: "Amber" },
+	{ color: "#16141a", name: "Black" },
+];
+
+const LIVE_HOSTS = new Set(["access.verifik.co", "auth.verifik.co"]);
+
+/** The tours show invented people, so they never open on the live site. */
+export const isLiveSite = (): boolean => LIVE_HOSTS.has(window.location.hostname);
+
+export const postTour = (target: Window | null | undefined, message: TourMessage): void =>
+	target?.postMessage(message, window.location.origin);
+
+export const stopsFor = <T extends TourStop>(stops: T[], isPhone: boolean): T[] =>
+	stops.filter(({ only }) => !only || only === (isPhone ? "phone" : "computer"));
+
+/** The same stop, or the next one that this screen size has. */
+export const stopNear = (stops: TourStop[], id: string, isPhone: boolean): string => {
+	const isShown = new Set(stopsFor(stops, isPhone).map((stop) => stop.id));
+	const from = stops.findIndex((stop) => stop.id === id);
+
+	return stops.slice(Math.max(0, from)).find((stop) => isShown.has(stop.id))?.id || stops[0].id;
+};
+
+const wordsOf = (button: Element): string => ((button.querySelector("b, strong") || button).textContent || "").trim();
+
+/** The stop a button of the page leads to, or null when the stop doesn't say. */
+export const placeOf = (button: Element, stop: TourStop, translate: (key: string) => string): string | null => {
+	const words = wordsOf(button);
+	const found = Object.entries(stop.goes || {}).find(([key]) => (key.startsWith(".") ? button.matches(key) : translate(key).trim() === words));
+
+	return found ? found[1] : null;
+};
+
+/** A real QR code as a picture. It only ever says that it is a sample. */
+export const sampleQr = async (): Promise<string> => {
+	const canvas = document.createElement("canvas");
+
+	await QRCode.toCanvas(canvas, "SAMPLE OF AN INVENTED PERSON", { margin: 2, width: 440 });
+
+	return canvas.toDataURL();
+};
