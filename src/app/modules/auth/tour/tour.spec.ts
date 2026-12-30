@@ -1,4 +1,4 @@
-import { TestBed } from "@angular/core/testing";
+import { fakeAsync, TestBed, tick } from "@angular/core/testing";
 
 import * as en from "../../../../assets/i18n/en.json";
 import { DOOR_CHAPTERS, DOOR_STOPS } from "../door/tour/door-tour.data";
@@ -81,4 +81,32 @@ describe("Product tours", () => {
 		expect(tour.chapter.id).toBe("code");
 		expect(tour.at).toBe("first");
 	});
+
+	it("loads the page again when it doesn't say it drew the stop, and only then", fakeAsync(() => {
+		const tour = TestBed.configureTestingModule({ imports: [TourFrameComponent] }).createComponent(TourFrameComponent).componentInstance;
+		const replace = jasmine.createSpy("replace");
+		const contentWindow = { dispatchEvent: () => true, location: { replace } };
+
+		Object.assign(tour, { chapters: DOOR_CHAPTERS, frame: { nativeElement: { contentWindow } }, path: "/tour", stops: DOOR_STOPS });
+		tour.ngOnInit();
+		tour.onMessage({ type: "tour-ready" });
+		tour.onMessage({ at: "first", type: "tour-shown" });
+		tour.onLoad();
+		tick(20000);
+		expect(replace).not.toHaveBeenCalled();
+
+		tour.step(1);
+		tour.step(1);
+		tour.onMessage({ at: "faceContact", type: "tour-shown" });
+		tick(3000);
+		expect(replace).toHaveBeenCalledTimes(1);
+
+		// It gives up in the end, instead of loading for ever.
+		for (let i = 0; i < 5; i++) {
+			tour.onLoad();
+			tick(9000);
+		}
+		expect(replace).toHaveBeenCalledTimes(2);
+		tour.ngOnDestroy();
+	}));
 });

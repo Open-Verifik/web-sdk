@@ -30,8 +30,8 @@ export interface TourShow {
 	type: "tour-show";
 }
 
-/** From the framed page: a stop, or how many stops from here. */
-export type TourMessage = TourShow | { to: number | string; type: "tour-moved" } | { type: "tour-ready" };
+/** From the framed page: where a button leads (a stop, or how many stops from here), that it is ready, and the stop it has drawn. */
+export type TourMessage = TourShow | { to: number | string; type: "tour-moved" } | { type: "tour-ready" } | { at: string; type: "tour-shown" };
 
 export const TOUR_COLORS = [
 	{ color: "#2642ff", name: "Blue" },
@@ -40,13 +40,21 @@ export const TOUR_COLORS = [
 	{ color: "#16141a", name: "Black" },
 ];
 
+/** The listeners name it as `window:verifik-tour`. */
+export const TOUR_EVENT = "verifik-tour";
+
 const LIVE_HOSTS = new Set(["access.verifik.co", "auth.verifik.co"]);
 
 /** The tours show invented people, so they never open on the live site. */
 export const isLiveSite = (): boolean => LIVE_HOSTS.has(window.location.hostname);
 
-export const postTour = (target: Window | null | undefined, message: TourMessage): void =>
-	target?.postMessage(message, window.location.origin);
+/**
+ * Tells the other side, the bar or the page in its frame. Both are ours and on the same address, so it goes straight to
+ * the other window: something in the browser that filters `postMessage` can't leave the page behind.
+ */
+export const postTour = (target: Window | null | undefined, detail: TourMessage): void => {
+	setTimeout(() => target?.dispatchEvent(new CustomEvent(TOUR_EVENT, { detail })));
+};
 
 export const stopsFor = <T extends TourStop>(stops: T[], isPhone: boolean): T[] =>
 	stops.filter(({ only }) => !only || only === (isPhone ? "phone" : "computer"));
