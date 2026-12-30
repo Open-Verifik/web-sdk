@@ -110,7 +110,7 @@ export class SmartBiometricsComponent implements OnDestroy {
 
 		this.errorResult = this._smartEnrollService.store.biometric.remaining === 0;
 		this.errorContent = { message: "" };
-		this.selfieCapture = (this.projectFlow?.onboardingSettings?.liveness as { captureMode?: string })?.captureMode === "2d" ? "2d" : "3d";
+		this.selfieCapture = (this.projectFlow?.onboardingSettings?.liveness as { captureMode?: string })?.captureMode === "3d" ? "3d" : "2d";
 
 		this.demoModeChoice = this._demoService.demoModeChoice;
 		this.useDemoData = this.demoModeChoice === "demo";
