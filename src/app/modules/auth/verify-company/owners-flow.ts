@@ -33,10 +33,13 @@ export type OwnersAction =
 export const OWNER_SHARE = 25;
 
 export const ID_TYPES = ["ID", "PASSPORT"];
-/** In Colombia the engine tells a citizen's card from a foreigner's. */
-export const COLOMBIAN_ID_TYPES = ["CC", "CE", "PASSPORT"];
+/** In Colombia the engine tells a citizen's card from a foreigner's. There, "ID" is one from another country. */
+export const COLOMBIAN_ID_TYPES = ["CC", "CE", "PASSPORT", "ID"];
 
 export const idTypesOf = (country: string): string[] => (country === "CO" ? COLOMBIAN_ID_TYPES : ID_TYPES);
+
+/** The words for each kind of ID, under "company.owners.id". */
+export const idWordOf = (type: string, country: string): string => (country === "CO" && type === "ID" ? "ABROAD" : type);
 
 export const emptyPerson = (country = ""): PersonDraft => ({
 	documentNumber: "",
@@ -61,6 +64,27 @@ export const draftOf = (person: CompanyRepresentative): PersonDraft => ({
 	lastName: person.lastName,
 	share: String(person.ownershipPercentage || 0),
 });
+
+/** What can be part of a share: digits and one decimal mark. */
+const onlyShare = (text: string): string => {
+	const [whole, ...decimals] = text.normalize("NFKC").replace(/[^\d.,]/g, "").split(/(?=[.,])/);
+
+	return (whole || "") + decimals.map((part, index) => (index ? part.slice(1) : part)).join("");
+};
+
+/** Takes out of the box what isn't part of a share, and leaves the cursor where the person was writing. */
+export const readShare = (box: HTMLInputElement): string => {
+	const clean = onlyShare(box.value);
+
+	if (clean !== box.value) {
+		const cursor = onlyShare(box.value.slice(0, box.selectionStart ?? box.value.length)).length;
+
+		box.value = clean;
+		box.setSelectionRange(cursor, cursor);
+	}
+
+	return clean;
+};
 
 /** The number in what the person wrote: "33,3 %" is 33.3. Not a number: `null`. */
 export const shareOf = (text: string): number | null => {

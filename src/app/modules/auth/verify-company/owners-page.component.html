@@ -86,7 +86,7 @@
 				<legend>{{ t("company.owners.person.id") }}</legend>
 				<label *ngFor="let type of idTypes">
 					<input type="radio" name="documentType" [value]="type" [(ngModel)]="answers.documentType" />
-					<span>{{ t("company.owners.id." + type) }}</span>
+					<span>{{ t("company.owners.id." + idWordOf(type, draft.country)) }}</span>
 				</label>
 			</fieldset>
 			<div class="field">
@@ -111,7 +111,8 @@
 					name="share"
 					inputmode="decimal"
 					autocomplete="off"
-					[(ngModel)]="answers.share"
+					[value]="answers.share"
+					(input)="writeShare($event)"
 					[attr.aria-invalid]="missing.includes('share')"
 					aria-describedby="owner-share-note"
 				/>

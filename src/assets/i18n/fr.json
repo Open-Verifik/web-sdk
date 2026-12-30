@@ -2092,7 +2092,8 @@
         "ID": "Carte d'identité",
         "CC": "Carte de citoyenneté",
         "CE": "Carte d'étranger",
-        "PASSPORT": "Passeport"
+        "PASSPORT": "Passeport",
+        "ABROAD": "Pièce d'un autre pays"
       },
       "all": {
         "title": "Est-ce que ce sont les propriétaires ?",

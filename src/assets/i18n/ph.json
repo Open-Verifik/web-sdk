@@ -2092,7 +2092,8 @@
         "ID": "Pambansang ID",
         "CC": "Citizen card",
         "CE": "Foreigner card",
-        "PASSPORT": "Pasaporte"
+        "PASSPORT": "Pasaporte",
+        "ABROAD": "ID mula sa ibang bansa"
       },
       "all": {
         "title": "Sila ba ang mga may-ari?",

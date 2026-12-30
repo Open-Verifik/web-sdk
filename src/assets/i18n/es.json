@@ -2092,7 +2092,8 @@
         "ID": "Identificación nacional",
         "CC": "Cédula de ciudadanía",
         "CE": "Cédula de extranjería",
-        "PASSPORT": "Pasaporte"
+        "PASSPORT": "Pasaporte",
+        "ABROAD": "Identificación de otro país"
       },
       "all": {
         "title": "¿Son estos los dueños?",
