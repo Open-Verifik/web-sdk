@@ -7,9 +7,11 @@ import {
 	needsLink,
 	OwnersAction,
 	OwnersScreen,
+	ownersSeal,
 	PersonDraft,
 	PersonKind,
 	personNamed,
+	saysOtherShare,
 	shareOf,
 } from "./owners-flow";
 
@@ -33,6 +35,9 @@ export interface OwnersEngine {
 	send(person: CompanyRepresentative, by: Contact["by"]): Promise<boolean>;
 }
 
+/** Long enough to see that everyone has verified. */
+export const LAST_SEAL_MS = 2600;
+
 /** Where the person is in the owners step, and what each action does. It knows nothing about how things look. */
 export class OwnersSession {
 	draft: PersonDraft = emptyPerson();
@@ -47,6 +52,9 @@ export class OwnersSession {
 	reminded = "";
 	screen: OwnersScreen = "sign";
 
+	/** Whether someone was still missing the last time. `null`: nobody has looked yet. */
+	private _isWaiting: boolean | null = null;
+	private _leaving: ReturnType<typeof setTimeout> | null = null;
 	/** How each link last left, so it goes the same way again. */
 	private readonly _sentBy: Record<string, Contact["by"]> = {};
 
@@ -71,7 +79,30 @@ export class OwnersSession {
 		else this._show("owners");
 	}
 
+	/** Looks again each time the engine has news. With the last person verified, the next step opens by itself. */
+	watch(): void {
+		const people = this._engine.people();
+		const isWaiting = this.screen === "live" ? ownersSeal(people, this._engine.policy()) !== "done" : null;
+		const isLast = this._isWaiting === true && isWaiting === false;
+
+		this._isWaiting = isWaiting;
+		// Someone gave another share, so there is still something to read here.
+		if (!isLast || this.isBusy || people.some((person) => saysOtherShare(person) !== null)) return;
+
+		this.stop();
+		this._leaving = setTimeout(() => {
+			if (this.screen === "live" && !this.isBusy) this._next();
+		}, LAST_SEAL_MS);
+	}
+
+	/** Whoever does something meanwhile stays where they are. */
+	stop(): void {
+		if (this._leaving) clearTimeout(this._leaving);
+		this._leaving = null;
+	}
+
 	async act(action: OwnersAction): Promise<void> {
+		this.stop();
 		if (this.isBusy) return;
 
 		this.failed = [];
