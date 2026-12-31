@@ -42,6 +42,7 @@ import {
 	RegistryAnswer,
 	SealKey,
 } from "./company-flow";
+import { pictureOf } from "./company-scene";
 import { CompanyPageComponent } from "./company-page.component";
 import {
 	acceptedCountries,
@@ -88,6 +89,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 			[openUntil]="openUntil"
 			[parts]="parts"
 			[pending]="pending"
+			[picture]="picture"
 			[project]="project"
 			[representative]="signer"
 			[screen]="screen"
@@ -116,6 +118,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 				[people]="session.representatives"
 				[person]="ownersStep.draft"
 				[policy]="session.flowPolicy"
+				[picture]="picture"
 				[project]="project"
 				[registry]="seenRegistry"
 				[reminded]="ownersStep.reminded"
@@ -140,6 +143,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 				[problem]="papersStep.problem"
 				[isReviewing]="isReviewing"
 				[registry]="seenRegistry"
+				[picture]="picture"
 				[project]="project"
 				[screen]="papersStep.screen"
 				[textColor]="session.rawBranding['buttonTextColor']"
@@ -155,6 +159,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 				[countries]="countries"
 				[draft]="draft"
 				[error]="session.error || ''"
+				[picture]="picture"
 				[project]="project"
 				[registry]="seenRegistry"
 				[screen]="screen"
@@ -266,6 +271,10 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 		return this.session.representatives.find(({ _id }) => _id === this.me) || null;
 	}
 
+	get picture(): string {
+		return pictureOf(this.session.rawBranding);
+	}
+
 	get project(): string {
 		return this.session.project?.name?.trim() || "";
 	}
@@ -323,6 +332,7 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 
 	ngOnDestroy(): void {
 		this._asking?.unsubscribe();
+		this.ownersStep.stop();
 		this._destroyed.next();
 		this._destroyed.complete();
 	}
@@ -491,6 +501,7 @@ export class VerifyCompanyComponent implements DoCheck, OnInit, OnDestroy {
 			this._changes.detectChanges();
 			return;
 		}
+		if (this.isInOwners) this.ownersStep.watch();
 		if (this.isInOwners || this.isInPapers || (this.screen !== "opening" && LED_HERE.has(screen))) {
 			this._changes.detectChanges();
 			return;

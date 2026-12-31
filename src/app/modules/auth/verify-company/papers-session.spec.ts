@@ -56,6 +56,24 @@ describe("papers step", () => {
 
 	it("doesn't ask about a reading that nobody made", async () => {
 		await send();
+		expect([step.screen, step.paper?.code]).toEqual(["add", "B"]);
+	});
+
+	it("opens the next paper that is needed by itself, and the list when none is left", async () => {
+		await send({ extraction: { legalName: "Luna" } });
+		expect(step.screen).toBe("says");
+		await step.act({ do: "next" });
+		expect([step.screen, step.paper?.code]).toEqual(["add", "B"]);
+
+		engine.papers.and.returnValue([paper("A", "sent"), paper("B")]);
+		engine.send.and.resolveTo({} as any);
+		await step.act({ do: "send", file: FILE });
+		expect(step.screen).toBe("papers");
+	});
+
+	it("doesn't push a paper that isn't needed", async () => {
+		engine.papers.and.returnValue([{ ...paper("A"), isNeeded: false }, { ...paper("B"), isNeeded: false }]);
+		await send();
 		expect(step.screen).toBe("papers");
 	});
 
@@ -63,8 +81,9 @@ describe("papers step", () => {
 		await send({ fields: [], ocrSource: "gemini" });
 		expect([step.screen, step.problem]).toEqual(["problem", "unread"]);
 		await step.act({ do: "next" });
-		expect(step.screen).toBe("papers");
+		expect([step.screen, step.paper?.code]).toEqual(["add", "B"]);
 
+		engine.papers.and.returnValue([paper("A")]);
 		await send({ fields: [], ocrSource: "none" });
 		expect(step.screen).toBe("papers");
 	});
@@ -80,7 +99,7 @@ describe("papers step", () => {
 		await step.act({ code: "B", do: "add" });
 		await step.act({ do: "answer", keeps: "answer" });
 		expect(engine.answered).toHaveBeenCalledOnceWith(open);
-		expect(step.screen).toBe("papers");
+		expect([step.screen, step.paper?.code]).toEqual(["add", "A"]);
 	});
 
 	it("asks which one is right and saves once, only what the paper corrects", async () => {
@@ -97,7 +116,7 @@ describe("papers step", () => {
 
 		await step.act({ do: "answer", keeps: "answer" });
 		expect(engine.correct).toHaveBeenCalledOnceWith([jasmine.objectContaining({ field: "name", paper: "Luna Clara" })]);
-		expect(step.screen).toBe("papers");
+		expect([step.screen, step.paper?.code]).toEqual(["add", "B"]);
 	});
 
 	it("stays on the question when the correction isn't saved", async () => {
@@ -117,7 +136,7 @@ describe("papers step", () => {
 		engine.send.and.resolveTo({} as any);
 		await step.act({ do: "retry" });
 		expect(engine.send.calls.mostRecent().args[1]).toBe(FILE);
-		expect(step.screen).toBe("papers");
+		expect([step.screen, step.paper?.code]).toEqual(["add", "B"]);
 	});
 
 	it("doesn't send anything without a connection", async () => {

@@ -58,7 +58,7 @@ export class PapersSession {
 			case "back":
 				return this._back();
 			case "explain":
-				if (this.paper && (await this._engine.explain(this.paper, action.reason))) this.screen = "papers";
+				if (this.paper && (await this._engine.explain(this.paper, action.reason))) this._goOn();
 				return;
 			case "next":
 				return this._next();
@@ -92,15 +92,13 @@ export class PapersSession {
 	private _next(): void {
 		if (this.screen === "says") {
 			this._changes = [];
-			this.screen = this.differences.length ? "differs" : "papers";
+			if (this.differences.length) this.screen = "differs";
+			else this._goOn();
 			return;
 		}
 
 		// They keep a paper that nobody could read, and the reviewer looks at it.
-		if (this.screen === "problem") {
-			this.screen = "papers";
-			return;
-		}
+		if (this.screen === "problem") return this._goOn();
 
 		const next = this._engine.papers().find(hasQuestion) || nextPaper(this._engine.papers());
 
@@ -128,7 +126,16 @@ export class PapersSession {
 		// A paper that nobody read is never shown as read.
 		if (isUnread(sent)) this._show("unread");
 		else if (this.facts.length) this.screen = "says";
-		else this.screen = this.differences.length ? "differs" : "papers";
+		else if (this.differences.length) this.screen = "differs";
+		else this._goOn();
+	}
+
+	/** This paper is in. The next one that is needed opens by itself, and with none left the list shows them all. */
+	private _goOn(): void {
+		const next = nextPaper(this._engine.papers().map((paper) => (paper.code === this.code && paper.state === "missing" ? { ...paper, state: "sent" } : paper)));
+
+		this.screen = "papers";
+		if (next) void this.act({ code: next.code, do: "add" });
 	}
 
 	/** One difference at a time. What the paper corrects is saved once, at the end. */
@@ -146,7 +153,7 @@ export class PapersSession {
 		if (rest.length) return;
 
 		if (this.paper) this._engine.answered(this.paper);
-		this.screen = "papers";
+		this._goOn();
 	}
 
 	private _ask(paper: Paper): void {

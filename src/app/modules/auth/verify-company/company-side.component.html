@@ -1,4 +1,12 @@
-<aside *transloco="let t" class="side" [class.is-tall]="isTall" [class.is-hidden]="isOnlyWide">
+<aside
+	*transloco="let t"
+	class="side"
+	[attr.data-background]="background"
+	[class.is-tall]="isTall"
+	[class.is-hidden]="isOnlyWide"
+	[ngStyle]="shades"
+>
+	<company-scene *ngIf="own as drawn" [background]="drawn" [lit]="doneCount" [picture]="picture"></company-scene>
 	<svg class="side__mini" viewBox="0 0 66 60" aria-hidden="true">
 		<path fill="#c9d0e4" d="M4 14a4 4 0 0 1 4-4H26l5 6H60a4 4 0 0 1 4 4V56H4Z" />
 		<rect

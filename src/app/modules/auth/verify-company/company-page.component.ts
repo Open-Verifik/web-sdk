@@ -46,6 +46,7 @@ export class CompanyPageComponent implements OnChanges {
 	@Input() countries: string[] = [];
 	@Input() draft: CompanyDraft = emptyCompany();
 	@Input() error = "";
+	@Input() picture = "";
 	@Input() project = "";
 	@Input() registry: RegistryAnswer = null;
 	@Input() screen: CompanyScreen = "start";

@@ -10,6 +10,7 @@ import { VerifySessionService } from "../verify/verify-session.service";
 import { VerifyV4Component } from "../verify-v4/verify-v4.component";
 import { SealKey, SealState } from "./company-flow";
 import { countryCode } from "./company-profile";
+import { pictureOf } from "./company-scene";
 import { CompanyShellComponent } from "./company-shell.component";
 import { CompanySideComponent } from "./company-side.component";
 import { nameOfCountry } from "./company-words";
@@ -57,9 +58,12 @@ const HAS_NO_WAY_BACK = new Set<PersonScreen | null>(["start", "told", "passed",
 
 		<ng-template #side>
 			<company-side
+				[backgroundStyle]="session?.project?.branding?.backgroundStyle || null"
+				[color]="session?.project?.branding?.buttonColor || null"
 				[country]="country"
 				[isOnlyWide]="v4?.layout === 'camera'"
 				[name]="person?.companyName || ''"
+				[picture]="picture"
 				[project]="project"
 				[representative]="company?.representative || ''"
 				[seals]="seals"
@@ -67,6 +71,7 @@ const HAS_NO_WAY_BACK = new Set<PersonScreen | null>(["start", "told", "passed",
 				[showsSeals]="!!company"
 				[sub]="words[1] | transloco: { name: firstName, project: project }"
 				[taxNumber]="person?.taxNumber || ''"
+				[textColor]="session?.project?.branding?.buttonTextColor || null"
 				[title]="words[0] | transloco: { name: firstName, project: project }"
 			></company-side>
 		</ng-template>
@@ -144,6 +149,10 @@ export class VerifyPersonComponent implements OnDestroy {
 
 	get country(): string {
 		return nameOfCountry(countryCode(this.person?.country), this._transloco.getActiveLang());
+	}
+
+	get picture(): string {
+		return pictureOf(this.session?.project?.branding);
 	}
 
 	get project(): string {

@@ -16,8 +16,11 @@ $wide: 960px;
 	display: flex;
 	align-items: center;
 	gap: 12px;
-	height: 76px;
-	padding: 0 20px;
+	isolation: isolate;
+	height: 100px;
+	/* It goes on behind the round corners of the page. */
+	margin-bottom: -24px;
+	padding: 0 20px 24px;
 	overflow: hidden;
 	color: var(--on-field);
 }
@@ -83,7 +86,7 @@ $wide: 960px;
 
 .side.is-tall {
 	display: block;
-	height: 236px;
+	height: 260px;
 
 	.side__mini,
 	.side__project,
@@ -113,6 +116,13 @@ $wide: 960px;
 		align-items: stretch;
 		gap: 28px;
 		height: auto;
+		/* A long step scrolls, and the file stays beside it. */
+		position: sticky;
+		top: 0;
+		align-self: start;
+		min-height: 100vh;
+		min-height: 100dvh;
+		margin-bottom: 0;
 		padding: 36px clamp(24px, 3.6vw, 52px) 44px;
 
 		.side__mini,
@@ -133,14 +143,23 @@ $wide: 960px;
 
 		.side__file {
 			display: block;
-			width: min(100%, 390px, 50vh);
+			width: min(100%, 390px, 46vh);
 			margin: auto;
 			padding: 30px 0 8px;
 		}
 
 		.side__words {
+			position: relative;
 			display: block;
 		}
+	}
+
+	.side[data-background="scene"] .side__words::before {
+		content: "";
+		position: absolute;
+		inset: -26px -60px -44px;
+		z-index: -1;
+		background: var(--street-ground);
 	}
 
 	.side__title {

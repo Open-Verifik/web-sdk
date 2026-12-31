@@ -1,6 +1,6 @@
 import { BusinessFlowPolicy, CompanyRepresentative } from "../verify-business/verify-business.types";
 import { emptyPerson, PersonDraft } from "./owners-flow";
-import { OwnersEngine, OwnersSession } from "./owners-session";
+import { LAST_SEAL_MS, OwnersEngine, OwnersSession } from "./owners-session";
 
 describe("owners step", () => {
 	let engine: OwnersEngine;
@@ -143,5 +143,55 @@ describe("owners step", () => {
 		expect([step.screen, following]).toEqual(["live", true] as any);
 		await step.act({ do: "next" });
 		expect([left, following]).toEqual([["next"], false] as any);
+	});
+
+	describe("once the last person verifies", () => {
+		const verify = (...done: string[]) => {
+			people = people.map((person) => ({ ...person, kycStatus: done.includes(person._id || "") ? "COMPLETED" : "INVITED" }) as CompanyRepresentative);
+			step.watch();
+		};
+
+		beforeEach(async () => {
+			await add("iSign", "Valeria", "60");
+			await add("add", "Bruno", "40");
+			await step.act({ do: "later" });
+			jasmine.clock().install();
+			verify("Valeria");
+		});
+		afterEach(() => jasmine.clock().uninstall());
+
+		it("opens the next step by itself, once", () => {
+			verify("Valeria", "Bruno");
+			expect(left).toEqual([]);
+			jasmine.clock().tick(LAST_SEAL_MS);
+			verify("Valeria", "Bruno");
+			jasmine.clock().tick(LAST_SEAL_MS);
+			expect(left).toEqual(["next"]);
+		});
+
+		it("stays where someone is doing something, or has something to read", () => {
+			verify("Valeria", "Bruno");
+			void step.act({ do: "change" });
+			jasmine.clock().tick(LAST_SEAL_MS);
+			expect([left, step.screen]).toEqual([[], "owners"]);
+
+			void step.act({ do: "later" });
+			verify("Valeria");
+			people = people.map((person) => ({ ...person, ownAnswer: { answer: "different_share", companyShare: 40, statedShare: 10 } }));
+			verify("Valeria", "Bruno");
+			jasmine.clock().tick(LAST_SEAL_MS);
+			expect(left).toEqual([]);
+		});
+
+		it("doesn't leave when everyone had verified before", () => {
+			step.stop();
+			void step.act({ do: "change" });
+			step.watch();
+			verify("Valeria", "Bruno");
+			void step.act({ do: "later" });
+			step.watch();
+			jasmine.clock().tick(LAST_SEAL_MS);
+			expect(left).toEqual([]);
+		});
 	});
 });

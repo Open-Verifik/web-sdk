@@ -36,6 +36,7 @@ export class EndingPageComponent implements OnChanges {
 	@Input() parts: FilePart[] = [];
 	/** Who still has to verify. */
 	@Input() pending: string[] = [];
+	@Input() picture = "";
 	@Input() project = "";
 	@Input() representative = "";
 	@Input() screen: EndingScreen = "review";
