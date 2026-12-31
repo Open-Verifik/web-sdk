@@ -17,7 +17,7 @@ const TOUR_COMPANY: CompanyDraft = {
 	foundedOn: "2019-03-14",
 	name: "Tostadora Luna Clara",
 	phone: "+57 601 555 0130",
-	representative: "Valeria Montes Ruiz",
+	representative: "Maria Montes Ruiz",
 	taxNumber: "900000000-0",
 	website: "lunaclara.example",
 };
@@ -203,7 +203,7 @@ const person = (firstName: string, lastName: string, share: number, email: strin
 });
 
 const TOUR_PEOPLE: CompanyRepresentative[] = [
-	{ ...person("Valeria", "Montes Ruiz", 47, "hola@lunaclara.example"), role: "legal_representative" },
+	{ ...person("Maria", "Montes Ruiz", 47, "hola@lunaclara.example"), role: "legal_representative" },
 	person("Inés", "Cerro Alto", 28, "", "+57 300 555 0160"),
 	person("Diego", "Salas Prieto", 25, "diego@example.com"),
 ];
@@ -226,7 +226,7 @@ export const TOUR_OPEN_UNTIL = "2027-01-04T12:00:00Z";
 
 export const TOUR_EXPIRED = "2026-12-20T12:00:00Z";
 
-export const TOUR_ME = "Valeria";
+export const TOUR_ME = "Maria";
 
 export const tourPeople = (at: number): CompanyRepresentative[] => {
 	const step = TOUR_STEPS[at];
@@ -288,7 +288,7 @@ export const TOUR_FACTS: PaperFact[] = [
 	{ key: "company.name", value: "Tostadora Luna Clara Café" },
 	{ key: "company.papers.says.number", value: "SAMPLE-1208" },
 	{ key: "company.byHand.founded", value: "14/03/2019" },
-	{ key: "company.representedBy", value: "Valeria Montes Ruiz" },
+	{ key: "company.representedBy", value: "Maria Montes Ruiz" },
 ];
 
 export const TOUR_DIFFERENCES: PaperDifference[] = [{ answer: "Tostadora Luna Clara", field: "name", paper: "Tostadora Luna Clara Café" }];

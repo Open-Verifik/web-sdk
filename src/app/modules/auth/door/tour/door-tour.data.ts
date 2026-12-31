@@ -10,7 +10,7 @@ import type { FacePose } from "./door-tour-face.component";
 
 export const TOUR_APP = "Aurora Workspaces";
 
-const EMAIL = "valeria@example.com";
+const EMAIL = "maria@example.com";
 const OTHER = { "door.other": "first" };
 /** The page changes between the two by itself. */
 const CONTACTS = { "door.use_email": "", "door.use_phone": "" };
@@ -113,7 +113,7 @@ export const DOOR_STOPS: DoorStop[] = [
 		id: "linkConfirm",
 		name: "Opened in another browser",
 		page: "link",
-		set: { inspectData: { emailMasked: "v•••••a@example.com" }, state: "confirm" },
+		set: { inspectData: { emailMasked: "m•••a@example.com" }, state: "confirm" },
 	},
 	{ id: "linkRefused", name: "It wasn't them", page: "link", set: { isRefused: true, state: "confirm" } },
 	{ id: "linkOld", name: "A link that was used", next: "linkContact", page: "link", set: { projectId: "tour", state: "error" } },
@@ -263,7 +263,7 @@ export const tourSignIn = (stop: DoorStop): AuthSignInComponent => {
 		events$: new Subject(),
 		hasEmailChannel: true,
 		magicLinkCooldown: 42,
-		maskedDestination: "v•••••a@example.com",
+		maskedDestination: "m•••a@example.com",
 		onCountryCodeChange: nothing,
 		onLanguageChange: nothing,
 		project: { _id: "tour", name: TOUR_APP },
