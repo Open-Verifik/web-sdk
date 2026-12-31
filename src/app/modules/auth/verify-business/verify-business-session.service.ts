@@ -142,6 +142,9 @@ export class VerifyBusinessSessionService implements OnDestroy {
 	private _redirectTimer: ReturnType<typeof setInterval> | null = null;
 	private _queryToken?: string;
 
+	/** The first pages set this. The company file at /company uses this same session. */
+	isFirstPages = false;
+
 	constructor(
 		private _http: HttpClient,
 		private _passwordless: PasswordlessService,
@@ -205,6 +208,12 @@ export class VerifyBusinessSessionService implements OnDestroy {
 					this.rawBranding = response.data?.branding || {};
 					this.project = new Project({ ...response.data, type: "onboarding" });
 					this.projectFlow = this.project.getProjectFlowByTarget("business") || this.project.getOnboardingProjectFlow();
+
+					// The project moved to the company file. Whoever began here finishes here.
+					if (this.isFirstPages && !this.previewStyle && !effectiveToken && this.projectFlow?.enrollmentClient === "v4") {
+						void this._router.navigate(["/company", projectId], { queryParamsHandling: "preserve", replaceUrl: true });
+						return;
+					}
 
 					const defaultLang = response.data?.defaultLanguage;
 					if (typeof defaultLang === "string" && defaultLang.trim()) {

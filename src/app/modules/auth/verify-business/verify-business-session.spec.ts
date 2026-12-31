@@ -56,6 +56,43 @@ describe("VerifyBusinessSessionService", () => {
 		});
 	});
 
+	describe("a project that chose the company file", () => {
+		let went: unknown[][];
+
+		beforeEach(() => {
+			went = [];
+			mockRouter.navigate = (...to: unknown[]) => Promise.resolve(!!went.push(to));
+			mockPasswordless.requestProject = () =>
+				of({
+					data: { _id: "p1", name: "Test", projectFlows: [{ onboardingSettings: { enrollmentClient: "v4" }, target: "business", type: "onboarding" }] },
+					planCode: "pro",
+				});
+			service.isFirstPages = true;
+		});
+
+		it("sends a new visit of its old link there", () => {
+			service.open("p1");
+
+			expect(went).toEqual([[["/company", "p1"], { queryParamsHandling: "preserve", replaceUrl: true }]]);
+		});
+
+		it("lets whoever has a session finish where they began", () => {
+			service.open("p1", "a-token");
+
+			expect(went).toEqual([]);
+		});
+
+		it("doesn't move the company file itself, nor a preview of a look", () => {
+			service.isFirstPages = false;
+			service.open("p1");
+			service.isFirstPages = true;
+			service.previewStyle = "c";
+			service.open("p1");
+
+			expect(went).toEqual([]);
+		});
+	});
+
 	describe("2. Navigation & History Stack", () => {
 		it("navigates forward and tracks screen history", () => {
 			service.screen = "company";
