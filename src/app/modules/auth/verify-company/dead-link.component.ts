@@ -9,6 +9,7 @@ import { environment } from "environments/environment";
 import { Project } from "app/core/classes/project.class";
 import { PasswordlessService } from "../passwordless.service";
 import { forgetBusinessToken } from "../verify-business/verify-business-session.service";
+import { pictureOf } from "./company-scene";
 import { CompanyShellComponent } from "./company-shell.component";
 import { DeadLink, PersonAction, PersonScreen } from "./person-flow";
 import { PersonPageComponent } from "./person-page.component";
@@ -24,6 +25,7 @@ import { PersonPageComponent } from "./person-page.component";
 			*ngIf="isReady"
 			[backgroundStyle]="project?.branding?.backgroundStyle || null"
 			[color]="project?.branding?.buttonColor || null"
+			[picture]="picture"
 			[project]="project?.name || ''"
 			[sub]="
 				(isCompanys
@@ -90,6 +92,10 @@ export class DeadLinkComponent implements OnInit, OnDestroy {
 	ngOnDestroy(): void {
 		this._gone.next();
 		this._gone.complete();
+	}
+
+	get picture(): string {
+		return pictureOf(this.project?.branding);
 	}
 
 	act(action: PersonAction): void {

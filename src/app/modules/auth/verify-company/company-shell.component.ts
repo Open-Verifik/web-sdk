@@ -28,6 +28,8 @@ export class CompanyShellComponent implements OnChanges {
 	/** On a phone, shows the whole file above the question. */
 	@Input() isTall = false;
 	@Input() name = "";
+	/** The project's own, for when its background is that. */
+	@Input() picture = "";
 	@Input() project = "";
 	@Input() representative = "";
 	@Input() seals: Partial<Record<SealKey, SealState>> = {};

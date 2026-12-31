@@ -4,7 +4,7 @@ import { emptyPerson, OwnersScreen, PersonDraft, PersonKind, personNamed } from 
 import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../company-flow";
 import { EndingScreen } from "../ending-flow";
 import { PersonScreen } from "../person-flow";
-import { TourChapter, TourStop } from "../../tour/tour";
+import { TOUR_BACKDROPS, TourChapter, TourStop } from "../../tour/tour";
 import { TourStep as CameraStep } from "../../verify-v4/tour/v4-tour.data";
 
 /** An invented company, so every page can be shown without a real one. */
@@ -21,6 +21,9 @@ const TOUR_COMPANY: CompanyDraft = {
 	taxNumber: "900000000-0",
 	website: "lunaclara.example",
 };
+
+/** The street is what a project has until it picks something else. */
+export const COMPANY_BACKDROPS = [{ id: "scene", name: "Street" }, ...TOUR_BACKDROPS.map((option) => (option.id === "solid" ? { ...option, id: "plain" } : option))];
 
 export const TOUR_PROJECT = "Aurora Workspaces";
 

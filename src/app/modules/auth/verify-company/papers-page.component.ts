@@ -53,6 +53,7 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 	@Input() problem: PaperProblem | null = null;
 	/** The list leads back to the last look, not to the owners. */
 	@Input() isReviewing = false;
+	@Input() picture = "";
 	@Input() project = "";
 	@Input() registry: RegistryAnswer = null;
 	@Input() screen: PaperScreen = "papers";

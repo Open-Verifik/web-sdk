@@ -1,15 +1,19 @@
 <div *transloco="let t" class="company" [attr.data-backdrop]="look === 'solid' ? null : look" [class.is-tall]="isTall" [ngStyle]="palette">
 	<page-backdrop *ngIf="look !== 'solid'" [backdrop]="look" [color]="palette['--field']" [isDark]="palette['--on-field'] === '#ffffff'"></page-backdrop>
 	<company-side
+		[backgroundStyle]="backgroundStyle"
+		[color]="color"
 		[country]="country"
 		[isTall]="isTall"
 		[name]="name"
+		[picture]="picture"
 		[project]="project"
 		[representative]="representative"
 		[seals]="seals"
 		[sheets]="sheets"
 		[sub]="sub"
 		[taxNumber]="taxNumber"
+		[textColor]="textColor"
 		[title]="title"
 	></company-side>
 

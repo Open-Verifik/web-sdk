@@ -24,6 +24,7 @@ import { PapersPageComponent } from "../papers-page.component";
 import { postTour, TOUR_COLORS, TourMessage } from "../../tour/tour";
 import { TourFrameComponent } from "../../tour/tour-frame.component";
 import {
+	COMPANY_BACKDROPS,
 	COMPANY_CHAPTERS,
 	COMPANY_STOPS,
 	EndingTourStep,
@@ -108,6 +109,8 @@ import {
 				</ng-template>
 				<ng-template #side>
 					<company-side
+						[backgroundStyle]="backdrop"
+						[color]="color"
 						country="Colombia"
 						[isOnlyWide]="step.camera === 'front' || step.camera === 'selfie'"
 						[name]="draft.name"
@@ -212,13 +215,13 @@ import {
 		</ng-template>
 
 		<ng-template #outside>
-			<tour-frame path="/company/tour" title="SmartBusiness" [chapters]="chapters" [stops]="stops"></tour-frame>
+			<tour-frame path="/company/tour" [backdrops]="backdrops" title="SmartBusiness" [chapters]="chapters" [stops]="stops"></tour-frame>
 		</ng-template>
 	`,
 })
 export class CompanyTourComponent implements AfterViewChecked, OnInit {
 	at = 0;
-	backdrop = "solid";
+	backdrop = "scene";
 	color = TOUR_COLORS[0].color;
 	draft: CompanyDraft = emptyCompany();
 	papers: Paper[] = tourPapers(0);
@@ -227,6 +230,7 @@ export class CompanyTourComponent implements AfterViewChecked, OnInit {
 	people: CompanyRepresentative[] = [];
 	person: PersonDraft = emptyPerson();
 
+	readonly backdrops = COMPANY_BACKDROPS;
 	readonly buttons = PERSON_BUTTONS;
 	readonly companySentTo = TOUR_COMPANY_SENT_TO;
 	readonly decidedAt = TOUR_DECIDED;
