@@ -82,7 +82,7 @@ export class OwnersSession {
 	/** Looks again each time the engine has news. With the last person verified, the next step opens by itself. */
 	watch(): void {
 		const people = this._engine.people();
-		const isWaiting = this.screen === "live" ? ownersSeal(people, this._engine.policy()) !== "done" : null;
+		const isWaiting = this._someoneIsMissing();
 		const isLast = this._isWaiting === true && isWaiting === false;
 
 		this._isWaiting = isWaiting;
@@ -255,7 +255,13 @@ export class OwnersSession {
 
 	private _show(screen: OwnersScreen): void {
 		this.screen = screen;
+		// Everyone may verify before the first news arrives.
+		this._isWaiting = this._someoneIsMissing();
 		this._engine.follow(screen === "live");
+	}
+
+	private _someoneIsMissing(): boolean | null {
+		return this.screen === "live" ? ownersSeal(this._engine.people(), this._engine.policy()) !== "done" : null;
 	}
 
 	private async _work(work: () => Promise<void>): Promise<void> {
