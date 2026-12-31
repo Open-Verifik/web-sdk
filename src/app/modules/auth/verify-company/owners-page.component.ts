@@ -79,6 +79,7 @@ export class OwnersPageComponent implements OnChanges {
 	@Input() people: CompanyRepresentative[] = [];
 	@Input() person: PersonDraft = emptyPerson();
 	@Input() policy: BusinessFlowPolicy = DEFAULT_BUSINESS_FLOW_POLICY;
+	@Input() picture = "";
 	@Input() project = "";
 	@Input() registry: RegistryAnswer = null;
 	@Input() reminded = "";

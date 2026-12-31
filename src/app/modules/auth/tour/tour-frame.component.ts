@@ -85,6 +85,8 @@ const RELOADS = 2;
 })
 export class TourFrameComponent implements OnDestroy, OnInit {
 	@Input({ required: true }) chapters: TourChapter[] = [];
+	/** What its pages can have behind them. The first one is shown first. */
+	@Input() backdrops: { id: string; name: string }[] = TOUR_BACKDROPS;
 	/** The address of the tour. The page inside is the same address with `?page=1`. */
 	@Input({ required: true }) path = "";
 	@Input({ required: true }) stops: TourStop[] = [];
@@ -106,7 +108,6 @@ export class TourFrameComponent implements OnDestroy, OnInit {
 	shown: TourStop[] = [];
 	src: SafeResourceUrl | null = null;
 
-	readonly backdrops = TOUR_BACKDROPS;
 	readonly colors = TOUR_COLORS;
 
 	private readonly _sanitizer = inject(DomSanitizer);
@@ -125,6 +126,7 @@ export class TourFrameComponent implements OnDestroy, OnInit {
 	}
 
 	ngOnInit(): void {
+		this.backdrop = this.backdrops[0].id;
 		this.at = this.stops[0].id;
 		this.chapter = allPages(this.stops);
 		this.isSmall = window.innerWidth < 760;
