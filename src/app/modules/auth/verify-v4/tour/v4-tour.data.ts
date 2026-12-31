@@ -170,14 +170,14 @@ export const tourFlow = (more: Record<string, unknown> = {}): ProjectFlow =>
 export const TOUR_PERSON = {
 	agreements: true,
 	countryCode: "+52",
-	email: "valeria@example.com",
-	fullName: "Valeria Montes Ruiz",
+	email: "maria@example.com",
+	fullName: "Maria Montes Ruiz",
 	phone: "5550102030",
 	phoneGateway: "whatsapp",
 };
 
 export const TOUR_ID: Record<string, string> = {
-	fullName: "VALERIA MONTES RUIZ",
+	fullName: "MARIA MONTES RUIZ",
 	documentNumber: "SAMPLE-00000",
 	dateOfBirth: "1991-03-14",
 	expirationDate: "2030-06-02",
@@ -226,7 +226,7 @@ export const TOUR_SCENES: Partial<Record<TourStep, (page: VerifyV4Component, qr:
 		session.editingContact = true;
 	},
 	fixData: ({ session }) => {
-		session.ocrDraft["fullName"] = "VALERIA MONTES RUÍZ";
+		session.ocrDraft["fullName"] = "MARIA MONTES RUÍZ";
 		session.ocrEditing = true;
 	},
 	following: ({ session }) => (session.handoffPhase = "document"),

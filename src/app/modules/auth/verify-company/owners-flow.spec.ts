@@ -105,10 +105,10 @@ describe("owners flow", () => {
 	});
 
 	it("splits the registry's name and offers the country's IDs", () => {
-		const { firstName, lastName } = personNamed("Valeria Montes Ruiz", "MX");
+		const { firstName, lastName } = personNamed("Maria Montes Ruiz", "MX");
 
 		expect([firstName, lastName, personNamed("Ana", "MX").firstName, personNamed("", "MX").firstName]).toEqual([
-			"Valeria",
+			"Maria",
 			"Montes Ruiz",
 			"Ana",
 			"",

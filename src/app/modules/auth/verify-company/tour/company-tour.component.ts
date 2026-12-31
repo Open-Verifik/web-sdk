@@ -127,7 +127,7 @@ import {
 				<ng-template #onePerson>
 					<person-page
 						*ngIf="step.person as screen"
-						[by]="step.isMe ? '' : 'Valeria'"
+						[by]="step.isMe ? '' : 'Maria'"
 						[canReturn]="!!step.isMe"
 						[company]="draft.name"
 						[confirmedShare]="step.isMe ? null : owner.share"
