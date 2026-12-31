@@ -183,6 +183,14 @@ describe("owners step", () => {
 			expect(left).toEqual([]);
 		});
 
+		it("opens the next step when everyone verifies before the first news", () => {
+			void step.act({ do: "change" });
+			void step.act({ do: "later" });
+			verify("Valeria", "Bruno");
+			jasmine.clock().tick(LAST_SEAL_MS);
+			expect(left).toEqual(["next"]);
+		});
+
 		it("doesn't leave when everyone had verified before", () => {
 			step.stop();
 			void step.act({ do: "change" });
