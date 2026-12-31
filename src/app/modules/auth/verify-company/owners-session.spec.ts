@@ -38,7 +38,7 @@ describe("owners step", () => {
 			me: "",
 			people: () => people,
 			policy: () => policy as BusinessFlowPolicy,
-			registryName: () => "Valeria Montes",
+			registryName: () => "Maria Montes",
 			remove: async (person) => {
 				people = people.filter((one) => one !== person);
 				return true;
@@ -60,11 +60,11 @@ describe("owners step", () => {
 	it("starts with the registry's name and remembers who is filling this in", async () => {
 		expect(step.screen).toBe("sign");
 		await step.act({ do: "iSign" });
-		expect([step.screen, step.draft.firstName, step.draft.lastName]).toEqual(["person", "Valeria", "Montes"]);
-		await step.act({ do: "save", person: draft("Valeria", "60") });
+		expect([step.screen, step.draft.firstName, step.draft.lastName]).toEqual(["person", "Maria", "Montes"]);
+		await step.act({ do: "save", person: draft("Maria", "60") });
 		expect([step.screen, engine.me, people[0].role, people[0].email]).toEqual([
 			"owners",
-			"Valeria",
+			"Maria",
 			"legal_representative",
 			"hola@luna.example",
 		]);
@@ -79,12 +79,12 @@ describe("owners step", () => {
 
 	it("keeps what the person wrote when it wasn't saved", async () => {
 		saves = false;
-		await add("iSign", "Valeria", "60");
+		await add("iSign", "Maria", "60");
 		expect([step.screen, step.draft.share, engine.me]).toEqual(["person", "60", ""]);
 	});
 
 	it("sends a link only to the others who have to verify", async () => {
-		await add("iSign", "Valeria", "50");
+		await add("iSign", "Maria", "50");
 		await add("add", "Diego", "25");
 		await add("add", "Mar", "5");
 		await step.act({ do: "next" });
@@ -111,15 +111,15 @@ describe("owners step", () => {
 	});
 
 	it("takes someone out, and asks again when nobody is left", async () => {
-		await add("iSign", "Valeria", "60");
-		await step.act({ do: "edit", id: "Valeria" });
+		await add("iSign", "Maria", "60");
+		await step.act({ do: "edit", id: "Maria" });
 		expect(step.kind).toBe("me");
 		await step.act({ do: "remove" });
 		expect([step.screen, people.length, engine.me]).toEqual(["sign", 0, ""]);
 	});
 
 	it("keeps the role and the place of whoever is edited", async () => {
-		await add("iSign", "Valeria", "60");
+		await add("iSign", "Maria", "60");
 		people = [
 			{ ...people[0], isPrimaryRepresentative: false },
 			{ ...people[0], _id: "D", role: "director" },
@@ -131,7 +131,7 @@ describe("owners step", () => {
 
 	it("goes straight on when the client doesn't ask for checks", async () => {
 		policy.requireRepresentativeKyc = false;
-		await add("iSign", "Valeria", "60");
+		await add("iSign", "Maria", "60");
 		await step.act({ do: "next" });
 		expect(left).toEqual(["next"]);
 	});
@@ -152,33 +152,33 @@ describe("owners step", () => {
 		};
 
 		beforeEach(async () => {
-			await add("iSign", "Valeria", "60");
+			await add("iSign", "Maria", "60");
 			await add("add", "Bruno", "40");
 			await step.act({ do: "later" });
 			jasmine.clock().install();
-			verify("Valeria");
+			verify("Maria");
 		});
 		afterEach(() => jasmine.clock().uninstall());
 
 		it("opens the next step by itself, once", () => {
-			verify("Valeria", "Bruno");
+			verify("Maria", "Bruno");
 			expect(left).toEqual([]);
 			jasmine.clock().tick(LAST_SEAL_MS);
-			verify("Valeria", "Bruno");
+			verify("Maria", "Bruno");
 			jasmine.clock().tick(LAST_SEAL_MS);
 			expect(left).toEqual(["next"]);
 		});
 
 		it("stays where someone is doing something, or has something to read", () => {
-			verify("Valeria", "Bruno");
+			verify("Maria", "Bruno");
 			void step.act({ do: "change" });
 			jasmine.clock().tick(LAST_SEAL_MS);
 			expect([left, step.screen]).toEqual([[], "owners"]);
 
 			void step.act({ do: "later" });
-			verify("Valeria");
+			verify("Maria");
 			people = people.map((person) => ({ ...person, ownAnswer: { answer: "different_share", companyShare: 40, statedShare: 10 } }));
-			verify("Valeria", "Bruno");
+			verify("Maria", "Bruno");
 			jasmine.clock().tick(LAST_SEAL_MS);
 			expect(left).toEqual([]);
 		});
@@ -186,7 +186,7 @@ describe("owners step", () => {
 		it("opens the next step when everyone verifies before the first news", () => {
 			void step.act({ do: "change" });
 			void step.act({ do: "later" });
-			verify("Valeria", "Bruno");
+			verify("Maria", "Bruno");
 			jasmine.clock().tick(LAST_SEAL_MS);
 			expect(left).toEqual(["next"]);
 		});
@@ -195,7 +195,7 @@ describe("owners step", () => {
 			step.stop();
 			void step.act({ do: "change" });
 			step.watch();
-			verify("Valeria", "Bruno");
+			verify("Maria", "Bruno");
 			void step.act({ do: "later" });
 			step.watch();
 			jasmine.clock().tick(LAST_SEAL_MS);
