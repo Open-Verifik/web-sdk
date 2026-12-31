@@ -5,7 +5,7 @@ export const BACKDROPS = ["solid", "frost", "night", "crystal", "aurora", "silk"
 
 export type Backdrop = (typeof BACKDROPS)[number];
 
-type Tone = [lightness: number, chroma: number, hue: number];
+export type Tone = [lightness: number, chroma: number, hue: number];
 
 const INK = "#0c0a08";
 const WHITE = "#ffffff";
@@ -46,7 +46,7 @@ const toChannels = ([lightness, chroma, hue]: Tone): number[] => {
 };
 
 /** The nearest color a screen can show: it loses strength, never its hue. */
-const toHex = ([lightness, chroma, hue]: Tone): string => {
+export const toHex = ([lightness, chroma, hue]: Tone): string => {
 	let left = chroma;
 	let channels = toChannels([lightness, left, hue]);
 

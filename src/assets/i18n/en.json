@@ -11,6 +11,12 @@
   "no_more_attempts_title": "No more attempts remaining",
   "powered_by_verifik": "Powered by Verifik",
   "verify": {
+    "rail": {
+      "contact": "Contact",
+      "document": "Your ID",
+      "selfie": "Your face",
+      "done": "Done"
+    },
     "acceptedBody": "We accept these photo IDs for this project.",
     "acceptedTitle": "Accepted IDs",
     "agreementsTitle": "Review and agree",
