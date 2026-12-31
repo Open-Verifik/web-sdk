@@ -1,5 +1,7 @@
 import { contrastRatio } from "../verify/verify-style";
 import { doorProblem } from "./door-error";
+import { environment } from "environments/environment";
+
 import { ringPath, turnRingPath } from "./door-icons";
 import { forgetPerson, holdContact, isDoorOn, isDoorOnForLink, isGreetingOn, keepDesign, keepDoorForLink, keepHeldContact, knownDesign, rememberWay, rememberedWay } from "./door-memory";
 import { doorBrand, doorPalette } from "./door-palette";
@@ -115,6 +117,14 @@ describe("door", () => {
 		it("prefers the logo made for white backgrounds", () => {
 			expect(doorBrand({ branding: { logo: "a.svg", logoOnWhite: "b.svg" }, name: " Portal " })).toEqual(jasmine.objectContaining({ app: "Portal", logo: "b.svg" }));
 			expect(doorBrand(null).app).toBe("");
+		});
+
+		it("dresses Verifik's own project as Verifik, and keeps the background it chose", () => {
+			const project = { _id: environment.verifikProject, branding: { buttonColor: "#000000", logo: "a.jpeg" }, name: "Verifik Client App" };
+
+			expect(doorBrand(project)).toEqual(jasmine.objectContaining({ app: "Verifik", backdrop: "silk", logo: "" }));
+			expect(doorBrand({ ...project, branding: { backgroundStyle: "night" } }).backdrop).toBe("night");
+			expect(doorBrand({ ...project, _id: "another" }).app).toBe("Verifik Client App");
 		});
 	});
 
