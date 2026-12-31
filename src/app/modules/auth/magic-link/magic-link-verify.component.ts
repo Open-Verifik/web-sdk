@@ -78,7 +78,7 @@ export class MagicLinkVerifyComponent implements OnInit {
 			this.inspectData = res.data;
 			this.isDoor = this.isDoor || isDoorOn(params.get("style"), res.data.signInDesign);
 			this._splashScreenService.hide();
-			this.brand = doorBrand({ name: res.data.projectName, branding: res.data.branding });
+			this.brand = doorBrand({ _id: res.data.projectId || this.projectId, name: res.data.projectName, branding: res.data.branding });
 			if (!this.projectId && res.data.projectId) {
 				this.projectId = res.data.projectId;
 			}
