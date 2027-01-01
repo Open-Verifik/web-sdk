@@ -1,6 +1,7 @@
 import {
 	AuthService,
 	allowBridgeUrl,
+	bridgeOfDashboardTheyLeft,
 	bridgeUrlUsesLocalDevAppHost,
 	isAllowedExternalRedirectUrl,
 	isExactAccessAppHost,
@@ -59,6 +60,26 @@ describe("auth local-dev .app hosts", () => {
 			expect(resolveEmptySmartAgentBridge("access.verifik.co.evil.com", true)).toBe("");
 			expect(resolveEmptySmartAgentBridge("staging-access.verifik.co", true)).toBe("");
 			expect(resolveEmptySmartAgentBridge("not-access.verifik.co", true)).toBe("");
+		});
+	});
+
+	describe("bridgeOfDashboardTheyLeft", () => {
+		it("goes back to app.verifik.co only for people who came from it", () => {
+			expect(bridgeOfDashboardTheyLeft("access.verifik.co", "https://app.verifik.co/")).toBe("https://app.verifik.co/bridge");
+			for (const referrer of [
+				"",
+				"https://ai.verifik.co/",
+				"http://app.verifik.co/",
+				"https://app.verifik.co.evil.com/",
+				"https://evil.com/?https://app.verifik.co",
+				"https://app.verifik.co@evil.com/",
+			]) {
+				expect(bridgeOfDashboardTheyLeft("access.verifik.co", referrer)).toBe("");
+			}
+		});
+
+		it("leaves the sandbox alone", () => {
+			expect(bridgeOfDashboardTheyLeft("sandbox-access.verifik.co", "https://app.verifik.co/")).toBe("");
 		});
 	});
 
