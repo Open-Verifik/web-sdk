@@ -717,7 +717,6 @@
     "successful_outcome": "Matagumpay na Resulta",
     "terms_and_cond": "mga tuntunin at kondisyon",
     "liveness": {
-      "score_required": "Ang iyong liveness score ay {{score}}%. Ang minimum na kinakailangan ay {{min}}%.",
       "instructions": {
         "before_continuing": "Bago magpatuloy:",
         "look_down_and_left": "Iharap ang mukha pababa at bahagyang pakaliwa",

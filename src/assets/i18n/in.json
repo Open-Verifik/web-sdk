@@ -717,7 +717,6 @@
     "successful_outcome": "सफल परिणाम",
     "terms_and_cond": "नियम और शर्तें",
     "liveness": {
-      "score_required": "आपका लाइवनेस स्कोर {{score}}% था। न्यूनतम आवश्यक {{min}}% है।",
       "instructions": {
         "before_continuing": "जारी रखने से पहले:",
         "look_down_and_left": "चेहरा नीचे और बाईं ओर थोड़ा मोड़ें",
