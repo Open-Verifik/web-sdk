@@ -46,6 +46,8 @@ export class ProjectFlow {
 	documents?: PersonalDocuments | BusinessDocuments;
 	enrollmentClient?: "legacy" | "v2" | "v4";
 	verifyStyle?: "a" | "b" | "c" | "d" | "e" | "f";
+	/** The person came back after skipping KYC: their optional ID and selfie steps are required. */
+	kycRequired = false;
 	flowOrder?: "contact_first" | "consent_first";
 	integrations: PersonalIntegrations | BusinessIntegrations;
 	liveness: PersonalLiveness | BusinessLiveness;
@@ -231,12 +233,18 @@ export class ProjectFlow {
 			},
 			steps: {
 				basicInformation: "skip",
-				document: steps?.document || "skip",
+				document: this._kycStep(steps?.document),
 				form: "skip",
-				liveness: steps?.liveness || "skip",
+				liveness: this._kycStep(steps?.liveness),
 				signUpForm: "mandatory",
 			},
 		};
+	}
+
+	private _kycStep(step?: PersonalSteps["document"]): PersonalSteps["document"] {
+		if (this.kycRequired && step === "optional") return "mandatory";
+
+		return step || "skip";
 	}
 
 	private _determineTarget(data: SmartEnrollProjectFlow | SmartAccessProjectFlow): "personal" | "business" {
