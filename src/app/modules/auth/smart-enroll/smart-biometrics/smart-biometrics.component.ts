@@ -73,7 +73,7 @@ export class SmartBiometricsComponent implements OnDestroy {
 	demoData: any;
 	demoModeChoice: "own" | "demo" | "" = "";
 	enrollSettings: EnrollSettings;
-	errorContent: { message: string; livenessScore?: number; livenessMinScore?: number };
+	errorContent: { message: string };
 	errorResult: boolean;
 	faceIdCard: string;
 	project: Project;
@@ -185,14 +185,7 @@ export class SmartBiometricsComponent implements OnDestroy {
 			}
 
 			this.errorResult = true;
-			const livenessMinScore = this._smartEnrollService.store.biometric.livenessMinScore ?? (err?.minimumScore != null ? Number(err.minimumScore) : null);
-			const livenessScoreFromApi = err?.livenessScore;
-			const livenessScore = livenessScoreFromApi != null ? Number(livenessScoreFromApi) : parsedScore;
-			this.errorContent = {
-				message: "liveness_failed",
-				livenessScore: Number.isFinite(livenessScore) ? livenessScore : parsedScore,
-				livenessMinScore: livenessMinScore != null ? Number(livenessMinScore) : null,
-			};
+			this.errorContent = { message: "liveness_failed" };
 			return;
 		}
 

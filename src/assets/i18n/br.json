@@ -718,7 +718,6 @@
     "successful_outcome": "Resultado bem-sucedido",
     "terms_and_cond": "termos e condições",
     "liveness": {
-      "score_required": "Sua pontuação de vivacidade foi {{score}}%. O mínimo exigido é {{min}}%.",
       "instructions": {
         "before_continuing": "Antes de continuar:",
         "look_down_and_left": "Vire o rosto para baixo e para a esquerda ligeiramente",

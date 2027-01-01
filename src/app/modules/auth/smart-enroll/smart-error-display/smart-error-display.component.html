@@ -80,18 +80,6 @@
 				</div>
 			</div>
 
-			<!-- Liveness Score Card -->
-			<div class="flex items-center gap-4 p-4 rounded-xl bg-amber-50/50 border border-amber-100" *ngIf="showLivenessScoreLine">
-				<div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-100 flex items-center justify-center">
-					<mat-icon class="text-amber-600 icon-size-5" svgIcon="heroicons_outline:chart-bar"></mat-icon>
-				</div>
-				<div class="flex-1 min-w-0">
-					<p class="text-sm font-medium text-amber-900">
-						{{ t("smart_enroll.liveness.score_required", { score: livenessScorePercent, min: livenessMinScorePercent }) }}
-					</p>
-				</div>
-			</div>
-
 			<!-- Remaining Attempts Card -->
 			<div class="flex items-center gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100">
 				<div class="flex-shrink-0 w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center">

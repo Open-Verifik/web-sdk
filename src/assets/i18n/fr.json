@@ -717,7 +717,6 @@
     "successful_outcome": "Résultat positif",
     "terms_and_cond": "conditions générales",
     "liveness": {
-      "score_required": "Votre score de vivacité était de {{score}}%. Le minimum requis est {{min}}%.",
       "instructions": {
         "before_continuing": "Avant de continuer :",
         "look_down_and_left": "Tournez le visage vers le bas et légèrement à gauche",
