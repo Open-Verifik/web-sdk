@@ -1,3 +1,4 @@
+import { DoorLayout, DoorPageComponent } from "./door-page.component";
 import { contrastRatio } from "../verify/verify-style";
 import { doorProblem } from "./door-error";
 import { environment } from "environments/environment";
@@ -142,6 +143,31 @@ describe("door", () => {
 				expect(values(texts(lang)[name])).withContext(`${lang} ${name}`).toEqual(values(texts("en")[name]));
 			}
 		}
+	});
+});
+
+describe("the door while someone types", () => {
+	const page = (layout: DoorLayout): DoorPageComponent => {
+		const door: DoorPageComponent = Object.create(DoorPageComponent.prototype);
+
+		return Object.assign(door, { isTyping: false, layout });
+	};
+
+	it("gets small once a field is used, and not for a button", () => {
+		const door = page("type");
+
+		door.onFocus(document.createElement("button"));
+		expect(door.isTyping).toBeFalse();
+
+		door.onFocus(document.createElement("input"));
+		expect(door.isTyping).toBeTrue();
+	});
+
+	it("keeps its size on the other screens", () => {
+		const door = page("rest");
+
+		door.onFocus(document.createElement("input"));
+		expect(door.isTyping).toBeFalse();
 	});
 });
 
