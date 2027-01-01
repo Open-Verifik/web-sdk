@@ -2052,6 +2052,10 @@
         "failedSub": "It's still here, so you don't have to choose it again.",
         "unread": "We couldn't read this paper",
         "unreadSub": "It arrived, but we couldn't make out what it says. Try a clearer copy. If this is the best one you have, keep it and a person will look at it.",
+        "otherPaper": "This looks like another document",
+        "otherPaperSub": "We asked for: {{paper}}. Send that one. If this is the right paper, keep it and a person will look at it.",
+        "oldPaper": "This certificate looks old",
+        "oldPaperSub": "The date we read on it is {{date}}, more than 90 days ago. Send a recent one, or a clearer copy if that date is wrong. You can also keep this one, and a person will look at it.",
         "keep": "Keep this one",
         "retry": "Send it again"
       },

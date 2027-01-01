@@ -134,6 +134,7 @@ const LED_HERE = new Set<BusinessScreen>(["documents", "representatives", "revie
 				[canExplain]="session.flowPolicy.allowPartialSubmissionWithNotes"
 				[backgroundStyle]="session.rawBranding['backgroundStyle']"
 				[color]="session.rawBranding['buttonColor']"
+				[concern]="papersStep.concern"
 				[differences]="papersStep.differences"
 				[draft]="draft"
 				[error]="session.error || ''"
