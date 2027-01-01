@@ -309,6 +309,10 @@ export class AuthService {
 			return "https://staging.verifik.co/bridge";
 		}
 
+		const cameFrom = bridgeOfDashboardTheyLeft(hostname, document.referrer);
+
+		if (cameFrom) return cameFrom;
+
 		const fromEnv = allowBridgeUrl(environment.smartAgentBridgeUrl, environment.production);
 
 		if (fromEnv) return fromEnv;
@@ -380,6 +384,20 @@ export function allowBridgeUrl(bridgeUrl: string | undefined, production: boolea
 /** Sandbox project for localhost and, in the dev build only, the exact host access.app. */
 export function selectsLocalDevSandboxProject(hostname: string, production: boolean): boolean {
 	return isLocalhostHost(hostname) || (production !== true && isExactAccessAppHost(hostname));
+}
+
+/**
+ * The dashboard answers on app.verifik.co and ai.verifik.co, and a session belongs to one address.
+ * Someone who pressed Log in on app.verifik.co goes back there. Everyone else gets the default.
+ */
+export function bridgeOfDashboardTheyLeft(hostname: string, referrer: string): string {
+	if (normalizeHostname(hostname) !== "access.verifik.co") return "";
+
+	try {
+		return new URL(referrer).origin === "https://app.verifik.co" ? "https://app.verifik.co/bridge" : "";
+	} catch {
+		return "";
+	}
 }
 
 /** Fallback used only when smartAgentBridgeUrl is empty. */
