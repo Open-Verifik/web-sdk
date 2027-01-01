@@ -88,7 +88,7 @@ export const readShare = (box: HTMLInputElement): string => {
 
 /** The number in what the person wrote: "33,3 %" is 33.3. Not a number: `null`. */
 export const shareOf = (text: string): number | null => {
-	const clean = text.replace("%", "").replace(",", ".").trim();
+	const clean = text.trim().replace(/\s*%$/, "").replace(",", ".");
 
 	return /^\d{1,3}(\.\d+)?$/.test(clean) && Number(clean) <= 100 ? Number(clean) : null;
 };
