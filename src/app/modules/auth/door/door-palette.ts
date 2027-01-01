@@ -82,17 +82,17 @@ interface BrandSource {
 	name?: string;
 }
 
-/** Verifik's dashboard opens this door too. Its project is named and colored for other pages, so here it dresses as Verifik. */
+/**
+ * Verifik's dashboard opens this door too. Its project is named, colored and given a background for its sign-up pages, so
+ * here it dresses as Verifik, always on silk.
+ */
 const VERIFIK_PROJECTS = [environment.verifikProject, environment.sandboxProject];
 
-const asVerifik = (project: BrandSource): BrandSource => ({
-	branding: { backgroundStyle: project.branding?.backgroundStyle || "silk", buttonColor: V4_DEFAULT_FIELD },
-	name: "Verifik",
-});
+const AS_VERIFIK: BrandSource = { branding: { backgroundStyle: "silk", buttonColor: V4_DEFAULT_FIELD }, name: "Verifik" };
 
 /** What the door shows about the app. Without a project the sign stays blank. */
 export const doorBrand = (source?: BrandSource | null): DoorBrand => {
-	const project = source?._id && VERIFIK_PROJECTS.includes(source._id) ? asVerifik(source) : source;
+	const project = source?._id && VERIFIK_PROJECTS.includes(source._id) ? AS_VERIFIK : source;
 	const backdrop = backdropOf(project?.branding?.backgroundStyle);
 	const palette = doorPalette(project?.branding?.buttonColor);
 	const glass = backdropPalette(backdrop, palette);
