@@ -17,6 +17,7 @@ import {
 	isPendingPaper,
 	Paper,
 	PaperAction,
+	PaperConcern,
 	PaperDifference,
 	PaperFact,
 	PaperProblem,
@@ -43,6 +44,8 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 	@Input() color: string | null = null;
 	/** The paper on the screen. */
 	@Input() paper: Paper | null = null;
+	/** What a person will have to look at in the paper that was just sent. */
+	@Input() concern: PaperConcern | null = null;
 	@Input() differences: PaperDifference[] = [];
 	@Input() draft: CompanyDraft = emptyCompany();
 	@Input() error = "";
@@ -65,6 +68,8 @@ export class PapersPageComponent implements OnChanges, OnDestroy {
 
 	readonly asks = hasQuestion;
 	readonly icons = ICONS;
+	/** A paper that can stay as it is, for a person to look at. */
+	readonly canKeep = (problem: PaperProblem | null): boolean => problem === "unread" || problem === "oldPaper" || problem === "otherPaper";
 	readonly isPending = isPendingPaper;
 	readonly marks = PAPER_MARKS;
 	readonly maxMb = MAX_PAPER_MB;

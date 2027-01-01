@@ -32,6 +32,7 @@ import {
 	PapersTourStep,
 	PersonTourStep,
 	TOUR_COMPANY_SENT_TO,
+	TOUR_CONCERN,
 	TOUR_DECIDED,
 	TOUR_DIFFERENCES,
 	TOUR_FACTS,
@@ -188,6 +189,7 @@ import {
 					[canExplain]="true"
 					[backgroundStyle]="backdrop"
 					[color]="color"
+					[concern]="concern"
 					[differences]="differences"
 					[draft]="draft"
 					[facts]="facts"
@@ -236,6 +238,7 @@ export class CompanyTourComponent implements AfterViewChecked, OnInit {
 	readonly decidedAt = TOUR_DECIDED;
 	readonly openUntil = TOUR_OPEN_UNTIL;
 	readonly sentAt = TOUR_SENT;
+	readonly concern = TOUR_CONCERN;
 	readonly differences = TOUR_DIFFERENCES;
 	readonly expiredAt = TOUR_EXPIRED;
 	readonly owner = TOUR_OWNER;
