@@ -464,7 +464,7 @@ door-page {
 
 /* The text is on a sheet that goes down to the end of the page, and the door stands behind it. */
 @media (max-width: #{$computer - 1px}) {
-	.door-page:not([data-layout="type"]) {
+	.door-page {
 		.dp-text,
 		.dp-foot {
 			position: relative;
@@ -522,34 +522,12 @@ door-page {
 	}
 }
 
-[data-layout="type"] {
-	.dp-text {
-		order: 1;
-	}
-
-	.dp-stage {
-		order: 2;
-		min-height: 140px;
-		margin-top: 4px;
-
-		app-door {
-			max-height: 460px;
-		}
-	}
-
-	@media (max-width: #{$computer - 1px}) {
-		.dp-block {
-			align-items: stretch;
-			text-align: left;
-		}
-
-		.dp-link {
-			align-self: flex-start;
-		}
-
-		.dp-person {
-			justify-content: flex-start;
-		}
+/* While someone types, the door is small and the sheet goes up, so the keyboard doesn't cover the button. */
+@media (max-width: #{$computer - 1px}) {
+	.door-page.is-typing .dp-stage {
+		flex: none;
+		height: 120px;
+		min-height: 0;
 	}
 }
 
@@ -576,7 +554,7 @@ door-page {
 		padding: 14px 0 12px;
 	}
 
-	.door-page:not([data-layout="type"]) .dp-text {
+	.door-page .dp-text {
 		padding-top: 18px;
 
 		&::before {
