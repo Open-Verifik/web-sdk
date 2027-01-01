@@ -88,6 +88,29 @@ describe("papers step", () => {
 		expect(step.screen).toBe("papers");
 	});
 
+	it("says when it's another kind of paper, and never corrects the company with it", async () => {
+		await send({
+			concerns: [{ kind: "otherPaper", shown: "SALES_DOCUMENT" }],
+			discrepancies: [difference("name", "Luna", "Luna Clara")],
+			extraction: { legalName: "Luna Clara" },
+		});
+		expect([step.screen, step.problem, step.differences.length]).toEqual(["problem", "otherPaper", 0]);
+
+		await step.act({ do: "other" });
+		expect(step.screen).toBe("add");
+		await step.act({ do: "send", file: FILE });
+		await step.act({ do: "next" });
+		expect([step.screen, step.paper?.code]).toEqual(["add", "B"]);
+	});
+
+	it("says when a certificate is old, and still confirms what it says", async () => {
+		await send({ concerns: [{ issuedOn: "2019-03-14", kind: "oldPaper", maxDays: 90 }], extraction: { legalName: "Luna" } });
+		expect([step.screen, step.problem, step.concern?.issuedOn]).toEqual(["problem", "oldPaper", "2019-03-14"]);
+
+		await step.act({ do: "next" });
+		expect(step.screen).toBe("says");
+	});
+
 	it("asks what was left open before anything else, and only once", async () => {
 		const open = { ...paper("B", "sent"), differences: [{ answer: "Luna", field: "name" as const, paper: "Luna Clara" }] };
 

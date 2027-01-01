@@ -3,7 +3,7 @@ import { CorporateDocument, DocumentSlotFromApi, MissingDocumentNote, RequestedD
 
 export type PaperKind = "deed" | "tax" | "address" | "bank" | "other";
 export type PaperScreen = "papers" | "add" | "pages" | "sending" | "says" | "differs" | "problem" | "without";
-export type PaperProblem = "big" | "kind" | "broken" | "offline" | "failed" | "unread";
+export type PaperProblem = "big" | "kind" | "broken" | "offline" | "failed" | "unread" | PaperConcern["kind"];
 /** `sent`: it arrived, and a person still has to look at it. Only the reviewer approves a paper. `asked`: the reviewer wants it now. */
 export type PaperState = "asked" | "missing" | "explained" | "sent" | "approved" | "rejected";
 
@@ -24,6 +24,13 @@ export interface Paper {
 	/** Why the reviewer turned it down or asks for it, in the reviewer's words. */
 	reason: string;
 	state: PaperState;
+}
+
+/** Why a person will look at a paper that could be read: it isn't the one we asked for, or it's from long ago. */
+export interface PaperConcern {
+	/** The day on a certificate that is too old. */
+	issuedOn: string;
+	kind: "oldPaper" | "otherPaper";
 }
 
 /** What the engine read in a paper. `key` is also its text's name. */
@@ -268,6 +275,16 @@ export const factsFrom = (document: CorporateDocument | null): PaperFact[] => {
 export const isUnread = (document: CorporateDocument | null): boolean =>
 	document?.ocrData?.["ocrSource"] === "gemini" && !document.ocrData["fields"]?.length && !factsFrom(document).length;
 
+export const concernFrom = (document: CorporateDocument | null): PaperConcern | null => {
+	const found: { issuedOn?: unknown; kind?: string }[] = document?.ocrData?.["concerns"] || [];
+
+	for (const { issuedOn, kind } of found) {
+		if (kind === "oldPaper" || kind === "otherPaper") return { issuedOn: String(issuedOn || ""), kind };
+	}
+
+	return null;
+};
+
 const digits = (value: string): string => value.replace(/\D/g, "");
 
 /** A tax number with its check digit is the same number. */
@@ -278,6 +295,9 @@ const isSameNumber = (answer: string, paper: string): boolean => {
 };
 
 export const differencesFrom = (document: CorporateDocument | null): PaperDifference[] => {
+	// What another kind of paper says is no reason to change the company's answers.
+	if (concernFrom(document)?.kind === "otherPaper") return [];
+
 	const found: { declared?: unknown; extracted?: unknown; field?: string }[] = document?.ocrData?.["discrepancies"] || [];
 
 	return found.flatMap(({ declared, extracted, field }): PaperDifference[] => {

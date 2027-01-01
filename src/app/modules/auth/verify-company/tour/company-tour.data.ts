@@ -1,4 +1,4 @@
-import { Paper, PaperDifference, PaperFact, PaperProblem, PaperScreen } from "../papers-flow";
+import { Paper, PaperConcern, PaperDifference, PaperFact, PaperProblem, PaperScreen } from "../papers-flow";
 import { CompanyRepresentative } from "../../verify-business/verify-business.types";
 import { emptyPerson, OwnersScreen, PersonDraft, PersonKind, personNamed } from "../owners-flow";
 import { CompanyDraft, CompanyScreen, emptyCompany, RegistryAnswer } from "../company-flow";
@@ -125,6 +125,8 @@ export const TOUR_STEPS: TourStep[] = [
 	},
 	{ ...IN_PAPERS, name: "A paper that can't be opened", paper: "problem", problem: "broken" },
 	{ ...IN_PAPERS, name: "A paper that can't be read", paper: "problem", problem: "unread" },
+	{ ...IN_PAPERS, name: "It isn't the paper we asked for", paper: "problem", problem: "otherPaper" },
+	{ ...IN_PAPERS, name: "A certificate that is too old", paper: "problem", problem: "oldPaper" },
 	{ ...IN_PAPERS, name: "The connection drops", paper: "problem", problem: "offline" },
 	{ ...IN_PAPERS, name: "A paper they don't have", paper: "without" },
 	{ ...IN_OWNERS, kyc: ["COMPLETED", "COMPLETED", "FAILED"], name: "An owner couldn't verify", owners: "live" },
@@ -290,6 +292,8 @@ export const TOUR_FACTS: PaperFact[] = [
 	{ key: "company.byHand.founded", value: "14/03/2019" },
 	{ key: "company.representedBy", value: "Maria Montes Ruiz" },
 ];
+
+export const TOUR_CONCERN: PaperConcern = { issuedOn: "2019-03-14", kind: "oldPaper" };
 
 export const TOUR_DIFFERENCES: PaperDifference[] = [{ answer: "Tostadora Luna Clara", field: "name", paper: "Tostadora Luna Clara Café" }];
 
