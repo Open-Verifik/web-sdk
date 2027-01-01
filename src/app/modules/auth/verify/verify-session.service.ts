@@ -10,6 +10,7 @@ import { FlowOrder, ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
 import { DEFAULT_PHONE_COUNTRY_CODE } from "app/core/constants/phone-defaults";
 import { AuthService } from "app/core/auth/auth.service";
+import { redirectForCurrentHost } from "app/core/auth/panel-url";
 import { PromptTemplate } from "app/core/models/prompt-template.model";
 import { CountryOption, CountryService } from "app/core/services/country.service";
 import {
@@ -56,6 +57,7 @@ import {
 	VerifySettings,
 	shouldRetakeForMissingDocumentFace,
 } from "./verify-flow";
+import { isPortraitTooBig } from "./verify-scan";
 import { VerifyStyleId } from "./verify-style";
 import { isAllowedExternalRedirectUrl } from "app/core/auth/external-redirect.util";
 
@@ -151,6 +153,12 @@ export class VerifySessionService implements OnDestroy {
 		companyName?: string;
 		country?: string;
 		businessRegistrationId?: string;
+		firstName?: string;
+		invitedBy?: string;
+		isPrimary?: boolean;
+		ownAnswer?: { answer: string; companyShare?: number; statedShare?: number } | null;
+		share?: number;
+		taxNumber?: string;
 	} | null = null;
 	manualVerificationRequested = false;
 	mode: "auto" | "manual" = "auto";
@@ -190,7 +198,9 @@ export class VerifySessionService implements OnDestroy {
 	requireDocument = false;
 	reverifyMode = false;
 	/** The page that shows this session, so the phone opens the same one as the computer. */
-	entryPath: "verify" | "v4" = "verify";
+	entryPath: "verify" | "v4" | "company/person" = "verify";
+	/** Why that link could not be opened. */
+	personProblem: "connection" | "link" | null = null;
 	template: PromptTemplate | null = null;
 	readonly changed = new Subject<void>();
 	readonly selfieDone$ = new Subject<void>();
@@ -308,6 +318,15 @@ export class VerifySessionService implements OnDestroy {
 		);
 	}
 
+	/** A person of the new company flow stays on its pages, whatever goes wrong. */
+	get isCompanyPerson(): boolean {
+		return this.entryPath === "company/person";
+	}
+
+	get token(): string {
+		return this._token;
+	}
+
 	get sessionUrl(): string {
 		const params = new URLSearchParams();
 
@@ -352,6 +371,10 @@ export class VerifySessionService implements OnDestroy {
 		if (!this.projectFlow || !this.country || !this.category) return [];
 
 		return (this.projectFlow.promptTemplates(this.country, this.category) || []).filter((item) => item && (item._id || item.name));
+	}
+
+	hasTemplates(category: string): boolean {
+		return Boolean(this.country && this.projectFlow?.promptTemplates(this.country, category)?.length);
 	}
 
 	get checkBarcode(): boolean {
@@ -668,7 +691,10 @@ export class VerifySessionService implements OnDestroy {
 			.pipe(takeUntil(this._destroy$))
 			.subscribe({
 				next: (response) => this._applyProject(response),
-				error: () => this._fail("verify.errorBody"),
+				error: () => {
+					if (this.isCompanyPerson) this.personProblem = "connection";
+					this._fail("verify.errorBody");
+				},
 			});
 	}
 
@@ -987,7 +1013,7 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
-		const redirectUrl = this.projectFlow?.integrations?.redirectUrl;
+		const redirectUrl = redirectForCurrentHost(this.projectFlow?.integrations?.redirectUrl || "");
 
 		if (isAllowedExternalRedirectUrl(redirectUrl)) window.location.href = redirectUrl;
 	}
@@ -1105,6 +1131,8 @@ export class VerifySessionService implements OnDestroy {
 
 	retake(): void {
 		this.pending = null;
+		// A new photo of the front needs its own portrait, never the one cut from the photo being replaced.
+		if (this.captureSide === "front") this.frontDocumentFace = null;
 		this._startDocumentCapture(this.captureSide);
 	}
 
@@ -1117,10 +1145,11 @@ export class VerifySessionService implements OnDestroy {
 
 		if (this.captureSide === "front" && pendingScan.rawImage && !pendingScan.face) {
 			void this._extractFaceFromRaw(pendingScan.rawImage)
-				.then((face) => {
-					if (face) {
-						pendingScan.face = face;
-						this.frontDocumentFace = face;
+				.then((extracted) => {
+					if (extracted) {
+						pendingScan.face = extracted.face;
+						pendingScan.faceTooBig = extracted.faceTooBig;
+						this.frontDocumentFace = extracted.face;
 						this._touch();
 					}
 				})
@@ -1434,7 +1463,8 @@ export class VerifySessionService implements OnDestroy {
 	private _checkCountry(response: { data: any }): void {
 		const allowed = response.data?.allowedCountries || this.project?.allowedCountries;
 
-		if (!allowed?.length || allowed.some((country: string) => String(country).toLowerCase() === "all")) {
+		// A KYB project's countries say where its companies are registered, not where their owners are today.
+		if (this.isCompanyPerson || !allowed?.length || allowed.some((country: string) => String(country).toLowerCase() === "all")) {
 			this._loadRegistrationOrStart();
 			return;
 		}
@@ -1459,7 +1489,7 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _loadRegistrationOrStart(): void {
-		if (this._rawToken && (this.projectFlow?.target === "business" || !this._token)) {
+		if (this._rawToken && (this.isCompanyPerson || this.projectFlow?.target === "business" || !this._token)) {
 			this._http
 				.get<{ success: boolean; data: any }>(
 					`${environment.apiUrl}/v2/business-registrations/rep-kyc/${encodeURIComponent(this._rawToken)}`
@@ -1488,6 +1518,12 @@ export class VerifySessionService implements OnDestroy {
 									data.companyInfo?.legalName || data.companyInfo?.commercialName || "",
 								country: data.companyInfo?.country || "",
 								businessRegistrationId: data.businessRegistrationId,
+								firstName: data.member.firstName || "",
+								invitedBy: data.invitedBy || "",
+								isPrimary: Boolean(data.member.isPrimaryRepresentative),
+								ownAnswer: data.member.ownAnswer || null,
+								share: Number(data.member.ownershipPercentage) || 0,
+								taxNumber: data.companyInfo?.taxId || "",
 							};
 
 							if (!this.country) {
@@ -1497,7 +1533,10 @@ export class VerifySessionService implements OnDestroy {
 										c.country.toLowerCase() === companyCountry.toLowerCase() ||
 										c.code?.toLowerCase() === companyCountry.toLowerCase()
 								);
-								this.country = matchedCountry?.country || this.countries[0]?.country || "Colombia";
+								// In a Colombian company, "ID" is one from another country, so the person says which.
+								const isFromAbroad =
+									this.isCompanyPerson && matchedCountry?.code === "co" && String(data.member.documentType).toUpperCase() === "ID";
+								this.country = isFromAbroad ? "" : matchedCountry?.country || this.countries[0]?.country || "Colombia";
 							}
 							if (!this.category) {
 								const docTypeUpper = String(data.member.documentType || "").toUpperCase();
@@ -1544,6 +1583,11 @@ export class VerifySessionService implements OnDestroy {
 						this._startFresh();
 					},
 					error: (err) => {
+						if (this.isCompanyPerson) {
+							this.personProblem = [400, 401, 403, 404].includes(err?.status) ? "link" : "connection";
+							this._fail("verify.errorBody");
+							return;
+						}
 						if (this._token) {
 							this.isRepresentativeKyc = false;
 							this._fetchRegistrationByToken();
@@ -2499,10 +2543,11 @@ export class VerifySessionService implements OnDestroy {
 
 		if (!back && !this.pending.face && !this.frontDocumentFace && this.pending.rawImage) {
 			try {
-				const extractedFace = await this._extractFaceFromRaw(this.pending.rawImage);
-				if (extractedFace) {
-					this.pending.face = extractedFace;
-					this.frontDocumentFace = extractedFace;
+				const extracted = await this._extractFaceFromRaw(this.pending.rawImage);
+				if (extracted) {
+					this.pending.face = extracted.face;
+					this.pending.faceTooBig = extracted.faceTooBig;
+					this.frontDocumentFace = extracted.face;
 				}
 			} catch (e) {
 				console.warn("Document face extraction skipped:", e);
@@ -2516,6 +2561,7 @@ export class VerifySessionService implements OnDestroy {
 			shouldRetakeForMissingDocumentFace({
 				side: back ? "back" : "front",
 				hasFace: Boolean(this.pending.face || this.frontDocumentFace),
+				faceTooBig: this.pending.faceTooBig,
 				retakesUsed: this._documentFaceRetakes,
 				attemptsLeft: attemptsRemaining(settings?.documentMaxAttempts || 3, failures),
 			})
@@ -2571,6 +2617,8 @@ export class VerifySessionService implements OnDestroy {
 		}
 
 		if (this.templates?.length) return this.templates[0];
+		// Another country's template can't read this person's ID.
+		if (this.isCompanyPerson) return null;
 		const all = this.projectFlow?.promptTemplates ? this.projectFlow.promptTemplates() : [];
 		if (all.length) return all[0];
 
@@ -2767,7 +2815,7 @@ export class VerifySessionService implements OnDestroy {
 		);
 	}
 
-	private async _extractFaceFromRaw(rawImage: string): Promise<string | undefined> {
+	private async _extractFaceFromRaw(rawImage: string): Promise<{ face: string; faceTooBig: boolean } | undefined> {
 		try {
 			if (!this._isFaceModelLoaded()) {
 				await this._demo.loadModels().catch(() => {});
@@ -2788,7 +2836,9 @@ export class VerifySessionService implements OnDestroy {
 
 			const canvas = document.createElement("canvas");
 			const cropped = this._demo.cutFaceIdCard(img, box, canvas);
-			return String(cropped || "").replace(/^data:.*;base64,/, "") || undefined;
+			const face = String(cropped || "").replace(/^data:.*;base64,/, "");
+
+			return face ? { face, faceTooBig: isPortraitTooBig(box, { x: 0, y: 0, width: img.naturalWidth, height: img.naturalHeight }) } : undefined;
 		} catch (err) {
 			console.warn("Could not extract face from document:", err);
 			return undefined;
@@ -3245,6 +3295,12 @@ export class VerifySessionService implements OnDestroy {
 	}
 
 	private _loadCountries(): void {
+		// The project's list says where companies are from. Their owners can have an ID from anywhere.
+		if (this.isCompanyPerson) {
+			this.countries = this._countries.countries.filter(({ code, country }) => code && country && country.toLowerCase() !== "all");
+			return;
+		}
+
 		const flowNames = (this.projectFlow?.allowedCountries() || []).filter((country) => country);
 		const projectNames = Array.isArray(this.project?.allowedCountries)
 			? this.project!.allowedCountries.filter((c: string) => c && c.toLowerCase() !== "all")
@@ -3292,7 +3348,8 @@ export class VerifySessionService implements OnDestroy {
 							: "Driver's License",
 				country: this.country,
 				documentCategory: this.category as any,
-				requiresBackSide: this.category === "government_id",
+				// Without a template the server says, once it has the front, whether it needs the back.
+				requiresBackSide: this.isCompanyPerson ? undefined : this.category === "government_id",
 				system: true,
 				active: true,
 			} as any;

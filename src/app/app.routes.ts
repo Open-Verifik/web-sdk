@@ -8,7 +8,9 @@ export function resolveDefaultPath(hostname: string, sandboxProject: string, ver
     const useSandbox =
         hostname.includes("localhost") ||
         hostname.includes("staging-access.verifik.co") ||
-        hostname.includes("testing-access.verifik.co");
+        hostname.includes("testing-access.verifik.co") ||
+        hostname.includes("sandbox-auth.verifik.co") ||
+        hostname.includes("sandbox-access.verifik.co");
     return useSandbox ? `/sign-in/${sandboxProject}` : `/sign-in/${verifikProject}`;
 }
 
@@ -68,6 +70,10 @@ export function buildAppRoutes(isProduction: boolean, defaultPath: string, devTe
                 {
                     path: "verify-business",
                     loadChildren: () => import("app/modules/auth/verify-business/verify-business.routes"),
+                },
+                {
+                    path: "company",
+                    loadChildren: () => import("app/modules/auth/verify-company/verify-company.routes"),
                 },
                 {
                     path: "business",

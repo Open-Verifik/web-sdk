@@ -13,8 +13,8 @@ $wide: 960px;
 
 .v4 {
 	/* The face check and the HumanID page read these. */
-	--style-cta: var(--field);
-	--style-cta-text: var(--on-field);
+	--style-cta: var(--button, var(--field));
+	--style-cta-text: var(--on-button, var(--on-field));
 	--style-ink: #{$ink};
 	--style-line: #{$line};
 	--style-radius-button: 14px;
@@ -206,6 +206,16 @@ v4-art {
 	}
 }
 
+/* Another flow's side stays in sight on a phone, except behind the camera. */
+.has-side:not([data-layout="camera"]) {
+	background: var(--field);
+
+	.v4-main {
+		margin-top: 0;
+		border-radius: 24px 24px 0 0;
+	}
+}
+
 /* The step --------------------------------------------------------------------------------------------------------- */
 
 .v4-main {
@@ -335,8 +345,8 @@ v4-art {
 	padding: 12px 20px;
 	border: 0;
 	border-radius: 14px;
-	background: var(--field);
-	color: var(--on-field) !important;
+	background: var(--button, var(--field));
+	color: var(--on-button, var(--on-field)) !important;
 	font-size: 1.0625rem !important;
 	font-weight: 700 !important;
 	line-height: 1.25;
@@ -344,7 +354,7 @@ v4-art {
 	transition: background-color 0.16s, transform 0.16s;
 
 	&:hover:not(:disabled) {
-		background: var(--field-deep);
+		background: var(--button-deep, var(--field-deep));
 	}
 
 	&:active:not(:disabled) {
@@ -1536,6 +1546,11 @@ v4-art {
 		display: grid;
 		grid-template-columns: minmax(360px, 1fr) minmax(0, 1.45fr);
 		background: #fff;
+	}
+
+	.v4.has-pass.has-side {
+		grid-template-columns: minmax(400px, 1fr) minmax(0, 1.45fr);
+		background: var(--field);
 	}
 
 	.v4.has-pass .v4-side {

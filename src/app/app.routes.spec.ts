@@ -11,10 +11,12 @@ describe("appRoutes", () => {
         expect(routes.some((route) => route.path === "dev-test")).toBeTrue();
     });
 
-    it("uses sandboxProject on localhost, staging, and testing hosts", () => {
+    it("uses sandboxProject on localhost, staging, testing, and sandbox hosts", () => {
         expect(resolveDefaultPath("localhost", "sandbox-1", "prod-1")).toBe("/sign-in/sandbox-1");
         expect(resolveDefaultPath("staging-access.verifik.co", "sandbox-1", "prod-1")).toBe("/sign-in/sandbox-1");
         expect(resolveDefaultPath("testing-access.verifik.co", "sandbox-1", "prod-1")).toBe("/sign-in/sandbox-1");
+        expect(resolveDefaultPath("sandbox-auth.verifik.co", "sandbox-1", "prod-1")).toBe("/sign-in/sandbox-1");
+        expect(resolveDefaultPath("sandbox-access.verifik.co", "sandbox-1", "prod-1")).toBe("/sign-in/sandbox-1");
         expect(resolveDefaultPath("access.verifik.co", "sandbox-1", "prod-1")).toBe("/sign-in/prod-1");
     });
 });

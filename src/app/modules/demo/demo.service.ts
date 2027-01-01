@@ -1,3 +1,4 @@
+import { portraitCrop } from "app/modules/auth/verify/verify-scan";
 import { BreakpointObserver, Breakpoints } from "@angular/cdk/layout";
 import { Injectable } from "@angular/core";
 import * as faceapi from "@vladmandic/face-api";
@@ -709,22 +710,12 @@ export class DemoService {
     cutFaceIdCard(image: HTMLImageElement, face: faceapi.Box, cardIdCanvas: HTMLCanvasElement) {
         const ctx: CanvasRenderingContext2D = cardIdCanvas.getContext("2d");
 
-        let width = Math.ceil(face.width * 2);
-        let height = Math.ceil(face.height * 2);
-        let sx = Math.floor(face.x) - face.width / 2;
-        let sy = Math.floor(face.y) - face.height / 2;
+        const crop = portraitCrop(face, { x: 0, y: 0, width: image.naturalWidth, height: image.naturalHeight });
 
-        if (width > image.naturalWidth) {
-            width = image.naturalWidth;
-            height = image.naturalHeight;
-            sx = 0;
-            sy = 0;
-        }
+        cardIdCanvas.height = crop.height;
+        cardIdCanvas.width = crop.width;
 
-        cardIdCanvas.height = height;
-        cardIdCanvas.width = width;
-
-        ctx.drawImage(image, sx, sy, width, height, 0, 0, width, height);
+        ctx.drawImage(image, crop.x, crop.y, crop.width, crop.height, 0, 0, crop.width, crop.height);
 
         return cardIdCanvas.toDataURL("image/jpeg");
     }

@@ -1,0 +1,273 @@
+<company-shell
+	*transloco="let t"
+	[backgroundStyle]="backgroundStyle"
+	[canGoBack]="screen !== 'sending'"
+	[color]="color"
+	[country]="country"
+	[name]="draft.name"
+	[picture]="picture"
+	[project]="project"
+	[representative]="draft.representative"
+	[seals]="seals"
+	[sheets]="sheets"
+	[step]="2"
+	[sub]="t('company.aside.openSub')"
+	[taxNumber]="draft.taxNumber"
+	[textColor]="textColor"
+	[title]="t('company.aside.open')"
+	(back)="acted.emit({ do: 'back' })"
+>
+	<form class="body" novalidate [ngSwitch]="screen" (ngSubmit)="submit()">
+		<input #picker type="file" hidden (change)="take(picker.files)" />
+
+		<ng-container *ngSwitchCase="'papers'">
+			<div class="head">
+				<h1 tabindex="-1">
+					{{ t(isDone ? "company.papers.done" : "company.papers.title") }}
+				</h1>
+				<p>
+					{{
+						t(isDone ? "company.papers.doneSub" : "company.papers.sub", {
+							project: project,
+						})
+					}}
+				</p>
+			</div>
+			<section *ngFor="let group of groups" class="group">
+				<h2 *ngIf="!group.isNeeded">{{ t("company.papers.optional") }}</h2>
+				<ul class="papers">
+					<li *ngFor="let paper of group.papers">
+						<button type="button" [class.is-in]="!isPending(paper) && !asks(paper)" (click)="acted.emit({ do: 'add', code: paper.code })">
+							<paper-art [kind]="paper.kind"></paper-art>
+							<span class="papers__words">
+								<strong>{{ split(paper).title }}</strong>
+								<span *ngIf="asks(paper); else state" class="is-bad">{{ t("company.papers.question") }}</span>
+								<ng-template #state><span [ngSwitch]="paper.state" [class.is-bad]="paper.state === 'rejected' || paper.state === 'asked'">
+									<ng-container *ngSwitchCase="'missing'">{{ t("company.papers.why." + paper.kind) }}</ng-container>
+									<ng-container *ngSwitchCase="'asked'">
+										{{ t("company.papers.asked", { project: project })
+										}}<ng-container *ngIf="paper.reason"> “{{ paper.reason }}”</ng-container>
+									</ng-container>
+									<ng-container *ngSwitchCase="'rejected'">
+										{{ t("company.papers.rejected")
+										}}<ng-container *ngIf="paper.reason"> “{{ paper.reason }}”</ng-container>
+									</ng-container>
+									<ng-container *ngSwitchDefault>{{ t("company.papers." + paper.state) }}</ng-container>
+								</span></ng-template>
+							</span>
+							<ng-container
+								*ngTemplateOutlet="
+									icon;
+									context: {
+										$implicit: isPending(paper) || asks(paper)
+											? icons.forward
+											: paper.state === 'explained'
+												? icons.clock
+												: icons.check,
+									}
+								"
+							></ng-container>
+						</button>
+					</li>
+				</ul>
+			</section>
+			<div class="acts">
+				<button type="submit" class="main-button">
+					{{ t(isAsking ? "company.papers.answer" : isDone ? (isReviewing ? "company.continue" : "company.papers.go") : isStarted ? "company.papers.next" : "company.papers.first") }}
+				</button>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'add'">
+			<ng-container *ngIf="paper">
+				<div class="head head--name">
+					<h1 tabindex="-1">{{ split(paper).title }}</h1>
+					<p>
+						<ng-container *ngIf="split(paper).detail">{{ split(paper).detail }}. </ng-container
+						>{{ t("company.papers.why." + paper.kind) }}
+					</p>
+				</div>
+				<div
+					class="look"
+					[class.is-over]="isOver"
+					(dragover)="$event.preventDefault(); isOver = true"
+					(dragleave)="isOver = false"
+					(drop)="$event.preventDefault(); isOver = false; take($event.dataTransfer?.files)"
+				>
+					<paper-art [isMarked]="true" [kind]="paper.kind"></paper-art>
+					<div>
+						<h2>{{ t("company.papers.looks.title") }}</h2>
+						<ol>
+							<li *ngFor="let mark of marks[paper.kind]">
+								{{ t("company.papers.looks." + mark.key) }}
+							</li>
+						</ol>
+					</div>
+				</div>
+				<p class="hint">{{ t("company.papers.add.sub", { size: maxMb }) }}</p>
+				<div class="acts">
+					<button type="submit" class="main-button with-icon" [attr.aria-disabled]="isOpening">
+						<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.upload }"></ng-container>
+						{{ t(isOpening ? "company.papers.add.opening" : "company.papers.add.file") }}
+					</button>
+					<button *ngIf="takesPhotos" type="button" class="plain-button with-icon" (click)="choose(true)">
+						<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.camera }"></ng-container>
+						{{ t("company.papers.add.photos") }}
+					</button>
+					<div class="links" *ngIf="canExplain && paper.isNeeded">
+						<button type="button" (click)="acted.emit({ do: 'without' })">
+							{{ t("company.papers.add.without") }}
+						</button>
+					</div>
+				</div>
+			</ng-container>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'pages'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.papers.pages.title") }}</h1>
+				<p>{{ t("company.papers.pages.sub") }}</p>
+			</div>
+			<ol class="pages">
+				<li *ngFor="let page of pages; let i = index">
+					<img [src]="page.url" [alt]="t('company.papers.pages.page', { number: i + 1 })" />
+					<span aria-hidden="true">{{ i + 1 }}</span>
+					<button type="button" [attr.aria-label]="t('company.papers.pages.remove', { number: i + 1 })" (click)="remove(i)">
+						<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.remove }"></ng-container>
+					</button>
+				</li>
+			</ol>
+			<div class="acts">
+				<button type="submit" class="main-button">
+					{{ t("company.papers.pages.send") }}
+				</button>
+				<button type="button" class="plain-button" [attr.aria-disabled]="isOpening" (click)="choose(takesPhotos)">
+					{{ t(isOpening ? "company.papers.add.opening" : "company.papers.pages.more") }}
+				</button>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'sending'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.papers.sending.title") }}</h1>
+				<p>{{ t("company.papers.sending.sub") }}</p>
+			</div>
+			<div class="stage">
+				<paper-art [kind]="paper?.kind || 'other'"></paper-art>
+			</div>
+			<p class="working" role="status">
+				<span class="spinner"></span>
+				{{ t("company.papers.sending.now") }}
+			</p>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'says'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.papers.says.title") }}</h1>
+				<p>{{ t("company.papers.says.sub") }}</p>
+			</div>
+			<dl class="facts">
+				<div *ngFor="let fact of facts">
+					<dt>{{ t(fact.key) }}</dt>
+					<dd>{{ shown(fact.value) }}</dd>
+				</div>
+			</dl>
+			<div class="acts">
+				<button type="submit" class="main-button">
+					{{ t("company.papers.says.yes") }}
+				</button>
+				<div class="links">
+					<button type="button" (click)="acted.emit({ do: 'other' })">
+						{{ t("company.papers.says.other") }}
+					</button>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'differs'">
+			<ng-container *ngIf="differences[0] as difference">
+				<div class="head">
+					<h1 tabindex="-1">
+						{{ t("company.papers.differs." + difference.field) }}
+					</h1>
+					<p>{{ t("company.papers.differs.sub") }}</p>
+				</div>
+				<div class="choices">
+					<button type="button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'answer', keeps: 'answer' })">
+						<span>{{ t("company.papers.differs.answer") }}</span>
+						<strong>{{ difference.answer }}</strong>
+					</button>
+					<button type="button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'answer', keeps: 'paper' })">
+						<span>{{ t("company.papers.differs.paper") }}</span>
+						<strong>{{ difference.paper }}</strong>
+					</button>
+				</div>
+				<div class="acts">
+					<ng-container *ngTemplateOutlet="failure"></ng-container>
+					<button type="button" class="plain-button" (click)="acted.emit({ do: 'other' })">
+						{{ t("company.papers.says.other") }}
+					</button>
+				</div>
+			</ng-container>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'problem'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.papers.problem." + problem) }}</h1>
+				<p>
+					{{ t("company.papers.problem." + problem + "Sub", { size: maxMb }) }}
+				</p>
+			</div>
+			<div class="stage stage--bad">
+				<paper-art [kind]="paper?.kind || 'other'"></paper-art>
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.alert }"></ng-container>
+			</div>
+			<div class="acts">
+				<button
+					*ngIf="problem === 'offline' || problem === 'failed'; else another"
+					type="button"
+					class="main-button"
+					(click)="acted.emit({ do: 'retry' })"
+				>
+					{{ t("company.papers.problem.retry") }}
+				</button>
+				<ng-template #another>
+					<button type="button" class="main-button" (click)="acted.emit({ do: 'other' })">
+						{{ t("company.papers.says.other") }}
+					</button>
+					<button *ngIf="problem === 'unread'" type="button" class="plain-button" (click)="acted.emit({ do: 'next' })">
+						{{ t("company.papers.problem.keep") }}
+					</button>
+				</ng-template>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'without'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.papers.without.title") }}</h1>
+				<p>{{ t("company.papers.without.sub", { project: project }) }}</p>
+			</div>
+			<div class="choices">
+				<button
+					*ngFor="let reason of reasons"
+					type="button"
+					[attr.aria-disabled]="busy"
+					(click)="busy || acted.emit({ do: 'explain', reason: reason.value })"
+				>
+					<strong>{{ t(reason.key) }}</strong>
+				</button>
+			</div>
+			<ng-container *ngTemplateOutlet="failure"></ng-container>
+		</ng-container>
+	</form>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+			<path [attr.d]="path" />
+		</svg>
+	</ng-template>
+
+	<ng-template #failure>
+		<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+	</ng-template>
+</company-shell>

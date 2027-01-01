@@ -1,0 +1,1 @@
+"use strict";(self.webpackChunkfuse=self.webpackChunkfuse||[]).push([[9158],{9158:(t,s,n)=>{n.r(s),n.d(s,{default:()=>u});const u=[{path:":projectId",component:n(5580).n}]}}]);

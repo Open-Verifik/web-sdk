@@ -1,0 +1,251 @@
+<div class="body" *transloco="let t" [ngSwitch]="screen">
+	<ng-container *ngSwitchCase="'start'">
+		<div class="head">
+			<h1 tabindex="-1">{{ by ? t("company.person.start.title", { by: by, name: firstName }) : t("company.person.start.titleNoOne", { name: firstName }) }}</h1>
+			<p>{{ t("company.person.start.sub", { company: company, project: project }) }}</p>
+		</div>
+		<ng-container *ngTemplateOutlet="asks"></ng-container>
+		<div class="acts">
+			<button type="button" class="main-button" (click)="acted.emit({ do: 'next' })">{{ t("company.start.go") }}</button>
+			<div class="links">
+				<button type="button" (click)="acted.emit({ do: 'stranger' })">{{ t("company.person.start.unknown") }}</button>
+			</div>
+		</div>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'share'">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("company.person.share.title", { company: company, share: share }) }}</h1>
+		</div>
+		<div class="share">
+			<owner-ring [initials]="initials" [share]="share"></owner-ring>
+			<p>
+				<b>{{ share }}%</b>{{ name }}
+			</p>
+		</div>
+		<div class="acts">
+			<ng-container *ngTemplateOutlet="failure"></ng-container>
+			<button type="button" class="main-button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'next' })">
+				{{ t(busy ? "company.contact.saving" : "company.person.share.yes") }}
+			</button>
+			<button type="button" class="plain-button" (click)="acted.emit({ do: 'otherShare' })">{{ t("company.person.share.other") }}</button>
+			<div class="links">
+				<button type="button" (click)="acted.emit({ do: 'stranger' })">{{ t("company.person.share.no") }}</button>
+			</div>
+		</div>
+	</ng-container>
+
+	<form *ngSwitchCase="'otherShare'" class="body" novalidate (ngSubmit)="sendShare()">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("company.person.otherShare.title") }}</h1>
+			<p>{{ t("company.person.otherShare.sub", { project: project }) }}</p>
+		</div>
+		<div class="field field--big">
+			<label for="person-share">{{ t("company.owners.person.share") }}</label>
+			<input
+				id="person-share"
+				name="share"
+				inputmode="decimal"
+				autocomplete="off"
+				[value]="written"
+				(input)="writeShare($event)"
+				[attr.aria-invalid]="isShareWrong"
+				[attr.aria-describedby]="isShareWrong ? 'person-share-error' : null"
+			/>
+			<p id="person-share-error" class="error" *ngIf="isShareWrong">{{ t("company.person.otherShare.error", { share: share }) }}</p>
+		</div>
+		<div class="acts">
+			<ng-container *ngTemplateOutlet="failure"></ng-container>
+			<button type="submit" class="main-button" [attr.aria-disabled]="busy">{{ t(busy ? "company.contact.saving" : "company.continue") }}</button>
+		</div>
+	</form>
+
+	<ng-container *ngSwitchCase="'stranger'">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("company.person.stranger.title") }}</h1>
+			<p>{{ t("company.person.stranger.sub", { project: project }) }}</p>
+		</div>
+		<div class="denials">
+			<button *ngFor="let denial of denials" type="button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'deny', answer: denial.answer })">
+				<span class="box"><ng-container *ngTemplateOutlet="icon; context: { $implicit: denial.icon }"></ng-container></span>
+				<span>
+					<strong>{{ t("company.person.stranger." + denial.key) }}</strong>
+					{{ t("company.person.stranger." + denial.key + "Sub") }}
+				</span>
+			</button>
+		</div>
+		<div class="acts">
+			<ng-container *ngTemplateOutlet="failure"></ng-container>
+			<div class="links">
+				<button type="button" (click)="acted.emit({ do: 'back' })">{{ t("company.person.stranger.back") }}</button>
+			</div>
+		</div>
+	</ng-container>
+
+	<div *ngSwitchCase="'told'" class="head">
+		<h1 tabindex="-1">{{ t("company.person.told.title") }}</h1>
+		<p>{{ t("company.person.told.sub") }}</p>
+	</div>
+
+	<ng-container *ngSwitchCase="'you'">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("v4.consentTitle") }}</h1>
+			<p>{{ isMe || !by ? t("company.person.you.sub", { project: project }) : t("company.person.you.subBy", { by: by, project: project }) }}</p>
+		</div>
+		<ng-container *ngTemplateOutlet="asks"></ng-container>
+		<div class="acts">
+			<p class="legal">
+				{{ t("verify.consentRow3") }}
+				<a *ngIf="privacyUrl" [href]="privacyUrl" target="_blank" rel="noopener">{{ t("verify.privacyPolicy") }}</a>
+			</p>
+			<button type="button" class="main-button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'agree' })">{{ t("verify.agree") }}</button>
+			<div class="links">
+				<button type="button" *ngIf="hasId" (click)="acted.emit({ do: 'ids' })">{{ t("v4.consentDocLink") }}</button>
+				<button type="button" (click)="acted.emit({ do: 'decline' })">{{ t("verify.decline") }}</button>
+			</div>
+		</div>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'declined'">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("verify.declineTitle") }}</h1>
+			<p>{{ t("verify.declineBody") }}</p>
+		</div>
+		<div class="acts">
+			<button type="button" class="main-button" (click)="acted.emit({ do: 'back' })">{{ t("company.back") }}</button>
+		</div>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'passed'">
+		<div class="head" role="status">
+			<h1 tabindex="-1">{{ t("company.person.passed.title", { name: firstName }) }}</h1>
+			<p>{{ t(isMe ? "company.person.passed.subMe" : by ? "company.person.passed.subBy" : "company.person.passed.sub", { by: by, project: project }) }}</p>
+		</div>
+		<ul class="rows">
+			<li *ngIf="confirmedShare !== null">
+				<ng-container *ngTemplateOutlet="tick"></ng-container>
+				<div>
+					<strong>{{ t("company.person.passed.share") }}</strong>
+					<span>{{ t("company.person.passed.shareSub", { share: confirmedShare }) }}</span>
+				</div>
+			</li>
+			<li>
+				<ng-container *ngTemplateOutlet="tick"></ng-container>
+				<div>
+					<strong>{{ t(hasId && hasFace ? "company.start.you" : hasId ? "v4.seal.document" : "v4.seal.selfie") }}</strong>
+					<span *ngIf="hasId && hasFace">{{ t("company.person.passed.match") }}</span>
+				</div>
+			</li>
+		</ul>
+		<ng-container *ngTemplateOutlet="goBack"></ng-container>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'received'">
+		<div class="head" role="status">
+			<h1 tabindex="-1">{{ t("company.person.received.title", { name: firstName }) }}</h1>
+			<p>{{ t("company.person.received.sub", { project: project }) }}</p>
+		</div>
+		<ng-container *ngTemplateOutlet="goBack"></ng-container>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'failed'">
+		<div class="head" role="status">
+			<h1 tabindex="-1">{{ t("company.person.failed.title") }}</h1>
+			<p>{{ t(isMe ? "company.person.failed.subMe" : by ? "company.person.failed.subBy" : "company.linkOver.sub", { by: by, project: project }) }}</p>
+		</div>
+		<ul class="tips">
+			<li *ngIf="hasId">{{ t("company.person.failed.id") }}</li>
+			<li *ngIf="hasFace">{{ t("company.person.failed.face") }}</li>
+		</ul>
+		<ng-container *ngTemplateOutlet="goBack"></ng-container>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'expired'">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("company.person.expired.title") }}</h1>
+			<p *ngIf="until">{{ t("company.person.expired.until", { date: until }) }}</p>
+		</div>
+		<p class="note">
+			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.mail }"></ng-container>
+			<span>{{ sentTo ? t("company.person.expired.to", { to: sentTo }) : t("company.end.expired.to") }}</span>
+		</p>
+		<div class="acts">
+			<ng-container *ngTemplateOutlet="failure"></ng-container>
+			<button type="button" class="main-button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'renew' })">
+				{{ t(busy ? "company.owners.links.sending" : "company.person.expired.go") }}
+			</button>
+			<div class="links" *ngIf="canStartOver">
+				<button type="button" (click)="busy || acted.emit({ do: 'another' })">{{ t("company.end.another") }}</button>
+			</div>
+		</div>
+	</ng-container>
+
+	<ng-container *ngSwitchCase="'renewed'">
+		<div class="head" role="status">
+			<h1 tabindex="-1">{{ t("company.person.renewed.title") }}</h1>
+			<p>{{ t("company.person.renewed.sub", { to: sentTo }) }}</p>
+		</div>
+		<p class="note" *ngIf="channel === 'email'">
+			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.clock }"></ng-container>
+			<span>{{ t("company.person.renewed.spam") }}</span>
+		</p>
+	</ng-container>
+
+	<div *ngSwitchCase="'replaced'" class="head">
+		<h1 tabindex="-1">{{ t("company.linkOver.title") }}</h1>
+		<p>{{ t("company.person.replaced.sub", { project: project }) }}</p>
+	</div>
+
+	<div *ngSwitchCase="'linkOver'" class="head">
+		<h1 tabindex="-1">{{ t("company.linkOver.title") }}</h1>
+		<p>{{ project ? t("company.linkOver.sub", { project: project }) : t("company.person.replaced.subNoOne") }}</p>
+	</div>
+
+	<ng-container *ngSwitchCase="'cannotOpen'">
+		<div class="head">
+			<h1 tabindex="-1">{{ t("company.person.cannotOpen") }}</h1>
+			<p>{{ t("company.cannotOpen.sub") }}</p>
+		</div>
+		<div class="acts">
+			<button type="button" class="main-button" (click)="acted.emit({ do: 'retry' })">{{ t("company.noAnswer.retry") }}</button>
+		</div>
+	</ng-container>
+
+	<ng-template #asks>
+		<ul class="rows">
+			<li *ngIf="hasId">
+				<span class="box"><ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.id }"></ng-container></span>
+				<strong>{{ t("v4.consentDocTitle") }}</strong>
+			</li>
+			<li *ngIf="hasFace">
+				<span class="box"><ng-container *ngTemplateOutlet="icon; context: { $implicit: face }"></ng-container></span>
+				<div>
+					<strong>{{ t("v4.consentFaceTitle") }}</strong>
+					<span>{{ t("v4.consentFaceBody") }}</span>
+				</div>
+			</li>
+		</ul>
+	</ng-template>
+
+	<ng-template #goBack>
+		<div class="computer" *ngIf="isPhoneOfComputer">
+			<strong>{{ t("verify.returnToComputerTitle") }}</strong>
+			<p>{{ t("verify.returnToComputerBody") }}</p>
+		</div>
+		<div class="acts" *ngIf="canReturn">
+			<button type="button" class="main-button" (click)="acted.emit({ do: 'return' })">{{ t("company.person.return") }}</button>
+		</div>
+	</ng-template>
+
+	<ng-template #tick>
+		<span class="dot dot--done"><ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.check }"></ng-container></span>
+	</ng-template>
+
+	<ng-template #failure>
+		<p class="error" role="alert" *ngIf="error">{{ t(error) }}</p>
+	</ng-template>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>
+	</ng-template>
+</div>

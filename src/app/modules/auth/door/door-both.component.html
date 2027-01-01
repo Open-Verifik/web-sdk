@@ -1,0 +1,98 @@
+<door-page
+	*transloco="let t"
+	[brand]="brand"
+	[isOpen]="screen === 'open'"
+	[layout]="layout"
+	[screen]="screen + (screen === 'contact' ? signIn.typeLogin : '')"
+	[checksDone]="done"
+	[window]="window"
+	(languageChange)="signIn.onLanguageChange($event)"
+>
+	<div class="dp-block" [ngSwitch]="screen">
+		<ng-container *ngSwitchCase="'loading'">
+			<h1 tabindex="-1" role="status">{{ t("door.loading") }}</h1>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'home'">
+			<h1 tabindex="-1">{{ isReturning ? t("door.hello") : t("door.both_title", { app: brand.app }) }}</h1>
+			<p *ngIf="isReturning && isContactValid" class="dp-person">
+				<b>{{ signIn.maskedDestination }}</b>
+				<button class="dp-link" type="button" (click)="forget()">{{ t("door.not_you") }}</button>
+			</p>
+			<button class="dp-main" type="button" (click)="openDoor()">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.key" /></svg>{{ t("door.both_open") }}
+			</button>
+			<p class="dp-sub dp-sub--small">{{ t("door.both_note") }}</p>
+			<button *ngIf="canSaveFirstPasskey" class="dp-link" type="button" (click)="startWithHumanId()">{{ t("door.both_no_passkey") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'passkey'">
+			<h1 tabindex="-1">{{ t("door.passkey_title") }}</h1>
+			<p class="dp-sub">{{ t("door.passkey_sub") }}</p>
+			<button class="dp-link" type="button" (click)="stop()">{{ t("door.both_not_working") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'contact'">
+			<h1 tabindex="-1">{{ t(isEmail ? "door.email_title" : "door.phone_title") }}</h1>
+			<p class="dp-sub">{{ t("door.both_first_sub") }}</p>
+			<form class="dp-form" [formGroup]="signIn.signInForm" (submit)="sendContact($event)">
+				<ng-container *ngIf="isEmail; else phone">
+					<label for="door-email">{{ t("door.email_label") }}</label>
+					<input
+						autocomplete="email"
+						data-first
+						formControlName="email"
+						id="door-email"
+						type="email"
+						[attr.aria-describedby]="showsContactHelp ? 'door-contact-help' : null"
+						[attr.aria-invalid]="showsContactHelp"
+					/>
+				</ng-container>
+				<ng-template #phone>
+					<label for="door-phone">{{ t("door.phone_label") }}</label>
+					<div class="dp-phone">
+						<select formControlName="countryCode" [attr.aria-label]="t('door.country_label')" (change)="signIn.onCountryCodeChange($any($event.target).value)">
+							<option *ngFor="let dial of signIn.dialCodes" [value]="dial.code">{{ dial.code }}</option>
+						</select>
+						<input
+							autocomplete="tel-national"
+							data-first
+							formControlName="phone"
+							id="door-phone"
+							inputmode="tel"
+							type="tel"
+							[attr.aria-describedby]="showsContactHelp ? 'door-contact-help' : null"
+							[attr.aria-invalid]="showsContactHelp"
+						/>
+					</div>
+				</ng-template>
+				<p *ngIf="showsContactHelp" class="dp-sub--strong" id="door-contact-help" role="alert">{{ t(isEmail ? "door.email_bad" : "door.phone_bad") }}</p>
+				<button class="dp-main" type="submit">{{ t("door.go") }}</button>
+			</form>
+			<button class="dp-link" type="button" (click)="switchContact()">{{ t(isEmail ? "door.use_phone" : "door.use_email") }}</button>
+			<button class="dp-link" type="button" (click)="goHome()">{{ t("door.back") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'offer'">
+			<h1 tabindex="-1">{{ t("door.both_save_title") }}</h1>
+			<p *ngIf="!hasFailed" class="dp-sub">{{ t("door.both_save_sub") }}</p>
+			<p *ngIf="hasFailed" class="dp-sub dp-sub--strong" role="alert">{{ t("door.both_save_failed") }}</p>
+			<button class="dp-main" type="button" [disabled]="isBusy" (click)="savePasskey()">
+				<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.key" /></svg>{{ t("door.offer_save") }}
+			</button>
+			<button class="dp-link" type="button" [disabled]="isBusy" (click)="goHome()">{{ t("door.both_cancel") }}</button>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'open'">
+			<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
+			<p class="dp-sub" role="status">{{ signIn.staysHere ? t("door.stay_sub") : t("door.open_sub", { app: brand.app }) }}</p>
+		</ng-container>
+
+		<ng-container *ngSwitchDefault>
+			<h1 tabindex="-1">{{ t(screen === "late" ? "door.both_late_title" : "door." + screen + "_title") }}</h1>
+			<p class="dp-sub" role="alert">{{ t(screen === "late" || screen === "failed" ? "door.both_" + screen + "_sub" : "door." + screen + "_sub") }}</p>
+			<button class="dp-main" type="button" (click)="startAgain()">{{ t(screen === "down" ? "door.try_again" : "door.both_again") }}</button>
+			<button *ngIf="screen === 'failed' && canSaveFirstPasskey" class="dp-link" type="button" (click)="startWithHumanId()">{{ t("door.both_no_passkey") }}</button>
+		</ng-container>
+	</div>
+</door-page>

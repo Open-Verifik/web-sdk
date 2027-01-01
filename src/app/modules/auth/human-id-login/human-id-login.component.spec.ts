@@ -162,7 +162,7 @@ describe("HumanIdLoginComponent - AntiBot Header Forwarding", () => {
 		]);
 		mockAntiBotService.isFallbackRequired.and.returnValue(false);
 		mockAuthService = {
-			handleRedirect: jasmine.createSpy("handleRedirect"),
+			handleRedirect: jasmine.createSpy("handleRedirect").and.returnValue(true),
 		};
 
 		component = Object.create(HumanIdLoginComponent.prototype);
@@ -209,6 +209,17 @@ describe("HumanIdLoginComponent - AntiBot Header Forwarding", () => {
 			storedHeaders
 		);
 		expect(component.step).toBe("success");
+	});
+
+	it("says the person can close the page when there is no app to open", async () => {
+		mockAuthService.handleRedirect.and.returnValue(false);
+		component.project = { opensVerifik: false } as any;
+
+		await (component as any)._submitLogin();
+
+		expect(mockAuthService.handleRedirect.calls.mostRecent().args[5]).toEqual({ opensVerifik: false });
+		expect(component.step).toBe("success");
+		expect(component.staysHere).toBeTrue();
 	});
 
 	it("requests fresh anti-bot headers via AntiBotChallengeService when missing in sessionStorage", async () => {
@@ -331,5 +342,48 @@ describe("HumanIdLoginComponent - postMessage origin trust", () => {
 	it("dev flag follows the Angular environment (false in prod/testing builds)", () => {
 		const allow = (Object.create(HumanIdLoginComponent.prototype) as any)._allowLocalDevAppOrigins();
 		expect(typeof allow).toBe("boolean");
+	});
+});
+
+describe("HumanIdLoginComponent - the contact stays out of the address", () => {
+	let component: any;
+
+	beforeEach(() => {
+		component = Object.create(HumanIdLoginComponent.prototype);
+		component.platformId = "browser";
+		component.identifier = null;
+		component._route = {};
+		component._router = jasmine.createSpyObj("Router", ["navigate"]);
+		component._skipToSelfie = jasmine.createSpy("_skipToSelfie");
+	});
+
+	afterEach(() => window.history.replaceState(null, ""));
+
+	it("takes the contact the sign-in page left in the history entry", () => {
+		window.history.replaceState({ identifier: "user@example.com", direct: "selfie" }, "");
+
+		component._readContactFromHistory();
+
+		expect(component.identifier).toBe("user@example.com");
+		expect(component._skipToSelfie).toHaveBeenCalledTimes(1);
+	});
+
+	it("asks for the HumanID when there is no contact", () => {
+		component._readContactFromHistory();
+
+		expect(component.identifier).toBeNull();
+		expect(component._skipToSelfie).not.toHaveBeenCalled();
+	});
+
+	it("moves a contact that came in a link out of the address", () => {
+		component._takeContactOutOfAddress("user@example.com", "selfie");
+
+		expect(component._router.navigate).toHaveBeenCalledOnceWith([], {
+			relativeTo: component._route,
+			queryParams: { identifier: null, direct: null },
+			queryParamsHandling: "merge",
+			replaceUrl: true,
+			state: { identifier: "user@example.com", direct: "selfie" },
+		});
 	});
 });

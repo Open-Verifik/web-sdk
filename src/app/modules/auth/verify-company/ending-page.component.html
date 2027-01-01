@@ -1,0 +1,283 @@
+<company-shell
+	*transloco="let t"
+	[backgroundStyle]="backgroundStyle"
+	[canGoBack]="screen === 'review' || screen === 'later'"
+	[color]="color"
+	[country]="country"
+	[name]="draft.name"
+	[picture]="picture"
+	[project]="project"
+	[representative]="representative"
+	[seals]="seals"
+	[sheets]="sheets"
+	[sub]="t('company.end.' + screen + '.asideSub', { project: project })"
+	[taxNumber]="draft.taxNumber"
+	[textColor]="textColor"
+	[title]="t('company.end.' + screen + '.aside', { project: project })"
+	(back)="acted.emit({ do: 'stay' })"
+>
+	<div class="body" [ngSwitch]="screen">
+		<form *ngSwitchCase="'review'" class="body" novalidate (ngSubmit)="send()">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.end.review.title") }}</h1>
+				<p>{{ t("company.end.review.sub") }}</p>
+			</div>
+			<ng-container *ngTemplateOutlet="file; context: { canOpen: true }"></ng-container>
+			<div class="swear" *ngIf="!isMissingSomething">
+				<label>
+					<input
+						id="company-swear"
+						type="checkbox"
+						name="swear"
+						[(ngModel)]="hasSworn"
+						[attr.aria-invalid]="isTried && !hasSworn"
+						[attr.aria-describedby]="isTried && !hasSworn ? 'company-swear-error' : null"
+					/>
+					<span>{{ t("company.end.review.swear") }}</span>
+				</label>
+				<p id="company-swear-error" class="error" *ngIf="isTried && !hasSworn">{{ t("company.end.review.swearFirst") }}</p>
+			</div>
+			<div class="acts">
+				<ng-container *ngTemplateOutlet="failure"></ng-container>
+				<button type="submit" class="main-button" [attr.aria-disabled]="busy">
+					{{
+						isMissingSomething
+							? t("company.end.review.missing")
+							: busy
+								? t("company.owners.links.sending")
+								: t("company.end.review.send", { project: project })
+					}}
+				</button>
+			</div>
+		</form>
+
+		<ng-container *ngSwitchCase="'inReview'">
+			<div class="head" role="status">
+				<h1 tabindex="-1">{{ t("company.end.inReview.title") }}</h1>
+				<p>{{ t("company.end.inReview.sub") }}</p>
+			</div>
+			<ul class="rows">
+				<li>
+					<span class="dot dot--done"
+						><ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.check }"></ng-container
+					></span>
+					<div>
+						<strong>{{ t("company.end.inReview.sent") }}</strong>
+						<span *ngIf="sentAt">{{ dateOf(sentAt, true) }}</span>
+					</div>
+				</li>
+				<li *ngIf="pending.length">
+					<span class="dot dot--clock"
+						><ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.clock }"></ng-container
+					></span>
+					<div>
+						<strong>{{ t("company.end.inReview.pending") }}</strong>
+						<span>{{ pending.join(", ") }}</span>
+					</div>
+				</li>
+				<li>
+					<span class="dot"></span>
+					<div>
+						<strong>{{ t("company.end.inReview.decides", { project: project }) }}</strong>
+						<span>{{ t("company.end.inReview.decidesSub") }}</span>
+					</div>
+				</li>
+			</ul>
+			<div class="acts">
+				<button *ngIf="pending.length" type="button" class="main-button" (click)="acted.emit({ do: 'who' })">
+					{{ t("company.end.inReview.who") }}
+				</button>
+				<ng-container *ngTemplateOutlet="go; context: { isMain: !pending.length }"></ng-container>
+				<div class="links" *ngIf="draft.email">
+					<button type="button" (click)="acted.emit({ do: 'later' })">{{ t("company.end.inReview.link") }}</button>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'approved'">
+			<div class="whole">
+				<company-file
+					[country]="country"
+					[name]="draft.name"
+					[project]="project"
+					[representative]="representative"
+					[seals]="seals"
+					[sheets]="sheets"
+					[taxNumber]="draft.taxNumber"
+				></company-file>
+			</div>
+			<div class="head" role="status">
+				<h1 tabindex="-1">{{ t("company.end.approved.title", { company: draft.name }) }}</h1>
+				<p *ngIf="decidedAt">{{ t("company.end.approved.sub", { date: dateOf(decidedAt) }) }}</p>
+			</div>
+			<div class="acts">
+				<ng-container *ngTemplateOutlet="go; context: { isMain: true }"></ng-container>
+				<ng-container *ngTemplateOutlet="another"></ng-container>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'declined'">
+			<div class="head" role="status">
+				<h1 tabindex="-1">{{ t("company.end.declined.title", { project: project }) }}</h1>
+				<p *ngIf="decidedAt">{{ t("company.end.declined.sub", { date: dateOf(decidedAt) }) }}</p>
+			</div>
+			<p class="note">
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.mail }"></ng-container>
+				<span>{{ t("company.end.declined.note", { project: project }) }}</span>
+			</p>
+			<div class="acts">
+				<ng-container *ngTemplateOutlet="go; context: { isMain: true }"></ng-container>
+				<ng-container *ngTemplateOutlet="another"></ng-container>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'changes'">
+			<div class="head" role="status">
+				<h1 tabindex="-1">
+					{{
+						asked.length === 1
+							? t("company.end.changes.title")
+							: asked.length
+								? t("company.end.changes.titleMany", { count: asked.length })
+								: t("company.end.changes.titleAny", { project: project })
+					}}
+				</h1>
+				<p>{{ t(asked.length ? "company.end.changes.sub" : "company.end.changes.subAny", { project: project }) }}</p>
+			</div>
+			<ul class="asked" *ngIf="asked.length">
+				<li *ngFor="let paper of asked">
+					<paper-art [kind]="paper.kind"></paper-art>
+					<div>
+						<strong>{{ nameOfPaper(paper) }}</strong>
+						<p>{{ paper.reason ? "“" + paper.reason + "”" : t("company.papers.why." + paper.kind, { project: project }) }}</p>
+					</div>
+				</li>
+			</ul>
+			<div class="acts">
+				<button type="button" class="main-button" (click)="acted.emit({ do: 'fix' })">
+					{{
+						t(
+							asked.length === 1
+								? "company.end.changes.go"
+								: asked.length
+									? "company.end.changes.goMany"
+									: "company.end.changes.goAny"
+						)
+					}}
+				</button>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'later'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.end.later.title") }}</h1>
+				<p>{{ t("company.end.later.sub") }}</p>
+			</div>
+			<ul class="rows">
+				<li>
+					<span class="box"><ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.mail }"></ng-container></span>
+					<div>
+						<strong class="address">{{ draft.email }}</strong>
+						<span>{{ t("company.end.later.note") }}</span>
+					</div>
+				</li>
+			</ul>
+			<div class="acts">
+				<ng-container *ngTemplateOutlet="failure"></ng-container>
+				<button type="button" class="main-button" [attr.aria-disabled]="busy" (click)="busy || acted.emit({ do: 'link' })">
+					{{ t(busy ? "company.owners.links.sending" : "company.end.later.go") }}
+				</button>
+				<div class="links">
+					<button type="button" (click)="acted.emit({ do: 'stay' })">{{ t("company.back") }}</button>
+				</div>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'saved'">
+			<div class="head" role="status">
+				<h1 tabindex="-1">{{ t("company.end.saved.title") }}</h1>
+				<p>{{ t("company.end.saved.sub", { date: dateOf(openUntil), to: sentTo }) }}</p>
+			</div>
+			<p class="note">
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.clock }"></ng-container>
+				<span>{{ t("company.person.renewed.spam") }}</span>
+			</p>
+			<div class="acts">
+				<button type="button" class="plain-button" (click)="acted.emit({ do: 'stay' })">{{ t("company.person.return") }}</button>
+			</div>
+		</ng-container>
+
+		<ng-container *ngSwitchCase="'welcome'">
+			<div class="head">
+				<h1 tabindex="-1">{{ t("company.end.welcome.title") }}</h1>
+				<p>{{ t("company.end.welcome.sub") }}</p>
+			</div>
+			<ng-container *ngTemplateOutlet="file; context: { canOpen: false }"></ng-container>
+			<div class="acts">
+				<button type="button" class="main-button" (click)="acted.emit({ do: 'goOn' })">{{ t("company.continue") }}</button>
+				<ng-container *ngTemplateOutlet="another"></ng-container>
+			</div>
+		</ng-container>
+	</div>
+
+	<ng-template #file let-canOpen="canOpen">
+		<ul class="parts" [class.can-open]="canOpen">
+			<li *ngFor="let part of parts">
+				<button
+					*ngIf="canOpen && part.key !== 'you'; else still"
+					type="button"
+					(click)="acted.emit({ do: 'open', part: part.key })"
+				>
+					<ng-container *ngTemplateOutlet="inside"></ng-container>
+					<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.forward }"></ng-container>
+				</button>
+				<ng-template #still>
+					<div class="parts__still"><ng-container *ngTemplateOutlet="inside"></ng-container></div>
+				</ng-template>
+				<ng-template #inside>
+					<span
+						class="dot"
+						[class.dot--done]="part.state === 'done'"
+						[class.dot--clock]="part.state !== 'done' && !part.isMissing"
+					>
+						<ng-container *ngIf="part.state === 'done' || !part.isMissing">
+							<ng-container
+								*ngTemplateOutlet="icon; context: { $implicit: part.state === 'done' ? icons.check : icons.clock }"
+							></ng-container>
+						</ng-container>
+					</span>
+					<span class="parts__words" [class.is-missing]="canOpen && part.isMissing">
+						<strong>{{ t("company.seal." + part.key) }}</strong>
+						<span>{{ part.line.key ? t(part.line.key, part.line.params) : part.line.text }}</span>
+					</span>
+				</ng-template>
+			</li>
+		</ul>
+	</ng-template>
+
+	<ng-template #go let-isMain="isMain">
+		<button
+			*ngIf="canLeave"
+			type="button"
+			[class.main-button]="isMain"
+			[class.plain-button]="!isMain"
+			(click)="acted.emit({ do: 'leave' })"
+		>
+			{{ t("company.end.leave", { project: project }) }}
+		</button>
+	</ng-template>
+
+	<ng-template #another>
+		<div class="links">
+			<button type="button" (click)="acted.emit({ do: 'another' })">{{ t("company.end.another") }}</button>
+		</div>
+	</ng-template>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="path" /></svg>
+	</ng-template>
+
+	<ng-template #failure>
+		<p class="error" role="alert" *ngIf="error">{{ error }}</p>
+	</ng-template>
+</company-shell>

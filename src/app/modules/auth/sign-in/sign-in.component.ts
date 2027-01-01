@@ -1,5 +1,5 @@
 import { CommonModule, NgIf, isPlatformBrowser } from "@angular/common";
-import { ChangeDetectorRef, Component, Inject, OnDestroy, OnInit, Optional, PLATFORM_ID, ViewEncapsulation } from "@angular/core";
+import { ChangeDetectorRef, Component, HostBinding, Inject, OnDestroy, OnInit, Optional, PLATFORM_ID, ViewEncapsulation } from "@angular/core";
 import { FlexLayoutModule } from "@angular/flex-layout";
 import { FormGroup, FormsModule, ReactiveFormsModule, UntypedFormBuilder, Validators } from "@angular/forms";
 import { MatButtonModule } from "@angular/material/button";
@@ -52,11 +52,19 @@ import { environment } from "environments/environment";
 import { OneTimePasswordInputComponent } from "../../../core/components/one-time-password-input/one-time-password-input.component";
 
 import { PasswordlessService } from "../passwordless.service";
+import { PasskeyOfferService } from "../passkey-offer.service";
 import { PasskeySuccessComponent } from "../passkey-success/passkey-success.component";
 import { AuthMfaStepComponent } from "../mfa-step/mfa-step.component";
+import { isCombinedSignIn } from "../door/combined-sign-in.service";
+import { DoorBothComponent } from "../door/door-both.component";
+import { isDoorOn, keepDesign } from "../door/door-memory";
+import { DoorSignInComponent } from "../door/door-sign-in.component";
 import { SmartLinkRuntimeService } from "../smart-link/smart-link-runtime.service";
 import { VerifikMediaDisplayComponent } from "app/shared/components/verifik-media-display";
 import { AuthUtils } from "app/core/auth/auth.utils";
+
+/** What just happened, for a page that draws its own screens. */
+export type SignInEvent = { type: "failed"; error: string } | { type: "passkeySaved" | "sent" | "signedIn" };
 
 @Component({
     animations: fuseAnimations,
@@ -69,6 +77,8 @@ import { AuthUtils } from "app/core/auth/auth.utils";
         CountryCodeSelectComponent,
         PasskeySuccessComponent,
         AuthMfaStepComponent,
+        DoorBothComponent,
+        DoorSignInComponent,
         CommonModule,
         FlexLayoutModule,
         FormsModule,
@@ -93,6 +103,9 @@ import { AuthUtils } from "app/core/auth/auth.utils";
 })
 export class AuthSignInComponent implements OnInit, OnDestroy {
     private unsubscriber$: Subject<void> = new Subject<void>();
+
+    readonly events$ = new Subject<SignInEvent>();
+    @HostBinding("class.door-host") isDoor: boolean = false;
 
     activeSendOtp: boolean;
     appLoginToken: string;
@@ -123,8 +136,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     isPasskeyLoading: boolean = false;
     passkeySupported: boolean = false;
     passkeyAvailable: boolean = false;
-    passkeyExistsForContact: boolean = false;
-    lastPasskeyAttemptFound: boolean = false;
+    passkeyNeedsFace: boolean = false;
     showPasskeyEnrollStep: boolean = false;
     showPasskeySuccess: boolean = false;
     oidcRequestId: string | null = null;
@@ -149,6 +161,8 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     v2OtpDigits: string[] = ["", "", "", "", "", ""];
     private _otpAbortController: AbortController | null = null;
     showSignUpPicker: boolean = false;
+    /** Signed in, but the project has no app to open. */
+    staysHere: boolean = false;
     antiBotHeaders: Record<string, string> | null = null;
 
     get verifyStyleId(): VerifyStyleId | null {
@@ -341,29 +355,16 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     /**
-     * After OTP success, offer an inline Faster Login enroll step when passkeys are enabled.
-     * Skips the offer when this contact already has a passkey (e.g. user chose OTP instead of Passkey).
-     * Returns true when enrollment UI took over (caller should not redirect yet).
+     * After a code, offer to save a passkey when this person can have one and has none.
+     * Returns true when the offer took over (caller should not redirect yet).
      */
     private async _offerPasskeyRegistration(token: string, contact: string): Promise<boolean> {
-        if (!this.projectFlow?.loginSettings?.allowPasskeys) return false;
+        const offer = await this._passkeyOffer.find(this.projectFlow, token);
 
-        const isSupported = await this._biometricSecurityService.isPasskeySupported();
-
-        if (!isSupported) return false;
-
-        try {
-            const existing = await this._passkeyV3Service.listMyPasskeys(token);
-
-            if ((existing?.data || []).length > 0) {
-                this.passkeyExistsForContact = true;
-                return false;
-            }
-        } catch (e) {
-            console.warn("[Passkeys] Could not check existing passkeys before enroll offer", e);
-        }
+        if (!offer || (offer === "face" && !this._canGoToFacePage)) return false;
 
         this.appLoginToken = token;
+        this.passkeyNeedsFace = offer === "face";
         this._pendingPasskeyIdentifier = contact;
         this.showPasskeyEnrollStep = true;
         this.loading = false;
@@ -372,10 +373,21 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         return true;
     }
 
+    /** The face page can't yet go back to an app that uses OpenID, or to the page that embeds this one. */
+    private get _canGoToFacePage(): boolean {
+        return this.showBiometricButton && !this.oidcRequestId && window.parent === window && !this._smartLinkRuntime?.hasActiveSession();
+    }
+
     async setupPasskey(): Promise<void> {
         if (this.loading || !this.appLoginToken || !this._pendingPasskeyIdentifier) return;
 
-        await this._registerPasskey(this.appLoginToken, this._pendingPasskeyIdentifier);
+        if (this.passkeyNeedsFace) {
+            this._passkeyOffer.keepSignedIn(this.project._id, this.appLoginToken);
+            this.onBiometricActionClick();
+            return;
+        }
+
+        await this._registerPasskey(this.appLoginToken);
     }
 
     skipPasskey(): void {
@@ -384,21 +396,17 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.successLogin(this.appLoginToken);
     }
 
-    private async _registerPasskey(token: string, contact: string) {
+    private async _registerPasskey(token: string) {
         this.loading = true;
         this._changeDetectorRef.markForCheck();
 
         try {
-            this._biometricSecurityService.cancelPendingCeremony();
-            const optsRes = await this._passkeyV3Service.getRegistrationOptions(token);
-            const { challengeId, options } = optsRes.data;
-            const credential = await this._biometricSecurityService.startRegistration(options);
-            await this._passkeyV3Service.verifyRegistration(token, { challengeId, credential });
+            await this._passkeyOffer.save(token);
 
-            this.passkeyExistsForContact = true;
             this._handlePasskeySuccess();
         } catch (error) {
             console.error("Passkey Registration Failed", error);
+            this.events$.next({ type: "failed", error: "passkey_setup_failed" });
             this.loading = false;
             this._changeDetectorRef.markForCheck();
         }
@@ -409,13 +417,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._pendingPasskeyIdentifier = "";
         this.showPasskeySuccess = true;
         this.loading = false;
+        this.events$.next({ type: "passkeySaved" });
         this._changeDetectorRef.markForCheck();
     }
 
     private async _checkAndLoginWithPasskey(contact?: string): Promise<boolean> {
         if (!this.projectFlow?.loginSettings?.allowPasskeys || !this.project?._id) return false;
-
-        this.lastPasskeyAttemptFound = false;
 
         try {
             this.passkeyAvailable = true;
@@ -434,8 +441,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             });
 
             const { challengeId, options } = optsRes.data;
-            this.lastPasskeyAttemptFound = Boolean(options.allowCredentials?.length);
-
             const credential = await this._biometricSecurityService.startAuthentication(options, false);
             const verifyRes = await this._passkeyV3Service.verifyAuthentication({
                 challengeId,
@@ -498,6 +503,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         private _splashScreenService: FuseSplashScreenService,
         private _translocoService: TranslocoService,
         private _passkeyV3Service: PasskeyV3Service,
+        private _passkeyOffer: PasskeyOfferService,
         private _oidcV3Service: OidcV3Service,
         private _biometricSecurityService: BiometricSecurityService,
         private _magicLinkV3Service: MagicLinkV3Service,
@@ -527,11 +533,14 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     ngOnInit(): void {
+        // Back at the start: the next person on this page must not get in with an earlier sign-in.
+        this._passkeyOffer.forgetSignedIn();
         this._loadStyleFonts();
         this._smartLinkRuntime?.captureFromUrl();
         this.queryStyleId = parseVerifyStyle(this._activatedRoute.snapshot.queryParamMap.get("style"));
         this._activatedRoute.queryParamMap.pipe(takeUntil(this.unsubscriber$)).subscribe((params) => {
             this.queryStyleId = parseVerifyStyle(params.get("style"));
+            this.isDoor = isDoorOn(params.get("style"), this.projectFlow?.loginSettings?.signInDesign) || this.isCombined;
             this._changeDetectorRef.markForCheck();
         });
 
@@ -645,7 +654,13 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                 this.projectFlow = this.project.getLoginProjectFlow();
 
-                if (this.projectFlow) this._projectStorageService.setProjectFlow(this.projectFlow);
+                if (this.projectFlow) {
+                    const design = this.projectFlow.loginSettings?.signInDesign;
+
+                    this._projectStorageService.setProjectFlow(this.projectFlow);
+                    keepDesign(this.project._id, design);
+                    this.isDoor = isDoorOn(this._activatedRoute.snapshot.queryParamMap.get("style"), design) || this.isCombined;
+                }
 
                 this._appService.applyDynamicTheming(this.project);
 
@@ -735,7 +750,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     private async _initPasskeyUi(): Promise<void> {
-        if (!isPlatformBrowser(this.platformId) || !this.canOfferPasskey) return;
+        if (!isPlatformBrowser(this.platformId) || !this.canOfferPasskey || this.isCombined) return;
         this.passkeySupported = await this._biometricSecurityService.isPasskeySupported();
         this._changeDetectorRef.markForCheck();
         if (this.passkeySupported && (await this._biometricSecurityService.isConditionalUiSupported())) {
@@ -859,7 +874,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this.groupFields = {};
         this.typeLogin = event.index ? "phone" : "email";
 
-        this.passkeyExistsForContact = false;
 
         this.setFieldRequiredInForm();
         this.buttonSendOtp();
@@ -1056,17 +1070,27 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     }
 
     successLogin(token: any) {
+        this.events$.next({ type: "signedIn" });
         if (this.oidcRequestId) {
             void this._completeOidcAndRedirect(token);
             return;
         }
-        this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+        this._leave(token);
+    }
+
+    /** Opens the project's app. With no app to open, the person stays here and the page says they are in. */
+    private _leave(token: string): void {
+        this.staysHere = !this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login", false, {
+            opensVerifik: this.project.opensVerifik,
+        });
+        if (this.staysHere) this.loading = false;
+        this._changeDetectorRef.markForCheck();
     }
 
     private async _completeOidcAndRedirect(token: string): Promise<void> {
         const requestId = this.oidcRequestId;
         if (!requestId) {
-            this._authService.handleRedirect(this.projectFlow, this.project._id, token, "login");
+            this._leave(token);
             return;
         }
 
@@ -1087,6 +1111,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
     errorLogin(error?: unknown) {
         const rawKey = typeof error === "string" ? error.trim() : "";
+        this.events$.next({ type: "failed", error: rawKey });
         let messageKey = "login.unexpected_error";
 
         if (rawKey) {
@@ -1130,6 +1155,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                         this.emailSent = true;
 
                         this._startTimer(this.typeLogin);
+                        this.events$.next({ type: "sent" });
 
                         this.sendingOTP = false;
                     },
@@ -1153,6 +1179,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                             this._startTimer(this.typeLogin);
                             this._startWebOtpListener();
+                            this.events$.next({ type: "sent" });
 
                             this.sendingOTP = false;
                         },
@@ -1266,6 +1293,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
             this.magicLinkSent = true;
             this.magicLinkEmailMasked = res.data.emailMasked || this._maskEmail(email);
             this._startMagicLinkCooldown(res.data.cooldownSeconds || 60);
+            this.events$.next({ type: "sent" });
         } catch (err: any) {
             const raw = err?.error?.message || err?.error?.code || err?.message || "";
             const errKey = typeof raw === "string" ? raw.replace(/^\d{3}:/, "").trim() : "";
@@ -1306,6 +1334,11 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         }
     }
 
+    /** Passkey and live HumanID together. It only exists in the door design, whatever style the address asks for. */
+    get isCombined(): boolean {
+        return isCombinedSignIn(this.projectFlow);
+    }
+
     /**
      * Whether the project flow exposes passkey login, used to render the dedicated passkey CTA.
      */
@@ -1338,9 +1371,15 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         if (!loggedIn) {
             this.loading = false;
-            this.errorLogin(this.lastPasskeyAttemptFound ? "passkey_login_failed" : "passkey_not_found");
+            // The device doesn't say why, so the person hears about the usual reason: no passkey here yet.
+            this.errorLogin("passkey_not_found");
             this._changeDetectorRef.markForCheck();
         }
+    }
+
+    /** Closes the device's passkey prompt when the person picks another way in. */
+    cancelPasskey(): void {
+        this._biometricSecurityService.cancelPendingCeremony();
     }
 
     /**
@@ -1380,7 +1419,6 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._resetV2OtpDigits();
         this.stopTimer();
 
-        this.passkeyExistsForContact = false;
 
         if (this.typeLogin === "email") {
             this.emailValidation = null;
@@ -1584,7 +1622,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
         if (identifier) {
             this._router.navigate(["/sign-in", this.project._id, "human-id"], {
-                queryParams: { identifier, direct: "selfie" },
+                state: { identifier, direct: "selfie" },
             });
         } else {
             this._router.navigate(["/sign-in", this.project._id, "human-id"]);

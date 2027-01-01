@@ -1,4 +1,4 @@
-import { PASSPORT_ASPECT, aspectFor, findDocumentEdges, guideRect, judgeBack, judgeFront, judgeSelfie, judgeShape, laplacianVariance, ovalRect } from "./verify-scan";
+import { PASSPORT_ASPECT, aspectFor, findDocumentEdges, guideRect, isPortraitTooBig, judgeBack, judgeFront, judgeSelfie, judgeShape, laplacianVariance, ovalRect, portraitCrop } from "./verify-scan";
 
 describe("verify-scan", () => {
 	const guide = guideRect(1280, 720);
@@ -204,6 +204,28 @@ describe("verify-scan", () => {
 
 			expect(steady.ready).toBeTrue();
 			expect(steady.hintKey).toBe("verify.selfieSteady");
+		});
+	});
+
+	describe("portrait crop", () => {
+		const card = { x: 100, y: 50, width: 677, height: 427 };
+
+		it("is twice the face box when the photo sits well inside the card", () => {
+			expect(portraitCrop({ x: 300, y: 200, width: 140, height: 136 }, card)).toEqual({ x: 230, y: 132, width: 280, height: 272 });
+		});
+
+		it("never leaves the card", () => {
+			const crop = portraitCrop({ x: 90, y: 60, width: 348, height: 357 }, card);
+
+			expect(crop.x).toBeGreaterThanOrEqual(card.x);
+			expect(crop.y).toBeGreaterThanOrEqual(card.y);
+			expect(crop.x + crop.width).toBeLessThanOrEqual(card.x + card.width);
+			expect(crop.y + crop.height).toBeLessThanOrEqual(card.y + card.height);
+		});
+
+		it("flags a face that fills most of the card, not a printed photo", () => {
+			expect(isPortraitTooBig({ x: 200, y: 60, width: 348, height: 357 }, card)).toBeTrue();
+			expect(isPortraitTooBig({ x: 300, y: 200, width: 140, height: 136 }, card)).toBeFalse();
 		});
 	});
 });

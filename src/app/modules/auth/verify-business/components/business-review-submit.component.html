@@ -11,7 +11,7 @@
 			</p>
 		</header>
 
-		<div *ngIf="session.error" class="error-banner" role="alert">
+		<div #errorBanner *ngIf="session.error" class="error-banner" role="alert">
 			<svg viewBox="0 0 24 24" aria-hidden="true" class="error-icon">
 				<path d="M12 9v4m0 4h.01M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" fill="none" stroke="currentColor" stroke-width="2" />
 			</svg>
@@ -238,7 +238,7 @@
 	<!-- Submitted Success State Screen -->
 	<div class="submitted-wrap" *ngIf="session.screen === 'submitted'">
 		<div class="submitted-card">
-			<div class="shield-icon-wrap" aria-hidden="true">
+			<div class="shield-icon-wrap" aria-hidden="true" *ngIf="!isRejected">
 				<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shield-icon">
 					<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
 					<polyline points="9 12 11 14 15 10" />
@@ -246,20 +246,10 @@
 			</div>
 
 			<h1 class="submitted-title" tabindex="-1">
-				{{
-					isPartialSubmission
-						? (t("verifyBusiness.submittedPartialTitle") || "Partial Registration Submitted (Tier 1)")
-						: (t("verifyBusiness.submittedSuccessTitle") || "Registro Empresarial Radicado")
-				}}
+				{{ t(submittedTitleKey) }}
 			</h1>
 			<p class="submitted-subtitle">
-				{{
-					isPartialSubmission
-						? (t("verifyBusiness.submittedPartialDesc") ||
-							"Your initial corporate dossier and pending-document notes have been received for Tier 1 review. You can upload the remaining documents whenever ready.")
-						: (t("verifyBusiness.submittedSuccessDesc") ||
-							"Su expediente corporativo ha sido recibido formalmente y está siendo evaluado en tiempo real con las fuentes oficiales y listas restrictivas.")
-				}}
+				{{ t(submittedDescKey) }}
 			</p>
 
 			<div class="dossier-receipt">
@@ -277,8 +267,8 @@
 				</div>
 				<div class="receipt-row">
 					<span class="receipt-label">{{ t("verifyBusiness.status") || "Estado" }}</span>
-					<span class="status-pill ok">
-						{{ session.submissionResult?.status || t("verifyBusiness.statusInOfficialVerification") }}
+					<span class="status-pill" [class.ok]="isApproved">
+						{{ t(submittedStatusKey) }}
 					</span>
 				</div>
 			</div>

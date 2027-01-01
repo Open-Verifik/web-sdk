@@ -1,3 +1,6 @@
+<door-both *ngIf="isCombined && signInForm" [signIn]="this"></door-both>
+<door-sign-in *ngIf="isDoor && !isCombined && (projectLoadError || signInForm)" [signIn]="this"></door-sign-in>
+<ng-container *ngIf="!isDoor">
 <ng-container *transloco="let t">
 	<div
 		*ngIf="projectLoadError && !project"
@@ -22,7 +25,7 @@
 		[style.--title]="project.branding.titleColor || (activeStyleDef ? styleVars['--style-ink'] : (isDark ? '#f8fafc' : '#0f172a'))"
 		[style.--body]="project.branding.textColor || (activeStyleDef ? styleVars['--style-body'] : (isDark ? '#94a3b8' : '#64748b'))"
 	>
-		<languages class="language-selector" ngClass.lt-md="hidden" (languageChange)="onLanguageChange($event)"></languages>
+		<languages *ngIf="!isV2Style" class="language-selector" ngClass.lt-md="hidden" (languageChange)="onLanguageChange($event)"></languages>
 
 		<div class="flex overflow-hidden min-h-[100dvh] w-full signin-layout">
 			<!-- Left Panel: Sign-in Form -->
@@ -35,13 +38,27 @@
 				class="flex flex-col items-center justify-center w-full p-6 md:p-12 signin-panel signin-panel__left"
 			>
 				<div class="mx-auto w-full max-w-md signin-card">
-					<!-- Mobile Language Selector -->
-					<div class="w-full flex flex-row items-center justify-start mb-6" ngClass.gt-sm="hidden">
+					<!-- Styles A to F: the logo and the language share one row at the top of the card -->
+					<div class="signin-card__header" *ngIf="isV2Style; else legacyHeader">
+						<div class="signin-card__logo" *ngIf="project.branding.logo">
+							<ng-container *ngTemplateOutlet="logoImage"></ng-container>
+						</div>
 						<languages class="language-selector relative" (languageChange)="onLanguageChange($event)"></languages>
 					</div>
 
-					<!-- Logo -->
-					<div class="flex justify-center mb-8 signin-card__logo" *ngIf="project.branding.logo">
+					<ng-template #legacyHeader>
+						<!-- Mobile Language Selector -->
+						<div class="w-full flex flex-row items-center justify-start mb-6" ngClass.gt-sm="hidden">
+							<languages class="language-selector relative" (languageChange)="onLanguageChange($event)"></languages>
+						</div>
+
+						<!-- Logo -->
+						<div class="flex justify-center mb-8 signin-card__logo" *ngIf="project.branding.logo">
+							<ng-container *ngTemplateOutlet="logoImage"></ng-container>
+						</div>
+					</ng-template>
+
+					<ng-template #logoImage>
 						<img
 							class="object-contain transition-all duration-200"
 							[src]="project.branding.logo"
@@ -50,8 +67,20 @@
 							(load)="onLogoLoad($event)"
 							alt="Brand Logo"
 						/>
+					</ng-template>
+
+					<!-- Signed in, with no app to open -->
+					<div *ngIf="staysHere; else signInSteps" class="flex flex-col items-center py-6 text-center" role="status">
+						<div class="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+							<svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5" /></svg>
+						</div>
+						<h1 class="signin-card__title text-2xl font-semibold" [style.color]="project.branding.titleColor || '#0f172a'">
+							{{ t("door.open_title") }}
+						</h1>
+						<p class="mt-2 text-base" [style.color]="project.branding.textColor || '#64748b'">{{ t("door.stay_sub") }}</p>
 					</div>
 
+					<ng-template #signInSteps>
 					<!-- TOTP MFA Enroll / Challenge Step -->
 					<ng-container *ngIf="showMfaStep; else passkeyOrSignIn">
 						<auth-mfa-step
@@ -88,7 +117,7 @@
 								class="mb-8 px-2 text-center text-base font-medium leading-relaxed"
 								[style.color]="project.branding.textColor || '#64748b'"
 							>
-								{{ t("login.passkey_enroll_description") }}
+								{{ t(passkeyNeedsFace ? "door.offer_face_sub" : "login.passkey_enroll_description") }}
 							</div>
 
 							<button
@@ -98,8 +127,8 @@
 								class="signin-passkey-button w-full h-12 min-h-12 rounded-xl font-semibold text-base transition-all duration-200 mb-3"
 							>
 								<span class="signin-passkey-button__content" *ngIf="!loading">
-									<mat-icon class="signin-passkey-button__icon" svgIcon="fingerprint"></mat-icon>
-									<span>{{ t("login.passkey_enroll_confirm") }}</span>
+									<mat-icon *ngIf="!passkeyNeedsFace" class="signin-passkey-button__icon" svgIcon="fingerprint"></mat-icon>
+									<span>{{ t(passkeyNeedsFace ? "door.offer_face_go" : "login.passkey_enroll_confirm") }}</span>
 								</span>
 								<mat-spinner *ngIf="loading" [diameter]="24"></mat-spinner>
 							</button>
@@ -123,13 +152,20 @@
 
 					<ng-template #signInMainContent>
 						<!-- Title -->
-						<div
-							[style.color]="project.branding.titleColor || '#0f172a'"
-							class="mb-3 text-4xl md:text-5xl font-semibold leading-tight text-center signin-card__title"
-						>
-							{{ t("login.title_1") }}<br />
-							{{ t("login.title_2") }}
+						<div class="signin-card__heading" *ngIf="isV2Style; else legacyTitle">
+							<p class="signin-card__greeting">{{ t("login.title_1") }}</p>
+							<h1 class="signin-card__title">{{ t("login.title_2") }}</h1>
 						</div>
+
+						<ng-template #legacyTitle>
+							<div
+								[style.color]="project.branding.titleColor || '#0f172a'"
+								class="mb-3 text-4xl md:text-5xl font-semibold leading-tight text-center signin-card__title"
+							>
+								{{ t("login.title_1") }}<br />
+								{{ t("login.title_2") }}
+							</div>
+						</ng-template>
 
 						<!-- Sign-up Link -->
 						<div
@@ -542,7 +578,7 @@
 							</ng-template>
 
 							<!-- Action Buttons -->
-							<div class="flex flex-col items-center w-full mt-6">
+							<div class="flex flex-col items-center w-full mt-6 signin-form__send">
 								<div class="grid grid-cols-2 w-full gap-3" *ngIf="typeLogin === 'phone'">
 									<button
 										(click)="sendOTP($event, 'sms')"
@@ -690,6 +726,7 @@
 						</form>
 					</ng-template>
 					</ng-template>
+					</ng-template>
 				</div>
 			</div>
 
@@ -736,4 +773,5 @@
 			</div>
 		</div>
 	</div>
+</ng-container>
 </ng-container>

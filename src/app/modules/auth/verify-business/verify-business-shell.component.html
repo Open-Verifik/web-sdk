@@ -116,8 +116,11 @@
 								</svg>
 							</div>
 							<h1 tabindex="-1">{{ t("verifyBusiness.errorTitle") || "Ha Ocurrido un Error" }}</h1>
-							<p>{{ session.error || (t("verifyBusiness.errorDesc") || "No se pudo continuar con el registro. Por favor intente nuevamente.") }}</p>
-							<button type="button" class="primary-btn" *ngIf="session.history.length > 0" (click)="session.back()">
+							<p>{{ session.error || (session.canRetry ? t("verifyBusiness.errStartFailed") : t("verifyBusiness.errorDesc") || "No se pudo continuar con el registro. Por favor intente nuevamente.") }}</p>
+							<button type="button" class="primary-btn" *ngIf="session.canRetry" (click)="session.retry()">
+								{{ t("verifyBusiness.retry") }}
+							</button>
+							<button type="button" class="primary-btn" *ngIf="!session.canRetry && session.history.length > 0" (click)="session.back()">
 								{{ t("verifyBusiness.back") || "Regresar" }}
 							</button>
 						</div>

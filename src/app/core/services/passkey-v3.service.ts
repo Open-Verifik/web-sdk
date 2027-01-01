@@ -28,6 +28,8 @@ export interface PasskeyVerifyAuthResponse {
 	data: {
 		verified: boolean;
 		token: string;
+		/** The passkey is one of two checks: the token is only for the next one. */
+		nextStep?: "human_id";
 		appLogin?: any;
 		authUser?: {
 			_id: string;
@@ -52,6 +54,16 @@ export interface PasskeyCredentialSummary {
 	lastUsedAt?: string | null;
 	status: "active" | "revoked";
 	createdAt?: string;
+}
+
+export interface PasskeyListResponse {
+	data: PasskeyCredentialSummary[];
+	total: number;
+	rpId?: string;
+	userId?: string;
+	credentials?: PasskeyCredentialSummary[];
+	/** Whether this person can save a passkey now, after a live face, or only with another proof. */
+	registration?: "face" | "open" | "step_up" | null;
 }
 
 export interface PasskeyCredentialsListPayload {
@@ -93,6 +105,7 @@ export class PasskeyV3Service {
 	}
 
 	verifyAuthentication(payload: {
+		bindingHash?: string;
 		challengeId: string;
 		projectId: string;
 		credential: AuthenticationResponseJSON;
@@ -103,6 +116,25 @@ export class PasskeyV3Service {
 				payload
 			)
 		);
+	}
+
+	/** First passkey of a person who just passed the HumanID check of a combined sign-in. */
+	getFirstPasskeyOptions(payload: {
+		binding: string;
+		humanIdToken: string;
+	}): Promise<PasskeyOptionsResponse<PublicKeyCredentialCreationOptionsJSON>> {
+		return firstValueFrom(
+			this._http.post<PasskeyOptionsResponse<PublicKeyCredentialCreationOptionsJSON>>(`${this._baseUrl}/first/options`, payload)
+		);
+	}
+
+	verifyFirstPasskey(payload: {
+		binding: string;
+		challengeId: string;
+		credential: RegistrationResponseJSON;
+		humanIdToken: string;
+	}): Promise<PasskeyVerifyAuthResponse> {
+		return firstValueFrom(this._http.post<PasskeyVerifyAuthResponse>(`${this._baseUrl}/first/verify`, payload));
 	}
 
 	getRegistrationOptions(
@@ -149,15 +181,9 @@ export class PasskeyV3Service {
 
 	listMyPasskeys(
 		token: string
-	): Promise<{ data: PasskeyCredentialSummary[]; total: number; rpId?: string; userId?: string; credentials?: PasskeyCredentialSummary[] }> {
+	): Promise<PasskeyListResponse> {
 		return firstValueFrom(
-			this._http.get<{
-				data: PasskeyCredentialSummary[];
-				total: number;
-				rpId?: string;
-				userId?: string;
-				credentials?: PasskeyCredentialSummary[];
-			}>(`${this._baseUrl}`, { headers: this._authHeaders(token) })
+			this._http.get<PasskeyListResponse>(`${this._baseUrl}`, { headers: this._authHeaders(token) })
 		);
 	}
 

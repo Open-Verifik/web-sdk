@@ -1,3 +1,4 @@
+<ng-container *ngIf="!isDoor; else door">
 <ng-container *transloco="let t">
 	<div
 		class="ml-verify-root min-h-[100dvh] w-full flex flex-col items-center justify-center p-6"
@@ -129,3 +130,42 @@
 		</div>
 	</div>
 </ng-container>
+</ng-container>
+
+<ng-template #door>
+	<door-mfa *ngIf="state === 'mfa'; else doorPage" [brand]="brand" [mode]="mfaMode" [token]="mfaToken" (completed)="onMfaCompleted($event)"></door-mfa>
+</ng-template>
+
+<ng-template #doorPage>
+	<door-page *transloco="let t" [brand]="brand" [isOpen]="state === 'success'" [screen]="doorScreen" [window]="doorWindow">
+		<div class="dp-block" [ngSwitch]="doorScreen">
+			<ng-container *ngSwitchCase="'loading'">
+				<h1 tabindex="-1" role="status">{{ t("door.link_checking") }}</h1>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'confirm'">
+				<h1 tabindex="-1">{{ t("door.link_confirm_title") }}</h1>
+				<p *ngIf="inspectData?.emailMasked" class="dp-person"><b>{{ inspectData.emailMasked }}</b></p>
+				<p class="dp-sub">{{ t("door.link_confirm_sub") }}</p>
+				<button class="dp-main" type="button" (click)="confirmAndSignIn(true)">{{ t("door.link_confirm_yes") }}</button>
+				<button class="dp-main dp-main--other" type="button" (click)="refuse()">{{ t("door.link_confirm_no") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'refused'">
+				<h1 tabindex="-1">{{ t("door.link_refused_title") }}</h1>
+				<p class="dp-sub">{{ t("door.link_refused_sub") }}</p>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'success'">
+				<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
+				<p class="dp-sub" role="status">{{ willRedirect ? t("door.open_sub", { app: brand.app }) : verifiedEmail }}</p>
+			</ng-container>
+
+			<ng-container *ngSwitchDefault>
+				<h1 tabindex="-1">{{ t("door." + doorScreen + "_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t("door." + doorScreen + "_sub") }}</p>
+				<button *ngIf="doorScreen !== 'closed'" class="dp-main" type="button" (click)="askForNewLink()">{{ t(doorScreen === "down" ? "door.try_again" : "door.old_new") }}</button>
+			</ng-container>
+		</div>
+	</door-page>
+</ng-template>
