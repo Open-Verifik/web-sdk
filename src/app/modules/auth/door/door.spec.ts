@@ -120,11 +120,11 @@ describe("door", () => {
 			expect(doorBrand(null).app).toBe("");
 		});
 
-		it("dresses Verifik's own project as Verifik, and keeps the background it chose", () => {
+		it("dresses Verifik's own project as Verifik, whatever background its sign-up has", () => {
 			const project = { _id: environment.verifikProject, branding: { buttonColor: "#000000", logo: "a.jpeg" }, name: "Verifik Client App" };
 
 			expect(doorBrand(project)).toEqual(jasmine.objectContaining({ app: "Verifik", backdrop: "silk", logo: "" }));
-			expect(doorBrand({ ...project, branding: { backgroundStyle: "night" } }).backdrop).toBe("night");
+			expect(doorBrand({ ...project, branding: { backgroundStyle: "frost" } }).backdrop).toBe("silk");
 			expect(doorBrand({ ...project, _id: "another" }).app).toBe("Verifik Client App");
 		});
 	});
