@@ -215,7 +215,7 @@
 			<div class="head">
 				<h1 tabindex="-1">{{ t("company.papers.problem." + problem) }}</h1>
 				<p>
-					{{ t("company.papers.problem." + problem + "Sub", { size: maxMb }) }}
+					{{ t("company.papers.problem." + problem + "Sub", { date: shown(concern?.issuedOn || ""), paper: paper ? split(paper).title : "", size: maxMb }) }}
 				</p>
 			</div>
 			<div class="stage stage--bad">
@@ -235,7 +235,7 @@
 					<button type="button" class="main-button" (click)="acted.emit({ do: 'other' })">
 						{{ t("company.papers.says.other") }}
 					</button>
-					<button *ngIf="problem === 'unread'" type="button" class="plain-button" (click)="acted.emit({ do: 'next' })">
+					<button *ngIf="canKeep(problem)" type="button" class="plain-button" (click)="acted.emit({ do: 'next' })">
 						{{ t("company.papers.problem.keep") }}
 					</button>
 				</ng-template>
