@@ -184,6 +184,7 @@
     "multiple_faces_detected": "Più visi rilevati",
     "face_too_far": "Il viso è troppo lontano dalla fotocamera",
     "face_too_close": "Il viso è troppo vicino alla fotocamera",
+    "face_close_to_border": "Centra il viso e allontanati un po' in modo che tutta la testa entri nell'inquadratura.",
     "poor_lighting": "Condizioni di illuminazione scarse",
     "face_not_visible": "Il viso non è chiaramente visibile",
     "image_too_large": "L’immagine è troppo grande. Scatta di nuovo la foto.",

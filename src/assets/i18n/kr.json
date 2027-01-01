@@ -184,6 +184,7 @@
     "multiple_faces_detected": "여러 얼굴이 감지됨",
     "face_too_far": "얼굴이 카메라에서 너무 멀리 있음",
     "face_too_close": "얼굴이 카메라에 너무 가까이 있음",
+    "face_close_to_border": "얼굴을 가운데에 맞추고 조금 뒤로 물러나 머리 전체가 화면 안에 들어오게 해 주세요.",
     "poor_lighting": "조명 상태가 좋지 않음",
     "face_not_visible": "얼굴이 명확하게 보이지 않음",
     "image_too_large": "이미지 용량이 너무 큽니다. 사진을 다시 촬영해 주세요.",
