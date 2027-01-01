@@ -2279,6 +2279,10 @@
         "retry": "Invia di nuovo",
         "unread": "Non siamo riusciti a leggere questo documento",
         "unreadSub": "È arrivato, ma non riusciamo a capire cosa c'è scritto. Prova con una copia più nitida. Se questa è la migliore che hai, lasciala e la controllerà una persona.",
+        "otherPaper": "Sembra un altro documento",
+        "otherPaperSub": "Abbiamo chiesto: {{paper}}. Invia quello. Se questo è quello giusto, lascialo e lo controllerà una persona.",
+        "oldPaper": "Questo certificato sembra vecchio",
+        "oldPaperSub": "La data che abbiamo letto è {{date}}, più di 90 giorni fa. Inviane uno recente, o una copia più nitida se la data è sbagliata. Puoi anche lasciare questo e lo controllerà una persona.",
         "keep": "Tieni questa"
       },
       "without": {
