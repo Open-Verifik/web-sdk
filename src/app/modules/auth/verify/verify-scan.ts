@@ -107,6 +107,22 @@ export const guideRect = (videoWidth: number, videoHeight: number, aspect = ID_A
 
 export const centerOf = (box: Rect): { x: number; y: number } => ({ x: box.x + box.width / 2, y: box.y + box.height / 2 });
 
+/**
+ * The portrait cut out of the document for the face compare: twice the face box, kept inside `card`.
+ * Anything outside the card is background (or empty pixels), which lowers or breaks the compare.
+ */
+export const portraitCrop = (face: Rect, card: Rect): Rect => {
+	const left = Math.max(card.x, Math.floor(face.x - face.width / 2));
+	const top = Math.max(card.y, Math.floor(face.y - face.height / 2));
+	const right = Math.min(card.x + card.width, Math.ceil(face.x + face.width * 1.5));
+	const bottom = Math.min(card.y + card.height, Math.ceil(face.y + face.height * 1.5));
+
+	return { x: left, y: top, width: Math.max(1, right - left), height: Math.max(1, bottom - top) };
+};
+
+/** True when the "face" fills most of the card: a wrong detection or a person in front of the camera, not the ID photo. */
+export const isPortraitTooBig = (face: Rect, card: Rect): boolean => face.height / card.height > FACE_MAX_RATIO;
+
 export const contains = (outer: Rect, point: { x: number; y: number }, margin = 0): boolean =>
 	point.x >= outer.x - outer.width * margin &&
 	point.x <= outer.x + outer.width * (1 + margin) &&

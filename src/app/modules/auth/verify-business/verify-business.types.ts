@@ -26,6 +26,9 @@ export type RepresentativeRole =
 
 export type KycMemberStatus =
 	| "PENDING"
+	| "NOT_INVITED"
+	| "INVITED"
+	| "STARTED"
 	| "IN_PROGRESS"
 	| "COMPLETED"
 	| "FAILED"
@@ -100,6 +103,8 @@ export interface CompanyProfile {
 	intendedUseCase?: string;
 	expectedMonthlyVolume?: string;
 	privacyPolicyUrl?: string;
+	/** `yyyy-mm-dd` */
+	incorporationDate?: string;
 }
 
 export interface CorporateDocument {
@@ -135,6 +140,7 @@ export interface CompanyRepresentative {
 	firstName: string;
 	lastName: string;
 	role: RepresentativeRole;
+	isPrimaryRepresentative?: boolean;
 	isUBO: boolean;
 	ownershipPercentage: number;
 	documentType: string;
@@ -145,6 +151,12 @@ export interface CompanyRepresentative {
 	kycAppRegistration?: string;
 	kycToken?: string;
 	inviteSentAt?: string;
+	/** What this person said from their own link. */
+	ownAnswer?: { answer: string; companyShare?: number; statedShare?: number } | null;
+	/** Their last check didn't pass. A new link starts another one. */
+	hasFailedCheck?: boolean;
+	/** It was the last one: no link starts another. */
+	isOutOfTries?: boolean;
 }
 
 export interface BusinessRegistrationDossier {
@@ -188,4 +200,23 @@ export interface CountryJurisdiction {
 	taxIdMask?: string;
 	hasCheckDigit: boolean;
 	entityTypes: EntityTypeOption[];
+}
+
+/** What the official registry says about a company. The people come without their document numbers. */
+export interface RegistryCompany {
+	address?: string;
+	city?: string;
+	foundedOn?: string;
+	/** `null`: the registry doesn't say. */
+	isActive?: boolean | null;
+	legalForm?: string;
+	name: string;
+	representatives?: string[];
+	tradeName?: string;
+}
+
+export interface CompanyLookup {
+	/** `invalid`: the number has a typing mistake, so nobody was asked. */
+	answer: "found" | "invalid" | "noAnswer" | "notCovered" | "notFound";
+	company: RegistryCompany | null;
 }

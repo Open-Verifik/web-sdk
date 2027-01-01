@@ -43,6 +43,8 @@ export class Project {
     identifier?: string;
     lastStep: number;
     name: string;
+    /** False when the sign-ins of this project cannot open Verifik's dashboard. Missing on an older API. */
+    opensVerifik?: boolean;
     privacyUrl?: string;
     projectFlows?: ProjectFlow[];
     projectMembers?: string[];
@@ -66,6 +68,7 @@ export class Project {
         this.identifier = data.identifier;
         this.lastStep = data.lastStep;
         this.name = data.name;
+        this.opensVerifik = data.opensVerifik;
         this.privacyUrl = data.privacyUrl;
         this.projectMembers = data.projectMembers;
         this.status = data.status;
@@ -165,6 +168,7 @@ export class Project {
 
             return {
                 backgroundColor: branding.backgroundColor || defaultBranding.backgroundColor,
+                backgroundStyle: branding.backgroundStyle || null,
                 buttonColor,
                 buttonTextColor,
                 image: branding.image || defaultBranding.image,

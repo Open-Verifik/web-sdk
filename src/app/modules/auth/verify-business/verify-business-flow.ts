@@ -6,6 +6,7 @@ import {
 	CompanyRepresentative,
 	CorporateDocument,
 	CountryJurisdiction,
+	DocumentSlotFromApi,
 } from "./verify-business.types";
 
 /**
@@ -290,6 +291,23 @@ function isActiveValidDoc(doc: CorporateDocument): boolean {
 }
 
 /**
+ * The API names a slot with `code`, `name` and `required: "mandatory" | "optional"`.
+ * Read as it comes, every optional document would be asked for as if it were needed.
+ */
+export function documentSlotFromApi(slot: any): DocumentSlotFromApi {
+	const documentType = slot?.documentType || slot?.code;
+	const ocrFields = slot?.ocrFields || (Array.isArray(slot?.fields) ? slot.fields.slice(0, 5).map((field: any) => field?.name) : undefined);
+
+	return {
+		...slot,
+		documentType,
+		ocrFields: ocrFields?.filter(Boolean),
+		required: slot?.required === true || slot?.required === "mandatory",
+		title: slot?.title || slot?.name,
+	};
+}
+
+/**
  * Validates Step 2: Corporate Document Collection.
  * Requires at least a business existence certificate and a tax document unless partial submission with notes is enabled.
  */
@@ -376,6 +394,7 @@ export function resolveResumeStep(currentStep?: string, status?: string): Busine
 	if (isTerminalBusinessStatus(status)) return "submitted";
 	switch (currentStep) {
 		case "documents":
+		case "company_documents":
 		case "corporate_documents":
 			return "documents";
 		case "representatives":

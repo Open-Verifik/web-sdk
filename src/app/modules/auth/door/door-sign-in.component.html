@@ -1,0 +1,220 @@
+<door-mfa
+	*ngIf="screen === 'mfa'; else page"
+	[brand]="brand"
+	[mode]="signIn.mfaStepMode"
+	[token]="signIn.mfaStepToken"
+	(completed)="signIn.onMfaCompleted($event)"
+></door-mfa>
+
+<ng-template #page>
+	<door-page
+		*transloco="let t"
+		[brand]="brand"
+		[isOpen]="screen === 'open'"
+		[layout]="layout"
+		[screen]="screen + (screen === 'contact' ? signIn.typeLogin : '')"
+		[window]="window"
+		(languageChange)="signIn.onLanguageChange($event)"
+	>
+		<div class="dp-block" [ngSwitch]="screen">
+			<ng-container *ngSwitchCase="'back'">
+				<h1 tabindex="-1">{{ t("door.hello") }}</h1>
+				<p *ngIf="isContactValid" class="dp-person">
+					<b>{{ signIn.maskedDestination }}</b>
+					<button class="dp-link" type="button" (click)="forget()">{{ t("door.not_you") }}</button>
+				</p>
+				<ng-container [ngSwitch]="way">
+					<ng-container *ngSwitchCase="'face'">
+						<button class="dp-main" type="button" (click)="send($event)">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.face" /></svg>{{ t("door.open_face") }}
+						</button>
+						<p class="dp-sub dp-sub--small">{{ t("door.note_face") }}</p>
+					</ng-container>
+					<ng-container *ngSwitchCase="'passkey'">
+						<button class="dp-main" type="button" (click)="openWithPasskey()">
+							<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.key" /></svg>{{ t("door.open_passkey") }}
+						</button>
+						<p class="dp-sub dp-sub--small">{{ t("door.note_passkey") }}</p>
+					</ng-container>
+					<button *ngSwitchDefault class="dp-main" type="button" [disabled]="isSending" (click)="send($event)">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="way === 'link' ? icons.link : isEmail ? icons.mail : icons.phone" /></svg>
+						{{ t(way === "link" ? "door.send_link" : "door.send_code") }}
+					</button>
+				</ng-container>
+				<ng-container *ngTemplateOutlet="otherWay"></ng-container>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'first'">
+				<h1 tabindex="-1">{{ t("door.first") }}</h1>
+				<p class="dp-sub dp-sub--small">{{ t("door.first_sub", { app: brand.app }) }}</p>
+				<ul class="dp-tiles">
+					<li *ngFor="let tile of tiles; trackBy: tileWay">
+						<button type="button" (click)="pick(tile.way)">
+							<span class="dp-art" [attr.data-way]="tile.way">
+								<v4-art *ngIf="tile.way === 'face'; else icon" kind="face"></v4-art>
+								<ng-template #icon>
+									<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons[tile.icon]" /></svg>
+								</ng-template>
+							</span>
+							<span>
+								<b>{{ t(tile.titleKey) }}</b>
+								<small>{{ t(tile.subKey) }}</small>
+							</span>
+						</button>
+					</li>
+				</ul>
+				<ng-container *ngTemplateOutlet="newHere"></ng-container>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'signUp'">
+				<h1 tabindex="-1">{{ t("door.sign_up_title") }}</h1>
+				<ul class="dp-tiles">
+					<li *ngFor="let project of signIn.signUpProjects">
+						<button type="button" (click)="signIn.selectSignUpProject(project)">
+							<span class="dp-art" data-way="link">
+								<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="icons.shield" /></svg>
+							</span>
+							<span>
+								<b>{{ project.name }}</b>
+								<small>{{ t(signUpKindKey(project)) }}</small>
+							</span>
+						</button>
+					</li>
+				</ul>
+				<button class="dp-link" type="button" (click)="signIn.closeSignUpPicker()">{{ t("door.back") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'contact'">
+				<h1 tabindex="-1">{{ t(isEmail ? "door.email_title" : "door.phone_title") }}</h1>
+				<p *ngIf="!hasFailed" class="dp-sub">{{ t("door.contact_sub", { app: brand.app }) }}</p>
+				<p *ngIf="hasFailed" class="dp-sub dp-sub--strong" role="alert">{{ t("door.contact_failed") }}</p>
+				<form class="dp-form" [formGroup]="signIn.signInForm" (submit)="send($event)">
+					<ng-container *ngIf="isEmail; else phone">
+						<label for="door-email">{{ t("door.email_label") }}</label>
+						<input
+							autocomplete="email webauthn"
+							data-first
+							formControlName="email"
+							id="door-email"
+							type="email"
+							[attr.aria-describedby]="signIn.signInForm.get('email')?.touched && !isContactValid ? 'door-contact-help' : null"
+							[attr.aria-invalid]="signIn.signInForm.get('email')?.touched && !isContactValid"
+						/>
+					</ng-container>
+					<ng-template #phone>
+						<label for="door-phone">{{ t("door.phone_label") }}</label>
+						<div class="dp-phone">
+							<select formControlName="countryCode" [attr.aria-label]="t('door.country_label')" (change)="signIn.onCountryCodeChange($any($event.target).value)">
+								<option *ngFor="let dial of signIn.dialCodes" [value]="dial.code">{{ dial.code }}</option>
+							</select>
+							<input
+								autocomplete="tel-national webauthn"
+								data-first
+								formControlName="phone"
+								id="door-phone"
+								inputmode="tel"
+								type="tel"
+								[attr.aria-describedby]="signIn.signInForm.get('phone')?.touched && !isContactValid ? 'door-contact-help' : null"
+								[attr.aria-invalid]="signIn.signInForm.get('phone')?.touched && !isContactValid"
+							/>
+						</div>
+					</ng-template>
+					<p *ngIf="signIn.signInForm.touched && !isContactValid" class="dp-sub--strong" id="door-contact-help" role="alert">
+						{{ t(isEmail ? "door.email_bad" : "door.phone_bad") }}
+					</p>
+					<ng-container *ngIf="way === 'code' && !isEmail && gateway === 'both'; else oneButton">
+						<button class="dp-main" type="submit" [disabled]="isSending">{{ t("door.by_sms") }}</button>
+						<button class="dp-main dp-main--other" type="button" [disabled]="isSending" (click)="send($event, 'whatsapp')">{{ t("door.by_whatsapp") }}</button>
+					</ng-container>
+					<ng-template #oneButton>
+						<button class="dp-main" type="submit" [disabled]="isSending">{{ t("door.go") }}</button>
+					</ng-template>
+				</form>
+				<button *ngIf="canSwitchContact" class="dp-link" type="button" (click)="switchContact()">{{ t(isEmail ? "door.use_phone" : "door.use_email") }}</button>
+				<ng-container *ngTemplateOutlet="hasOtherWays ? otherWay : newHere"></ng-container>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'code'">
+				<h1 tabindex="-1">{{ t("door.code_title") }}</h1>
+				<p *ngIf="!hasFailed" class="dp-sub" id="door-code-help">{{ t(isEmail ? "door.code_sub_email" : "door.code_sub_phone") }}</p>
+				<p *ngIf="hasFailed" class="dp-sub dp-sub--strong" id="door-code-help" role="alert">{{ t("door.code_bad") }}</p>
+				<door-code
+					describedBy="door-code-help"
+					[isBusy]="!!signIn.loading"
+					[isWrong]="hasFailed"
+					[label]="t('door.code_label')"
+					[value]="code"
+					(valueChange)="typeCode($event)"
+				></door-code>
+				<p *ngIf="signIn.loading; else resend" class="dp-sub" role="status">{{ t("door.checking") }}</p>
+				<ng-template #resend>
+					<button *ngIf="signIn.activeSendOtp; else wait" class="dp-link" type="button" [disabled]="isSending" (click)="send($event)">{{ t("door.resend") }}</button>
+					<ng-template #wait>
+						<p class="dp-sub dp-sub--small">{{ t("door.resend_in", { time: signIn.activeOtpCountdownFormatted }) }}</p>
+					</ng-template>
+					<button class="dp-link" type="button" (click)="hasOtherWays ? choose() : pick(way)">{{ t(hasOtherWays ? "door.other" : "door.back") }}</button>
+				</ng-template>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'sent'">
+				<h1 tabindex="-1">{{ t("door.link_sent_title") }}</h1>
+				<p class="dp-sub">{{ t("door.link_sent_sub") }}</p>
+				<button *ngIf="!signIn.magicLinkCooldown; else waitForLink" class="dp-link" type="button" [disabled]="isSending" (click)="send($event)">
+					{{ t("door.resend") }}
+				</button>
+				<ng-template #waitForLink>
+					<p class="dp-sub dp-sub--small">{{ t("door.resend_in", { time: signIn.magicLinkCooldown + " s" }) }}</p>
+				</ng-template>
+				<button class="dp-link" type="button" (click)="hasOtherWays ? choose() : pick(way)">{{ t(hasOtherWays ? "door.other" : "door.back") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'passkey'">
+				<h1 tabindex="-1">{{ t("door.passkey_title") }}</h1>
+				<p class="dp-sub">{{ t("door.passkey_sub") }}</p>
+				<ng-container *ngTemplateOutlet="otherWay"></ng-container>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'passkeyFailed'">
+				<h1 tabindex="-1">{{ t("door.passkey_fail_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t("door.passkey_fail_sub") }}</p>
+				<button *ngIf="hasOtherWays" class="dp-main" type="button" (click)="choose()">{{ t("door.other") }}</button>
+				<button type="button" [class.dp-link]="hasOtherWays" [class.dp-main]="!hasOtherWays" (click)="openWithPasskey()">{{ t("door.try_again") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'offer'">
+				<h1 tabindex="-1">{{ t("door.offer_title") }}</h1>
+				<p *ngIf="!hasFailed" class="dp-sub">{{ t(signIn.passkeyNeedsFace ? "door.offer_face_sub" : "door.offer_sub") }}</p>
+				<p *ngIf="hasFailed" class="dp-sub dp-sub--strong" role="alert">{{ t("door.offer_failed") }}</p>
+				<button class="dp-main" type="button" [disabled]="!!signIn.loading" (click)="signIn.setupPasskey()">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path [attr.d]="signIn.passkeyNeedsFace ? icons.face : icons.key" /></svg>{{ t(signIn.passkeyNeedsFace ? "door.offer_face_go" : "door.offer_save") }}
+				</button>
+				<button class="dp-link" type="button" [disabled]="!!signIn.loading" (click)="signIn.skipPasskey()">{{ t("door.offer_later") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'open'">
+				<h1 tabindex="-1">{{ t("door.open_title") }}</h1>
+				<p class="dp-sub" role="status">{{ signIn.staysHere ? t("door.stay_sub") : t("door.open_sub", { app: brand.app }) }}</p>
+			</ng-container>
+
+			<ng-container *ngSwitchCase="'closed'">
+				<h1 tabindex="-1">{{ t("door.closed_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t("door.closed_sub") }}</p>
+				<button class="dp-link" type="button" (click)="forget()">{{ t("door.not_you") }}</button>
+			</ng-container>
+
+			<ng-container *ngSwitchDefault>
+				<h1 tabindex="-1">{{ t("door." + screen + "_title") }}</h1>
+				<p class="dp-sub" role="alert">{{ t("door." + screen + "_sub") }}</p>
+				<button class="dp-main" type="button" (click)="startAgain()">{{ t("door.try_again") }}</button>
+				<ng-container *ngIf="screen !== 'down'"><ng-container *ngTemplateOutlet="otherWay"></ng-container></ng-container>
+			</ng-container>
+		</div>
+
+		<ng-template #otherWay>
+			<button *ngIf="hasOtherWays" class="dp-link" type="button" (click)="choose()">{{ t("door.other") }}</button>
+		</ng-template>
+		<ng-template #newHere>
+			<button *ngIf="signIn.showSignUpLink" class="dp-link" type="button" (click)="signUp($event)">{{ t("door.new_here") }}</button>
+		</ng-template>
+	</door-page>
+</ng-template>

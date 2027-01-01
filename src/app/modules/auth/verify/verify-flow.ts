@@ -200,10 +200,12 @@ export const MAX_DOCUMENT_FACE_RETAKES = 1;
 export const shouldRetakeForMissingDocumentFace = (input: {
 	side: "front" | "back";
 	hasFace: boolean;
+	/** The face found is too big to be the printed photo, so it is probably not the one on the ID. */
+	faceTooBig?: boolean;
 	retakesUsed: number;
 	attemptsLeft: number;
 }): boolean => {
-	if (input.side !== "front" || input.hasFace) return false;
+	if (input.side !== "front" || (input.hasFace && !input.faceTooBig)) return false;
 
 	// Never turn a missing crop into a failed verification: the last allowed attempt is always sent.
 	if (input.attemptsLeft <= 1) return false;

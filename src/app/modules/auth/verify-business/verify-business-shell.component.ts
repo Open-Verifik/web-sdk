@@ -80,6 +80,7 @@ export class VerifyBusinessShellComponent implements OnInit, OnDestroy {
 
 	ngOnInit(): void {
 		this._loadStyleFonts();
+		this.session.isFirstPages = true;
 		this._compactMql = window.matchMedia("(max-width: 639px)");
 		this.session.compact = this._compactMql.matches;
 		this._compactMql.addEventListener?.("change", this._onCompactChange);

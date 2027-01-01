@@ -5,6 +5,7 @@ import { UserService } from "app/core/user/user.service";
 import { environment } from "environments/environment";
 import { catchError, Observable, of, switchMap, throwError } from "rxjs";
 import { ProjectFlow } from "../classes/project-flow.class";
+import { redirectForCurrentHost } from "./panel-url";
 import { VerifikEmbedBridgeService } from "app/core/embed/verifik-embed-bridge.service";
 import { SmartLinkRuntimeService } from "app/modules/auth/smart-link/smart-link-runtime.service";
 import { clearAllSignUpAppRegistrationTokens, clearSignUpFlowPersistedSession } from "app/core/services/app-registration-session.storage";
@@ -36,21 +37,25 @@ export class AuthService {
 
 		if (origin.includes("staging-access.verifik.co")) {
 			return `${environment.stagingUrl}`;
-		} else if (origin.includes("testing-access.verifik.co")) {
+		} else if (origin.includes("sandbox-auth.verifik.co") || origin.includes("sandbox-access.verifik.co")) {
 			return `${environment.sandboxUrl}`;
 		} else {
 			return `${environment.appUrl}`;
 		}
 	}
 
+	/**
+	 * Hands the finished session over: to the embedding page, the smart link, the project's own address
+	 * or Verifik's dashboard. Returns false when there is nowhere to send the person, so the caller keeps them here.
+	 */
 	handleRedirect(
 		projectFlow: ProjectFlow,
 		projectId: string,
 		token: string,
 		type: "login" | "onboarding" = "login",
 		demoMode: boolean = false,
-		options?: { clearPersistedSession?: boolean }
-	): void {
+		options?: { clearPersistedSession?: boolean; opensVerifik?: boolean }
+	): boolean {
 		const shouldClear = type === "onboarding" && Boolean(options?.clearPersistedSession);
 
 		if (!demoMode && this._smartLinkRuntime?.hasActiveSession()) {
@@ -64,7 +69,7 @@ export class AuthService {
 					clearSignUpFlowPersistedSession(projectId);
 				}
 			});
-			return;
+			return true;
 		}
 
 		if (this._embedBridge?.isEmbedded) {
@@ -79,7 +84,7 @@ export class AuthService {
 			if (shouldClear) {
 				clearSignUpFlowPersistedSession(projectId);
 			}
-			return;
+			return true;
 		}
 
 		const hostname = window.location.hostname.toLowerCase();
@@ -87,7 +92,9 @@ export class AuthService {
 		// access.app.evil.com must not select the sandbox project in any build.
 		const verifikProject =
 			selectsLocalDevSandboxProject(hostname, environment.production) ||
-			hostname.includes("staging-access.verifik.co")
+			hostname.includes("staging-access.verifik.co") ||
+			hostname.includes("sandbox-auth.verifik.co") ||
+			hostname.includes("sandbox-access.verifik.co")
 				? environment.sandboxProject
 				: environment.verifikProject;
 
@@ -112,22 +119,25 @@ export class AuthService {
 		if (demoMode && !isMainProject) {
 			const redirectUrl = `${this.baseAppUrl}/smart-enroll-preview`;
 			redirectExternal(redirectUrl);
-			return;
+			return true;
 		}
 
-		const integrationsRedirect = (projectFlow.integrations?.redirectUrl ?? "").trim();
+		const integrationsRedirect = redirectForCurrentHost((projectFlow.integrations?.redirectUrl ?? "").trim());
 		const smartAgentBridge = this._resolveSmartAgentBridgeUrl();
+
+		// The dashboard only takes sign-ins of Verifik's own projects. Without the flag (older API) nothing changes.
+		if (type === "login" && options?.opensVerifik === false && !isMainProject && !integrationsRedirect) return false;
 
 		if (projectId !== verifikProject) {
 			if (smartAgentBridge && this._shouldUseSmartAgentBridge(integrationsRedirect)) {
 				// Keep token until /bridge confirms project-login + session succeeded.
 				window.location.href = buildBridgeHref(smartAgentBridge);
-				return;
+				return true;
 			}
 
 			if (integrationsRedirect) {
 				redirectExternal(integrationsRedirect);
-				return;
+				return true;
 			}
 		}
 
@@ -139,12 +149,14 @@ export class AuthService {
 		if (bridgeUrl) {
 			// Keep token until /bridge confirms project-login + session succeeded.
 			window.location.href = buildBridgeHref(bridgeUrl);
-			return;
+			return true;
 		}
 
 		if (integrationsRedirect) {
 			redirectExternal(integrationsRedirect);
 		}
+
+		return true;
 	}
 
 	forgotPassword(email: string): Observable<any> {
@@ -289,7 +301,11 @@ export class AuthService {
 	private _resolveSmartAgentBridgeUrl(): string {
 		const hostname = window.location.hostname.toLowerCase();
 
-		if (hostname.includes("staging-access.verifik.co") || hostname.includes("testing-access.verifik.co")) {
+		if (hostname.includes("sandbox-auth.verifik.co") || hostname.includes("sandbox-access.verifik.co")) {
+			return "https://sandbox.verifik.co/bridge";
+		}
+
+		if (hostname.includes("staging-access.verifik.co")) {
 			return "https://staging.verifik.co/bridge";
 		}
 
@@ -307,7 +323,7 @@ export class AuthService {
 		try {
 			const url = new URL(integrationsRedirect);
 			const path = url.pathname.replace(/\/+$/, "") || "/";
-			const isVerifikPanelHost = /^(staging\.verifik\.co|testing\.verifik\.co|app\.verifik\.co)$/i.test(url.hostname);
+			const isVerifikPanelHost = /^(staging\.verifik\.co|testing\.verifik\.co|app\.verifik\.co|sandbox\.verifik\.co)$/i.test(url.hostname);
 
 			return isVerifikPanelHost && path === "/sign-in";
 		} catch {

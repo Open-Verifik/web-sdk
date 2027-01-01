@@ -1,0 +1,734 @@
+$ink: #0c0a08;
+$muted: #53514f;
+$computer: 900px;
+
+/* The pages that hold a door sit in a row that would shrink them to their text. */
+.door-host,
+door-page {
+	display: block;
+	flex: 1 1 100%;
+	width: 100%;
+	min-width: 0;
+}
+
+.door-page {
+	position: relative;
+	z-index: 0;
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-height: 100vh;
+	min-height: 100dvh;
+	overflow: hidden;
+	padding: 20px 20px 0;
+	background: var(--field);
+	color: var(--on);
+	font-family: "Inter var", Inter, ui-sans-serif, system-ui, sans-serif;
+	font-size: 16px;
+	line-height: 1.45;
+	letter-spacing: -0.005em;
+	-webkit-font-smoothing: antialiased;
+
+	button,
+	input,
+	select,
+	textarea {
+		font: inherit;
+		letter-spacing: inherit;
+	}
+
+	button,
+	a {
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 3px solid $ink;
+			outline-offset: 3px;
+			box-shadow: 0 0 0 3px #fff;
+		}
+	}
+
+	button:disabled {
+		cursor: default;
+		opacity: 0.6;
+	}
+
+	svg {
+		flex: none;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: 34px;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1.08;
+		overflow-wrap: break-word;
+		text-wrap: balance;
+
+		&:focus {
+			outline: none;
+		}
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.dp-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.dp-bar {
+	position: relative;
+	z-index: 3;
+	display: flex;
+	flex: none;
+	justify-content: flex-end;
+	pointer-events: none;
+}
+
+.dp-language {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	border-radius: 12px;
+	background: #f4f2f0;
+	color: $ink;
+	font-size: 14px;
+	font-weight: 600;
+	pointer-events: auto;
+
+	&:focus-within {
+		outline: 3px solid $ink;
+		outline-offset: 3px;
+		box-shadow: 0 0 0 3px #fff;
+	}
+
+	select {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		opacity: 0;
+		color: $ink;
+		font-size: 16px !important;
+		cursor: pointer;
+	}
+}
+
+.dp-stage {
+	position: relative;
+	flex: 1 1 0;
+	order: 1;
+	min-width: 0;
+	min-height: 200px;
+	margin: -34px -20px 0;
+
+	app-door,
+	.dp-paper {
+		position: absolute;
+		bottom: 0;
+		left: 50%;
+		height: 100%;
+		max-height: 400px;
+		transform: translateX(-50%);
+	}
+}
+
+.dp-text {
+	display: flex;
+	flex: none;
+	flex-direction: column;
+	order: 2;
+	padding: 20px 0 18px;
+}
+
+.dp-foot {
+	display: none;
+	order: 3;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	padding-bottom: 18px;
+	font-size: 14px;
+
+	svg {
+		width: 16px;
+		stroke-width: 1.8;
+	}
+}
+
+/* What the pages put next to the door */
+
+.dp-block {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	max-width: 480px;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.dp-sub {
+	max-width: 32ch;
+	font-size: 17px;
+	overflow-wrap: break-word;
+	text-wrap: pretty;
+}
+
+.dp-sub--small {
+	font-size: 14.5px;
+}
+
+.dp-sub--strong {
+	font-weight: 700;
+}
+
+.door-page .dp-main {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 10px;
+	width: 100%;
+	min-height: 58px;
+	padding: 12px 22px;
+	border: 2px solid transparent;
+	border-radius: 14px;
+	background: var(--btn);
+	color: var(--btn-text);
+	font-size: 18px;
+	font-weight: 700;
+	letter-spacing: -0.015em;
+	line-height: 1.25;
+	text-decoration: none;
+
+	svg {
+		width: 22px;
+		stroke-width: 2;
+	}
+}
+
+/* Saying no is as big as saying yes. */
+.door-page .dp-main--other {
+	border-color: var(--on);
+	background: transparent;
+	color: var(--on);
+}
+
+.door-page .dp-link {
+	min-height: 44px;
+	margin: -4px 0;
+	padding: 8px 6px;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.dp-person {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0 8px;
+	margin: -8px 0 0 !important;
+	overflow-wrap: anywhere;
+}
+
+.dp-tiles {
+	display: grid;
+	gap: 10px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	button {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		width: 100%;
+		min-height: 86px;
+		padding: 8px 16px 8px 8px;
+		border: 0;
+		border-radius: 18px;
+		background: #fff;
+		color: $ink;
+		text-align: left;
+	}
+
+	b,
+	small {
+		display: block;
+	}
+
+	b {
+		font-size: 18px;
+		font-weight: 700;
+		letter-spacing: -0.02em;
+	}
+
+	small {
+		color: $muted;
+		font-size: 14.5px;
+		line-height: 1.35;
+	}
+}
+
+.dp-art {
+	display: grid;
+	flex: none;
+	place-items: center;
+	width: 78px;
+	height: 70px;
+	border-radius: 12px;
+
+	> svg {
+		width: 40px;
+		stroke-width: 1.6;
+	}
+
+	v4-art {
+		width: 54px;
+	}
+
+	&[data-way="face"] {
+		background: #dcece8;
+	}
+
+	&[data-way="passkey"] {
+		background: #f4e0e6;
+		color: #8b2f55;
+	}
+
+	&[data-way="code"] {
+		background: #e6e2d2;
+		color: #1b4a3b;
+	}
+
+	&[data-way="link"] {
+		background: #dfe5ff;
+		color: #1c2f9e;
+	}
+}
+
+.dp-form {
+	display: grid;
+	gap: 12px;
+	width: 100%;
+
+	label {
+		font-weight: 600;
+	}
+
+	input,
+	select,
+	textarea {
+		width: 100%;
+		min-width: 0;
+		height: 58px;
+		padding: 0 16px;
+		border: 1.5px solid #8a8783;
+		border-radius: 12px;
+		background: #fff;
+		color: $ink;
+		font-size: 18px !important;
+		font-weight: 500 !important;
+
+		&:focus-visible {
+			outline: 3px solid $ink;
+			outline-offset: 3px;
+			box-shadow: 0 0 0 3px #fff;
+		}
+	}
+
+	textarea {
+		height: 120px;
+		padding: 14px 16px;
+		font-family: ui-monospace, Menlo, monospace !important;
+		font-size: 16px !important;
+		resize: none;
+	}
+}
+
+.dp-phone {
+	display: grid;
+	grid-template-columns: 104px minmax(0, 1fr);
+	gap: 10px;
+}
+
+.dp-key {
+	padding: 10px 14px;
+	border-radius: 12px;
+	background: #fff;
+	color: $ink;
+	font: 600 16px ui-monospace, Menlo, monospace;
+	overflow-wrap: anywhere;
+	user-select: all;
+}
+
+/* The round window with a camera, a photo or a QR in it */
+
+.dp-window {
+	position: absolute;
+	inset: 0;
+
+	video,
+	img {
+		position: absolute;
+		inset: 12%;
+		width: 76%;
+		height: 76%;
+		max-width: none;
+		border-radius: 50%;
+		background: #cfd9e6;
+		object-fit: cover;
+	}
+
+	svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		stroke-width: 4.5;
+	}
+
+	&.is-mirrored video,
+	&.is-mirrored img {
+		transform: scaleX(-1);
+	}
+
+	img.is-qr {
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		border-radius: 0;
+		background: #fff;
+		object-fit: contain;
+	}
+}
+
+/* A sheet pinned to the door frame, for things to read and keep */
+
+.dp-paper {
+	width: calc(100% - 40px);
+	max-width: 350px;
+	padding: 14px 14px 0;
+	border-radius: 18px 18px 0 0;
+	background: var(--deep);
+	color: $ink;
+
+	> div {
+		height: 100%;
+		padding: 20px;
+		overflow: auto;
+		border-radius: 7px 7px 0 0;
+		background: #fff;
+	}
+
+	h2 {
+		margin: 0 0 14px;
+		font-size: 24px;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1.1;
+	}
+
+	ul {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px 12px;
+		margin: 0;
+		padding: 0;
+		font: 600 15px ui-monospace, Menlo, monospace;
+		list-style: none;
+	}
+}
+
+/* Phone */
+
+/* The text is on a sheet that goes down to the end of the page, and the door stands behind it. */
+@media (max-width: #{$computer - 1px}) {
+	.door-page:not([data-layout="type"]) {
+		.dp-text,
+		.dp-foot {
+			position: relative;
+			z-index: 1;
+		}
+
+		.dp-text {
+			margin-top: -16px;
+			padding-top: 24px;
+
+			&::before {
+				content: "";
+				position: absolute;
+				inset: 0 -20px -100vh;
+				z-index: -1;
+				border-radius: 30px 30px 0 0;
+				background: var(--sheet);
+				box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.45), 0 -8px 28px rgb(0 0 0 / 0.1);
+			}
+		}
+	}
+
+	/* The paper has things to read down to its last line. */
+	.door-page[data-layout="paper"] .dp-text {
+		margin-top: 0;
+	}
+}
+
+[data-layout="choose"] {
+	.dp-stage {
+		min-height: 120px;
+		max-height: 286px;
+	}
+
+	.dp-foot {
+		display: flex;
+	}
+}
+
+[data-layout="camera"] .dp-stage {
+	min-height: 320px;
+	margin-top: 10px;
+
+	app-door {
+		max-height: 560px;
+	}
+}
+
+[data-layout="paper"] .dp-stage {
+	min-height: 340px;
+	margin-top: 12px;
+
+	.dp-paper {
+		max-height: 440px;
+	}
+}
+
+[data-layout="type"] {
+	.dp-text {
+		order: 1;
+	}
+
+	.dp-stage {
+		order: 2;
+		min-height: 140px;
+		margin-top: 4px;
+
+		app-door {
+			max-height: 460px;
+		}
+	}
+
+	@media (max-width: #{$computer - 1px}) {
+		.dp-block {
+			align-items: stretch;
+			text-align: left;
+		}
+
+		.dp-link {
+			align-self: flex-start;
+		}
+
+		.dp-person {
+			justify-content: flex-start;
+		}
+	}
+}
+
+@media (max-width: 359px), (max-height: 640px) and (max-width: #{$computer - 1px}) {
+	.door-page {
+		padding: 14px 16px 0;
+
+		h1 {
+			font-size: 28px;
+		}
+
+		.dp-main {
+			min-height: 52px;
+			font-size: 17px;
+		}
+	}
+
+	.dp-stage {
+		min-height: 150px;
+		margin: -34px -16px 0;
+	}
+
+	.dp-text {
+		padding: 14px 0 12px;
+	}
+
+	.door-page:not([data-layout="type"]) .dp-text {
+		padding-top: 18px;
+
+		&::before {
+			right: -16px;
+			left: -16px;
+		}
+	}
+
+	.dp-block {
+		gap: 9px;
+	}
+
+	.dp-tiles {
+		gap: 7px;
+
+		button {
+			min-height: 62px;
+			padding: 5px 10px 5px 5px;
+		}
+
+		b {
+			font-size: 16px;
+		}
+
+		small {
+			font-size: 13px;
+		}
+	}
+
+	.dp-art {
+		width: 58px;
+		height: 52px;
+
+		> svg {
+			width: 32px;
+		}
+
+		v4-art {
+			width: 42px;
+		}
+	}
+
+	[data-layout="choose"] .dp-stage {
+		min-height: 104px;
+	}
+
+	[data-layout="camera"] .dp-stage {
+		min-height: 260px;
+		margin-top: -20px;
+	}
+}
+
+/* Computer: the door on the left, the words on the right */
+
+@media (min-width: $computer) {
+	.door-page {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		padding: 0;
+
+		&::before {
+			content: "";
+			position: absolute;
+			right: 0;
+			bottom: 0;
+			left: 0;
+			z-index: -1;
+			height: 88px;
+			background: var(--deep);
+		}
+
+		h1 {
+			font-size: clamp(40px, 4vw, 56px);
+		}
+	}
+
+	.dp-bar {
+		position: absolute;
+		top: 32px;
+		right: 40px;
+	}
+
+	.door-page .dp-stage {
+		display: flex;
+		order: 1;
+		align-items: flex-end;
+		justify-content: center;
+		height: 100vh;
+		max-height: none;
+		margin: 0;
+		padding: 0 0 88px;
+
+		app-door,
+		.dp-paper {
+			position: relative;
+			left: auto;
+			height: min(720px, 82vh);
+			max-height: none;
+			transform: none;
+		}
+	}
+
+	.door-page .dp-text {
+		order: 2;
+		justify-content: center;
+		min-height: 100vh;
+		padding: 96px 80px 120px 24px;
+	}
+
+	.dp-block {
+		align-items: flex-start;
+		gap: 16px;
+		margin: 0;
+		text-align: left;
+	}
+
+	.dp-person {
+		justify-content: flex-start;
+	}
+
+	.dp-sub {
+		max-width: 34ch;
+		font-size: 20px;
+	}
+
+	.dp-sub--small {
+		font-size: 16px;
+	}
+
+	.door-page .dp-foot {
+		position: absolute;
+		right: 40px;
+		bottom: 32px;
+		display: flex;
+		padding: 0;
+		color: var(--on-deep);
+	}
+
+	.dp-paper {
+		max-width: 470px;
+
+		> div {
+			padding: 34px 32px;
+		}
+
+		h2 {
+			font-size: 34px;
+		}
+
+		ul {
+			gap: 14px 24px;
+			font-size: 19px;
+		}
+	}
+}

@@ -26,6 +26,7 @@ export interface Project<T extends SmartEnrollProjectFlow = SmartEnrollProjectFl
 	currentStep: number;
 	dataProtection: DataProtection;
 	demoMode?: boolean;
+	opensVerifik?: boolean;
 	identifier?: string;
 	lastStep: number;
 	name: string;
@@ -74,6 +75,8 @@ export interface DataProtection {
 
 export interface Branding {
 	backgroundColor: string;
+	/** What is behind the pages: `solid`, or one of the gradients and glasses worked out from `buttonColor`. */
+	backgroundStyle?: string | null;
 	buttonColor?: string;
 	buttonTextColor?: string;
 	image?: string | null;
@@ -143,6 +146,14 @@ export interface LoginSettings {
 	magicLinkSameBrowser?: boolean;
 	mfaPolicy?: "off" | "optional" | "required";
 	mfaIssuer?: string;
+	/** Passkey and live HumanID together in one sign-in. While it is on, there is no other way in. */
+	combinedSignIn?: "off" | "passkey_and_humanid";
+	/** With the combined sign-in, a person with no passkey yet saves their first one after their HumanID check. */
+	combinedSignInFirstPasskey?: boolean;
+	/** How the hosted sign-in looks. Unset is the classic one. */
+	signInDesign?: "classic" | "door";
+	/** The door greets a person who signed in before on this browser. Only false turns it off. */
+	rememberLastSignIn?: boolean;
 }
 
 export interface LinkSettings {

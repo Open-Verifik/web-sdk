@@ -1,0 +1,53 @@
+<div *transloco="let t" class="company" [attr.data-backdrop]="look === 'solid' ? null : look" [class.is-tall]="isTall" [ngStyle]="palette">
+	<page-backdrop *ngIf="look !== 'solid'" [backdrop]="look" [color]="palette['--field']" [isDark]="palette['--on-field'] === '#ffffff'"></page-backdrop>
+	<company-side
+		[backgroundStyle]="backgroundStyle"
+		[color]="color"
+		[country]="country"
+		[isTall]="isTall"
+		[name]="name"
+		[picture]="picture"
+		[project]="project"
+		[representative]="representative"
+		[seals]="seals"
+		[sheets]="sheets"
+		[sub]="sub"
+		[taxNumber]="taxNumber"
+		[textColor]="textColor"
+		[title]="title"
+	></company-side>
+
+	<main class="main">
+		<header class="bar">
+			<button *ngIf="canGoBack; else noBack" type="button" class="square" [attr.aria-label]="t('company.back')" (click)="back.emit()">
+				<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.back }"></ng-container>
+			</button>
+			<ng-template #noBack><span></span></ng-template>
+			<p>
+				<ng-container *ngIf="step">{{ t("company.step", { step: step, total: 4 }) }}</ng-container>
+			</p>
+			<label class="square lang">
+				<span aria-hidden="true">{{ language }}</span>
+				<select [attr.aria-label]="t('company.language')" [ngModel]="language" (ngModelChange)="language = $event">
+					<option *ngFor="let lang of languages" [value]="lang.id">
+						{{ t("company.languages." + lang.id) }}
+					</option>
+				</select>
+			</label>
+		</header>
+
+		<ng-content></ng-content>
+
+		<footer class="foot">
+			<ng-container *ngTemplateOutlet="icon; context: { $implicit: icons.lock }"></ng-container>
+			{{ t("company.secured") }}
+			<button *ngIf="later?.isOffered" type="button" (click)="later?.asked?.next()">{{ t("company.end.later.ask") }}</button>
+		</footer>
+	</main>
+
+	<ng-template #icon let-path>
+		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+			<path [attr.d]="path" />
+		</svg>
+	</ng-template>
+</div>

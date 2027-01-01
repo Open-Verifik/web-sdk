@@ -1,0 +1,260 @@
+/* Every measure is a share of the door's own width, so it keeps its proportions at any size. */
+:host {
+	position: relative;
+	display: block;
+	flex: none;
+	aspect-ratio: 320 / 500;
+	container-type: inline-size;
+	color: #0c0a08;
+}
+
+b,
+i,
+span {
+	display: block;
+}
+
+.door__alt {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.door__frame {
+	position: absolute;
+	inset: 0;
+	border-radius: 5cqw 5cqw 0 0;
+	background: var(--deep);
+}
+
+.door__leaf,
+.door__room,
+.door__ajar {
+	position: absolute;
+	inset: 5cqw 5cqw 0;
+}
+
+.door__leaf {
+	border-radius: 2cqw 2cqw 0 0;
+	background: #fff;
+
+	&::after {
+		content: "";
+		position: absolute;
+		right: 4cqw;
+		bottom: 4cqw;
+		left: 4cqw;
+		height: 17cqw;
+		border-radius: 2cqw;
+		background: #eef0f8;
+	}
+}
+
+.door__window {
+	position: absolute;
+	top: 7cqw;
+	left: 50%;
+	width: 66cqw;
+	height: 66cqw;
+	margin-left: -33cqw;
+}
+
+.door__glass {
+	position: absolute;
+	inset: 12%;
+	border: 1.2cqw solid #cbd1e2;
+	border-radius: 50%;
+	background: linear-gradient(115deg, #e7eaf4 0 38%, #f6f7fc 38% 50%, #e7eaf4 50% 56%, #f6f7fc 56% 60%, #e7eaf4 60%);
+}
+
+.door__glass--icon {
+	display: grid;
+	place-items: center;
+	background: #eef0f8;
+	color: #3d4357;
+
+	svg {
+		width: 46%;
+		height: 46%;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.4;
+	}
+}
+
+.door__sign {
+	position: absolute;
+	top: 80cqw;
+	left: 8cqw;
+	display: grid;
+	gap: 2cqw;
+	justify-items: start;
+	width: 76cqw;
+
+	b {
+		display: -webkit-box;
+		overflow: hidden;
+		font-size: 8.4cqw;
+		font-weight: 800;
+		letter-spacing: -0.04em;
+		line-height: 1.12;
+		overflow-wrap: anywhere;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+	}
+
+	b.is-long {
+		font-size: 7.2cqw;
+	}
+
+	b.is-longer {
+		font-size: 5.8cqw;
+		-webkit-line-clamp: 3;
+	}
+
+	img {
+		max-width: 52cqw;
+		height: 9cqw;
+		object-fit: contain;
+		object-position: 0 50%;
+	}
+
+	i {
+		width: 62cqw;
+		height: 7cqw;
+		border-radius: 3cqw;
+		background: #dfe3ee;
+	}
+
+	i + i {
+		width: 40cqw;
+		height: 4cqw;
+	}
+}
+
+.door__checks {
+	position: absolute;
+	top: 103cqw;
+	left: 8cqw;
+	display: flex;
+	gap: 3cqw;
+
+	span {
+		width: 19cqw;
+		height: 19cqw;
+	}
+
+	span:empty {
+		border: 0.7cqw dashed #8b93ad;
+		border-radius: 50%;
+		background: #f4f5fb;
+	}
+
+	svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+}
+
+.door__handle {
+	position: absolute;
+	top: 106cqw;
+	right: 6cqw;
+	width: 7cqw;
+	height: 22cqw;
+	border-radius: 4cqw;
+	background: #e3e6f0;
+
+	i {
+		position: absolute;
+		top: 5cqw;
+		right: 1.7cqw;
+		width: 17cqw;
+		height: 4.6cqw;
+		border-radius: 3cqw;
+		background: #0c0a08;
+	}
+}
+
+.door__room {
+	display: flex;
+	flex-direction: column;
+	gap: 4.5cqw;
+	overflow: hidden;
+	padding: 9cqw 7cqw 0 26cqw;
+	background: #f4f5fb;
+
+	b {
+		padding-bottom: 4cqw;
+		border-bottom: 1px solid #d6dae8;
+		font-size: 6.6cqw;
+		letter-spacing: -0.03em;
+		line-height: 1.1;
+		overflow-wrap: anywhere;
+	}
+
+	i {
+		height: 3cqw;
+		border-radius: 2cqw;
+		background: #d5d9e8;
+	}
+
+	span {
+		height: 24cqw;
+		border-radius: 3cqw;
+		background: #fff;
+	}
+}
+
+.door__ajar {
+	right: auto;
+	width: 18cqw;
+	background: #fff;
+	clip-path: polygon(0 0, 100% 8%, 100% 94%, 0 100%);
+	transform-origin: 0 50%;
+	animation: door-swing 0.28s cubic-bezier(0.2, 0.8, 0.3, 1);
+
+	i {
+		position: absolute;
+		top: 56%;
+		right: 2cqw;
+		width: 3.6cqw;
+		height: 14cqw;
+		border-radius: 3cqw;
+		background: #0c0a08;
+	}
+}
+
+.door__seal {
+	position: absolute;
+	right: -7cqw;
+	bottom: 14cqw;
+	width: 34cqw;
+	height: 34cqw;
+	animation: door-stamp 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+
+@keyframes door-swing {
+	from {
+		transform: scaleX(5);
+	}
+}
+
+@keyframes door-stamp {
+	from {
+		opacity: 0;
+		transform: scale(1.7) rotate(-14deg);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.door__ajar,
+	.door__seal {
+		animation: none;
+	}
+}
