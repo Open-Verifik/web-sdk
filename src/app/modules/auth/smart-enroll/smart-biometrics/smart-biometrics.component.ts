@@ -20,6 +20,7 @@ import { VerifySelfieComponent } from "app/modules/auth/verify/verify-selfie.com
 import { VerifySelfie3dComponent } from "app/modules/auth/verify/liveness-3d/verify-selfie-3d.component";
 import { SmartLivenessDemoComponent } from "../smart-liveness/smart-liveness-demo.component";
 import { ApiErrorService } from "app/core/services/api-error.service";
+import { livenessQualityMessageCode, parseLivenessFailure } from "app/modules/auth/liveness-failure";
 import { environment } from "environments/environment";
 import { NeuralFaceComponent } from "./neural-face/neural-face.component";
 
@@ -166,10 +167,16 @@ export class SmartBiometricsComponent implements OnDestroy {
 			return;
 		}
 
-		this._smartEnrollService.subtractAttempt("biometric");
-
+		const parsed = parseLivenessFailure(exception);
 		const rawMessage = exception?.error?.message || "";
 		const err = exception?.error as Record<string, unknown> | null | undefined;
+
+		if (!parsed.quality) this._smartEnrollService.subtractAttempt("biometric");
+
+		const remainingFromApi = parsed.remainingAttempts ?? err?.remainingAttempts;
+		if (remainingFromApi != null && typeof this._smartEnrollService.store.biometric.limit === "number") {
+			this._smartEnrollService.setAttempts("biometric", Number(remainingFromApi), this._smartEnrollService.store.biometric.limit);
+		}
 
 		// Handle liveness_failed with score: show error screen (do not go to result step)
 		const str = rawMessage.split("@");
@@ -178,11 +185,6 @@ export class SmartBiometricsComponent implements OnDestroy {
 		if (isLivenessFailedWithScore) {
 			const parsedScore = parseFloat(str[1]) || 0;
 			this._smartEnrollService.setLivenessScore(parsedScore);
-
-			const remainingFromApi = err?.remainingAttempts;
-			if (remainingFromApi != null && typeof this._smartEnrollService.store.biometric.limit === "number") {
-				this._smartEnrollService.setAttempts("biometric", Number(remainingFromApi), this._smartEnrollService.store.biometric.limit);
-			}
 
 			this.errorResult = true;
 			const livenessMinScore = this._smartEnrollService.store.biometric.livenessMinScore ?? (err?.minimumScore != null ? Number(err.minimumScore) : null);
@@ -209,12 +211,15 @@ export class SmartBiometricsComponent implements OnDestroy {
 		this._apiErrorService.normalize(exception);
 
 		// Map common error messages to translation keys
-		const messageCode = this._mapErrorToTranslationKey(errorCode);
+		const messageCode = this._mapErrorToTranslationKey(parsed.reason || errorCode);
 		this.errorResult = true;
 		this.errorContent = { message: messageCode };
 	}
 
 	private _mapErrorToTranslationKey(errorMessage: string): string {
+		const qualityCode = livenessQualityMessageCode(errorMessage);
+		if (qualityCode) return qualityCode;
+
 		// Map readable error messages to snake_case translation keys
 		const errorMappings: Record<string, string> = {
 			"The face is not in the center": "face_not_centered",
@@ -225,6 +230,7 @@ export class SmartBiometricsComponent implements OnDestroy {
 			"face_is_occluded": "face_occluded",
 			"No face detected": "no_face_detected",
 			"Multiple faces detected": "multiple_faces_detected",
+			"The image has more than one face": "multiple_faces_detected",
 			"Face too far": "face_too_far",
 			"Face too close": "face_too_close",
 			"Poor lighting": "poor_lighting",
@@ -232,6 +238,8 @@ export class SmartBiometricsComponent implements OnDestroy {
 			"Image is too large. Please capture the photo again.": "image_too_large",
 			"Image is too large": "image_too_large",
 			"ERR_PAYLOAD_IS_TOO_LARGE": "image_too_large",
+			"ERR_LIVENESS_FACE_CLOSE_TO_BORDER": "face_close_to_border",
+			face_close_to_border: "face_close_to_border",
 		};
 
 		// Check if we have a direct mapping

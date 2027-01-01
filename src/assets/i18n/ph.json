@@ -184,6 +184,7 @@
     "multiple_faces_detected": "Maraming mukha ang nakita",
     "face_too_far": "Ang mukha ay masyadong malayo sa camera",
     "face_too_close": "Ang mukha ay masyadong malapit sa camera",
+    "face_close_to_border": "Igitna ang iyong mukha at umatras nang kaunti para magkasya ang buong ulo sa frame.",
     "poor_lighting": "Mahinang kondisyon ng ilaw",
     "face_not_visible": "Hindi malinaw na nakikita ang mukha",
     "image_too_large": "Masyadong malaki ang larawan. Mangyaring kunan muli ang litrato.",

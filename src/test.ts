@@ -16,6 +16,7 @@ import "./app/modules/auth/project.spec";
 import "./app/modules/auth/sign-in/passwordless-login.resolver.spec";
 import "./app/modules/auth/sign-in/sign-in.component.spec";
 import "./app/modules/auth/sign-up/kyc-country-restriction.spec";
+import "./app/modules/auth/liveness-failure.spec";
 import "./app/modules/auth/smart-enroll/smart-enroll.service.spec";
 import "./app/modules/auth/smart-link/smart-link-runtime.service.spec";
 import "./app/modules/auth/step-up/step-up-challenge.component.spec";

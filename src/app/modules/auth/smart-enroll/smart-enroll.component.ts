@@ -11,6 +11,7 @@ import { distinctUntilChanged, Subject, takeUntil } from "rxjs";
 import { AuthService } from "app/core/auth/auth.service";
 import { ProjectFlow } from "app/core/classes/project-flow.class";
 import { Project } from "app/core/classes/project.class";
+import { consumedLivenessAttempts } from "../liveness-failure";
 import { KYCService } from "../kyc.service";
 import { PasswordlessService } from "../passwordless.service";
 import { AppRegistration } from "../project";
@@ -144,7 +145,7 @@ export class SmartEnrollComponent implements AfterViewInit, OnDestroy {
 		this._smartEnrollService.store.biometric.compareMinScore = compareMinScore;
 		this._smartEnrollService.store.biometric.livenessMinScore = livenessMinScore;
 
-		const remainingBiometricAttempts = biometricAttemptsLimit - (this.appRegistration?.failedBiometricValidations?.length || 0);
+		const remainingBiometricAttempts = biometricAttemptsLimit - consumedLivenessAttempts(this.appRegistration?.failedBiometricValidations);
 		const remainingDocumentAttempts = documentAttemptsLimit - (this.appRegistration?.failedDocumentValidations?.length || 0);
 
 		this._smartEnrollService.setAttempts("biometric", remainingBiometricAttempts, biometricAttemptsLimit);
