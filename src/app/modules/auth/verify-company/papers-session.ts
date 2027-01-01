@@ -1,5 +1,6 @@
 import { CorporateDocument } from "../verify-business/verify-business.types";
 import {
+	concernFrom,
 	differencesFrom,
 	factsFrom,
 	hasQuestion,
@@ -7,6 +8,7 @@ import {
 	nextPaper,
 	Paper,
 	PaperAction,
+	PaperConcern,
 	PaperDifference,
 	PaperFact,
 	PaperProblem,
@@ -28,6 +30,7 @@ export interface PapersEngine {
 /** Where the person is in the papers step, and what each action does. It knows nothing about how things look. */
 export class PapersSession {
 	code = "";
+	concern: PaperConcern | null = null;
 	differences: PaperDifference[] = [];
 	facts: PaperFact[] = [];
 	problem: PaperProblem | null = null;
@@ -97,8 +100,8 @@ export class PapersSession {
 			return;
 		}
 
-		// They keep a paper that nobody could read, and the reviewer looks at it.
-		if (this.screen === "problem") return this._goOn();
+		// They keep a paper with a problem, and the reviewer looks at it. An old certificate still has data to confirm.
+		if (this.screen === "problem") return this.problem === "oldPaper" ? this._confirm() : this._goOn();
 
 		const next = this._engine.papers().find(hasQuestion) || nextPaper(this._engine.papers());
 
@@ -120,12 +123,18 @@ export class PapersSession {
 
 		this._changes = [];
 		this._file = null;
+		this.concern = concernFrom(sent);
 		this.differences = differencesFrom(sent);
 		this.facts = factsFrom(sent);
 
 		// A paper that nobody read is never shown as read.
-		if (isUnread(sent)) this._show("unread");
-		else if (this.facts.length) this.screen = "says";
+		if (this.concern) this._show(this.concern.kind);
+		else if (isUnread(sent)) this._show("unread");
+		else this._confirm();
+	}
+
+	private _confirm(): void {
+		if (this.facts.length) this.screen = "says";
 		else if (this.differences.length) this.screen = "differs";
 		else this._goOn();
 	}
