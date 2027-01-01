@@ -185,6 +185,7 @@
     "multiple_faces_detected": "Vários rostos detectados",
     "face_too_far": "O rosto está muito longe da câmera",
     "face_too_close": "O rosto está muito perto da câmera",
+    "face_close_to_border": "Centralize o rosto e afaste-se um pouco para que a cabeça inteira caiba no quadro.",
     "poor_lighting": "Condições de iluminação ruins",
     "face_not_visible": "O rosto não está claramente visível",
     "image_too_large": "A imagem é muito grande. Capture a foto novamente.",
