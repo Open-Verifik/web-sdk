@@ -718,7 +718,6 @@
     "successful_outcome": "成功结果",
     "terms_and_cond": "条款和条件",
     "liveness": {
-      "score_required": "您的活体检测得分为 {{score}}%。最低要求为 {{min}}%。",
       "instructions": {
         "before_continuing": "继续之前：",
         "look_down_and_left": "稍微向下并向左转头",

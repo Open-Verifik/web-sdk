@@ -717,7 +717,6 @@
     "successful_outcome": "성공적인 결과",
     "terms_and_cond": "약관",
     "liveness": {
-      "score_required": "라이브니스 점수는 {{score}}%였습니다. 최소 요구 점수는 {{min}}%입니다.",
       "instructions": {
         "before_continuing": "계속하기 전에:",
         "look_down_and_left": "얼굴을 약간 아래로 그리고 왼쪽으로 돌리세요",
