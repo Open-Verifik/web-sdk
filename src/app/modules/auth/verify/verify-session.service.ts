@@ -1721,6 +1721,9 @@ export class VerifySessionService implements OnDestroy {
 			this.reverifyMode = true;
 		}
 
+		// Someone who came back after skipping can't skip again, also when they open an older link.
+		if (this.registration?.requireKyc) this.requireKyc = true;
+
 		const document = this.registration?.documentValidation;
 		let screen = resumeScreen({
 			currentStep: this.registration?.currentStep,
