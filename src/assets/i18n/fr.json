@@ -2279,6 +2279,10 @@
         "retry": "Envoyer à nouveau",
         "unread": "Nous n'avons pas pu lire ce document",
         "unreadSub": "Il est bien arrivé, mais nous n'arrivons pas à le déchiffrer. Essayez une copie plus nette. Si c'est la meilleure que vous avez, gardez-la et une personne l'examinera.",
+        "otherPaper": "Ce document semble en être un autre",
+        "otherPaperSub": "Nous avons demandé : {{paper}}. Envoyez celui-là. Si c'est bien le bon, gardez-le et une personne l'examinera.",
+        "oldPaper": "Ce certificat semble ancien",
+        "oldPaperSub": "La date que nous avons lue est le {{date}}, il y a plus de 90 jours. Envoyez-en un récent, ou une copie plus nette si cette date est fausse. Vous pouvez aussi garder celui-ci et une personne l'examinera.",
         "keep": "Garder celle-ci"
       },
       "without": {

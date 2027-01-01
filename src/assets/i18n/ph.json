@@ -2279,6 +2279,10 @@
         "retry": "Ipadala ulit",
         "unread": "Hindi namin mabasa ang dokumentong ito",
         "unreadSub": "Dumating ito, pero hindi namin maintindihan ang nakasulat. Subukan ang mas malinaw na kopya. Kung ito na ang pinakamaayos mong kopya, iwan ito at may taong titingin dito.",
+        "otherPaper": "Mukhang ibang dokumento ito",
+        "otherPaperSub": "Ang hiningi namin: {{paper}}. Iyon ang ipadala. Kung ito ang tama, iwan ito at may taong titingin dito.",
+        "oldPaper": "Mukhang luma na ang sertipikong ito",
+        "oldPaperSub": "Ang petsang nabasa namin ay {{date}}, mahigit 90 araw na ang nakalipas. Magpadala ng bago, o mas malinaw na kopya kung mali ang petsa. Puwede mo ring iwan ito at may taong titingin dito.",
         "keep": "Iwan ang kopyang ito"
       },
       "without": {
