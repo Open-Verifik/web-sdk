@@ -995,7 +995,6 @@
     "successful_outcome": "Successful Outcome",
     "terms_and_cond": "terms and conditions",
     "liveness": {
-      "score_required": "Your liveness score was {{score}}%. Minimum required is {{min}}%.",
       "instructions": {
         "before_continuing": "Before continuing:",
         "look_down_and_left": "Turn face down and to the left slightly",

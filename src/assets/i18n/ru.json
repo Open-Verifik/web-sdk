@@ -717,7 +717,6 @@
     "successful_outcome": "Успешный исход",
     "terms_and_cond": "условия и положения",
     "liveness": {
-      "score_required": "Ваша оценка живости составила {{score}}%. Минимально требуемая — {{min}}%.",
       "instructions": {
         "before_continuing": "Перед продолжением:",
         "look_down_and_left": "Поверните лицо вниз и немного влево",
