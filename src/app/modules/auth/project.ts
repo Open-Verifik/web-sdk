@@ -25,6 +25,8 @@ export interface AppRegistration {
 	status: string;
 	face: Face;
 	token?: string;
+	/** The person came back after skipping KYC and has to finish it. */
+	requireKyc?: boolean;
 	zelfKey?: any;
 }
 
