@@ -10,7 +10,7 @@ import { DoorComponent, DoorWindow } from "./door.component";
 /**
  * Where the door stands on a phone. On a computer it is always on the left.
  * `choose` a small door over a list, `rest` over the text, `camera` as big as it fits,
- * `type` under the text so the keyboard never covers it, `paper` a sheet in place of the door.
+ * `type` like `rest`, and small once they type, `paper` a sheet in place of the door.
  */
 export type DoorLayout = "camera" | "choose" | "paper" | "rest" | "type";
 
@@ -40,7 +40,7 @@ const LANGUAGE_CODES: Record<string, string> = { br: "pt", cn: "zh", in: "hi", k
 	encapsulation: ViewEncapsulation.None,
 	styleUrls: ["./door-page.component.scss"],
 	template: `
-		<main *transloco="let t" class="door-page" [attr.data-backdrop]="brand.backdrop === 'solid' ? null : brand.backdrop" [attr.data-layout]="layout" [ngStyle]="brand.palette">
+		<main *transloco="let t" class="door-page" [attr.data-backdrop]="brand.backdrop === 'solid' ? null : brand.backdrop" [attr.data-layout]="layout" [class.is-typing]="isTyping" [ngStyle]="brand.palette">
 			<page-backdrop *ngIf="brand.backdrop !== 'solid'" [backdrop]="brand.backdrop" [color]="brand.palette['--field']" [isDark]="brand.palette['--on'] === '#ffffff'"></page-backdrop>
 			<header class="dp-bar">
 				<label class="dp-language">
@@ -51,7 +51,7 @@ const LANGUAGE_CODES: Record<string, string> = { br: "pt", cn: "zh", in: "hi", k
 					</select>
 				</label>
 			</header>
-			<div class="dp-text"><ng-content></ng-content></div>
+			<div class="dp-text" (focusin)="onFocus($any($event.target))"><ng-content></ng-content></div>
 			<div class="dp-stage">
 				<div *ngIf="layout === 'paper'; else door" class="dp-paper">
 					<div><ng-content select="[doorPaper]"></ng-content></div>
@@ -81,6 +81,9 @@ export class DoorPageComponent implements OnChanges {
 
 	@Output() languageChange = new EventEmitter<string>();
 
+	/** It stays until the next screen: going back when the field loses the focus would move the button under the finger. */
+	isTyping = false;
+
 	readonly languageNames = LANGUAGE_NAMES;
 	readonly languages = (this._transloco.getAvailableLangs() as AvailableLangs).map((lang) => (typeof lang === "string" ? lang : lang.id));
 	readonly lockIcon = DOOR_ICONS.lock;
@@ -96,11 +99,16 @@ export class DoorPageComponent implements OnChanges {
 	ngOnChanges(changes: SimpleChanges): void {
 		if (!changes.screen || changes.screen.firstChange) return;
 
+		this.isTyping = false;
 		setTimeout(() => {
 			const text = this._host.nativeElement;
 
 			(text.querySelector<HTMLElement>("[data-first]") || text.querySelector<HTMLElement>("h1"))?.focus({ preventScroll: true });
 		});
+	}
+
+	onFocus(element: HTMLElement): void {
+		if (this.layout === "type" && element.matches("input, select, textarea")) this.isTyping = true;
 	}
 
 	changeLanguage(lang: string): void {
