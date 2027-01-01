@@ -453,6 +453,7 @@
     "multiple_faces_detected": "Multiple faces detected",
     "face_too_far": "Face is too far from the camera",
     "face_too_close": "Face is too close to the camera",
+    "face_close_to_border": "Center your face and move back a little so your whole head fits in the frame.",
     "poor_lighting": "Poor lighting conditions",
     "face_not_visible": "Face is not clearly visible",
     "image_too_large": "Image is too large. Please capture the photo again.",

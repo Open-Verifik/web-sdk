@@ -27,6 +27,11 @@ import { AppService } from "app/core/services/app.service";
 import { shouldBlockCountry } from "app/modules/auth/sign-up/kyc-country-restriction";
 import { ImageScan } from "app/modules/auth/project";
 import { describeDocumentError, DocumentError } from "app/modules/auth/document-error.util";
+import {
+	consumedLivenessAttempts,
+	livenessQualityTranslationKey,
+	parseLivenessFailure,
+} from "app/modules/auth/liveness-failure";
 import { KYCService } from "app/modules/auth/kyc.service";
 import { PasswordlessService } from "app/modules/auth/passwordless.service";
 import { DemoService } from "app/modules/demo/demo.service";
@@ -613,6 +618,9 @@ export class VerifySessionService implements OnDestroy {
 
 	private _mapBiometricReason(reason: string): string {
 		const key = String(reason || "").trim();
+		const qualityKey = livenessQualityTranslationKey(key);
+		if (qualityKey) return qualityKey;
+
 		const knownQuality: Record<string, string> = {
 			face_not_centered: "liveness.face_not_centered",
 			face_rotation_too_large: "liveness.face_rotation_too_large",
@@ -624,12 +632,17 @@ export class VerifySessionService implements OnDestroy {
 			poor_lighting: "liveness.poor_lighting",
 			face_not_visible: "liveness.face_not_visible",
 			image_too_large: "liveness.image_too_large",
+			face_close_to_border: "liveness.face_close_to_border",
 			liveness_failed: "errors.liveness_failed",
 			liveness_score_not_acceptable: "errors.Liveness_score_not_acceptable",
 			face_compare_failed: "verify.faceCompareFailed",
 		};
 
 		return knownQuality[key] || (key && !key.includes("unknown") ? `liveness.${key}` : "verify.retryBody");
+	}
+
+	private _consumedLivenessFailures(): number {
+		return consumedLivenessAttempts(this.registration?.failedBiometricValidations, this._livenessFailures);
 	}
 
 	open(projectId: string, rawToken?: string, options?: VerifyOpenOptions): void {
@@ -1563,8 +1576,7 @@ export class VerifySessionService implements OnDestroy {
 										this._kyc.appRegistration = this.registration;
 										this._documentFailures =
 											this.registration?.failedDocumentValidations?.length || 0;
-										this._livenessFailures =
-											this.registration?.failedBiometricValidations?.length || 0;
+										this._livenessFailures = this._consumedLivenessFailures();
 										this._applyResume();
 									},
 									error: () => {
@@ -1622,7 +1634,7 @@ export class VerifySessionService implements OnDestroy {
 					this.registration = response.data;
 					this._kyc.appRegistration = this.registration;
 					this._documentFailures = this.registration?.failedDocumentValidations?.length || 0;
-					this._livenessFailures = this.registration?.failedBiometricValidations?.length || 0;
+					this._livenessFailures = this._consumedLivenessFailures();
 					this._applyResume();
 				},
 				error: (error) => {
@@ -2847,7 +2859,7 @@ export class VerifySessionService implements OnDestroy {
 
 	private _submitSelfie(scan: ImageScan): void {
 		const settings = this.settings;
-		const failures = this.registration?.failedBiometricValidations?.length || this._livenessFailures;
+		const failures = this._consumedLivenessFailures();
 
 		if (settings && attemptsRemaining(settings.livenessMaxAttempts, failures) <= 0) {
 			this._lastFailureReason = this._lastFailureReason || "liveness_max_attempts_exceeded";
@@ -3015,9 +3027,10 @@ export class VerifySessionService implements OnDestroy {
 			return;
 		}
 
-		if (kind === "liveness") this._livenessFailures += 1;
-		else if (documentError.usesAttempt) this._documentFailures += 1;
-		else this._replaceDocument = true;
+		const qualityRetry = kind === "liveness" && parsed.quality;
+		if (kind === "liveness" && !qualityRetry) this._livenessFailures += 1;
+		else if (kind === "document" && documentError.usesAttempt) this._documentFailures += 1;
+		else if (kind === "document") this._replaceDocument = true;
 
 		// The next front may be another document, so its portrait has to be read again.
 		if (documentError) this.frontDocumentFace = null;
@@ -3030,7 +3043,7 @@ export class VerifySessionService implements OnDestroy {
 		const remaining =
 			kind === "document"
 				? attemptsRemaining(settings?.documentMaxAttempts || 3, this._documentFailures)
-				: attemptsRemaining(settings?.livenessMaxAttempts || 3, this._livenessFailures);
+				: parsed.remainingAttempts ?? attemptsRemaining(settings?.livenessMaxAttempts || 3, this._livenessFailures);
 
 		if (remaining <= 0) {
 			this.finalDocumentError = documentError;
@@ -3757,39 +3770,9 @@ interface ParsedApiError {
 	reason: string;
 	kind: string;
 	message: string;
+	quality: boolean;
+	remainingAttempts: number | null;
 	status: number;
 }
 
-const parseApiError = (err: any): ParsedApiError => {
-	if (!err) return { reason: "unknown", kind: "unknown", message: "", status: 0 };
-	const status = Number(err.status || err.statusCode || 0);
-	const body = err.error || err.body || (typeof err === "object" ? err : {});
-	const rawMsg = String(body?.message || body?.error || err.message || "").replace(/^\d{3}:/, "").trim();
-	const bodyReason = String(body?.failureReason || "").replace(/^\d{3}:/, "").trim();
-	const reason =
-		bodyReason && bodyReason !== "liveness_error" && bodyReason !== "unknown"
-			? bodyReason
-			: rawMsg || bodyReason || "unknown";
-
-	let kind = String(body?.failureKind || "").trim();
-
-	if (!kind || kind === "unknown") {
-		if (
-			status === 409 ||
-			reason.includes("linked_to_another") ||
-			reason.includes("already_set") ||
-			reason.includes("duplicated_person")
-		) {
-			kind = "conflict";
-		} else if (status === 402 || reason === "insufficient_credits") {
-			kind = "billing";
-		}
-	}
-
-	return {
-		reason: reason || "unknown",
-		kind: kind || "unknown",
-		message: rawMsg,
-		status,
-	};
-};
+const parseApiError = (err: any): ParsedApiError => parseLivenessFailure(err);

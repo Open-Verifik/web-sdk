@@ -185,6 +185,7 @@
     "multiple_faces_detected": "检测到多个面部",
     "face_too_far": "脸部离摄像头太远",
     "face_too_close": "脸部离摄像头太近",
+    "face_close_to_border": "请将面部居中，并稍微后退，让整个头部都出现在画面中。",
     "poor_lighting": "光线条件差",
     "face_not_visible": "脸部不清晰可见",
     "image_too_large": "图片过大，请重新拍摄照片。",
