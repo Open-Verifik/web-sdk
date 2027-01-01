@@ -106,6 +106,9 @@ export class SmartEnrollComponent implements AfterViewInit, OnDestroy {
 	}
 
 	private _prepareEnroll(): void {
+		// Someone who came back after skipping can't skip again. Set before reading the steps, which are built on each read.
+		this.projectFlow.kycRequired = Boolean(this.appRegistration?.requireKyc);
+
 		const steps = this.projectFlow.onboardingSettings.steps;
 
 		this.steps = [];
