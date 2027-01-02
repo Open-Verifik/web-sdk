@@ -49,6 +49,7 @@
 				[button]="project.branding.buttonColor || null"
 				[buttonText]="project.branding.buttonTextColor || null"
 				[picture]="brandingBannerImage"
+				[pictureColor]="stagePictureColor"
 				[codeBy]="typeLogin === 'phone' ? 'phone' : 'email'"
 				[hasCode]="hasEmailChannel || !!projectFlow.loginSettings.phone"
 				[hasFace]="showBiometricButton"
