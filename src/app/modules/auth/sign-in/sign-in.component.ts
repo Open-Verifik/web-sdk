@@ -33,7 +33,7 @@ import {
     resolveLogoMetrics,
     resolveSegmentOnText,
 } from "../verify/verify-style";
-import { VerifyBackground, verifyBackgroundOf, VerifyHero } from "../verify/verify-scene";
+import { signInBackgroundOf, VerifyBackground, VerifyHero } from "../verify/verify-scene";
 import { VerifySceneComponent } from "../verify/verify-scene.component";
 import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
@@ -196,9 +196,9 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         return typeof img === "string" ? img.trim() : "";
     }
 
-    /** What stands beside the form in the looks A to F: the project's picture or gradient, or the look's own drawing. */
+    /** What stands beside the form in the looks A to F: the project's picture, or the look's own drawing. */
     get stageBackground(): VerifyBackground {
-        return verifyBackgroundOf((this.project?.branding as any)?.backgroundStyle, Boolean(this.brandingBannerImage));
+        return signInBackgroundOf((this.project?.branding as any)?.backgroundStyle, Boolean(this.brandingBannerImage));
     }
 
     /** Behind a picture that is transparent or still loading, as in SmartEnroll. */

@@ -21,6 +21,13 @@ export const verifyBackgroundOf = (saved: string | null | undefined, hasPicture:
 	return (gradient as VerifyBackground | undefined) || (hasPicture ? "picture" : "scene");
 };
 
+/**
+ * The Classic sign-in has no gradients to choose: one that is saved there was chosen for the door. Drawn here, it would
+ * cover every look with the same colors, so the look's own drawing or the project's picture stays.
+ */
+export const signInBackgroundOf = (saved: string | null | undefined, hasPicture: boolean): VerifyBackground =>
+	verifyBackgroundOf(saved === "scene" || saved === "plain" ? saved : null, hasPicture);
+
 const OWN: Record<VerifyStyleId, string[]> = {
 	//  stage, text on it, two shades of the drawing, a line in it, what stands out, and the text on that
 	a: ["#163300", "#ffffff", "#254a0b", "#254a0b", "#254a0b", "#9fe870", "#163300"],
@@ -71,9 +78,9 @@ const inColor = (look: VerifyStyleId, color: string): string[] => {
  * The background color a sign-in page chose for its artwork, or null. White is what every project starts with, and each
  * look comes with a color of its own, so neither is a choice.
  */
-const chosenGround = (look: VerifyStyleId, ground?: string | null): string | null => {
+const chosenGround = (ground?: string | null): string | null => {
 	const color = (ground || "").trim().toLowerCase();
-	const isOwn = color === VERIFY_STYLE_COLOR_DEFAULTS[look].backgroundColor;
+	const isOwn = Object.values(VERIFY_STYLE_COLOR_DEFAULTS).some((own) => own.backgroundColor === color);
 
 	return !parseHexRgb(color) || isOwn || /^#?(fff|ffffff)$/.test(color) ? null : color;
 };
@@ -118,7 +125,7 @@ export const scenePalette = (
 	});
 
 	if (ground !== undefined && background !== "picture") {
-		const chosen = chosenGround(look, ground);
+		const chosen = chosenGround(ground);
 
 		if (chosen && background === "scene") return named(onGround(chosen));
 		if (chosen && background === "plain") {

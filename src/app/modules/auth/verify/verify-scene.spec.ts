@@ -1,5 +1,5 @@
 import { contrastRatio, VERIFY_STYLE_COLOR_DEFAULTS, VerifyStyleId } from "./verify-style";
-import { heroOf, scenePalette, verifyBackgroundOf } from "./verify-scene";
+import { heroOf, scenePalette, signInBackgroundOf, verifyBackgroundOf } from "./verify-scene";
 
 const LOOKS: VerifyStyleId[] = ["a", "b", "c", "d", "e", "f"];
 
@@ -21,6 +21,22 @@ describe("the background beside the steps", () => {
 			expect(verifyBackgroundOf(choice, false)).toBe(choice as any);
 			expect(verifyBackgroundOf(choice, true)).toBe(choice as any);
 		}
+	});
+
+	it("does not paint a look with the color another look left saved", () => {
+		for (const { backgroundColor } of Object.values(VERIFY_STYLE_COLOR_DEFAULTS)) {
+			expect(scenePalette("scene", "f", null, null, backgroundColor)).toEqual(scenePalette("scene", "f", null, null, ""));
+		}
+	});
+
+	it("keeps the look's own drawing on the sign-in page when the door has a gradient", () => {
+		for (const gradient of ["frost", "night", "crystal", "aurora", "silk"]) {
+			expect(signInBackgroundOf(gradient, false)).toBe("scene");
+			expect(signInBackgroundOf(gradient, true)).toBe("picture");
+		}
+
+		expect(signInBackgroundOf("solid", false)).toBe("scene");
+		expect(signInBackgroundOf("plain", true)).toBe("plain");
 	});
 
 	it("uses the look's own colors until the project has another button color", () => {
