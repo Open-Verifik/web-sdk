@@ -1,7 +1,7 @@
 import { Backdrop, BACKDROPS, backdropPalette, toHex, toTone } from "../backdrop/backdrop";
 import { v4Palette } from "../verify-v4/v4-palette";
 import type { VerifyView } from "./verify-shell.component";
-import { VERIFY_STYLE_COLOR_DEFAULTS, VerifyStyleId } from "./verify-style";
+import { contrastRatio, parseHexRgb, VERIFY_STYLE_COLOR_DEFAULTS, VerifyStyleId } from "./verify-style";
 
 /** What a project can have beside its steps: the look's own drawing, its plain color, its picture, or a gradient. */
 export type VerifyBackground = "scene" | "plain" | "picture" | Exclude<Backdrop, "solid">;
@@ -67,8 +67,46 @@ const inColor = (look: VerifyStyleId, color: string): string[] => {
 	return [paint, "#000000", "#000000", "#000000", "#000000", "#000000", paint];
 };
 
-/** All the colors of the stage, for each background. */
-export const scenePalette = (background: VerifyBackground, look: VerifyStyleId, button?: string | null, buttonText?: string | null): Record<string, string> => {
+/**
+ * The background color a sign-in page chose for its artwork, or null. White is what every project starts with, and each
+ * look comes with a color of its own, so neither is a choice.
+ */
+const chosenGround = (look: VerifyStyleId, ground?: string | null): string | null => {
+	const color = (ground || "").trim().toLowerCase();
+	const isOwn = color === VERIFY_STYLE_COLOR_DEFAULTS[look].backgroundColor;
+
+	return !parseHexRgb(color) || isOwn || /^#?(fff|ffffff)$/.test(color) ? null : color;
+};
+
+/** The drawing on that color: its lines are a shade of it, and what stands out is a deep or a light one. */
+const onGround = (color: string): string[] => {
+	const [lightness, strength, hue] = toTone(color);
+	const isDark = (contrastRatio("#ffffff", color) ?? 0) >= 4.5;
+	const shade = (by: number) => toHex([lightness + (isDark ? by : -by), Math.max(strength, Math.min(strength * 4, 0.05)), hue]);
+	const deep = toHex([0.24, Math.min(strength * 4, 0.09), hue]);
+	const light = toHex([0.9, Math.min(strength, 0.1), hue]);
+
+	return isDark ? [color, "#ffffff", shade(0.14), shade(0.08), shade(0.2), light, deep] : [color, "#0c0a08", shade(0.08), shade(0.05), shade(0.12), deep, "#ffffff"];
+};
+
+/** A gradient needs a color to work with, and a pale one has hardly any. It keeps the hue. */
+const gradientOf = (color: string): string => {
+	const [lightness, strength, hue] = toTone(color);
+
+	return toHex([Math.min(lightness, 0.8), lightness > 0.9 && strength > 0.004 ? Math.max(strength, 0.12) : strength, hue]);
+};
+
+/**
+ * All the colors of the stage, for each background. They come from the button's color, except where the page has a color for
+ * the background: with a `ground`, even an empty one, the button doesn't count.
+ */
+export const scenePalette = (
+	background: VerifyBackground,
+	look: VerifyStyleId,
+	button?: string | null,
+	buttonText?: string | null,
+	ground?: string | null,
+): Record<string, string> => {
 	const named = ([stage, on, one, two, line, hot, onHot]: string[]) => ({
 		"--sc-hot": hot,
 		"--sc-line": line,
@@ -78,6 +116,20 @@ export const scenePalette = (background: VerifyBackground, look: VerifyStyleId, 
 		"--sc-stage": stage,
 		"--sc-two": two,
 	});
+
+	if (ground !== undefined && background !== "picture") {
+		const chosen = chosenGround(look, ground);
+
+		if (chosen && background === "scene") return named(onGround(chosen));
+		if (chosen && background === "plain") {
+			const [field, on] = onGround(chosen);
+
+			return named([field, on, "", "", "", on, field]);
+		}
+
+		button = chosen ? gradientOf(chosen) : VERIFY_STYLE_COLOR_DEFAULTS[look].buttonColor;
+		buttonText = chosen ? null : VERIFY_STYLE_COLOR_DEFAULTS[look].buttonTextColor;
+	}
 
 	if (background === "scene") return named(inColor(look, button || VERIFY_STYLE_COLOR_DEFAULTS[look].buttonColor));
 	if (background === "picture") return named(["#14161a", "#ffffff", "", "", "", "#ffffff", "#14161a"]);

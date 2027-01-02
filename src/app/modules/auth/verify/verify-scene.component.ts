@@ -32,6 +32,8 @@ export class VerifySceneComponent implements OnChanges {
 	@Input() step = 1;
 	@Input() button: string | null = null;
 	@Input() buttonText: string | null = null;
+	/** A page with a color for its background gives it here, and then the button's color is only the button's. */
+	@Input() ground?: string | null;
 	@Input() picture = "";
 	@Input() pictureColor = "";
 	/** The project asks for them, so they are drawn. */
@@ -60,7 +62,7 @@ export class VerifySceneComponent implements OnChanges {
 	colors: Record<string, string> = {};
 
 	ngOnChanges(): void {
-		this.colors = scenePalette(this.background, this.look, this.button, this.buttonText);
+		this.colors = scenePalette(this.background, this.look, this.button, this.buttonText, this.ground);
 	}
 
 	get backdrop(): Backdrop | null {
