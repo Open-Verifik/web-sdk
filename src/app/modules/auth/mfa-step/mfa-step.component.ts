@@ -25,6 +25,9 @@ export class AuthMfaStepComponent implements OnInit {
 	@Input() titleColor: string = "#0f172a";
 	@Input() textColor: string = "#64748b";
 
+	/** The page shows one of the sign-in looks (A to F), so this step takes its shapes and colours. */
+	@Input() inLook: boolean = false;
+
 	@Output() completed = new EventEmitter<string>();
 
 	loading: boolean = false;
@@ -46,6 +49,7 @@ export class AuthMfaStepComponent implements OnInit {
 	// Challenge / Confirm input
 	codeInput: string = "";
 	useRecoveryCode: boolean = false;
+	readonly boxes = [0, 1, 2, 3, 4, 5];
 
 	constructor(
 		private _mfaService: MfaV3Service,
@@ -134,6 +138,11 @@ export class AuthMfaStepComponent implements OnInit {
 			this.submitting = false;
 			this._cdr.markForCheck();
 		}
+	}
+
+	typeCode(field: HTMLInputElement): void {
+		this.codeInput = field.value.replace(/\D/g, "").slice(0, 6);
+		field.value = this.codeInput;
 	}
 
 	toggleRecoveryInput(): void {
