@@ -33,6 +33,8 @@ import {
     resolveLogoMetrics,
     resolveSegmentOnText,
 } from "../verify/verify-style";
+import { VerifyBackground, verifyBackgroundOf, VerifyHero } from "../verify/verify-scene";
+import { VerifySceneComponent } from "../verify/verify-scene.component";
 import { PasskeyV3Service } from "app/core/services/passkey-v3.service";
 import { OidcV3Service } from "app/core/services/oidc-v3.service";
 import { MagicLinkV3Service } from "app/core/services/magic-link-v3.service";
@@ -98,6 +100,7 @@ export type SignInEvent = { type: "failed"; error: string } | { type: "passkeySa
         RouterLink,
         TranslocoModule,
         VerifikMediaDisplayComponent,
+        VerifySceneComponent,
         MatTooltipModule,
     ],
 })
@@ -131,6 +134,9 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
     signInForm: FormGroup;
     smsSent: boolean;
     typeLogin: string;
+    /** Where the last code went, until the person goes back. */
+    codeSentTo: "email" | "phone" | null = null;
+    private _lastGateway = "";
 
     // Passkey State
     isPasskeyLoading: boolean = false;
@@ -188,6 +194,51 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         const b = this.project?.branding as any;
         const img = b?.image || b?.rightImage;
         return typeof img === "string" ? img.trim() : "";
+    }
+
+    /** What stands beside the form in the looks A to F: the project's picture or gradient, or the look's own drawing. */
+    get stageBackground(): VerifyBackground {
+        return verifyBackgroundOf((this.project?.branding as any)?.backgroundStyle, Boolean(this.brandingBannerImage));
+    }
+
+    /** Behind a picture that is transparent or still loading, as in SmartEnroll. */
+    get stagePictureColor(): string {
+        const b = this.project?.branding as any;
+        return b?.imageBackgroundColor || b?.rightBackgroundColor || "#f9fafb";
+    }
+
+    get stageHero(): VerifyHero {
+        if (this.staysHere) return "done";
+        if (this.showMfaStep) return "message";
+        if (this.showPasskeyEnrollStep) return "key";
+        if (this.magicLinkSent) return "link";
+        if (this.codeSentTo) return this.codeSentTo === "email" ? "mail" : "message";
+        return "access";
+    }
+
+    /** A code or a link is on its way. The page is only about that, with one way back to the other options. */
+    get isWaiting(): boolean {
+        return this.isV2Style && (this.magicLinkSent || Boolean(this.codeSentTo));
+    }
+
+    /** The title of the looks A to F. */
+    get headline(): string {
+        if (this.isV2Style && this.magicLinkSent) return "login.magic_link_sent_title";
+
+        return this.isWaiting ? "login.otp_step_title" : "login.title_2";
+    }
+
+    /** The looks A to F keep the code screen when the wait for a new code is over. The older page closes it then. */
+    isCodeOpen(channel: "email" | "phone"): boolean {
+        if (this.isV2Style) return this.codeSentTo === channel;
+
+        return Boolean((channel === "email" ? this.emailValidation : this.phoneValidation)?.diff);
+    }
+
+    get hasOtherWays(): boolean {
+        const ways = [this.hasEmailChannel, this.projectFlow?.loginSettings?.phone, this.showBiometricButton, this.showPasskeyButton];
+
+        return ways.filter(Boolean).length > 1;
     }
 
     get showMediaHighlight(): boolean {
@@ -317,9 +368,15 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         }
     }
 
-    get activeOtpCountdownFormatted(): string {
+    /** Seconds until another code can be sent. */
+    get activeOtpCountdown(): number {
         const diff = this.typeLogin === "email" ? this.emailValidation?.diff : this.phoneValidation?.diff;
-        const secs = Math.max(0, Number(diff) || 0);
+
+        return Math.max(0, Number(diff) || 0);
+    }
+
+    get activeOtpCountdownFormatted(): string {
+        const secs = this.activeOtpCountdown;
         const m = Math.floor(secs / 60);
         const s = secs % 60;
         return `${m}:${String(s).padStart(2, "0")}`;
@@ -871,6 +928,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._stopWebOtpListener();
         this._resetV2OtpDigits();
         this.resetMagicLinkState();
+        this.codeSentTo = null;
         this.groupFields = {};
         this.typeLogin = event.index ? "phone" : "email";
 
@@ -1146,6 +1204,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._stopWebOtpListener();
         this._resetV2OtpDigits();
         this.sendingOTP = true;
+        this._lastGateway = gateway || "";
 
         switch (this.typeLogin) {
             case "email":
@@ -1153,6 +1212,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                     next: (response) => {
                         this.emailValidation = response.data;
                         this.emailSent = true;
+                        this.codeSentTo = "email";
 
                         this._startTimer(this.typeLogin);
                         this.events$.next({ type: "sent" });
@@ -1176,6 +1236,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
                         next: (response) => {
                             this.phoneValidation = response.data;
                             this.smsSent = true;
+                            this.codeSentTo = "phone";
 
                             this._startTimer(this.typeLogin);
                             this._startWebOtpListener();
@@ -1192,6 +1253,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
 
                 break;
         }
+    }
+
+    /** Another code to the same place, the same way as the last one. */
+    resendCode(event: Event): void {
+        this.signInForm.get(this.typeLogin === "email" ? "emailOTP" : "phoneOTP")?.reset();
+        void this.sendOTP(event, this._lastGateway);
     }
 
     private _startTimer(field: any): number {
@@ -1418,7 +1485,7 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         this._stopWebOtpListener();
         this._resetV2OtpDigits();
         this.stopTimer();
-
+        this.codeSentTo = null;
 
         if (this.typeLogin === "email") {
             this.emailValidation = null;
