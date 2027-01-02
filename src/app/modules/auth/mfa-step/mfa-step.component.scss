@@ -4,3 +4,143 @@
 		box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 	}
 }
+
+// On a sign-in page with a look (A to F). The main button takes the page's own main button style.
+.auth-mfa-step--look {
+	--mfa-line: var(--style-line, #ccd1da);
+
+	// Faded until the code is complete, but not so much that its text is hard to read
+	.signin-form__button--modern:disabled {
+		opacity: 0.8 !important;
+	}
+
+	.auth-mfa-icon {
+		border-radius: var(--style-radius-input, 16px) !important;
+		background-color: rgba(127, 127, 127, 0.12) !important;
+		background-color: color-mix(in srgb, var(--style-mark) 12%, transparent) !important;
+
+		.mat-icon {
+			color: var(--style-mark) !important;
+		}
+	}
+
+	.auth-mfa-input {
+		border-color: var(--mfa-line) !important;
+		border-radius: var(--style-radius-input, 16px) !important;
+		background-color: var(--style-input-bg, #ffffff) !important;
+		color: var(--style-ink) !important;
+
+		&:focus {
+			border-color: var(--style-mark) !important;
+			box-shadow: none;
+		}
+	}
+
+	.auth-mfa-boxes {
+		position: relative;
+		display: flex;
+		gap: 8px;
+
+		&__field {
+			position: absolute;
+			inset: 0;
+			z-index: 1;
+			width: 100%;
+			border: 0;
+			background: transparent;
+			color: transparent;
+			caret-color: transparent;
+			font-size: 16px;
+
+			&::selection {
+				background: transparent;
+			}
+
+			&:focus {
+				outline: none;
+			}
+
+			&:focus ~ .is-next,
+			&:focus ~ .auth-mfa-boxes__box:last-child:not(:empty) {
+				border-color: var(--style-mark);
+				box-shadow: inset 0 0 0 1px var(--style-mark);
+			}
+		}
+
+		&__box {
+			display: flex;
+			flex: 1;
+			align-items: center;
+			justify-content: center;
+			min-width: 0;
+			height: 56px;
+			border: 1px solid var(--mfa-line);
+			border-radius: var(--style-radius-input, 16px);
+			background: var(--style-input-bg, #ffffff);
+			color: var(--style-ink);
+			font-family: var(--style-body-font, "Inter", sans-serif);
+			font-size: 24px;
+			font-weight: 600;
+		}
+	}
+
+	.auth-mfa-panel {
+		border-color: var(--mfa-line) !important;
+		border-radius: var(--style-radius-input, 16px) !important;
+		background-color: transparent !important;
+
+		&__label {
+			color: var(--style-body) !important;
+		}
+
+		&__key,
+		&__code {
+			color: var(--style-ink) !important;
+		}
+
+		&__code {
+			border-color: transparent !important;
+			background-color: rgba(127, 127, 127, 0.1) !important;
+		}
+	}
+
+	.auth-mfa-quiet {
+		min-height: 44px;
+		border-color: var(--mfa-line) !important;
+		border-radius: var(--style-radius-button, 100px) !important;
+		background-color: transparent !important;
+		color: var(--style-ink) !important;
+		font-size: 14px !important;
+
+		&--small {
+			min-height: 36px;
+			padding: 4px 14px !important;
+			font-size: 13px !important;
+		}
+
+		&:hover {
+			background-color: rgba(127, 127, 127, 0.1) !important;
+		}
+	}
+
+	.auth-mfa-link {
+		min-height: 44px;
+		color: var(--style-mark) !important;
+		font-size: 14px !important;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+}
+
+// The line colour of this look is almost white
+.signin-root[data-verify-style="e"] .auth-mfa-step--look {
+	--mfa-line: #a1a1cd;
+}
+
+// The blue of the buttons is too dark for text on this card
+.signin-root[data-verify-style="d"] .auth-mfa-step--look {
+	.auth-mfa-link,
+	.auth-mfa-icon .mat-icon {
+		color: #60a5fa !important;
+	}
+}
