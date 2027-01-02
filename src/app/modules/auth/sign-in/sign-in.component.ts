@@ -201,6 +201,12 @@ export class AuthSignInComponent implements OnInit, OnDestroy {
         return verifyBackgroundOf((this.project?.branding as any)?.backgroundStyle, Boolean(this.brandingBannerImage));
     }
 
+    /** Behind a picture that is transparent or still loading, as in SmartEnroll. */
+    get stagePictureColor(): string {
+        const b = this.project?.branding as any;
+        return b?.imageBackgroundColor || b?.rightBackgroundColor || "#f9fafb";
+    }
+
     get stageHero(): VerifyHero {
         if (this.staysHere) return "done";
         if (this.showMfaStep) return "message";
