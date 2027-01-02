@@ -1,5 +1,7 @@
+import { discardPeriodicTasks, fakeAsync, tick } from "@angular/core/testing";
 import { Router } from "@angular/router";
 import { FormBuilder } from "@angular/forms";
+import { of, Subject } from "rxjs";
 import { AntiBotChallengeService } from "app/core/services/anti-bot-challenge.service";
 import { AuthSignInComponent } from "./sign-in.component";
 
@@ -145,5 +147,108 @@ describe("AuthSignInComponent - Biometric Sign-In AntiBot Wiring", () => {
                 { state: { identifier: "user@example.com", direct: "selfie" } }
             );
         });
+    });
+
+    describe("waiting for a code, in the looks A to F", () => {
+        const event = { preventDefault: () => undefined } as any;
+        let sendEmail: jasmine.Spy;
+        let sendPhone: jasmine.Spy;
+
+        const sentNow = () => of({ data: { _id: "validation_1", updatedAt: new Date().toISOString() } });
+
+        beforeEach(() => {
+            sendEmail = jasmine.createSpy("sendEmailValidation").and.callFake(sentNow);
+            sendPhone = jasmine.createSpy("sendPhoneValidation").and.callFake(sentNow);
+
+            Object.assign(component as any, {
+                _passwordlessService: { sendEmailValidation: sendEmail, sendPhoneValidation: sendPhone },
+                _changeDetectorRef: { detectChanges: () => undefined, markForCheck: () => undefined },
+                _startWebOtpListener: () => undefined,
+                events$: new Subject(),
+                codeSentTo: null,
+                magicLinkSent: false,
+            });
+            component.projectFlow = { loginSettings: { email: true, phone: true, phoneGateway: "both" } } as any;
+            component.project = { _id: "proj_test_123", branding: {} } as any;
+            component.signInForm = fb.group({
+                email: ["user@example.com"],
+                emailOTP: [null],
+                countryCode: ["+57"],
+                phone: ["3000000000"],
+                phoneOTP: [null],
+            });
+            spyOnProperty(component, "isV2Style").and.returnValue(true);
+        });
+
+        it("shows only the code once it was sent, with the drawing of that step", fakeAsync(() => {
+            expect(component.isWaiting).toBeFalse();
+            expect(component.stageHero).toBe("access");
+
+            void component.sendOTP(event, "email");
+
+            expect(component.isWaiting).toBeTrue();
+            expect(component.isCodeOpen("email")).toBeTrue();
+            expect(component.isCodeOpen("phone")).toBeFalse();
+            expect(component.stageHero).toBe("mail");
+            expect(component.headline).toBe("login.otp_step_title");
+            discardPeriodicTasks();
+        }));
+
+        it("keeps the code screen when the two minutes are over, and offers another code", fakeAsync(() => {
+            void component.sendOTP(event, "email");
+            expect(component.activeOtpCountdown).toBe(120);
+
+            tick(125 * 1000);
+
+            expect(component.activeOtpCountdown).toBe(0);
+            expect(component.isCodeOpen("email")).toBeTrue();
+            discardPeriodicTasks();
+        }));
+
+        it("sends the next code the same way as the last one", fakeAsync(() => {
+            component.typeLogin = "phone";
+            void component.sendOTP(event, "whatsapp");
+            component.signInForm.get("phoneOTP").setValue("123456");
+            tick(125 * 1000);
+
+            component.resendCode(event);
+
+            expect(sendPhone).toHaveBeenCalledTimes(2);
+            expect(sendPhone.calls.mostRecent().args[2]).toBe("whatsapp");
+            expect(component.signInForm.get("phoneOTP").value).toBeNull();
+            expect(component.activeOtpCountdown).toBe(120);
+            expect(component.stageHero).toBe("message");
+            discardPeriodicTasks();
+        }));
+
+        it("goes back to all the options", fakeAsync(() => {
+            void component.sendOTP(event, "email");
+            component.changeContact();
+
+            expect(component.isWaiting).toBeFalse();
+            expect(component.isCodeOpen("email")).toBeFalse();
+            expect(component.stageHero).toBe("access");
+            discardPeriodicTasks();
+        }));
+
+        it("is only about the link once a link was sent", () => {
+            component.magicLinkSent = true;
+
+            expect(component.isWaiting).toBeTrue();
+            expect(component.stageHero).toBe("link");
+            expect(component.headline).toBe("login.magic_link_sent_title");
+        });
+
+        it("leaves the page without a look as it was: the code closes when the time is over", fakeAsync(() => {
+            (Object.getOwnPropertyDescriptor(component, "isV2Style").get as jasmine.Spy).and.returnValue(false);
+
+            void component.sendOTP(event, "email");
+            expect(component.isCodeOpen("email")).toBeTrue();
+            expect(component.isWaiting).toBeFalse();
+
+            tick(125 * 1000);
+            expect(component.isCodeOpen("email")).toBeFalse();
+            discardPeriodicTasks();
+        }));
     });
 });
