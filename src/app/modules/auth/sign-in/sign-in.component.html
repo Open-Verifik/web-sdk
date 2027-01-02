@@ -17,6 +17,7 @@
 		*ngIf="project && signInForm"
 		[class.dark]="isDark || verifyStyleId === 'd'"
 		[attr.data-verify-style]="verifyStyleId || null"
+		[class.has-stage]="isV2Style"
 		[ngStyle]="styleVars"
 		class="w-full min-h-[100dvh] flex flex-col items-center justify-center custom-theme-background signin-root"
 		[style.--custom-theme-background-color]="project.branding.backgroundColor || (activeStyleDef ? styleVars['--style-page'] : (isDark ? '#0b0f1a' : '#ffffff'))"
@@ -25,9 +26,40 @@
 		[style.--title]="project.branding.titleColor || (activeStyleDef ? styleVars['--style-ink'] : (isDark ? '#f8fafc' : '#0f172a'))"
 		[style.--body]="project.branding.textColor || (activeStyleDef ? styleVars['--style-body'] : (isDark ? '#94a3b8' : '#64748b'))"
 	>
+		<ng-template #logoImage>
+			<img
+				class="object-contain transition-all duration-200"
+				[src]="project.branding.logo"
+				[style.height.px]="logoMetrics.heightPx"
+				[style.max-width.px]="logoMetrics.maxWidthPx"
+				(load)="onLogoLoad($event)"
+				alt="Brand Logo"
+			/>
+		</ng-template>
+
 		<languages *ngIf="!isV2Style" class="language-selector" ngClass.lt-md="hidden" (languageChange)="onLanguageChange($event)"></languages>
 
 		<div class="flex overflow-hidden min-h-[100dvh] w-full signin-layout">
+			<verify-scene
+				*ngIf="isV2Style"
+				class="signin-stage"
+				[look]="verifyStyleId"
+				[background]="stageBackground"
+				[hero]="stageHero"
+				[button]="project.branding.buttonColor || null"
+				[buttonText]="project.branding.buttonTextColor || null"
+				[picture]="brandingBannerImage"
+				[codeBy]="typeLogin === 'phone' ? 'phone' : 'email'"
+				[hasCode]="hasEmailChannel || !!projectFlow.loginSettings.phone"
+				[hasFace]="showBiometricButton"
+				[hasKey]="showPasskeyButton"
+				[hasDocument]="false"
+			>
+				<div class="signin-stage__logo" *ngIf="project.branding.logo">
+					<ng-container *ngTemplateOutlet="logoImage"></ng-container>
+				</div>
+			</verify-scene>
+
 			<!-- Left Panel: Sign-in Form -->
 			<div
 				[ngClass]="{
@@ -38,11 +70,8 @@
 				class="flex flex-col items-center justify-center w-full p-6 md:p-12 signin-panel signin-panel__left"
 			>
 				<div class="mx-auto w-full max-w-md signin-card">
-					<!-- Styles A to F: the logo and the language share one row at the top of the card -->
+					<!-- Styles A to F: the logo is on the stage, and the language at the top corner -->
 					<div class="signin-card__header" *ngIf="isV2Style; else legacyHeader">
-						<div class="signin-card__logo" *ngIf="project.branding.logo">
-							<ng-container *ngTemplateOutlet="logoImage"></ng-container>
-						</div>
 						<languages class="language-selector relative" (languageChange)="onLanguageChange($event)"></languages>
 					</div>
 
@@ -56,17 +85,6 @@
 						<div class="flex justify-center mb-8 signin-card__logo" *ngIf="project.branding.logo">
 							<ng-container *ngTemplateOutlet="logoImage"></ng-container>
 						</div>
-					</ng-template>
-
-					<ng-template #logoImage>
-						<img
-							class="object-contain transition-all duration-200"
-							[src]="project.branding.logo"
-							[style.height.px]="logoMetrics.heightPx"
-							[style.max-width.px]="logoMetrics.maxWidthPx"
-							(load)="onLogoLoad($event)"
-							alt="Brand Logo"
-						/>
 					</ng-template>
 
 					<!-- Signed in, with no app to open -->
@@ -153,8 +171,8 @@
 					<ng-template #signInMainContent>
 						<!-- Title -->
 						<div class="signin-card__heading" *ngIf="isV2Style; else legacyTitle">
-							<p class="signin-card__greeting">{{ t("login.title_1") }}</p>
-							<h1 class="signin-card__title">{{ t("login.title_2") }}</h1>
+							<p class="signin-card__greeting" *ngIf="!isWaiting">{{ t("login.title_1") }}</p>
+							<h1 class="signin-card__title">{{ t(headline) }}</h1>
 						</div>
 
 						<ng-template #legacyTitle>
@@ -170,7 +188,7 @@
 						<!-- Sign-up Link -->
 						<div
 							[style.color]="project.branding.textColor || '#64748b'"
-							*ngIf="showSignUpLink"
+							*ngIf="showSignUpLink && !isWaiting"
 							class="flex items-center justify-center gap-1 mb-8 text-base font-normal signin-card__signup-link"
 						>
 							<span>{{ t("login.no_account") }}</span>
@@ -199,7 +217,7 @@
 						<!-- Form -->
 						<form class="w-full signin-form" [formGroup]="signInForm">
 							<!-- Modern Tab Navigation -->
-							<div *ngIf="hasEmailChannel && projectFlow.loginSettings.phone" class="signin-tabs mb-7">
+							<div *ngIf="hasEmailChannel && projectFlow.loginSettings.phone && !isWaiting" class="signin-tabs mb-7">
 								<div class="signin-tabs__track flex gap-1 p-1 rounded-xl">
 									<button
 										type="button"
@@ -249,10 +267,10 @@
 								<div class="signin-form__tab-content">
 									<!-- Magic Link Sent Panel -->
 									<div *ngIf="magicLinkSent" class="signin-magic-link-sent rounded-2xl border border-slate-200/90 bg-slate-50/70 p-6 text-center">
-										<div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
+										<div class="signin-magic-link-sent__icon mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
 											<mat-icon class="!h-6 !w-6 !text-[24px]">mark_email_unread</mat-icon>
 										</div>
-										<div class="text-lg font-semibold mb-1.5" [style.color]="project.branding.titleColor || '#0f172a'">
+										<div class="signin-magic-link-sent__title text-lg font-semibold mb-1.5" [style.color]="project.branding.titleColor || '#0f172a'">
 											{{ t("login.magic_link_sent_title") }}
 										</div>
 										<div class="text-sm leading-relaxed mb-4" [style.color]="project.branding.textColor || '#64748b'">
@@ -276,7 +294,7 @@
 											<button
 												type="button"
 												(click)="resetMagicLinkState()"
-												class="w-full py-2 text-xs font-semibold hover:underline transition-colors"
+												class="signin-magic-link-sent__other w-full py-2 text-xs font-semibold hover:underline transition-colors"
 												[style.color]="project.branding.buttonColor || '#6366f1'"
 											>
 												{{ projectFlow.loginSettings.email ? t("login.magic_link_use_code_or_change") : t("login.change_contact") }}
@@ -284,7 +302,7 @@
 										</div>
 									</div>
 
-									<ng-container *ngIf="!magicLinkSent && !(emailValidation && emailValidation.diff)">
+									<ng-container *ngIf="!magicLinkSent && !isCodeOpen('email')">
 										<label class="sa-v2-field" for="email" *ngIf="isV2Style; else legacyEmailInput">
 											<span>{{ t("login.email") }}</span>
 											<input
@@ -334,7 +352,7 @@
 										</ng-template>
 									</ng-container>
 
-									<div class="w-full flex flex-col relative signin-otp" *ngIf="emailValidation && emailValidation.diff">
+									<div class="w-full flex flex-col relative signin-otp" *ngIf="isCodeOpen('email')">
 										<ng-container *ngIf="isV2Style; else legacyEmailOtp">
 											<ng-container *ngTemplateOutlet="v2OtpBlock; context: { channel: 'email' }"></ng-container>
 										</ng-container>
@@ -370,7 +388,7 @@
 
 							<ng-template #phoneTabContent>
 								<div class="signin-form__tab-content">
-									<ng-container *ngIf="groupFields.phone && signInForm && !(phoneValidation && phoneValidation.diff)">
+									<ng-container *ngIf="groupFields.phone && signInForm && !isCodeOpen('phone')">
 										<label class="sa-v2-field" for="phone" *ngIf="isV2Style; else legacyPhoneInput">
 											<span>{{ t("login.phone") }}</span>
 											<div class="sa-v2-phone-row">
@@ -458,7 +476,7 @@
 										</ng-template>
 									</ng-container>
 
-									<div class="w-full flex flex-col relative signin-otp" *ngIf="phoneValidation && phoneValidation.diff">
+									<div class="w-full flex flex-col relative signin-otp" *ngIf="isCodeOpen('phone')">
 										<ng-container *ngIf="isV2Style; else legacyPhoneOtp">
 											<ng-container *ngTemplateOutlet="v2OtpBlock; context: { channel: 'phone' }"></ng-container>
 										</ng-container>
@@ -495,7 +513,6 @@
 							<!-- Shared v2 6-box OTP block matching SmartEnroll v2 -->
 							<ng-template #v2OtpBlock let-channel="channel">
 								<div class="sa-v2-otp-wrap">
-									<div class="sa-v2-otp-heading">{{ t("login.otp_step_title") }}</div>
 									<div class="sa-v2-contact-card">
 										<div class="sa-v2-contact-info">
 											<svg *ngIf="channel === 'email'" class="sa-v2-contact-icon" viewBox="0 0 20 20" aria-hidden="true">
@@ -538,7 +555,10 @@
 										/>
 									</div>
 
-									<div class="sa-v2-resend-row" *ngIf="!activeSendOtp">
+									<button type="button" class="sa-v2-resend" *ngIf="!activeOtpCountdown" [disabled]="sendingOTP" (click)="resendCode($event)">
+										{{ t("login.resend_code") }}
+									</button>
+									<div class="sa-v2-resend-row" *ngIf="activeOtpCountdown">
 										<svg viewBox="0 0 20 20" aria-hidden="true">
 											<circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.6" />
 											<path
@@ -577,9 +597,19 @@
 								</div>
 							</ng-template>
 
+							<button
+								type="button"
+								class="sa-v2-other-way"
+								*ngIf="codeSentTo && isWaiting && hasOtherWays"
+								[disabled]="loading"
+								(click)="changeContact()"
+							>
+								{{ t("door.other") }}
+							</button>
+
 							<!-- Action Buttons -->
-							<div class="flex flex-col items-center w-full mt-6 signin-form__send">
-								<div class="grid grid-cols-2 w-full gap-3" *ngIf="typeLogin === 'phone'">
+							<div class="flex flex-col items-center w-full mt-6 signin-form__send" *ngIf="!isWaiting">
+								<div class="grid grid-cols-2 w-full gap-3" *ngIf="typeLogin === 'phone' && projectFlow.loginSettings.phone">
 									<button
 										(click)="sendOTP($event, 'sms')"
 										[class.col-span-2]="projectFlow.loginSettings.phoneGateway !== 'both'"
@@ -653,7 +683,7 @@
 									type="button"
 									(click)="sendMagicLink($event)"
 									[disabled]="!canSendMagicLink()"
-									*ngIf="typeLogin === 'email' && canOfferMagicLink && projectFlow.loginSettings.email && !magicLinkSent && !(emailValidation && emailValidation.diff)"
+									*ngIf="typeLogin === 'email' && canOfferMagicLink && projectFlow.loginSettings.email && !magicLinkSent && !isCodeOpen('email')"
 									class="signin-magic-link-button w-full h-12 min-h-12 mt-3 rounded-xl font-semibold text-base transition-all duration-200"
 								>
 									<span class="signin-form__button-content">
@@ -666,7 +696,7 @@
 							<!-- Divider -->
 							<div
 								class="flex items-center gap-4 my-6 signin-form__divider"
-								*ngIf="(showPasskeyButton || showBiometricButton) && (projectFlow.loginSettings.phone || hasEmailChannel)"
+								*ngIf="(showPasskeyButton || showBiometricButton) && (projectFlow.loginSettings.phone || hasEmailChannel) && !isWaiting"
 							>
 								<div class="flex-1 border-t signin-form__divider-line"></div>
 
@@ -678,7 +708,7 @@
 							</div>
 
 							<!-- Dedicated Face Biometrics / HumanID Button -->
-							<div class="flex flex-col w-full mb-3" *ngIf="showBiometricButton">
+							<div class="flex flex-col w-full mb-3" *ngIf="showBiometricButton && !isWaiting">
 								<button
 									(click)="onBiometricActionClick()"
 									[disabled]="loading"
@@ -693,7 +723,7 @@
 							</div>
 
 							<!-- Passkey Sign-in (secondary auth method) -->
-							<div class="flex flex-col w-full" *ngIf="showPasskeyButton">
+							<div class="flex flex-col w-full" *ngIf="showPasskeyButton && !isWaiting">
 								<button
 									(click)="signInWithPasskey()"
 									[disabled]="loading"
@@ -731,6 +761,7 @@
 			</div>
 
 			<verifik-media-display
+				*ngIf="!isV2Style"
 				[isVerifikProject]="isVerifikProject"
 				[brandingImage]="brandingBannerImage"
 				[showHighlight]="showMediaHighlight"
